@@ -13,7 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="Atlante">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-
 <meta name="claude:search" content="Atlante storico interattivo dei cinque continenti dall'anno 1 al 2026. Si scorre il tempo con un nastro a scorrimento libero sempre visibile, su una griglia a corsie e su una linea temporale con fasce d'epoca e schede illustrate, si confrontano due anni, si esplorano sei epoche chiave, un globo 3D e una mappa del mondo con confini reali, imperi, rotte commerciali, energia e popolazione, e scenari controfattuali. Include un gioco, la macchina del tempo, con modalità classica, a tempo, esperto, sfida del giorno e prima o dopo, e un passaporto con progressi e traguardi. Ogni evento si apre in una scheda di dettaglio a comparsa, espandibile. Sembra una carta cronologica illustrata in stile atlante, con bibliografia ragionata.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -174,7 +173,7 @@ html.mdopen{overflow:hidden}
  </div>
 </header>
 <nav class="nv" aria-label="Sezioni"><div class="in">
- <a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:11px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
+ <a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
 </div></nav>
 <style>
 .sp{position:fixed;inset:0;z-index:70;background:rgba(6,20,26,.55);display:flex;justify-content:center;align-items:flex-start;padding:min(10vh,90px) 12px 12px;opacity:0;transition:opacity .15s}
@@ -780,6 +779,24 @@ html.classe .ldesc,html.classe .lnote p,html.classe .qzo button{font-size:24px}h
 .vita summary{font-weight:700}.vita .vdg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}.vita .vdim{background:none}
 @media(max-width:700px){.vtop{grid-template-columns:1fr}}
 .vcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.vco{border-left:4px solid var(--cc);background:var(--bg);border-radius:0 12px 12px 0;padding:10px 14px;margin:0}.vco h4{margin:0 0 4px;color:var(--cc)}.vco p{margin:0;line-height:1.5}.vita .vco{margin:8px 0}.vcr{display:block;margin-top:6px;font-size:.82em;color:var(--mut)}.vcr a{color:inherit}
+
+/* aree dell'atlante */
+.vhide{display:none!important}
+nav.nv .vw{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px) 0;scrollbar-width:none}
+nav.nv .vw::-webkit-scrollbar{display:none}
+nav.nv .vw button{flex:1 0 auto;max-width:200px;font:700 16px/1 "Source Sans 3",system-ui,sans-serif;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px 11px;cursor:pointer;min-height:44px}
+nav.nv .vw button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc,#e2553b)}
+nav.nv .vw button:focus-visible{outline:2px solid var(--acc,#e2553b);outline-offset:-2px}
+nav.nv .in{padding-top:4px}
+@media(max-width:600px){nav.nv .vw{padding-inline:6px}nav.nv .vw button{padding-inline:6px;font-size:15px}}
+/* liste lunghe richiudibili */
+.clamp{position:relative;max-height:var(--cl,900px);overflow:hidden}
+.clamp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,var(--clbg,var(--bg)));pointer-events:none}
+.clamp.open{max-height:none;overflow:visible}.clamp.open::after{display:none}
+.clmore{display:block;margin:12px auto 0;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.clmore[hidden]{display:none}
+/* bersagli comodi per il dito */
+@media(pointer:coarse){section button:not(.dot):not(.tnd):not(.lbar):not(.ard):not(.dkn),section select,nav.nv a,nav.nv button{min-height:44px}}
 .fcbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .fcs{margin:0;padding-left:18px}.fcs li{margin:2px 0}.fcp{color:var(--mut);text-decoration:line-through}
 .fcmet{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}.fcmet h3{margin:0 0 6px;font-size:19px}.fcmet ol{margin:0;padding-left:20px}.fcmet li{margin:4px 0}.cst2b{color:#2f9e6a;font-weight:700}.cst1b{color:#3b6fd8;font-weight:700}.cst0b{color:#b5532a;font-weight:700}
@@ -1365,7 +1382,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#fdrw").hidden)
 const dk=$("#dock"),dc=$("#dkc"),dctx=dc.getContext("2d");
 const DSC={sec:[0.45,45],dec:[4,8],ann:[26,1.5]};
 let dScale="dec",Y=S.y,dAct=false,dVel=0,dInert=0,dPlay=0,dLastT=0,dDrag=null,rtT=0,wEnd=0;
-try{const o=JSON.parse(localStorage.getItem("atlante-dock")||"null");if(o){if(DSC[o.s])dScale=o.s;if(o.c){dk.classList.add("min");document.body.classList.add("dmin")}}}catch(err){}
+let dkO=null;try{dkO=JSON.parse(localStorage.getItem("atlante-dock")||"null")}catch(err){}
+if(dkO){if(DSC[dkO.s])dScale=dkO.s;if(dkO.c){dk.classList.add("min");document.body.classList.add("dmin")}}else if(matchMedia("(max-width:700px)").matches){dk.classList.add("min");document.body.classList.add("dmin")}
 const PPY=()=>DSC[dScale][0];
 const dSave=()=>{try{localStorage.setItem("atlante-dock",JSON.stringify({s:dScale,c:dk.classList.contains("min")}))}catch(err){}};
 function dSize(){const W=dc.clientWidth,H=dc.clientHeight;if(!W)return;const p=Math.min(devicePixelRatio||1,2);dc.width=Math.round(W*p);dc.height=Math.round(H*p);dctx.setTransform(p,0,0,p,0,0);dDraw()}
@@ -3098,11 +3116,11 @@ const IND={le:{t:"Speranza di vita alla nascita",u:" anni",src:["Our World in Da
 const VOCI=[
  {e:"Eruzione del Vesuvio",w:"Gli abitanti di Pompei",q:"",t:"Sui muri di Pompei si leggono migliaia di scritte lasciate da bottegai, lavoratori, soldati e schiavi: manifesti elettorali, annunci di giochi gladiatori, battute, dichiarazioni d'amore e recensioni di osterie. È la voce diretta della gente comune di una città romana.",s:[["Smithsonian Magazine","https://www.smithsonianmag.com/history/pompeiis-graffiti-captures-every-joke-boast-and-argument-of-an-ancient-roman-city-frozen-in-time-180987831/"],["World History Encyclopedia, Pompeii: Graffiti","https://www.worldhistory.org/article/467/pompeii-graffiti-signs--electoral-notices/"]]},
  {e:"Peste nera",w:"Agnolo di Tura, calzolaio ed esattore di Siena, 1348",q:"",t:"Scrive di aver seppellito con le proprie mani i suoi cinque figli. Nella sua cronaca racconta le fosse comuni scavate ogni giorno, i parenti che si abbandonano per paura e la sensazione che fosse la fine del mondo. Durante la peste perse la moglie e tutti e cinque i figli.",s:[["Wikipedia, Agnolo di Tura",W("Agnolo_di_Tura")],["Wikisource, Cronaca senese","https://it.wikisource.org/wiki/Autore:Agnolo_di_Tura_del_Grasso"]]},
- {e:"Caduta di Tenochtitlan",w:"Anonimi di Tlatelolco, in nahuatl, verso il 1528",q:"",t:"Il più antico racconto indigeno della conquista descrive le strade piene di lance spezzate, le case scoperchiate, l'acqua rossa di sangue, la fame che costringeva a mangiare lucertole, topi e terra. È la conquista vista da chi la subì.",s:[["UNAM, Visión de los vencidos (León-Portilla)","https://historicas.unam.mx/publicaciones/publicadigital/libros/obras_leon_portilla/599/599_05_17_visionconjunto.pdf"],["PBS, The Fall of the Aztecs","https://www.pbs.org/conquistadors/cortes/cortes_i02.html"]]},
- {e:"Argento di Potosí",w:"Felipe Guaman Poma de Ayala, autore andino, 1615",q:"",t:"In oltre mille pagine e 398 disegni, scritti per il re di Spagna, denuncia gli abusi dei funzionari, dei preti e dei padroni contro i lavoratori indigeni e mostra la vita quotidiana delle comunità andine prima e dopo la conquista.",s:[["Biblioteca reale danese, manoscritto digitalizzato","https://poma.kb.dk"],["Det Kgl. Bibliotek, Chronicle of Guaman Poma","https://www.kb.dk/en/find-materials/collections/manuscript-collection/chronicle-guaman-poma"]]},
- {e:"Africani schiavizzati in Virginia",w:"Olaudah Equiano, 1789",q:"",t:"Rapito da bambino in Africa occidentale, racconta la stiva della nave negriera: l'aria irrespirabile, il fetore, i pianti, i compagni che morivano durante la traversata. Comprò la propria libertà e divenne un abolizionista a Londra; alcuni storici dubitano di parte della sua biografia.",s:[["World History Encyclopedia, Equiano's Account","https://www.worldhistory.org/article/2672/olaudah-equianos-account-of-the-middle-passage/"],["American Yawp, testo","https://www.americanyawp.com/reader/british-north-america/olaudah-equiano-describes-the-middle-passage-1789/"]]},
- {e:"Abolizione britannica della tratta",w:"Mary Prince, 1831",q:"",t:"Nata schiava alle Bermuda, dettò a Londra la sua storia: è il primo racconto della vita di una donna nera schiavizzata pubblicato in Gran Bretagna. Uscì quando la tratta era vietata ma la schiavitù nelle colonie esisteva ancora, e contribuì alla sua abolizione nel 1833.",s:[["Wikipedia, Mary Prince",W("Mary_Prince")],["UNC Chapel Hill, testo completo","https://www.docsouth.unc.edu/neh/prince/summary.html"]]},
- {e:"Locomotiva a vapore",w:"Patience Kershaw, 17 anni, minatrice nello Yorkshire, 1841",q:"",t:"Alla commissione d'inchiesta racconta di scendere in miniera alle cinque del mattino e uscirne alle cinque di sera, mangiando mentre lavora, a spingere i carrelli di carbone. Testimonianze come la sua portarono alla legge del 1842 che vietò il lavoro in miniera a donne e bambini piccoli.",s:[["Fordham University, Women Miners in English Coal Pits","https://sourcebooks.web.fordham.edu/mod/1842womenminers.asp"],["The National Archives, Children in the mines","https://www.nationalarchives.gov.uk/education/resources/victorian-lives/children-mines/"]]},
+ {e:"Caduta di Tenochtitlan",y:1528,w:"Anonimi di Tlatelolco, in nahuatl, verso il 1528",q:"",t:"Il più antico racconto indigeno della conquista descrive le strade piene di lance spezzate, le case scoperchiate, l'acqua rossa di sangue, la fame che costringeva a mangiare lucertole, topi e terra. È la conquista vista da chi la subì.",s:[["UNAM, Visión de los vencidos (León-Portilla)","https://historicas.unam.mx/publicaciones/publicadigital/libros/obras_leon_portilla/599/599_05_17_visionconjunto.pdf"],["PBS, The Fall of the Aztecs","https://www.pbs.org/conquistadors/cortes/cortes_i02.html"]]},
+ {e:"Argento di Potosí",y:1615,w:"Felipe Guaman Poma de Ayala, autore andino, 1615",q:"",t:"In oltre mille pagine e 398 disegni, scritti per il re di Spagna, denuncia gli abusi dei funzionari, dei preti e dei padroni contro i lavoratori indigeni e mostra la vita quotidiana delle comunità andine prima e dopo la conquista.",s:[["Biblioteca reale danese, manoscritto digitalizzato","https://poma.kb.dk"],["Det Kgl. Bibliotek, Chronicle of Guaman Poma","https://www.kb.dk/en/find-materials/collections/manuscript-collection/chronicle-guaman-poma"]]},
+ {e:"Africani schiavizzati in Virginia",y:1789,w:"Olaudah Equiano, 1789",q:"",t:"Rapito da bambino in Africa occidentale, racconta la stiva della nave negriera: l'aria irrespirabile, il fetore, i pianti, i compagni che morivano durante la traversata. Comprò la propria libertà e divenne un abolizionista a Londra; alcuni storici dubitano di parte della sua biografia.",s:[["World History Encyclopedia, Equiano's Account","https://www.worldhistory.org/article/2672/olaudah-equianos-account-of-the-middle-passage/"],["American Yawp, testo","https://www.americanyawp.com/reader/british-north-america/olaudah-equiano-describes-the-middle-passage-1789/"]]},
+ {e:"Abolizione britannica della tratta",y:1831,w:"Mary Prince, 1831",q:"",t:"Nata schiava alle Bermuda, dettò a Londra la sua storia: è il primo racconto della vita di una donna nera schiavizzata pubblicato in Gran Bretagna. Uscì quando la tratta era vietata ma la schiavitù nelle colonie esisteva ancora, e contribuì alla sua abolizione nel 1833.",s:[["Wikipedia, Mary Prince",W("Mary_Prince")],["UNC Chapel Hill, testo completo","https://www.docsouth.unc.edu/neh/prince/summary.html"]]},
+ {e:"Locomotiva a vapore",y:1841,w:"Patience Kershaw, 17 anni, minatrice nello Yorkshire, 1841",q:"",t:"Alla commissione d'inchiesta racconta di scendere in miniera alle cinque del mattino e uscirne alle cinque di sera, mangiando mentre lavora, a spingere i carrelli di carbone. Testimonianze come la sua portarono alla legge del 1842 che vietò il lavoro in miniera a donne e bambini piccoli.",s:[["Fordham University, Women Miners in English Coal Pits","https://sourcebooks.web.fordham.edu/mod/1842womenminers.asp"],["The National Archives, Children in the mines","https://www.nationalarchives.gov.uk/education/resources/victorian-lives/children-mines/"]]},
  {e:"Abolizione negli Stati Uniti",y:1851,w:"Sojourner Truth, Akron (Ohio), 29 maggio 1851",q:"",t:"Nata schiava nello Stato di New York e liberata nel 1827, prende la parola a una convenzione per i diritti delle donne e mette insieme le due lotte: quella contro la schiavitù e quella per l'uguaglianza delle donne. Il resoconto più vicino al discorso è quello pubblicato dall'Anti-Slavery Bugle tre settimane dopo; la celebre versione con la domanda «Non sono forse una donna?» fu scritta da Frances Gage nel 1863 ed è molto diversa.",s:[["Library of Congress, Sojourner Truth's Most Famous Speech","https://blogs.loc.gov/headlinesandheroes/2021/04/sojourner-truths-most-famous-speech/"],["National Park Service, testi a confronto","https://www.nps.gov/articles/sojourner-truth.htm"]]},
  {e:"Prima guerra mondiale",y:1916,w:"I prigionieri di guerra italiani, 1915–1918",q:"",t:"Il filologo Leo Spitzer, censore dell'esercito austro-ungarico, lesse migliaia di lettere di soldati italiani prigionieri, quasi tutti contadini con poca scuola. Per superare la censura inventavano perifrasi per parlare della fame: la sua raccolta è uno dei documenti più diretti della guerra vissuta dal basso.",s:[["Desideri e D'Angelo, Linguistica 2018","https://dlib.si/stream/URN:NBN:SI:DOC-E5FDUZ22/4aa82795-1e49-4899-b4e1-b58e0a389df8/PDF"],["Mamone, Vegueta 2019","https://revistavegueta.ulpgc.es/ojs/index.php/revistavegueta/article/download/458/695/"]]},
  {e:"Ferrovia transcontinentale",y:1865,w:"I lavoratori cinesi della Central Pacific, 1864–1869",q:"",t:"Tra 10.000 e 12.000 migranti cinesi costruirono il tratto occidentale della ferrovia attraverso la Sierra Nevada, pagati meno dei bianchi e costretti a comprarsi il cibo. Non è sopravvissuta nessuna loro lettera: un progetto dell'Università di Stanford ricostruisce le loro vite da buste paga, scavi archeologici e memorie dei discendenti. È una voce dal basso che si sente soprattutto per il suo silenzio.",s:[["Stanford, Chinese Railroad Workers in North America Project","https://web.stanford.edu/group/chineserailroad/cgi-bin/website/faqs"],["Stanford News, 2019","https://news.stanford.edu/2019/04/09/giving-voice-to-chinese-railroad-workers/"]]},
@@ -3141,6 +3159,42 @@ renderVstat();
 renderEpoch();renderCmp();renderWI();renderBib();fixSel();render();renderPass();renderFSum();hashGo();
 }
 </script>
+<script>{
+const V=[["esplora","Esplora",["griglia","linea","doppia","globo"]],["legami","Legami",["rete","epoche","confronto","aree","protagonisti","controfattuali"]],["popolo","Popolo",["popolo"]],["scuola","Scuola",["scuola","passaporto","editor"]],["fonti","Fonti",["fonti"]]];
+const of={};V.forEach(([k,,ss])=>ss.forEach(id=>of[id]=k));
+const nav=document.querySelector("nav.nv"),bar=document.createElement("div");
+bar.className="vw";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Aree dell'atlante");
+bar.innerHTML=V.map(([k,n])=>`<button role="tab" data-vw="${k}" aria-selected="false" tabindex="-1">${n}</button>`).join("");
+nav.prepend(bar);
+nav.querySelectorAll(".in a[href^='#']").forEach(a=>{const el=document.getElementById(a.getAttribute("href").slice(1)),sec=el&&el.closest("section[id]");if(sec&&of[sec.id])a.dataset.v=of[sec.id]});
+let cur=null;
+const sp=()=>{document.documentElement.style.scrollPaddingTop=(nav.getBoundingClientRect().height+8)+"px"};addEventListener("resize",sp);
+const viewOf=el=>{const s=el&&el.closest&&el.closest("section[id]");return s?of[s.id]:null};
+function setView(k,o){o=o||{};if(!k||k===cur)return;cur=k;document.body.dataset.v=k;
+ V.forEach(([kk,,ss])=>ss.forEach(id=>{const s=document.getElementById(id);if(s)s.classList.toggle("vhide",kk!==k)}));
+ const hd=document.querySelector("header.top");if(hd)hd.classList.toggle("vhide",k!=="esplora");
+ bar.querySelectorAll("button").forEach(b=>{const on=b.dataset.vw===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ const ls=[...nav.querySelectorAll(".in a[data-v]")];ls.forEach(a=>a.classList.toggle("vhide",a.dataset.v!==k));
+ const vis=ls.filter(a=>a.dataset.v===k);if(vis.length===1)vis[0].classList.add("vhide");
+ requestAnimationFrame(sp);
+ if(o.hash!==false)try{history.replaceState(null,"","#"+k)}catch(e){}
+ requestAnimationFrame(()=>dispatchEvent(new Event("resize")));
+ if(o.scroll!==false)scrollTo(0,0);
+}
+bar.addEventListener("click",e=>{const b=e.target.closest("button[data-vw]");if(b)setView(b.dataset.vw)});
+bar.addEventListener("keydown",e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;const bs=[...bar.children],i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(e.key==="ArrowRight"?1:-1)+bs.length)%bs.length];n.focus();n.click()});
+const siv=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(){const k=viewOf(this);if(k&&k!==cur)setView(k,{scroll:false,hash:false});return siv.apply(this,arguments)};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));if(V.some(v=>v[0]===id)){e.preventDefault();setView(id);return}const k=viewOf(id&&document.getElementById(id));if(k&&k!==cur)setView(k,{scroll:false,hash:false})},true);
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(V.some(v=>v[0]===h)){setView(h,{scroll:false,hash:false});return}const el=h&&document.getElementById(h);setView(viewOf(el)||cur||"esplora",{scroll:false,hash:false});if(el)requestAnimationFrame(()=>siv.call(el))}
+addEventListener("hashchange",fromHash);fromHash();
+/* liste lunghe */
+[["bib",1100],["doslist",900],["vvoci",1000],["arlists",1100]].forEach(([id,h])=>{const el=document.getElementById(id);if(!el)return;el.classList.add("clamp");el.style.setProperty("--cl",h+"px");const sec=el.closest("section");if(sec&&sec.style.background)el.style.setProperty("--clbg",getComputedStyle(sec).backgroundColor);
+ const b=document.createElement("button");b.type="button";b.className="clmore";b.textContent="Mostra tutto";el.after(b);
+ const chk=()=>{b.hidden=!el.classList.contains("open")&&el.scrollHeight<=h+40};
+ b.onclick=()=>{const o=el.classList.toggle("open");b.textContent=o?"Mostra meno":"Mostra tutto";if(!o)siv.call(el,{block:"start"});chk()};
+ new MutationObserver(chk).observe(el,{childList:true,subtree:true});addEventListener("resize",chk);setTimeout(chk,300)});
+}</script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
 <div id="pwat" style="flex:1">Installa l'Atlante sul telefono: si apre come un'app e funziona anche offline.</div>
