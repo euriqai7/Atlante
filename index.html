@@ -169,7 +169,7 @@ html.mdopen{overflow:hidden}
    <h1>Atlante sincronico del mondo, 1–2026</h1>
    <p>Cinque continenti sulla stessa scala del tempo: scegli un anno e guarda che cosa accadeva, nello stesso momento, dall'altra parte del pianeta.</p>
    <div class="legend" id="leg"></div>
-   <button id="heroimm" class="heroimm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Esperienza immersiva</button>
+   <button id="heroimm" class="heroimm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Esperienza immersiva</button><button id="heroflt" class="heroimm heroflt">Volo nel tempo 4D</button>
   </div>
   <div class="big num"><small>Anno selezionato</small><span id="hy">1789</span></div>
  </div>
@@ -618,7 +618,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="mode" id="gioca"><button id="mexp" aria-pressed="true">Esplora</button><button id="mplay" aria-pressed="false">Gioca: la macchina del tempo</button></div>
   <div class="gg" id="gg">
    <div class="gleft">
-   <div class="vsw"><button id="vglobe" aria-pressed="true">Globo 3D</button><button id="vmap" aria-pressed="false">Mappa</button><button id="vgoo" aria-pressed="false">Google Maps</button></div>
+   <div class="vsw"><button id="vglobe" aria-pressed="true">Globo 3D</button><button id="vmap" aria-pressed="false">Mappa</button><button id="vgoo" aria-pressed="false">Google Maps</button><button id="gflt" class="gflt">Volo nel tempo 4D</button></div>
    <div class="fig" id="gl"><div class="gzoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">−</button><button id="gview">Vista</button></div></div>
    <div id="gmap" hidden></div>
    <div id="ggm" class="ggm" hidden></div><p id="ggcap" class="mapnote" hidden></p>
@@ -918,6 +918,38 @@ body.dmin .sndp{bottom:72px}
 .ggbar label{display:inline-flex;gap:6px;align-items:center;min-height:36px}.ggbar input{accent-color:#f2c14e;width:18px;height:18px}
 .ggbar button{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#f2c14e;color:#08222b;font-weight:800;cursor:pointer}
 .ggno,.ggload{color:#e7f1f4;padding:28px 24px;line-height:1.5;max-width:560px}.ggno code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:5px}
+
+/* simulatore di volo nel tempo */
+.fly{position:fixed;inset:0;z-index:94;background:#02060d;color:#fff;opacity:0;transition:opacity .25s;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif;touch-action:none;user-select:none}
+.fly.on{opacity:1}.fly[hidden]{display:none}
+.fly canvas{position:absolute;inset:0;width:100%;height:100%}
+.fly>div,.fly>p{position:absolute;z-index:1}
+.flytl{left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.flyy{font:700 clamp(44px,8vw,86px)/1 "Source Serif 4",Georgia,serif}
+.flyera{font-weight:700;color:#f2c14e;font-size:15px}.flyrate{font-size:14px;color:#cfe0e6;margin-top:2px}
+.flytr{right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+.flytr button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
+.flysc{text-align:right;margin-right:6px;text-shadow:0 2px 10px rgba(0,0,0,.7)}.flysc small{display:block;font-size:12px;color:#cfe0e6}.flysc b{font-size:22px}
+.flymis{right:max(14px,env(safe-area-inset-right));top:78px;width:min(280px,46vw);background:rgba(5,12,24,.7);border:1px solid rgba(242,193,78,.5);border-radius:14px;padding:10px 12px;display:grid;gap:2px;backdrop-filter:blur(6px)}
+.flymis span{font-size:13.5px;color:#d6e2e6}.flyk{margin:0;font-size:12px;font-weight:800;color:#f2c14e}
+.flynav{display:flex;gap:10px;align-items:center;margin-top:6px}.flynav i{font-style:normal;font-size:26px;color:#f2c14e;display:inline-block;transition:transform .15s}
+.flymsg{left:50%;top:18%;transform:translateX(-50%);margin:0;background:#f2c14e;color:#08222b;border-radius:14px;padding:12px 16px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:90vw}
+.flymsg[hidden],.flycard[hidden],.flyhb[hidden]{display:none}
+.flymsg button,.flycard button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#08222b;color:#fff;font-weight:800;cursor:pointer}
+.flycard{left:50%;bottom:150px;transform:translateX(-50%);width:min(520px,92vw);background:rgba(5,12,24,.85);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px)}
+.flycard h3{margin:2px 0 6px;font:700 22px/1.15 "Source Serif 4",Georgia,serif}.flycard p{margin:0 0 10px;line-height:1.45}
+.flycard div{display:flex;flex-wrap:wrap;gap:8px}.flycard button:first-child{background:#f2c14e;color:#08222b}
+.flybl{left:max(16px,env(safe-area-inset-left));bottom:118px;display:grid;gap:2px;font-size:13.5px;color:#d6e2e6;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.flybl span:first-child{font-weight:800;color:#fff;font-size:15px}
+.flyctl{left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:12px max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
+.flyctl button{min-width:52px;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(5,12,24,.6);color:#fff;font-size:20px;font-weight:800;cursor:pointer;touch-action:none;backdrop-filter:blur(6px)}
+.flypad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px}
+.flypad [data-hold=cu]{grid-column:2}.flypad [data-hold=tl]{grid-column:1;grid-row:2}.flypad [data-hold=cd]{grid-column:2;grid-row:2}.flypad [data-hold=tr]{grid-column:3;grid-row:2}
+.flytime{display:flex;gap:6px}.flytime button{background:rgba(242,193,78,.2);border-color:#f2c14e}
+.flyspd{display:flex;gap:6px;align-items:center}#flyauto{font-size:14px;padding:0 12px}#flyauto[aria-pressed=true]{background:#f2c14e;color:#08222b}
+.flyhb{left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,90vw);background:rgba(5,12,24,.92);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px;line-height:1.6;font-size:15px}
+.heroflt{margin-left:8px;background:#e7f1f4}.gflt{background:#f2c14e!important;color:#08222b!important;font-weight:800}
+@media(max-width:640px){.flymis{top:118px;right:12px;width:min(220px,56vw)}.flybl{bottom:196px;font-size:12.5px}.flyctl{flex-wrap:wrap}.flypad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}.flyctl button{min-width:46px;min-height:46px}.flycard{bottom:auto;top:28%}.heroflt{margin-left:0;margin-top:8px}}
 .fcbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .fcs{margin:0;padding-left:18px}.fcs li{margin:2px 0}.fcp{color:var(--mut);text-decoration:line-through}
 .fcmet{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}.fcmet h3{margin:0 0 6px;font-size:19px}.fcmet ol{margin:0;padding-left:20px}.fcmet li{margin:4px 0}.cst2b{color:#2f9e6a;font-weight:700}.cst1b{color:#3b6fd8;font-weight:700}.cst0b{color:#b5532a;font-weight:700}
@@ -1009,6 +1041,21 @@ body.dmin .sndp{bottom:72px}
  <div class="g3dtop"><div><span id="g3dy" class="num"></span><h2 id="g3dt"></h2></div><button id="g3dx" aria-label="Chiudi la vista 3D">×</button></div>
  <div id="g3dmap" class="g3dmap"></div>
  <div class="g3dbar"><button id="g3dorbit">Gira intorno</button><button id="g3dimm">Immergiti</button><a id="g3dearth" target="_blank" rel="noopener">Apri in Google Earth ↗</a><a id="g3dmaps" target="_blank" rel="noopener">Apri in Google Maps ↗</a><span class="g3dnote">Immagini di oggi: i luoghi com'erano allora li racconta la scheda.</span></div>
+</div>
+<div id="fly" class="fly" hidden role="dialog" aria-modal="true" aria-label="Simulatore di volo nel tempo">
+ <canvas id="flyc"></canvas>
+ <div class="flytl"><div id="flyy" class="flyy num"></div><div id="flyera" class="flyera"></div><div id="flyrate" class="flyrate"></div></div>
+ <div class="flytr"><div class="flysc"><small>Punti</small><b id="flyscore" class="num">0</b></div><button id="flyhelp" aria-label="Comandi">?</button><button id="flyx" aria-label="Esci dal simulatore">×</button></div>
+ <div id="flymis" class="flymis"></div>
+ <p id="flymsg" class="flymsg" hidden></p>
+ <div id="flycard" class="flycard" hidden aria-live="polite"></div>
+ <div class="flybl"><span id="flyreg"></span><span id="flypos"></span><span>Quota <b id="flyalt"></b> · Velocità <b id="flyspd"></b></span></div>
+ <div class="flyctl">
+  <div class="flypad" aria-label="Rotta"><button data-hold="cu" aria-label="Sali">▲</button><button data-hold="tl" aria-label="Vira a sinistra">◀</button><button data-hold="tr" aria-label="Vira a destra">▶</button><button data-hold="cd" aria-label="Scendi">▼</button></div>
+  <div class="flytime" aria-label="Tempo"><button data-tr="-1" aria-label="Indietro nel tempo, più veloce">⏪</button><button data-tr="0" aria-label="Ferma il tempo">⏸</button><button data-tr="1" aria-label="Avanti nel tempo, più veloce">⏩</button></div>
+  <div class="flyspd"><button data-hold="sd" aria-label="Rallenta">−</button><button data-hold="su" aria-label="Accelera">+</button><button id="flyauto" aria-pressed="false">Autopilota</button></div>
+ </div>
+ <div id="flyhb" class="flyhb" hidden><b>Comandi</b><br>Frecce ← → virare · ↑ ↓ salire e scendere · W S velocità · Maiusc turbo<br>Q E tempo indietro e avanti · Spazio ferma il tempo · P autopilota · Esc esci<br>Sul telefono usa i pulsanti in basso. Gli eventi si accendono come fari quando sei vicino nel <i>tempo</i>: sorvolali per scoprirli e timbrare il passaporto.</div>
 </div>
 <div id="dock" class="dock" role="region" aria-label="Slider temporale">
  <div class="dkr"><span class="dkl">Anno</span><b id="dky" class="num">1789</b><button id="dkn" class="dkn"></button><button id="sndb" class="sndb" aria-pressed="false" aria-controls="sndp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Suono</span></button></div>
@@ -3780,6 +3827,132 @@ function gmShow(on){GM.on=on;box.hidden=!on;$("#ggcap").hidden=!on;$("#vgoo").se
 $("#vgoo").onclick=()=>gmShow(true);
 ["#vglobe","#vmap"].forEach(s=>$(s).addEventListener("click",()=>{if(GM.on)gmShow(false)}));
 setInterval(()=>{if(GM.on&&!document.hidden)gmUpdate()},600);
+}
+
+
+/* ===================== SIMULATORE DI VOLO NEL TEMPO (4D) ===================== */
+{
+const FL={on:false,raf:0,P:null,F:null,h:.035,v:1.4,Y:1789,rate:0,keys:{},tex:null,texY:null,texT:0,base:null,last:0,seenAt:{},miss:null,score:0,auto:false,arrived:null,syncT:0,fps:60,RW:0,RH:0};
+const TR=[-200,-50,-10,-2,0,2,10,50,200];
+const D2R=Math.PI/180,TW=2048,TH=1024;
+const vec=(la,lo)=>{const a=la*D2R,b=lo*D2R;return[Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const toLL=p=>[Math.asin(Math.max(-1,Math.min(1,p[1])))/D2R,Math.atan2(p[2],p[0])/D2R];
+const arc=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b))))/D2R;
+const COLC={eu:[91,138,240],am:[255,111,136],as:[240,184,74],af:[79,199,143],oc:[180,140,240]};
+/* ---- texture della Terra: oceani, terre per fasce di latitudine, poi imperi e rotte dell'anno ---- */
+function baseTex(){if(FL.base)return FL.base;const c=document.createElement("canvas");c.width=TW;c.height=TH;const g=c.getContext("2d");
+ const oc=g.createLinearGradient(0,0,0,TH);oc.addColorStop(0,"#1b3550");oc.addColorStop(.25,"#1d4a6e");oc.addColorStop(.5,"#1f5d86");oc.addColorStop(.75,"#1d4a6e");oc.addColorStop(1,"#1b3550");g.fillStyle=oc;g.fillRect(0,0,TW,TH);
+ let path=null;try{path=new Path2D(landPath())}catch(err){}
+ if(path){g.save();g.scale(TW/360,TH/180);g.clip(path);g.setTransform(1,0,0,1,0,0);
+  const lb=g.createLinearGradient(0,0,0,TH),st=[[0,"#eef3f6"],[.12,"#dfe7ea"],[.17,"#5f7a52"],[.27,"#6f8d4f"],[.36,"#8a9a58"],[.41,"#c9b27a"],[.45,"#b9a46e"],[.48,"#4f7c3a"],[.52,"#3f7232"],[.56,"#8f9b55"],[.6,"#c6ad76"],[.66,"#8c9a5a"],[.75,"#6c8a58"],[.85,"#e3eaee"],[1,"#f4f7f9"]];
+  st.forEach(([o,c2])=>lb.addColorStop(o,c2));g.fillStyle=lb;g.fillRect(0,0,TW,TH);
+  // rilievo: macchie casuali per dare grana
+  for(let i=0;i<9000;i++){g.fillStyle=`rgba(${Math.random()<.5?"40,50,30":"255,245,220"},${Math.random()*.08})`;const r=Math.random()*14+2;g.fillRect(Math.random()*TW,Math.random()*TH,r,r*.7)}
+  g.restore();g.save();g.scale(TW/360,TH/180);g.lineWidth=.12;g.strokeStyle="rgba(250,240,210,.55)";g.stroke(path);g.restore()}
+ FL.base=c;return c}
+function buildTex(y){const c=FL.comp||(FL.comp=document.createElement("canvas"));c.width=TW;c.height=TH;const g=c.getContext("2d");g.drawImage(baseTex(),0,0);
+ const X=lo=>(lo+180)/360*TW,Yp=la=>(90-la)/180*TH;
+ EMP.filter(m=>y>=m[3]&&y<=m[4]).forEach(m=>{const col=COLC[m[6]]||[242,193,78],rx=m[5]/360*TW/Math.max(.25,Math.cos(m[1]*D2R)),ry=m[5]/180*TH;
+  g.fillStyle=`rgba(${col},.30)`;g.strokeStyle=`rgba(${col},.9)`;g.lineWidth=3;g.beginPath();g.ellipse(X(m[2]),Yp(m[1]),rx,ry,0,0,7);g.fill();g.stroke()});
+ g.strokeStyle="rgba(255,214,102,.95)";g.lineWidth=3.5;g.setLineDash([14,9]);
+ ROUTES.filter(r=>y>=r[5]&&y<=r[6]).forEach(r=>{const a=vec(r[1],r[2]),b=vec(r[3],r[4]),om=Math.acos(Math.max(-1,Math.min(1,dot(a,b))))||1e-6;let px=null;g.beginPath();
+  for(let i=0;i<=48;i++){const t=i/48,s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om),p=[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2],[la,lo]=toLL(p),x=X(lo),yy=Yp(la);
+   if(px!=null&&Math.abs(x-px)>TW/2)g.moveTo(x,yy);else if(i)g.lineTo(x,yy);else g.moveTo(x,yy);px=x}g.stroke()});
+ g.setLineDash([]);FL.tex=g.getImageData(0,0,TW,TH).data;FL.texY=y}
+/* ---- rendering a raggi: ogni pixel colpisce la sfera e legge la texture ---- */
+let CV,CX,LO,LX,IMG,PIX;
+function sizeUp(){const r=CV.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);CV.width=Math.max(1,r.width*d);CV.height=Math.max(1,r.height*d);
+ const q=FL.fps<35?3.6:FL.fps<47?2.9:FL.fps<56?2.4:2;FL.RW=Math.max(160,Math.min(520,Math.round(r.width/q)));FL.RH=Math.max(100,Math.round(FL.RW*r.height/r.width));
+ LO.width=FL.RW;LO.height=FL.RH;IMG=LX.createImageData(FL.RW,FL.RH);PIX=IMG.data}
+function frameCam(){const C=mul(FL.P,1+FL.h),U=FL.P,back=.03+FL.h*1.4,lift=.01+FL.h*.55,cam=add(add(C,FL.F,-back),U,lift),tgt=add(add(C,FL.F,.06+FL.h*1.1),U,-(FL.h*1.05+.012));
+ const fw=nrm(add(tgt,cam,-1)),rt=nrm(cross(fw,U)),up=cross(rt,fw);return{cam,fw,rt,up,tf:Math.tan(34*D2R)}}
+function paint(K){const W=FL.RW,H=FL.RH,{cam,fw,rt,up,tf}=K,asp=W/H,tex=FL.tex,o=cam,oo=dot(o,o),sun=nrm(add(add(FL.P,FL.F,.5),up,.4));
+ let i=0;for(let y=0;y<H;y++){const sy=(1-2*(y+.5)/H)*tf;for(let x=0;x<W;x++,i+=4){const sx=(2*(x+.5)/W-1)*tf*asp;
+  const d0=fw[0]+rt[0]*sx+up[0]*sy,d1=fw[1]+rt[1]*sx+up[1]*sy,d2=fw[2]+rt[2]*sx+up[2]*sy,dl=Math.sqrt(d0*d0+d1*d1+d2*d2),dx=d0/dl,dy=d1/dl,dz=d2/dl;
+  const b=o[0]*dx+o[1]*dy+o[2]*dz,c=oo-1,disc=b*b-c;
+  if(disc>0&&-b-Math.sqrt(disc)>0){const t=-b-Math.sqrt(disc),nx=o[0]+dx*t,ny=o[1]+dy*t,nz=o[2]+dz*t;
+   const la=Math.asin(ny>1?1:ny<-1?-1:ny),lo=Math.atan2(nz,nx),u=((lo/Math.PI+1)*.5*TW)|0,v=((.5-la/Math.PI)*TH)|0,k=((v<0?0:v>=TH?TH-1:v)*TW+(u>=TW?TW-1:u))*4;
+   const lit=Math.max(0,nx*sun[0]+ny*sun[1]+nz*sun[2]),sh=.28+.82*lit,rim=1-Math.abs(nx*dx+ny*dy+nz*dz),at=rim*rim*rim*.65;
+   PIX[i]=tex[k]*sh*(1-at)+120*at;PIX[i+1]=tex[k+1]*sh*(1-at)+175*at;PIX[i+2]=tex[k+2]*sh*(1-at)+255*at;PIX[i+3]=255}
+  else{const dm=Math.sqrt(Math.max(0,oo-b*b)),gl=dm<1.09&&b<0?(1.09-dm)/.09:0,hy=Math.max(0,dy);
+   let r=6+10*hy,g2=10+18*hy,bl=24+40*hy;
+   const hs=Math.sin(dx*912.7+dy*3712.1+dz*1731.3)*43758.5453;if(hs-Math.floor(hs)>.9975){r=g2=bl=220}
+   PIX[i]=r+(110-r)*gl;PIX[i+1]=g2+(170-g2)*gl;PIX[i+2]=bl+(255-bl)*gl;PIX[i+3]=255}}}
+ LX.putImageData(IMG,0,0);CX.imageSmoothingEnabled=true;CX.drawImage(LO,0,0,CV.width,CV.height)}
+function proj(K,p){const v=add(p,K.cam,-1),z=dot(v,K.fw);if(z<=1e-4)return null;const asp=CV.width/CV.height;
+ return[(dot(v,K.rt)/z/(K.tf*asp)*.5+.5)*CV.width,(.5-dot(v,K.up)/z/K.tf*.5)*CV.height,z]}
+const visible=(K,p)=>dot(p,K.cam)>=1;
+/* ---- fari degli eventi: accesi solo quando sei vicino nel tempo ---- */
+function beacons(K){const g=CX,Y=FL.Y,dpr=CV.width/CV.getBoundingClientRect().width,lab=[];
+ for(const e of E){if(e.hid||!inF(e))continue;const dy=Math.abs(e.y-Y);if(dy>30)continue;const p=vec(e.la,e.lo);if(!visible(K,p))continue;
+  const a=proj(K,p),b=proj(K,mul(p,1+.012+.01*(3-e.lv)));if(!a||!b)continue;const al=1-dy/30,col=COLC[e.c];
+  const gr=g.createLinearGradient(a[0],a[1],b[0],b[1]);gr.addColorStop(0,`rgba(${col},${al})`);gr.addColorStop(1,`rgba(${col},0)`);
+  g.strokeStyle=gr;g.lineWidth=(e.lv===1?5:3)*dpr;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+  g.fillStyle=`rgba(${col},${al})`;g.beginPath();g.arc(a[0],a[1],(e.lv===1?5:3.5)*dpr,0,7);g.fill();
+  lab.push({e,x:b[0],y:b[1],z:a[2],al})}
+ lab.sort((p,q)=>p.z-q.z).slice(0,7).forEach(l=>{g.font=`700 ${13*dpr}px "Source Sans 3",system-ui,sans-serif`;g.fillStyle=`rgba(255,255,255,${Math.min(1,l.al+.2)})`;g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=6*dpr;g.fillText(`${yTxt(l.e.y)} · ${l.e.n}`,l.x+6*dpr,l.y);g.shadowBlur=0});
+ if(FL.miss){const p=vec(FL.miss.e.la,FL.miss.e.lo);if(visible(K,p)){const a=proj(K,p);if(a){g.strokeStyle="#f2c14e";g.lineWidth=3*dpr;const r=(14+4*Math.sin(performance.now()/200))*dpr;g.beginPath();g.arc(a[0],a[1],r,0,7);g.stroke()}}}}
+/* ---- volo ---- */
+function step(dt){const k=FL.keys,turn=(k.ArrowLeft||k.a||k.tl?1:0)-(k.ArrowRight||k.d||k.tr?1:0),clim=(k.ArrowUp||k.cu?1:0)-(k.ArrowDown||k.cd?1:0),thr=(k.w||k.su?1:0)-(k.s||k.sd?1:0);
+ let tn=turn*55*dt*D2R;if(FL.auto&&FL.miss){const tg=vec(FL.miss.e.la,FL.miss.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),s=dot(FL.P,cross(FL.F,t)),c=dot(FL.F,t);tn=Math.max(-1,Math.min(1,Math.atan2(s,c)*1.5))*55*dt*D2R;
+  const dist=arc(FL.P,tg);FL.v+=((dist>8?2.4:dist>2?1:.35)-FL.v)*dt;const dyr=FL.miss.e.y-FL.Y;FL.rate=Math.abs(dyr)<1?0:Math.sign(dyr)*Math.min(200,Math.max(2,Math.abs(dyr)*.6))}
+ if(tn){const L=cross(FL.P,FL.F);FL.F=nrm(add(mul(FL.F,Math.cos(tn)),L,Math.sin(tn)))}
+ FL.h=Math.max(.004,Math.min(.6,FL.h*(1+clim*.9*dt)));FL.v=Math.max(.1,Math.min(6,FL.v*(1+thr*.8*dt)));
+ const a=FL.v*(k.Shift?2.5:1)*dt*D2R,P=FL.P,F=FL.F;FL.P=nrm(add(mul(P,Math.cos(a)),F,Math.sin(a)));FL.F=nrm(add(mul(F,Math.cos(a)),P,-Math.sin(a)));FL.F=nrm(add(FL.F,FL.P,-dot(FL.F,FL.P)));
+ FL.Y=Math.max(1,Math.min(2026,FL.Y+FL.rate*dt));if((FL.Y<=1&&FL.rate<0)||(FL.Y>=2026&&FL.rate>0))FL.rate=0}
+function hud(){const[la,lo]=toLL(FL.P),Y=Math.round(FL.Y),er=eraOf(Y);$("#flyy").textContent=yTxt(Y);$("#flyera").textContent=er[2];
+ $("#flyrate").textContent=FL.rate===0?"tempo fermo":`${FL.rate>0?"+":""}${Math.round(FL.rate)} anni/s`;
+ $("#flyalt").textContent=`${Math.round(FL.h*6371).toLocaleString("it-IT")} km`;$("#flyspd").textContent=`${Math.round(FL.v*111*3.6*(FL.keys.Shift?2.5:1)).toLocaleString("it-IT")} km/h`;
+ $("#flypos").textContent=`${Math.abs(la).toFixed(1)}° ${la>=0?"N":"S"} · ${Math.abs(lo).toFixed(1)}° ${lo>=0?"E":"O"}`;
+ const near=E.filter(e=>!e.hid&&Math.abs(e.y-Y)<=200).map(e=>[e,arc(FL.P,vec(e.la,e.lo))]).sort((a,b)=>a[1]-b[1])[0];$("#flyreg").textContent=near&&near[1]<18?near[0].rg:"in volo sull'oceano";
+ const m=FL.miss;if(m){const tg=vec(m.e.la,m.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),ang=Math.atan2(dot(FL.P,cross(FL.F,t)),dot(FL.F,t)),km=Math.round(arc(FL.P,tg)*111.2),dy=m.e.y-Y;
+  $("#flyarr").style.transform=`rotate(${-Math.PI/2-ang}rad)`;$("#flydist").textContent=`${km.toLocaleString("it-IT")} km`;$("#flydy").textContent=dy===0?"anno giusto":dy>0?`${dy} anni avanti`:`${-dy} anni indietro`}}
+function checks(){const Y=FL.Y,now=performance.now();
+ for(const e of E){if(e.hid||!inF(e))continue;if(Math.abs(e.y-Y)>12)continue;if(arc(FL.P,vec(e.la,e.lo))>2.6)continue;if(FL.seenAt[e.id]&&now-FL.seenAt[e.id]<60000)continue;FL.seenAt[e.id]=now;arrive(e);break}
+ const m=FL.miss;if(m&&!m.done&&arc(FL.P,vec(m.e.la,m.e.lo))<2.6&&Math.abs(m.e.y-Y)<=5){m.done=true;const secs=(now-m.t0)/1000,pts=Math.max(100,Math.round(1000-secs*4-Math.abs(m.e.y-Y)*20));FL.score+=pts;
+  try{P.jumps=(P.jumps||0)+1;see(m.e);saveP();renderPass()}catch(err){}
+  $("#flymsg").innerHTML=`<b>Missione compiuta: +${pts} punti</b> Sei a ${esc(m.e.n)}, ${yTxt(m.e.y)}. <button id="flynext">Prossima missione</button>`;$("#flymsg").hidden=false;$("#flyscore").textContent=FL.score.toLocaleString("it-IT")}}
+function arrive(e){FL.arrived=e;try{see(e)}catch(err){}S.sel=e.id;const box=$("#flycard");
+ box.innerHTML=`<p class="flyk">Sei arrivato · ${yTxt(e.y)}</p><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p><div><button data-fo="${e.id}">Apri la scheda</button><button data-fi="${e.id}">Immergiti</button><button data-fx>Continua il volo</button></div>`;box.hidden=false;
+ clearTimeout(FL.cardT);FL.cardT=setTimeout(()=>{box.hidden=true},14000)}
+function newMission(){const pool=E.filter(e=>!e.hid&&e.lv===1&&inF(e)&&arc(FL.P,vec(e.la,e.lo))>15);const e=pool[Math.floor(Math.random()*pool.length)];if(!e)return;
+ FL.miss={e,t0:performance.now(),done:false};$("#flymsg").hidden=true;$("#flymis").innerHTML=`<p class="flyk">Missione</p><b>${esc(e.n)}</b><span>Raggiungi il luogo nel ${yTxt(e.y)} (±5 anni)</span><div class="flynav"><i id="flyarr" aria-hidden="true">➤</i><span><b id="flydist"></b><br><span id="flydy"></span></span></div>`}
+function loop(ts){if(!FL.on)return;const dt=Math.min(.05,(ts-(FL.last||ts))/1000);FL.last=ts;FL.fps=FL.fps*.95+(dt>0?1/dt:60)*.05;
+ step(dt);const yr=Math.round(FL.Y);if(FL.texY!==yr&&ts-FL.texT>220){buildTex(yr);FL.texT=ts}
+ const K=frameCam();paint(K);beacons(K);if(ts-(FL.hudT||0)>120){hud();checks();FL.hudT=ts}
+ if(ts-FL.syncT>700){FL.syncT=ts;S.y=yr}
+ FL.raf=requestAnimationFrame(loop)}
+function flyOpen(){const ov=$("#fly");CV=$("#flyc");CX=CV.getContext("2d");LO=LO||document.createElement("canvas");LX=LO.getContext("2d");
+ const e=S.sel!=null&&E[S.sel]?E[S.sel]:E.find(x=>x.lv===1);FL.P=vec(e.la,e.lo-6);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));if(!isFinite(FL.F[0]))FL.F=[1,0,0];
+ FL.Y=S.y||e.y;FL.rate=0;FL.h=.035;FL.v=1.4;FL.score=0;FL.on=true;FL.last=0;FL.seenAt={};$("#flyscore").textContent="0";
+ ov.hidden=false;document.documentElement.classList.add("mdopen");requestAnimationFrame(()=>ov.classList.add("on"));
+ sizeUp();buildTex(Math.round(FL.Y));newMission();hud();FL.raf=requestAnimationFrame(loop);$("#flyx").focus()}
+function flyClose(){FL.on=false;cancelAnimationFrame(FL.raf);const ov=$("#fly");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true},250);document.documentElement.classList.remove("mdopen");FL.keys={};
+ try{setY(FL.Y);if(FL.arrived)select(FL.arrived.id,false)}catch(err){}}
+/* ---- comandi ---- */
+const KEYS=new Set(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","a","d","w","s","Shift"]);
+document.addEventListener("keydown",ev=>{if(!FL.on)return;const k=ev.key.length===1?ev.key.toLowerCase():ev.key;
+ if(k==="Escape"){ev.preventDefault();flyClose();return}
+ if(KEYS.has(k)){FL.keys[k]=true;ev.preventDefault();return}
+ if(k==="q"||k==="e"){let i=TR.indexOf(FL.rate);if(i<0)i=4;FL.rate=TR[Math.max(0,Math.min(TR.length-1,i+(k==="e"?1:-1)))];FL.auto=false;ev.preventDefault()}
+ if(k===" "){FL.rate=0;ev.preventDefault()}
+ if(k==="p"){FL.auto=!FL.auto;$("#flyauto").setAttribute("aria-pressed",FL.auto)}});
+document.addEventListener("keyup",ev=>{const k=ev.key.length===1?ev.key.toLowerCase():ev.key;if(KEYS.has(k))FL.keys[k]=false});
+$$("#fly [data-hold]").forEach(b=>{const k=b.dataset.hold,on=ev=>{ev.preventDefault();FL.keys[k]=true;b.setPointerCapture&&b.setPointerCapture(ev.pointerId)},off=()=>{FL.keys[k]=false};
+ b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("lostpointercapture",off)});
+$$("#fly [data-tr]").forEach(b=>b.onclick=()=>{const d=+b.dataset.tr;if(d===0){FL.rate=0}else{let i=TR.indexOf(FL.rate);if(i<0)i=4;FL.rate=TR[Math.max(0,Math.min(TR.length-1,i+d))]}FL.auto=false;$("#flyauto").setAttribute("aria-pressed","false")});
+$("#flyauto").onclick=()=>{FL.auto=!FL.auto;$("#flyauto").setAttribute("aria-pressed",FL.auto)};
+$("#flyx").onclick=flyClose;$("#flyhelp").onclick=()=>{$("#flyhb").hidden=!$("#flyhb").hidden};
+$("#fly").addEventListener("click",ev=>{const t=ev.target;
+ if(t.id==="flynext")newMission();
+ if(t.dataset.fx!=null)$("#flycard").hidden=true;
+ if(t.dataset.fo){const id=+t.dataset.fo;flyClose();setTimeout(()=>{select(id,true);openModal(id)},280)}
+ if(t.dataset.fi){const id=+t.dataset.fi;flyClose();setTimeout(()=>{mdId=id;const b=document.createElement("button");b.id="mdimm";document.body.append(b);b.click();b.remove()},280)}});
+addEventListener("resize",()=>{if(FL.on)sizeUp()});
+setInterval(()=>{if(FL.on&&(FL.fps<30||FL.fps>58)){const old=FL.RW;sizeUp();if(Math.abs(FL.RW-old)<8)return}},4000);
+$("#heroflt").onclick=flyOpen;$("#gflt").onclick=flyOpen;
 }
 
 }
