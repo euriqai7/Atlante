@@ -618,9 +618,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="mode" id="gioca"><button id="mexp" aria-pressed="true">Esplora</button><button id="mplay" aria-pressed="false">Gioca: la macchina del tempo</button></div>
   <div class="gg" id="gg">
    <div class="gleft">
-   <div class="vsw"><button id="vglobe" aria-pressed="true">Globo 3D</button><button id="vmap" aria-pressed="false">Mappa</button></div>
+   <div class="vsw"><button id="vglobe" aria-pressed="true">Globo 3D</button><button id="vmap" aria-pressed="false">Mappa</button><button id="vgoo" aria-pressed="false">Google Maps</button></div>
    <div class="fig" id="gl"><div class="gzoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">−</button><button id="gview">Vista</button></div></div>
    <div id="gmap" hidden></div>
+   <div id="ggm" class="ggm" hidden></div><p id="ggcap" class="mapnote" hidden></p>
    <p class="mapnote">Confini attuali dei Paesi (Natural Earth, tramite Datamaps), usati come riferimento geografico anche per gli anni passati.</p>
    </div>
    <div class="gp">
@@ -910,6 +911,13 @@ body.dmin .sndp{bottom:72px}
 .askout{max-width:860px;margin-top:14px}.askans{border-left:4px solid #f2c14e;padding:6px 0 6px 14px;margin-bottom:12px;line-height:1.55}
 .askchips{display:flex;flex-wrap:wrap;gap:6px 14px}.askref{display:inline;border:0;padding:0;font-weight:700;text-decoration:underline}
 @media(max-width:600px){.askbox{grid-template-columns:minmax(0,1fr)}}
+
+.ggm{position:relative;border-radius:16px;overflow:hidden;background:#0b2a35;min-height:360px}
+.ggmap{width:100%;aspect-ratio:16/10;min-height:340px}
+.ggbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;background:#08222b;color:#e7f1f4;font-size:14px}
+.ggbar label{display:inline-flex;gap:6px;align-items:center;min-height:36px}.ggbar input{accent-color:#f2c14e;width:18px;height:18px}
+.ggbar button{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#f2c14e;color:#08222b;font-weight:800;cursor:pointer}
+.ggno,.ggload{color:#e7f1f4;padding:28px 24px;line-height:1.5;max-width:560px}.ggno code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:5px}
 .fcbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .fcs{margin:0;padding-left:18px}.fcs li{margin:2px 0}.fcp{color:var(--mut);text-decoration:line-through}
 .fcmet{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}.fcmet h3{margin:0 0 6px;font-size:19px}.fcmet ol{margin:0;padding-left:20px}.fcmet li{margin:4px 0}.cst2b{color:#2f9e6a;font-weight:700}.cst1b{color:#3b6fd8;font-weight:700}.cst0b{color:#b5532a;font-weight:700}
@@ -3736,6 +3744,42 @@ async function askRun(){const q=$("#askq").value.trim(),out=$("#askout");if(q.le
 $("#askgo").onclick=askRun;$("#askq").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();askRun()}});
 document.addEventListener("click",ev=>{const b=ev.target.closest("#ask .cnb[data-id]");if(b){const id=+b.dataset.id;select(id,true);openModal(id)}});
 $("#askst").textContent=CFG.hook?"Gemini collegato":"In attesa di collegare Gemini";
+}
+
+
+/* ===================== MAPPA GOOGLE NELL'APP (2D + My Maps) ===================== */
+{
+const CFG=window.ATLANTE_CFG||{};const box=$("#ggm");
+const COL={eu:"#5b8af0",am:"#ff6f88",as:"#f0b84a",af:"#4fc78f",oc:"#b48cf0"};
+const GM={map:null,mk:[],ov:[],key:"",kml:null,on:false,loading:false};
+function gmBoot(){if(window.google&&google.maps&&google.maps.importLibrary)return;
+ (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({key:CFG.mapsKey,v:"weekly",language:"it",region:"IT"})}
+async function gmMake(){if(GM.map||GM.loading)return;
+ if(!CFG.mapsKey){box.innerHTML=`<div class="ggno"><p><b>La mappa di Google si attiva con la tua chiave di Google Maps Platform.</b></p><p>Quando la chiave è nel file <code>config.js</code> del sito, qui vedrai la mappa satellitare di Google con gli eventi dell'anno scelto, gli imperi, le rotte e la tua mappa di My Maps, tutto dentro l'Atlante.</p></div>`;return}
+ GM.loading=true;box.innerHTML=`<p class="ggload">Carico Google Maps…</p>`;
+ try{gmBoot();const {Map}=await google.maps.importLibrary("maps");
+  box.innerHTML=`<div class="ggmap"></div><div class="ggbar"><label><input type="checkbox" id="ggimp" checked> Imperi</label><label><input type="checkbox" id="ggrot" checked> Rotte</label>${CFG.myMapsMid?`<label><input type="checkbox" id="ggmy" checked> La mia mappa (My Maps)</label>`:""}<button id="gg3d">Google 3D sull'evento scelto</button></div>`;
+  GM.map=new Map(box.querySelector(".ggmap"),{center:{lat:28,lng:20},zoom:2,mapTypeId:"hybrid",streetViewControl:false,fullscreenControl:true,mapTypeControl:true,gestureHandling:"cooperative"});
+  if(CFG.myMapsMid){GM.kml=new google.maps.KmlLayer({url:`https://www.google.com/maps/d/kml?mid=${encodeURIComponent(CFG.myMapsMid)}&forcekml=1`,map:GM.map,preserveViewport:true,suppressInfoWindows:false});$("#ggmy").onchange=ev=>GM.kml.setMap(ev.target.checked?GM.map:null)}
+  $("#ggimp").onchange=$("#ggrot").onchange=()=>{GM.key="";gmUpdate()};
+  $("#gg3d").onclick=()=>{if(S.sel!=null&&E[S.sel])$("#mdg3d")?$("#mdg3d").click():g3dGo(S.sel)};
+  gmUpdate()}
+ catch(err){box.innerHTML=`<div class="ggno"><p><b>Google Maps non si è caricato.</b> Controlla che la chiave sia attiva e limitata al dominio del sito.</p></div>`}
+ finally{GM.loading=false}}
+function g3dGo(id){select(id,false);openModal(id);setTimeout(()=>{const b=$("#mdg3d");if(b)b.click()},250)}
+function gmUpdate(){if(!GM.map)return;const y0=S.y-50,y1=S.y,imp=$("#ggimp")?.checked,rot=$("#ggrot")?.checked;
+ const key=[y0,y1,imp,rot,S.sel,E.filter(e=>!e.hid&&inF(e)).length].join("|");if(key===GM.key)return;GM.key=key;
+ GM.mk.forEach(m=>m.setMap(null));GM.ov.forEach(o=>o.setMap(null));GM.mk=[];GM.ov=[];
+ if(imp)EMP.filter(m=>S.y>=m[3]&&S.y<=m[4]).forEach(m=>GM.ov.push(new google.maps.Circle({map:GM.map,center:{lat:m[1],lng:m[2]},radius:m[5]*111e3,strokeColor:COL[m[6]]||"#f2c14e",strokeOpacity:.7,strokeWeight:1.5,fillColor:COL[m[6]]||"#f2c14e",fillOpacity:.12,clickable:false})));
+ if(rot)ROUTES.filter(r=>S.y>=r[5]&&S.y<=r[6]).forEach(r=>GM.ov.push(new google.maps.Polyline({map:GM.map,path:[{lat:r[1],lng:r[2]},{lat:r[3],lng:r[4]}],geodesic:true,strokeColor:"#f2c14e",strokeOpacity:.85,strokeWeight:2})));
+ E.filter(e=>!e.hid&&inF(e)&&e.y>=y0&&e.y<=y1).forEach(e=>{const sel=e.id===S.sel,m=new google.maps.Marker({map:GM.map,position:{lat:e.la,lng:e.lo},title:`${yTxt(e.y)} · ${e.n}`,zIndex:sel?999:(4-e.lv),
+  icon:{path:google.maps.SymbolPath.CIRCLE,scale:sel?10:e.lv===1?7:5,fillColor:COL[e.c],fillOpacity:.95,strokeColor:sel?"#fff":"#08222b",strokeWeight:sel?3:1.5}});
+  m.addListener("click",()=>{select(e.id,false);openModal(e.id)});GM.mk.push(m)});
+ const n=GM.mk.length;$("#ggcap").textContent=`${n} ${n===1?"evento":"eventi"} tra il ${yTxt(Math.max(1,y0))} e il ${yTxt(y1)}${imp?", imperi":""}${rot?", rotte":""}. Clicca un punto per aprire la scheda.`}
+function gmShow(on){GM.on=on;box.hidden=!on;$("#ggcap").hidden=!on;$("#vgoo").setAttribute("aria-pressed",on);if(on){$("#gl").hidden=true;$("#gmap").hidden=true;$("#vglobe").setAttribute("aria-pressed","false");$("#vmap").setAttribute("aria-pressed","false");gmMake()}}
+$("#vgoo").onclick=()=>gmShow(true);
+["#vglobe","#vmap"].forEach(s=>$(s).addEventListener("click",()=>{if(GM.on)gmShow(false)}));
+setInterval(()=>{if(GM.on&&!document.hidden)gmUpdate()},600);
 }
 
 }
