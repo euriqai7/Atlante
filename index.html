@@ -3186,7 +3186,9 @@ bar.addEventListener("keydown",e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;
 const siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(){const k=viewOf(this);if(k&&k!==cur)setView(k,{scroll:false,hash:false});return siv.apply(this,arguments)};
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));if(V.some(v=>v[0]===id)){e.preventDefault();setView(id);return}const k=viewOf(id&&document.getElementById(id));if(k&&k!==cur)setView(k,{scroll:false,hash:false})},true);
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(V.some(v=>v[0]===h)){setView(h,{scroll:false,hash:false});return}const el=h&&document.getElementById(h);setView(viewOf(el)||cur||"esplora",{scroll:false,hash:false});if(el)requestAnimationFrame(()=>siv.call(el))}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(V.some(v=>v[0]===h)){setView(h,{scroll:false,hash:false});return}const el=h&&document.getElementById(h);setView(viewOf(el)||cur||"esplora",{scroll:false,hash:false});if(el){let moved=false;const st=()=>{moved=true};["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,st,{once:true,passive:true}));
+ const go=()=>{if(moved)return;const pad=parseFloat(document.documentElement.style.scrollPaddingTop)||0;if(Math.abs(el.getBoundingClientRect().top-pad)>12)siv.call(el,{behavior:"instant",block:"start"})};
+ requestAnimationFrame(go);setTimeout(go,700);setTimeout(go,1600);setTimeout(go,3000)}}
 addEventListener("hashchange",fromHash);fromHash();
 /* liste lunghe */
 [["bib",1100],["doslist",900],["vvoci",1000],["arlists",1100]].forEach(([id,h])=>{const el=document.getElementById(id);if(!el)return;el.classList.add("clamp");el.style.setProperty("--cl",h+"px");const sec=el.closest("section");if(sec&&sec.style.background)el.style.setProperty("--clbg",getComputedStyle(sec).backgroundColor);
