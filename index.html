@@ -967,6 +967,17 @@ body.dmin .sndp{bottom:72px}
 .fly[data-era=radar] .flyck,.fly[data-era=radar] .flymis{border-color:#38e07a}.fly[data-era=antica] .flyck,.fly[data-era=medievale] .flyck,.fly[data-era=esplorazione] .flyck{border-color:#c9a66b}
 @media(max-width:900px){.flyck{top:auto;left:12px;right:12px;bottom:200px;width:auto;max-height:42vh}}
 @media(max-width:640px){.flyins{height:96px}.flybl{bottom:190px}.flyinst span,.flysr{display:none}}
+
+.flytlw{left:0;right:0;bottom:136px;display:flex;align-items:stretch;gap:6px;padding:0 max(12px,env(safe-area-inset-left))}
+.flytl2{flex:1;min-width:0;height:58px;border-radius:10px;cursor:pointer;display:block}
+.flytlw button{flex:none;min-height:58px;padding:0 10px;border-radius:10px;border:1px solid rgba(242,193,78,.6);background:rgba(5,12,24,.7);color:#f2c14e;font-weight:800;font-size:13px;cursor:pointer}
+.flyctl{padding-top:6px;pointer-events:none}.flyctl>*{pointer-events:auto}
+.flybl{bottom:204px}.flyck{bottom:204px}
+.flylog{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:70vh;overflow:auto;background:rgba(5,12,24,.94);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
+.flylog[hidden]{display:none}.flylog ol{margin:0;padding-left:20px;display:grid;gap:8px}.flylog a{color:#9fd3ff}
+.flylog .ckhd button{min-height:36px;padding:0 12px;margin-left:6px;border-radius:999px;border:0;background:#f2c14e;color:#08222b;font-weight:800;cursor:pointer}.flylog #flylogx{background:#e7f1f4}
+.flytr{flex-wrap:wrap;justify-content:flex-end;max-width:62vw}
+@media(max-width:640px){.flytlw{bottom:172px}.flytlw button{font-size:0;min-width:40px;padding:0}.flytlw button[data-cert="-1"]::before{content:"◀";font-size:16px}.flytlw button[data-cert="1"]::before{content:"▶";font-size:16px}.flytl2{height:52px}.flybl{bottom:232px}.flyck{bottom:232px}.flytr .flyckb{padding:0 10px;font-size:13px;height:40px}.flytr{max-width:78vw}.flymis{top:150px}}
 .fcbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .fcs{margin:0;padding-left:18px}.fcs li{margin:2px 0}.fcp{color:var(--mut);text-decoration:line-through}
 .fcmet{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}.fcmet h3{margin:0 0 6px;font-size:19px}.fcmet ol{margin:0;padding-left:20px}.fcmet li{margin:4px 0}.cst2b{color:#2f9e6a;font-weight:700}.cst1b{color:#3b6fd8;font-weight:700}.cst0b{color:#b5532a;font-weight:700}
@@ -1062,18 +1073,20 @@ body.dmin .sndp{bottom:72px}
 <div id="fly" class="fly" hidden role="dialog" aria-modal="true" aria-label="Simulatore di volo nel tempo">
  <canvas id="flyc"></canvas>
  <div class="flytl"><div id="flyy" class="flyy num"></div><div id="flyera" class="flyera"></div><div id="flyrate" class="flyrate"></div></div>
- <div class="flytr"><div class="flysc"><small>Punti</small><b id="flyscore" class="num">0</b></div><button id="flyckb" aria-pressed="true" aria-controls="flyck" class="flyckb">Fonti</button><button id="flyhelp" aria-label="Comandi">?</button><button id="flyx" aria-label="Esci dal simulatore">×</button></div>
+ <div class="flytr"><div class="flysc"><small>Punti</small><b id="flyscore" class="num">0</b></div><button id="flycert" aria-pressed="false" class="flyckb">Solo certificati</button><button id="flylogb" class="flyckb">Giornale <span id="flylogn">0</span></button><button id="flyckb" aria-pressed="true" aria-controls="flyck" class="flyckb">Fonti</button><button id="flyhelp" aria-label="Comandi">?</button><button id="flyx" aria-label="Esci dal simulatore">×</button></div>
  <div id="flymis" class="flymis"></div>
  <p id="flymsg" class="flymsg" hidden></p>
  <div id="flycard" class="flycard" hidden aria-live="polite"></div>
  <div class="flybl"><canvas id="flyins" class="flyins" aria-hidden="true"></canvas><p id="flyinst" class="flyinst"></p><span id="flyreg"></span><span id="flyunder" class="flyunder"></span><span class="flysr"><span id="flypos"></span> · Quota <b id="flyalt"></b> · Velocità <b id="flyspd"></b> <span class="ckmut">(1 secondo = 1 ora di viaggio)</span></span></div>
  <div id="flyck" class="flyck"><div class="ckhd"><b>Cruscotto delle fonti</b><span id="ckdist" class="ckmut"></span></div><div class="ckbody"></div></div>
+ <div class="flytlw"><button data-cert="-1" aria-label="Evento certificato precedente">◀ certificato</button><canvas id="flytl" class="flytl2" aria-label="Linea del tempo certificata: tocca un evento per i dettagli"></canvas><button data-cert="1" aria-label="Evento certificato successivo">certificato ▶</button></div>
+ <div id="flylog" class="flylog" hidden><div class="ckhd"><b>Giornale di bordo</b><span><button id="flylogc">Copia con le fonti</button><button id="flylogx" aria-label="Chiudi il giornale">×</button></span></div><div class="lgbody"></div></div>
  <div class="flyctl">
   <div class="flypad" aria-label="Rotta"><button data-hold="cu" aria-label="Sali">▲</button><button data-hold="tl" aria-label="Vira a sinistra">◀</button><button data-hold="tr" aria-label="Vira a destra">▶</button><button data-hold="cd" aria-label="Scendi">▼</button></div>
   <div class="flytime" aria-label="Tempo"><button data-tr="-1" aria-label="Indietro nel tempo, più veloce">⏪</button><button data-tr="0" aria-label="Ferma il tempo">⏸</button><button data-tr="1" aria-label="Avanti nel tempo, più veloce">⏩</button></div>
   <div class="flyspd"><button data-hold="sd" aria-label="Rallenta">−</button><button data-hold="su" aria-label="Accelera">+</button><button id="flyauto" aria-pressed="false">Autopilota</button></div>
  </div>
- <div id="flyhb" class="flyhb" hidden><b>Comandi</b><br>Frecce ← → virare · ↑ ↓ salire e scendere · W S velocità · Maiusc turbo<br>Q E tempo indietro e avanti · Spazio ferma il tempo · P autopilota · Esc esci<br>Sul telefono usa i pulsanti in basso. Gli eventi si accendono come fari quando sei vicino nel <i>tempo</i>: sorvolali per scoprirli e timbrare il passaporto.</div>
+ <div id="flyhb" class="flyhb" hidden><b>Comandi</b><br>Frecce ← → virare · ↑ ↓ salire e scendere · W S velocità · Maiusc turbo<br>Q E tempo indietro e avanti · Spazio ferma il tempo · P autopilota · Esc esci<br>Sul telefono usa i pulsanti in basso. Gli eventi si accendono come fari quando sei vicino nel <i>tempo</i>: sorvolali per scoprirli e timbrare il passaporto.<br><b>Rigore:</b> anello dorato = fonte verificata; faro che pulsa = fonti discordanti; tratteggio = non ancora controllato. La striscia in basso è la linea del tempo certificata: le barre colorate mostrano l'incertezza della datazione.</div>
 </div>
 <div id="dock" class="dock" role="region" aria-label="Slider temporale">
  <div class="dkr"><span class="dkl">Anno</span><b id="dky" class="num">1789</b><button id="dkn" class="dkn"></button><button id="sndb" class="sndb" aria-pressed="false" aria-controls="sndp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Suono</span></button></div>
@@ -3904,10 +3917,10 @@ function proj(K,p){const v=add(p,K.cam,-1),z=dot(v,K.fw);if(z<=1e-4)return null;
 const visible=(K,p)=>dot(p,K.cam)>=1;
 /* ---- fari degli eventi: accesi solo quando sei vicino nel tempo ---- */
 function beacons(K){const g=CX,Y=FL.Y,dpr=CV.width/CV.getBoundingClientRect().width,lab=[];
- for(const e of E){if(e.hid||!inF(e))continue;const dy=Math.abs(e.y-Y);if(dy>30)continue;const p=vec(e.la,e.lo);if(!visible(K,p))continue;
-  const a=proj(K,p),b=proj(K,mul(p,1+.012+.01*(3-e.lv)));if(!a||!b)continue;const al=1-dy/30,col=COLC[e.c];
+ for(const e of E){if(e.hid||!inF(e)||!certPass(e))continue;const rg=rangeOf(e),dy=Math.max(0,rg[0]-Y,Y-rg[1]);if(dy>30)continue;const p=vec(e.la,e.lo);if(!visible(K,p))continue;const ck=certOf(e);
+  const a=proj(K,p),b=proj(K,mul(p,1+.012+.01*(3-e.lv)));if(!a||!b)continue;let al=1-dy/30;if(ck==="dis")al*=.55+.45*Math.abs(Math.sin(performance.now()/260+e.id));if(ck==="no")al*=.6;const col=COLC[e.c];
   const gr=g.createLinearGradient(a[0],a[1],b[0],b[1]);gr.addColorStop(0,`rgba(${col},${al})`);gr.addColorStop(1,`rgba(${col},0)`);
-  g.strokeStyle=gr;g.lineWidth=(e.lv===1?5:3)*dpr;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+  g.strokeStyle=gr;g.lineWidth=(e.lv===1?5:3)*dpr;g.setLineDash(ck==="no"?[4*dpr,4*dpr]:[]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);if(ck==="ver"||ck==="ok"||ck==="fix"){g.strokeStyle=`rgba(242,193,78,${al})`;g.lineWidth=1.5*dpr;g.beginPath();g.arc(a[0],a[1],9*dpr,0,7);g.stroke()}
   g.fillStyle=`rgba(${col},${al})`;g.beginPath();g.arc(a[0],a[1],(e.lv===1?5:3.5)*dpr,0,7);g.fill();
   lab.push({e,x:b[0],y:b[1],z:a[2],al})}
  lab.sort((p,q)=>p.z-q.z).slice(0,7).forEach(l=>{g.font=`700 ${13*dpr}px "Source Sans 3",system-ui,sans-serif`;g.fillStyle=`rgba(255,255,255,${Math.min(1,l.al+.2)})`;g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=6*dpr;g.fillText(`${yTxt(l.e.y)} · ${l.e.n}`,l.x+6*dpr,l.y);g.shadowBlur=0});
@@ -3928,23 +3941,23 @@ function hud(){const[la,lo]=toLL(FL.P),Y=Math.round(FL.Y),er=eraOf(Y);$("#flyy")
  const m=FL.miss;if(m){const tg=vec(m.e.la,m.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),ang=Math.atan2(dot(FL.P,cross(FL.F,t)),dot(FL.F,t)),km=Math.round(arc(FL.P,tg)*111.2),dy=m.e.y-Y;
   $("#flyarr").style.transform=`rotate(${-Math.PI/2-ang}rad)`;$("#flydist").textContent=`${km.toLocaleString("it-IT")} km`;$("#flydy").textContent=dy===0?"anno giusto":dy>0?`${dy} anni avanti`:`${-dy} anni indietro`}}
 function checks(){const Y=FL.Y,now=performance.now();
- for(const e of E){if(e.hid||!inF(e))continue;if(Math.abs(e.y-Y)>12)continue;if(arc(FL.P,vec(e.la,e.lo))>2.6)continue;if(FL.seenAt[e.id]&&now-FL.seenAt[e.id]<60000)continue;FL.seenAt[e.id]=now;arrive(e);break}
+ for(const e of E){if(e.hid||!inF(e)||!certPass(e))continue;{const rg=rangeOf(e);if(Math.max(0,rg[0]-Y,Y-rg[1])>12)continue}if(arc(FL.P,vec(e.la,e.lo))>2.6)continue;if(FL.seenAt[e.id]&&now-FL.seenAt[e.id]<60000)continue;FL.seenAt[e.id]=now;arrive(e);break}
  const m=FL.miss;if(m&&!m.done&&arc(FL.P,vec(m.e.la,m.e.lo))<2.6&&Math.abs(m.e.y-Y)<=5){m.done=true;const secs=(now-m.t0)/1000,pts=Math.max(100,Math.round(1000-secs*4-Math.abs(m.e.y-Y)*20));FL.score+=pts;
   try{P.jumps=(P.jumps||0)+1;see(m.e);saveP();renderPass()}catch(err){}
   $("#flymsg").innerHTML=`<b>Missione compiuta: +${pts} punti</b> Sei a ${esc(m.e.n)}, ${yTxt(m.e.y)}. <button id="flynext">Prossima missione</button>`;$("#flymsg").hidden=false;$("#flyscore").textContent=FL.score.toLocaleString("it-IT")}}
-function arrive(e){FL.arrived=e;try{see(e)}catch(err){}S.sel=e.id;const box=$("#flycard");
- box.innerHTML=`<p class="flyk">Sei arrivato · ${yTxt(e.y)}</p><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p><div><button data-fo="${e.id}">Apri la scheda</button><button data-fi="${e.id}">Immergiti</button><button data-fx>Continua il volo</button></div>`;box.hidden=false;
+function arrive(e){FL.arrived=e;try{see(e)}catch(err){}S.sel=e.id;logAdd(e);const box=$("#flycard"),ck=certOf(e);
+ box.innerHTML=`<p class="flyk">Sei arrivato · ${yTxt(e.y)} · <span style="color:${CERTK[ck][1]}">${CERTK[ck][0]}</span></p><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p><div><button data-fo="${e.id}">Apri la scheda</button><button data-fi="${e.id}">Immergiti</button><button data-fx>Continua il volo</button></div>`;box.hidden=false;
  clearTimeout(FL.cardT);FL.cardT=setTimeout(()=>{box.hidden=true},14000)}
 function newMission(){const pool=E.filter(e=>!e.hid&&e.lv===1&&inF(e)&&arc(FL.P,vec(e.la,e.lo))>15);const e=pool[Math.floor(Math.random()*pool.length)];if(!e)return;
  FL.miss={e,t0:performance.now(),done:false};$("#flymsg").hidden=true;$("#flymis").innerHTML=`<p class="flyk">Missione</p><b>${esc(e.n)}</b><span>Raggiungi il luogo nel ${yTxt(e.y)} (±5 anni)</span><div class="flynav"><i id="flyarr" aria-hidden="true">➤</i><span><b id="flydist"></b><br><span id="flydy"></span></span></div>`}
 function loop(ts){if(!FL.on)return;const dt=Math.min(.05,(ts-(FL.last||ts))/1000);FL.last=ts;FL.fps=FL.fps*.95+(dt>0?1/dt:60)*.05;
  step(dt);const yr=Math.round(FL.Y);if(FL.texY!==yr&&ts-FL.texT>220){buildTex(yr);FL.texT=ts}
- const K=frameCam();paint(K);beacons(K);if(ts-(FL.hudT||0)>120){hud();checks();instruments();cockpit();underMe(ts);FL.hudT=ts}
+ const K=frameCam();paint(K);beacons(K);if(ts-(FL.hudT||0)>120){hud();checks();instruments();cockpit();underMe(ts);tlDraw();FL.hudT=ts}
  if(ts-FL.syncT>700){FL.syncT=ts;S.y=yr}
  FL.raf=requestAnimationFrame(loop)}
 function flyOpen(){const ov=$("#fly");CV=$("#flyc");CX=CV.getContext("2d");LO=LO||document.createElement("canvas");LX=LO.getContext("2d");
  const e=S.sel!=null&&E[S.sel]?E[S.sel]:E.find(x=>x.lv===1);FL.P=vec(e.la,e.lo-6);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));if(!isFinite(FL.F[0]))FL.F=[1,0,0];
- FL.Y=S.y||e.y;FL.rate=0;FL.h=.035;FL.v=1.4;FL.score=0;FL.on=true;FL.last=0;FL.seenAt={};$("#flyscore").textContent="0";
+ FL.Y=S.y||e.y;FL.rate=0;FL.h=.035;FL.v=1.4;FL.score=0;FL.log=[];$("#flylogn").textContent="0";FL.on=true;FL.last=0;FL.seenAt={};$("#flyscore").textContent="0";
  ov.hidden=false;document.documentElement.classList.add("mdopen");requestAnimationFrame(()=>ov.classList.add("on"));
  sizeUp();buildTex(Math.round(FL.Y));newMission();hud();CK.id=null;CK.geoPos=null;CK.geoAt=-1e9;{const sm=innerWidth<900;$("#flyck").hidden=sm;$("#flyckb").setAttribute("aria-pressed",!sm)}FL.raf=requestAnimationFrame(loop);$("#flyx").focus()}
 function flyClose(){FL.on=false;cancelAnimationFrame(FL.raf);const ov=$("#fly");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true},250);document.documentElement.classList.remove("mdopen");FL.keys={};
@@ -4055,6 +4068,61 @@ async function ckLive(e){const box=$("#flyck [data-ckl]");if(!box)return;const i
 async function underMe(ts){if(ts-CK.geoAt<6000)return;const[la,lo]=toLL(FL.P);if(CK.geoPos&&Math.hypot(la-CK.geoPos[0],lo-CK.geoPos[1])<.4)return;CK.geoAt=ts;CK.geoPos=[la,lo];
  try{const r=await fetch(`https://it.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=geosearch&gscoord=${la.toFixed(4)}%7C${lo.toFixed(4)}&gsradius=10000&gslimit=1`).then(x=>x.json());const p=r.query&&r.query.geosearch&&r.query.geosearch[0];
   $("#flyunder").textContent=p?`Sotto di te: ${p.title} (${(p.dist/1000).toFixed(1)} km)`:""}catch(err){$("#flyunder").textContent=""}}
+
+/* ---- rigore: linea del tempo certificata dentro il volo, certezza visibile, giornale di bordo ---- */
+const CERTK={ver:["Verificato su documento","#f2c14e"],ok:["Fact-check superato","#4fc78f"],fix:["Corretto dopo il fact-check","#5b9bf0"],dis:["Fonti discordanti","#f08a3c"],no:["Non ancora controllato","#8a9aa0"]};
+function certOf(e){const n=e.id<NB0?ORIG[e.id].n:null;if(n&&VER()[n])return"ver";const f=fcOf(e);if(f)return f.v;if(e.fonti&&e.fonti.length>=2)return"ok";return"no"}
+const RANGE={};
+function rangeOf(e){if(RANGE[e.id])return RANGE[e.id];let r=[e.y,e.y];const n=e.id<NB0?ORIG[e.id].n:null,ds=n&&DOS[n];
+ if(ds){const txt=JSON.stringify(ds.pos||[])+" "+(ds.q||"");(txt.match(/\b\d{3,4}\b/g)||[]).map(Number).filter(x=>x>=1&&x<=2026&&Math.abs(x-e.y)<=150).forEach(x=>{r[0]=Math.min(r[0],x);r[1]=Math.max(r[1],x)})}
+ else if(isApprox(e)){r=[e.y-10,e.y+10]}
+ return RANGE[e.id]=r}
+FL.certOnly=false;FL.log=[];
+const certPass=e=>!FL.certOnly||["ver","ok","fix","dis"].includes(certOf(e));
+/* striscia temporale certificata */
+function tlWin(){const r=Math.abs(FL.rate);return r>=50?400:r>=10?120:r>=2?50:25}
+function tlDraw(){const cv=$("#flytl");if(!cv||cv.hidden)return;const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+ if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const Y=FL.Y,win=tlWin(),y0=Y-win,y1=Y+win,X=y=>(y-y0)/(y1-y0)*w;FL.tlMap=[];
+ g.fillStyle="rgba(5,12,24,.78)";g.fillRect(0,0,w,h);
+ // ere
+ ERA.forEach(er=>{const a=Math.max(0,X(er[0])),b=Math.min(w,X(er[1]));if(b<=a)return;g.fillStyle=er[3]+"22";g.fillRect(a,0,b-a,6);g.fillStyle="#cfe0e6";g.font="600 10px 'Source Sans 3',sans-serif";if(b-a>90){g.textAlign="left";g.fillText(er[2],a+4,17)}});
+ // scala
+ const step=win>=300?100:win>=100?25:win>=40?10:5;g.strokeStyle="rgba(255,255,255,.25)";g.fillStyle="#9fb6bd";g.font="600 10px 'Source Sans 3',sans-serif";g.textAlign="center";
+ for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step){if(y<1||y>2026)continue;const x=X(y);g.beginPath();g.moveTo(x,h-14);g.lineTo(x,h-8);g.stroke();g.fillText(y,x,h-2)}
+ // eventi: barre di incertezza + segni colorati per certificazione
+ const evs=E.filter(e=>!e.hid&&inF(e)&&certPass(e)&&e.y>=y0-160&&e.y<=y1+160);
+ evs.forEach(e=>{const[a,b]=rangeOf(e),k=certOf(e),col=CERTK[k][1],row=22+((e.id*7)%3)*9;if(b>a){const xa=X(a),xb=X(b);if(xb>=0&&xa<=w){g.fillStyle=col+"55";g.fillRect(xa,row-2,Math.max(2,xb-xa),5)}}
+  const x=X(e.y);if(x<-4||x>w+4)return;g.fillStyle=col;g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();
+  if(k==="no"){g.arc(x,row,3.5,0,7);g.stroke()}else if(k==="dis"){g.moveTo(x,row-4.5);g.lineTo(x+4.5,row);g.lineTo(x,row+4.5);g.lineTo(x-4.5,row);g.closePath();g.fill()}else{g.arc(x,row,e.lv===1?4.5:3.5,0,7);g.fill();if(k==="ver"){g.strokeStyle="#fff";g.lineWidth=1;g.stroke()}}
+  FL.tlMap.push([x,row,e.id])});
+ // ago dell'anno
+ const xn=X(Y);g.strokeStyle="#f2c14e";g.lineWidth=2;g.beginPath();g.moveTo(xn,0);g.lineTo(xn,h-14);g.stroke();
+ g.fillStyle="#f2c14e";g.font="800 11px 'Source Sans 3',sans-serif";g.textAlign="center";g.fillText(yTxt(Math.round(Y)),xn,h-16+0)}
+function tlPick(ev){const cv=$("#flytl"),r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=14;
+ (FL.tlMap||[]).forEach(([tx,ty,id])=>{const dd=Math.hypot(tx-x,ty-y);if(dd<bd){bd=dd;best=id}});if(best!=null)preview(E[best])}
+function preview(e){const k=certOf(e),[a,b]=rangeOf(e),box=$("#flycard"),n=e.id<NB0?ORIG[e.id].n:null,c=n&&CERT[n],f=fcOf(e);
+ box.innerHTML=`<p class="flyk" style="color:${CERTK[k][1]}">${CERTK[k][0]}${b>a?` · datazione tra ${yTxt(a)} e ${yTxt(b)}`:""}</p><h3>${yTxt(e.y)} · ${esc(e.n)}</h3><p>${esc(e.d)}</p>
+  ${c&&c.d?`<p class="ckmut">Data verificata: ${esc(c.d)}${c.prim?` · fonte primaria: ${esc(c.prim)}`:""}</p>`:f&&f.d?`<p class="ckmut">Data verificata: ${esc(f.d)}</p>`:""}
+  <div><button data-ckgo="${e.id}">Portami lì</button><button data-fo="${e.id}">Apri la scheda</button><button data-fx>Chiudi</button></div>`;box.hidden=false;clearTimeout(FL.cardT);FL.cardT=setTimeout(()=>{box.hidden=true},16000)}
+function jumpCert(dir){const Y=FL.Y,list=E.filter(e=>!e.hid&&inF(e)&&["ver","ok","fix"].includes(certOf(e))).sort((a,b)=>a.y-b.y||a.id-b.id);
+ const e=dir>0?list.find(x=>x.y>Math.round(Y)):[...list].reverse().find(x=>x.y<Math.round(Y));if(!e){toast(dir>0?"Nessun evento certificato più avanti":"Nessun evento certificato più indietro");return}
+ FL.P=vec(e.la,e.lo-1.2);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));FL.Y=e.y;FL.rate=0;FL.auto=false;$("#flyauto").setAttribute("aria-pressed","false");CK.id=null;preview(e)}
+/* giornale di bordo con fonti */
+function logAdd(e){if(FL.log.some(x=>x.id===e.id))return;FL.log.push({id:e.id,at:Math.round(FL.Y)});$("#flylogn").textContent=FL.log.length}
+function logShow(){const b=$("#flylog");b.hidden=!b.hidden;if(b.hidden)return;
+ b.querySelector(".lgbody").innerHTML=FL.log.length?`<ol>${FL.log.map(x=>{const e=E[x.id],k=certOf(e),f=fcOf(e),src=f?f.s:(e.fonti||[]).map((u,i)=>["Fonte "+(i+1),u]);
+  return `<li><b>${yTxt(e.y)} · ${esc(e.n)}</b> <span style="color:${CERTK[k][1]}">${CERTK[k][0]}</span><br><span class="ckmut">${src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(" · ")||"nessuna fonte collegata"}</span></li>`}).join("")}</ol>`:`<p class="ckmut">Ancora nessun evento visitato: sorvola un faro nell'anno giusto per registrarlo.</p>`}
+function logText(){return `Giornale di bordo · Atlante sincronico del mondo\n`+FL.log.map((x,i)=>{const e=E[x.id],k=certOf(e),f=fcOf(e),src=f?f.s:(e.fonti||[]).map((u,j)=>["Fonte "+(j+1),u]);return `${i+1}. ${e.y} · ${e.n} (${CERTK[k][0]})\n   ${e.d}\n   Fonti: ${src.map(([t,u])=>`${t} <${u}>`).join("; ")||"nessuna"}`}).join("\n")}
+$("#flytl").addEventListener("click",tlPick);
+$$("#fly [data-cert]").forEach(b=>b.onclick=()=>jumpCert(+b.dataset.cert));
+$("#flycert").onclick=()=>{FL.certOnly=!FL.certOnly;$("#flycert").setAttribute("aria-pressed",FL.certOnly);CK.id=null};
+$("#flylogb").onclick=logShow;$("#flylogx").onclick=()=>{$("#flylog").hidden=true};
+$("#flylogc").onclick=()=>{navigator.clipboard.writeText(logText()).then(()=>toast("Giornale di bordo copiato con le fonti"),()=>toast("Copia non consentita in questa vista"))};
+function flyOpenAt(id){const e=E[id];if(!e)return;closeModal();S.sel=id;S.y=e.y;flyOpen();FL.P=vec(e.la,e.lo-1.2);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));FL.Y=e.y;buildTex(e.y);CK.id=null;setTimeout(()=>preview(e),400)}
+new MutationObserver(()=>{if(mdKind!=="e"||mdId==null)return;const acts=$("#mdb .mdacts");if(!acts||$("#mdfly"))return;acts.insertAdjacentHTML("afterbegin",`<button id="mdfly" class="pri">Vola qui</button>`)}).observe($("#mdb"),{childList:true});
+document.addEventListener("click",ev=>{if(ev.target.closest("#mdfly")&&mdId!=null)flyOpenAt(mdId)});
+
 $("#flyckb").onclick=()=>{const b=$("#flyck");b.hidden=!b.hidden;$("#flyckb").setAttribute("aria-pressed",!b.hidden);CK.id=null;cockpit()};
 $("#fly").addEventListener("click",ev=>{const g=ev.target.closest("[data-ckgo]");if(g){const e=E[+g.dataset.ckgo];FL.P=vec(e.la,e.lo-1.5);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));FL.Y=e.y;FL.rate=0;CK.id=null}});
 
