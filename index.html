@@ -922,7 +922,7 @@ body.dmin .sndp{bottom:72px}
 /* simulatore di volo nel tempo */
 .fly{position:fixed;inset:0;z-index:94;background:#02060d;color:#fff;opacity:0;transition:opacity .25s;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif;touch-action:none;user-select:none}
 .fly.on{opacity:1}.fly[hidden]{display:none}
-.fly canvas{position:absolute;inset:0;width:100%;height:100%}
+.fly>canvas{position:absolute;inset:0;width:100%;height:100%}
 .fly>div,.fly>p{position:absolute;z-index:1}
 .flytl{left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .flyy{font:700 clamp(44px,8vw,86px)/1 "Source Serif 4",Georgia,serif}
@@ -950,6 +950,23 @@ body.dmin .sndp{bottom:72px}
 .flyhb{left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,90vw);background:rgba(5,12,24,.92);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px;line-height:1.6;font-size:15px}
 .heroflt{margin-left:8px;background:#e7f1f4}.gflt{background:#f2c14e!important;color:#08222b!important;font-weight:800}
 @media(max-width:640px){.flymis{top:118px;right:12px;width:min(220px,56vw)}.flybl{bottom:196px;font-size:12.5px}.flyctl{flex-wrap:wrap}.flypad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}.flyctl button{min-width:46px;min-height:46px}.flycard{bottom:auto;top:28%}.heroflt{margin-left:0;margin-top:8px}}
+
+.flyins{display:block;width:min(330px,88vw);height:120px}
+.flyinst{margin:2px 0 4px;font-size:13px;line-height:1.35;color:#f6e6b8;max-width:min(420px,88vw)}.flyinst span{color:#cfd8dc;font-size:12px}
+.flyunder{color:#f2c14e;font-weight:700}.flysr{font-size:12.5px}.flysr .ckmut{font-size:11.5px}
+.flybl{bottom:120px}
+.flyck{right:max(14px,env(safe-area-inset-right));top:250px;bottom:120px;width:min(330px,40vw);background:rgba(5,12,24,.82);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;overflow:auto;backdrop-filter:blur(8px);font-size:13.5px;line-height:1.45}
+.flyck[hidden]{display:none}.ckhd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}.ckhd b{color:#f2c14e}
+.flyck h4{margin:2px 0 6px;font:700 18px/1.2 "Source Serif 4",Georgia,serif}.flyck h4 .num{color:#f2c14e;margin-right:4px}
+.flyck p{margin:0 0 7px}.flyck a{color:#9fd3ff}.ckmut{color:#9fb6bd}
+.ckbadge{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ckbadge .fcb{font-size:12px}
+.ckimgs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 8px}.ckimgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:#123}
+.ckacts{display:flex;gap:6px;flex-wrap:wrap}.ckacts button{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#f2c14e;color:#08222b;font-weight:800;cursor:pointer}.ckacts button+button{background:#e7f1f4}
+.flytr .flyckb{width:auto;border-radius:999px;padding:0 14px;font-size:15px;font-weight:800}.flyckb[aria-pressed=true]{background:#f2c14e!important;color:#08222b!important;border-color:#f2c14e!important}
+.fly[data-era=antica] .flyy,.fly[data-era=medievale] .flyy{color:#f1dfb6}.fly[data-era=radar] .flyy{color:#a8ffcb;font-family:"Source Sans 3",monospace}.fly[data-era=gps] .flyy{color:#d8f6ff}
+.fly[data-era=radar] .flyck,.fly[data-era=radar] .flymis{border-color:#38e07a}.fly[data-era=antica] .flyck,.fly[data-era=medievale] .flyck,.fly[data-era=esplorazione] .flyck{border-color:#c9a66b}
+@media(max-width:900px){.flyck{top:auto;left:12px;right:12px;bottom:200px;width:auto;max-height:42vh}}
+@media(max-width:640px){.flyins{height:96px}.flybl{bottom:190px}.flyinst span,.flysr{display:none}}
 .fcbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .fcs{margin:0;padding-left:18px}.fcs li{margin:2px 0}.fcp{color:var(--mut);text-decoration:line-through}
 .fcmet{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}.fcmet h3{margin:0 0 6px;font-size:19px}.fcmet ol{margin:0;padding-left:20px}.fcmet li{margin:4px 0}.cst2b{color:#2f9e6a;font-weight:700}.cst1b{color:#3b6fd8;font-weight:700}.cst0b{color:#b5532a;font-weight:700}
@@ -1045,11 +1062,12 @@ body.dmin .sndp{bottom:72px}
 <div id="fly" class="fly" hidden role="dialog" aria-modal="true" aria-label="Simulatore di volo nel tempo">
  <canvas id="flyc"></canvas>
  <div class="flytl"><div id="flyy" class="flyy num"></div><div id="flyera" class="flyera"></div><div id="flyrate" class="flyrate"></div></div>
- <div class="flytr"><div class="flysc"><small>Punti</small><b id="flyscore" class="num">0</b></div><button id="flyhelp" aria-label="Comandi">?</button><button id="flyx" aria-label="Esci dal simulatore">×</button></div>
+ <div class="flytr"><div class="flysc"><small>Punti</small><b id="flyscore" class="num">0</b></div><button id="flyckb" aria-pressed="true" aria-controls="flyck" class="flyckb">Fonti</button><button id="flyhelp" aria-label="Comandi">?</button><button id="flyx" aria-label="Esci dal simulatore">×</button></div>
  <div id="flymis" class="flymis"></div>
  <p id="flymsg" class="flymsg" hidden></p>
  <div id="flycard" class="flycard" hidden aria-live="polite"></div>
- <div class="flybl"><span id="flyreg"></span><span id="flypos"></span><span>Quota <b id="flyalt"></b> · Velocità <b id="flyspd"></b></span></div>
+ <div class="flybl"><canvas id="flyins" class="flyins" aria-hidden="true"></canvas><p id="flyinst" class="flyinst"></p><span id="flyreg"></span><span id="flyunder" class="flyunder"></span><span class="flysr"><span id="flypos"></span> · Quota <b id="flyalt"></b> · Velocità <b id="flyspd"></b> <span class="ckmut">(1 secondo = 1 ora di viaggio)</span></span></div>
+ <div id="flyck" class="flyck"><div class="ckhd"><b>Cruscotto delle fonti</b><span id="ckdist" class="ckmut"></span></div><div class="ckbody"></div></div>
  <div class="flyctl">
   <div class="flypad" aria-label="Rotta"><button data-hold="cu" aria-label="Sali">▲</button><button data-hold="tl" aria-label="Vira a sinistra">◀</button><button data-hold="tr" aria-label="Vira a destra">▶</button><button data-hold="cd" aria-label="Scendi">▼</button></div>
   <div class="flytime" aria-label="Tempo"><button data-tr="-1" aria-label="Indietro nel tempo, più veloce">⏪</button><button data-tr="0" aria-label="Ferma il tempo">⏸</button><button data-tr="1" aria-label="Avanti nel tempo, più veloce">⏩</button></div>
@@ -3904,7 +3922,7 @@ function step(dt){const k=FL.keys,turn=(k.ArrowLeft||k.a||k.tl?1:0)-(k.ArrowRigh
  FL.Y=Math.max(1,Math.min(2026,FL.Y+FL.rate*dt));if((FL.Y<=1&&FL.rate<0)||(FL.Y>=2026&&FL.rate>0))FL.rate=0}
 function hud(){const[la,lo]=toLL(FL.P),Y=Math.round(FL.Y),er=eraOf(Y);$("#flyy").textContent=yTxt(Y);$("#flyera").textContent=er[2];
  $("#flyrate").textContent=FL.rate===0?"tempo fermo":`${FL.rate>0?"+":""}${Math.round(FL.rate)} anni/s`;
- $("#flyalt").textContent=`${Math.round(FL.h*6371).toLocaleString("it-IT")} km`;$("#flyspd").textContent=`${Math.round(FL.v*111*3.6*(FL.keys.Shift?2.5:1)).toLocaleString("it-IT")} km/h`;
+ $("#flyalt").textContent=eraI(FL.Y).d(Math.round(FL.h*6371));$("#flyspd").textContent=eraI(FL.Y).sp(FL.v*111.2*(FL.keys.Shift?2.5:1));
  $("#flypos").textContent=`${Math.abs(la).toFixed(1)}° ${la>=0?"N":"S"} · ${Math.abs(lo).toFixed(1)}° ${lo>=0?"E":"O"}`;
  const near=E.filter(e=>!e.hid&&Math.abs(e.y-Y)<=200).map(e=>[e,arc(FL.P,vec(e.la,e.lo))]).sort((a,b)=>a[1]-b[1])[0];$("#flyreg").textContent=near&&near[1]<18?near[0].rg:"in volo sull'oceano";
  const m=FL.miss;if(m){const tg=vec(m.e.la,m.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),ang=Math.atan2(dot(FL.P,cross(FL.F,t)),dot(FL.F,t)),km=Math.round(arc(FL.P,tg)*111.2),dy=m.e.y-Y;
@@ -3921,14 +3939,14 @@ function newMission(){const pool=E.filter(e=>!e.hid&&e.lv===1&&inF(e)&&arc(FL.P,
  FL.miss={e,t0:performance.now(),done:false};$("#flymsg").hidden=true;$("#flymis").innerHTML=`<p class="flyk">Missione</p><b>${esc(e.n)}</b><span>Raggiungi il luogo nel ${yTxt(e.y)} (±5 anni)</span><div class="flynav"><i id="flyarr" aria-hidden="true">➤</i><span><b id="flydist"></b><br><span id="flydy"></span></span></div>`}
 function loop(ts){if(!FL.on)return;const dt=Math.min(.05,(ts-(FL.last||ts))/1000);FL.last=ts;FL.fps=FL.fps*.95+(dt>0?1/dt:60)*.05;
  step(dt);const yr=Math.round(FL.Y);if(FL.texY!==yr&&ts-FL.texT>220){buildTex(yr);FL.texT=ts}
- const K=frameCam();paint(K);beacons(K);if(ts-(FL.hudT||0)>120){hud();checks();FL.hudT=ts}
+ const K=frameCam();paint(K);beacons(K);if(ts-(FL.hudT||0)>120){hud();checks();instruments();cockpit();underMe(ts);FL.hudT=ts}
  if(ts-FL.syncT>700){FL.syncT=ts;S.y=yr}
  FL.raf=requestAnimationFrame(loop)}
 function flyOpen(){const ov=$("#fly");CV=$("#flyc");CX=CV.getContext("2d");LO=LO||document.createElement("canvas");LX=LO.getContext("2d");
  const e=S.sel!=null&&E[S.sel]?E[S.sel]:E.find(x=>x.lv===1);FL.P=vec(e.la,e.lo-6);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));if(!isFinite(FL.F[0]))FL.F=[1,0,0];
  FL.Y=S.y||e.y;FL.rate=0;FL.h=.035;FL.v=1.4;FL.score=0;FL.on=true;FL.last=0;FL.seenAt={};$("#flyscore").textContent="0";
  ov.hidden=false;document.documentElement.classList.add("mdopen");requestAnimationFrame(()=>ov.classList.add("on"));
- sizeUp();buildTex(Math.round(FL.Y));newMission();hud();FL.raf=requestAnimationFrame(loop);$("#flyx").focus()}
+ sizeUp();buildTex(Math.round(FL.Y));newMission();hud();CK.id=null;CK.geoPos=null;CK.geoAt=-1e9;{const sm=innerWidth<900;$("#flyck").hidden=sm;$("#flyckb").setAttribute("aria-pressed",!sm)}FL.raf=requestAnimationFrame(loop);$("#flyx").focus()}
 function flyClose(){FL.on=false;cancelAnimationFrame(FL.raf);const ov=$("#fly");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true},250);document.documentElement.classList.remove("mdopen");FL.keys={};
  try{setY(FL.Y);if(FL.arrived)select(FL.arrived.id,false)}catch(err){}}
 /* ---- comandi ---- */
@@ -3953,6 +3971,93 @@ $("#fly").addEventListener("click",ev=>{const t=ev.target;
 addEventListener("resize",()=>{if(FL.on)sizeUp()});
 setInterval(()=>{if(FL.on&&(FL.fps<30||FL.fps>58)){const old=FL.RW;sizeUp();if(Math.abs(FL.RW-old)<8)return}},4000);
 $("#heroflt").onclick=flyOpen;$("#gflt").onclick=flyOpen;
+
+/* ---- cockpit: strumentazione d'epoca e cruscotto delle fonti verificate ---- */
+const ERAI=[
+ {k:"antica",y0:-1,y1:500,n:"Strumenti romani",ins:["gnomone per la latitudine","groma e miliari per le distanze","sole e stelle per la rotta"],
+  d:km=>`${Math.round(km/1.4785).toLocaleString("it-IT")} miglia romane`,sp:kmh=>`${Math.round(kmh*24/1.4785).toLocaleString("it-IT")} miglia al giorno`,alt:null,lat:1,lon:false,comp:false},
+ {k:"medievale",y0:500,y1:1300,n:"Astrolabio e stima",ins:["astrolabio per la latitudine","bussola (in Cina dall'XI secolo, in Europa dal XII)","portolano e stima per la longitudine"],
+  d:km=>`${Math.round(km/5.556).toLocaleString("it-IT")} leghe`,sp:kmh=>`${Math.round(kmh*24/5.556).toLocaleString("it-IT")} leghe al giorno`,alt:null,lat:.5,lon:false,comp:y=>y>=1100},
+ {k:"esplorazione",y0:1300,y1:1761,n:"Bussola, quadrante e solcometro",ins:["bussola magnetica","quadrante o astrolabio nautico (latitudine ±½°)","solcometro a nodi per la velocità","longitudine solo stimata: il cronometro marino non c'è ancora"],
+  d:km=>`${Math.round(km/5.556).toLocaleString("it-IT")} leghe`,sp:kmh=>`${Math.round(kmh/1.852).toLocaleString("it-IT")} nodi`,alt:null,lat:.5,lon:false,comp:()=>true},
+ {k:"cronometro",y0:1761,y1:1903,n:"Sestante e cronometro marino",ins:["sestante (dal 1731)","cronometro marino di Harrison (H4, 1761): la longitudine si misura","barometro"],
+  d:km=>`${Math.round(km/1.852).toLocaleString("it-IT")} miglia nautiche`,sp:kmh=>`${Math.round(kmh/1.852).toLocaleString("it-IT")} nodi`,alt:"barometro",lat:.1,lon:.15,comp:()=>true},
+ {k:"aviazione",y0:1903,y1:1945,n:"Strumenti di volo a lancette",ins:["altimetro barometrico","anemometro","bussola magnetica","radiogoniometro (anni Venti)"],
+  d:km=>`${Math.round(km).toLocaleString("it-IT")} km`,sp:kmh=>`${Math.round(kmh).toLocaleString("it-IT")} km/h`,alt:"altimetro",lat:.05,lon:.05,comp:()=>true},
+ {k:"radar",y0:1945,y1:1995,n:"Radar e radionavigazione",ins:["radar","LORAN e radiofari","piattaforma inerziale (dagli anni Sessanta)"],
+  d:km=>`${Math.round(km).toLocaleString("it-IT")} km`,sp:kmh=>`${Math.round(kmh/1.852).toLocaleString("it-IT")} nodi · Mach ${(kmh/1225).toFixed(2)}`,alt:"radar",lat:.01,lon:.01,comp:()=>true},
+ {k:"gps",y0:1995,y1:9999,n:"Cabina digitale con GPS",ins:["GPS (operativo dal 1995)","cabina a schermi","sensori satellitari"],
+  d:km=>`${km.toLocaleString("it-IT",{maximumFractionDigits:1})} km`,sp:kmh=>`${Math.round(kmh).toLocaleString("it-IT")} km/h`,alt:"gps",lat:.00001,lon:.00001,comp:()=>true}];
+const eraI=y=>ERAI.find(x=>y>=x.y0&&y<x.y1)||ERAI[ERAI.length-1];
+const heading=()=>{const[,lo]=toLL(FL.P),Ev=[-Math.sin(lo*D2R),0,Math.cos(lo*D2R)],Nv=nrm(add([0,1,0],FL.P,-FL.P[1]));return(Math.atan2(dot(FL.F,Ev),dot(FL.F,Nv))/D2R+360)%360};
+const fmtC=(v,prec,pos,neg)=>{const a=Math.abs(v),dec=prec>=1?0:prec>=.1?1:prec>=.01?2:prec>=.001?3:5;return`${a.toFixed(dec)}° ${v>=0?pos:neg}`};
+function instruments(){const cv=$("#flyins"),Y=FL.Y,I=eraI(Y);if(!cv)return;$("#fly").dataset.era=I.k;{const[la,lo]=toLL(FL.P);$("#flyinst").innerHTML=`<b>${esc(I.n)}</b> · ${esc(`${fmtC(la,I.lat,"N","S")} · ${I.lon?fmtC(lo,I.lon,"E","O"):"longitudine solo stimata"}`)}<br><span>${I.ins.map(esc).join(" · ")}</span>`}
+ const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const pal={antica:["#2a1d10","#c9a66b","#f1dfb6"],medievale:["#231a12","#b8904f","#efdcb0"],esplorazione:["#0f1c2b","#c8a24a","#f3e2b0"],cronometro:["#16120c","#d2a845","#f6e6b8"],aviazione:["#0d0d0d","#e8e8e8","#ffffff"],radar:["#03140a","#38e07a","#a8ffcb"],gps:["#05121c","#38c6f0","#d8f6ff"]}[I.k];
+ if(h<60||w<200)return;const hd=heading(),R=Math.max(24,Math.min(h/2-8,(w-44)/6,52)),serif=["antica","medievale","esplorazione","cronometro"].includes(I.k)?"Georgia,serif":"\"Source Sans 3\",system-ui,sans-serif";
+ const dial=(cx,cy,label,draw)=>{g.fillStyle=pal[0];g.strokeStyle=pal[1];g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.stroke();draw(cx,cy);g.fillStyle=pal[2];g.font=`700 10px ${serif}`;g.textAlign="center";g.fillText(label,cx,cy+R-8)};
+ // 1. rotta: rosa dei venti o sole e stelle prima della bussola
+ const hasComp=I.comp&&I.comp(Y);
+ dial(R+10,h/2,hasComp?(I.k==="gps"||I.k==="radar"?"ROTTA":"BUSSOLA"):"SOLE E STELLE",(cx,cy)=>{g.save();g.translate(cx,cy);g.rotate(-hd*D2R);g.fillStyle=pal[2];g.font=`700 11px ${serif}`;g.textAlign="center";g.textBaseline="middle";
+  ["N","E","S","O"].forEach((t,i)=>{g.save();g.rotate(i*Math.PI/2);g.fillText(t,0,-R+12);g.restore()});
+  for(let i=0;i<32;i++){g.save();g.rotate(i*Math.PI/16);g.strokeStyle=pal[1];g.lineWidth=i%4?1:2;g.beginPath();g.moveTo(0,-R+3);g.lineTo(0,-R+(i%4?7:10));g.stroke();g.restore()}
+  g.restore();g.fillStyle=hasComp?"#e2553b":pal[2];g.beginPath();g.moveTo(cx,cy-R+18);g.lineTo(cx-5,cy);g.lineTo(cx+5,cy);g.closePath();g.fill();
+  if(!hasComp){g.fillStyle="#f2c14e";g.beginPath();g.arc(cx,cy,4,0,7);g.fill()}
+  g.fillStyle=pal[2];g.font=`700 12px ${serif}`;g.textAlign="center";g.fillText(hasComp?`${Math.round(hd)}°`:"",cx,cy+18)});
+ // 2. velocità
+ const kmh=FL.v*111.2*(FL.keys.Shift?2.5:1);
+ dial(R*3+22,h/2,I.k==="antica"||I.k==="medievale"?"STIMA":I.k==="esplorazione"||I.k==="cronometro"?"SOLCOMETRO":"VELOCITÀ",(cx,cy)=>{const f=Math.min(1,FL.v/6);g.strokeStyle=pal[1];g.lineWidth=5;g.beginPath();g.arc(cx,cy,R-12,Math.PI*.75,Math.PI*(.75+1.5*f));g.stroke();
+  g.fillStyle=pal[2];g.font=`700 11px ${serif}`;g.textAlign="center";g.fillText(I.sp(kmh),cx,cy+4)});
+ // 3. quota o cronometro del tempo
+ dial(R*5+34,h/2,I.alt?I.alt.toUpperCase():"MERIDIANA",(cx,cy)=>{const km=FL.h*6371;
+  if(I.alt){g.save();g.translate(cx,cy);g.rotate((km%100)/100*Math.PI*2);g.strokeStyle=pal[2];g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(0,-R+12);g.stroke();g.restore();
+   g.fillStyle=pal[2];g.font=`700 11px ${serif}`;g.textAlign="center";g.fillText(I.k==="cronometro"?`${Math.round(1013-km*.12)} hPa`:I.k==="aviazione"?`${Math.round(km*1000).toLocaleString("it-IT")} m`:`${Math.round(km).toLocaleString("it-IT")} km`,cx,cy+18)}
+  else{const t=(performance.now()/4000)%(Math.PI*2);g.strokeStyle=pal[2];g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(t)*(R-14),cy+Math.sin(t)*(R-14));g.stroke();g.fillStyle=pal[2];g.font=`700 11px ${serif}`;g.textAlign="center";g.fillText("quota a vista",cx,cy+18)}});
+}
+
+/* cruscotto delle fonti: l'evento più vicino nello spazio e nel tempo, con la sua certificazione */
+const CK={id:null,geoAt:0,geoPos:null,cmAt:0};
+const precKm=v=>{const s=String(v),d=(s.split(".")[1]||"").length;return d>=3?.1:d===2?1:d===1?10:100};
+function nearestST(){let best=null,bs=1e9;for(const e of E){if(e.hid||!inF(e))continue;const s=arc(FL.P,vec(e.la,e.lo))+Math.abs(e.y-FL.Y)/8;if(s<bs){bs=s;best=e}}return best}
+function cockpit(){const e=nearestST(),box=$("#flyck");if(!e||!box||box.hidden)return;
+ const tg=vec(e.la,e.lo),km=Math.round(arc(FL.P,tg)*111.2),dy=Math.round(e.y-FL.Y),I=eraI(FL.Y);
+ $("#ckdist").textContent=`${I.d(km)} · ${dy===0?"stesso anno":dy>0?`tra ${dy} anni`:`${-dy} anni fa`}`;
+ if(CK.id===e.id)return;CK.id=e.id;
+ const n=e.id<NB0?ORIG[e.id].n:null,f=fcOf(e),c=n?CERT[n]:null,ds=n?DOS[n]:null,arcs=archOf(e).filter(k=>BIB[k]).slice(0,4),pk=Math.max(precKm(e.la),precKm(e.lo));
+ const src=f?f.s:(e.fonti||[]).map((u,i)=>["Fonte "+(i+1),u]);
+ box.querySelector(".ckbody").innerHTML=`<p class="flyk">Evento più vicino nello spazio-tempo</p><h4><span class="num">${yTxt(e.y)}</span> ${esc(e.n)}</h4>
+  <div class="ckbadge">${fcBadge(e)||""}${ds&&ds.es&&DOSE[ds.es[0]]?`<span class="fcb ${DOSE[ds.es[0]][1]}">Dossier: ${DOSE[ds.es[0]][0]}</span>`:""}</div>
+  ${c&&c.d||f&&f.d?`<p><b>Data verificata:</b> ${esc((c&&c.d)||f.d)}${c&&c.dn?` <span class="ckmut">(${esc(c.dn)})</span>`:""}</p>`:""}
+  ${c&&c.prim?`<p><b>Fonte primaria:</b> ${esc(c.prim)}</p>`:""}
+  ${c&&c.map?`<p><b>Carta d'epoca:</b> ${c.mapl?`<a href="${esc(c.mapl)}" target="_blank" rel="noopener">${esc(c.map)} ↗</a>`:esc(c.map)}</p>`:""}
+  ${src.length?`<p><b>Fonti controllate:</b> ${src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(" · ")}</p>`:`<p class="ckmut">Nessuna fonte collegata: scheda non ancora controllata.</p>`}
+  ${c&&c.chk?`<p><b>Controllato con:</b> ${c.chk.map(esc).join(", ")}</p>`:""}
+  ${arcs.length?`<p><b>Archivi dove verificare:</b> ${arcs.map(k=>`<a href="${esc(BIB[k].link||"#")}" target="_blank" rel="noopener">${esc(BIB[k].a)} ↗</a>`).join(" · ")}</p>`:""}
+  <p><b>Geolocalizzazione:</b> ${Math.abs(e.la).toFixed(3)}° ${e.la>=0?"N":"S"}, ${Math.abs(e.lo).toFixed(3)}° ${e.lo>=0?"E":"O"} · precisione in archivio circa ±${pk} km</p>
+  <div class="cklive" data-ckl><p class="ckmut">Cerco documenti e luoghi vicini…</p></div>
+  <div class="ckacts"><button data-fo="${e.id}">Apri la scheda</button><button data-ckgo="${e.id}">Portami lì</button></div>`;
+ ckLive(e)}
+async function ckLive(e){const box=$("#flyck [data-ckl]");if(!box)return;const id=e.id;
+ const q=(api,extra)=>fetch(`https://${api}/w/api.php?action=query&format=json&origin=*&${extra}`).then(r=>r.json());
+ try{const [w,c]=await Promise.all([
+   q("it.wikipedia.org",`list=geosearch&gscoord=${e.la}%7C${e.lo}&gsradius=10000&gslimit=5`),
+   q("commons.wikimedia.org",`generator=geosearch&ggsnamespace=6&ggscoord=${e.la}%7C${e.lo}&ggsradius=10000&ggslimit=12&prop=imageinfo&iiprop=url&iiurlwidth=160`)]);
+  if(CK.id!==id)return;
+  const places=(w.query&&w.query.geosearch||[]).map(p=>`<a href="https://it.wikipedia.org/?curid=${p.pageid}" target="_blank" rel="noopener">${esc(p.title)}</a> <span class="ckmut">${(p.dist/1000).toFixed(1)} km</span>`);
+  const pages=Object.values(c.query&&c.query.pages||{}).filter(p=>p.imageinfo&&/\.(jpe?g|png|tiff?|gif)$/i.test(p.title));
+  const docs=pages.filter(p=>/map|carta|mappa|plan|pianta|manuscr|codex|codice|letter|lettera|document|stampa|engraving|incisione|\b1[0-8]\d\d\b/i.test(p.title));
+  const pick=(docs.length?docs:pages).slice(0,4);
+  box.innerHTML=`${places.length?`<p><b>Luoghi esatti nei dintorni (Wikipedia, dal vivo):</b> ${places.join(" · ")}</p>`:""}
+   ${pick.length?`<p><b>${docs.length?"Documenti, carte e stampe":"Immagini"} entro 10 km (Wikimedia Commons, dal vivo):</b></p><div class="ckimgs">${pick.map(p=>`<a href="${esc(p.imageinfo[0].descriptionurl||p.imageinfo[0].url)}" target="_blank" rel="noopener" title="${esc(p.title.replace(/^File:/,""))}"><img src="${esc(p.imageinfo[0].thumburl||p.imageinfo[0].url)}" alt="${esc(p.title.replace(/^File:|\.\w+$/g,""))}" loading="lazy"></a>`).join("")}</div>`:""}
+   ${!places.length&&!pick.length?`<p class="ckmut">Nessun documento geolocalizzato entro 10 km.</p>`:""}`}
+ catch(err){if(CK.id===id)box.innerHTML=`<p class="ckmut">Documenti dal vivo disponibili nella versione web dell'Atlante.</p>`}}
+async function underMe(ts){if(ts-CK.geoAt<6000)return;const[la,lo]=toLL(FL.P);if(CK.geoPos&&Math.hypot(la-CK.geoPos[0],lo-CK.geoPos[1])<.4)return;CK.geoAt=ts;CK.geoPos=[la,lo];
+ try{const r=await fetch(`https://it.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=geosearch&gscoord=${la.toFixed(4)}%7C${lo.toFixed(4)}&gsradius=10000&gslimit=1`).then(x=>x.json());const p=r.query&&r.query.geosearch&&r.query.geosearch[0];
+  $("#flyunder").textContent=p?`Sotto di te: ${p.title} (${(p.dist/1000).toFixed(1)} km)`:""}catch(err){$("#flyunder").textContent=""}}
+$("#flyckb").onclick=()=>{const b=$("#flyck");b.hidden=!b.hidden;$("#flyckb").setAttribute("aria-pressed",!b.hidden);CK.id=null;cockpit()};
+$("#fly").addEventListener("click",ev=>{const g=ev.target.closest("[data-ckgo]");if(g){const e=E[+g.dataset.ckgo];FL.P=vec(e.la,e.lo-1.5);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));FL.Y=e.y;FL.rate=0;CK.id=null}});
+
 }
 
 }
