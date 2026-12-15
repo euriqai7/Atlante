@@ -2890,7 +2890,7 @@ const lnkOf=id=>(ADJ&&ADJ[id]||[]).filter(k=>E[k.o]&&!E[k.o].hid);
 function conHTML(e){const ls=lnkOf(e.id);if(!ls.length)return "";
  const it=k=>{const o=E[k.o];return `<li><button class="cnb" data-id="${o.id}" style="--lc:${LT[k.t][1]}"><span class="num">${yTxt(o.y)}</span> <b>${o.n}</b></button><span class="cnn">${k.n}</span></li>`};
  const grp=[["Cause e premesse",ls.filter(k=>k.t==="cau"&&k.dir<0)],["Conseguenze",ls.filter(k=>k.t==="cau"&&k.dir>0)],[LT.per[0],ls.filter(k=>k.t==="per")],[LT.rot[0],ls.filter(k=>k.t==="rot")],[LT.ide[0],ls.filter(k=>k.t==="ide")]].filter(g=>g[1].length);
- return `<details open class="con"><summary>Connessioni <span class="ct">${ls.length} legami in ${new Set(ls.map(k=>k.t)).size} dimensioni</span></summary>
+ return `<details open class="con"><summary>Connessioni <span class="ct">${ls.length} ${ls.length===1?"legame":"legami"} in ${(n=>n+(n===1?" dimensione":" dimensioni"))(new Set(ls.map(k=>k.t)).size)}</span></summary>
  <div class="cng">${grp.map(([h,a])=>`<div><h4><i class="cnd" style="background:${LT[a[0].t][1]}"></i>${h}</h4><ul class="cnl">${a.sort((x,y)=>E[x.o].y-E[y.o].y).map(it).join("")}</ul></div>`).join("")}</div>
  <div class="mdacts"><button data-cn="globe" data-cid="${e.id}">Vedi i legami sul globo</button><button data-cn="net" data-cid="${e.id}">Apri nella rete</button></div></details>`}
 
