@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "Atlante sincronico del mondo",
+  "short_name": "Atlante",
+  "description": "Storia del mondo dall'anno 0 a oggi: mappamondo, linea del tempo, connessioni e vita del popolo.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10162b",
+  "theme_color": "#0f3d4c",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vita del popolo",
+      "url": "./#popolo"
+    },
+    {
+      "name": "Connessioni",
+      "url": "./#rete"
+    },
+    {
+      "name": "Vista doppia",
+      "url": "./#doppia"
+    }
+  ]
+}
