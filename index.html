@@ -174,7 +174,7 @@ html.mdopen{overflow:hidden}
  </div>
 </header>
 <nav class="nv" aria-label="Sezioni"><div class="in">
- <a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
+ <a href="#oggi">Oggi</a><a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
 </div></nav>
 <style>
 .sp{position:fixed;inset:0;z-index:70;background:rgba(6,20,26,.55);display:flex;justify-content:center;align-items:flex-start;padding:min(10vh,90px) 12px 12px;opacity:0;transition:opacity .15s}
@@ -258,6 +258,17 @@ html.mdopen{overflow:hidden}
 @media(max-width:960px){.gw{grid-template-columns:1fr}.card{position:static}.cols{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @media(max-width:600px){.chart{grid-template-columns:70px minmax(0,1fr)}.labs div{font-size:13px;padding-left:8px}.win{grid-template-columns:1fr}}
 </style>
+<section class="band og" id="oggi">
+ <div class="in">
+  <div class="oghd"><div><h2>Radici e oggi</h2><p class="lede">La storia non si ferma al passato: ogni giorno è l'anniversario di qualcosa, e ogni evento lascia un filo che arriva fino a noi. Qui l'Atlante si collega al presente, in tempo reale.</p></div>
+  <div class="ogtoday"><small>Oggi è</small><b id="ogday"></b><ul id="ogclk" class="ogclk" aria-label="Ora attuale nel mondo"></ul></div></div>
+  <div class="oggrid">
+   <div class="ogcol"><p class="ogk">Accadde in questi giorni, nell'Atlante</p><ol id="ogat" class="ogl"></ol></div>
+   <div class="ogcol"><p class="ogk">Accadde oggi, nel mondo</p><ol id="ogwk" class="ogl ogwk"></ol></div>
+   <div class="ogcol" id="ogfil"></div>
+  </div>
+ </div>
+</section>
 <section class="band" id="griglia">
  <div class="in gw">
   <div>
@@ -834,6 +845,38 @@ body.dmin .sndp{bottom:72px}
 .immsn{margin:8px 0 0;font-size:12.5px;color:#aebfc6}
 .saybtn{margin-right:6px}
 @media(max-width:600px){.immbar .immsp{display:none}.immbar button{padding:0 12px;font-size:14px}.immtx{max-height:40vh}.sndb span{display:none}.sndb{padding:0 10px}}
+
+/* radici e oggi */
+.og{background:linear-gradient(180deg,var(--pan),var(--bg))}
+.oghd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.ogtoday{background:#08222b;color:#e7f1f4;border-radius:16px;padding:16px 18px}
+.ogtoday small{display:block;color:#f2c14e;font-weight:800;font-size:13px}
+.ogtoday b{display:block;font:700 24px/1.15 "Source Serif 4",Georgia,serif;margin:2px 0 10px}
+.ogclk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px 12px}
+.ogclk li{display:flex;justify-content:space-between;gap:6px;border-left:3px solid var(--cc);padding-left:7px;font-size:13.5px}
+.ogclk b{font:700 15px "Source Sans 3",system-ui,sans-serif;margin:0}
+.oggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ogcol{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ogk{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--acc,#e2553b)}
+.ogl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ogl li{display:grid;gap:2px;line-height:1.4}
+.ogwk li{display:block;font-size:15px}.ogwk .num{font-weight:800;margin-right:6px}
+.ogwk a{text-decoration:none}.ogsrc{font-size:12.5px;color:var(--mut)}
+.ogw{font-size:13px;color:var(--mut)}
+.ogmut{color:var(--mut);font-size:14px;margin:0}
+.ogth{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--line);display:grid;gap:10px}
+.ogth li{position:relative;display:grid;gap:2px}
+.ogth li::before{content:"";position:absolute;left:-21px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--mut)}
+.ogth li.root::before{border-color:var(--acc,#e2553b);background:var(--acc,#e2553b)}
+.ogth li.now::before{border-color:#f2c14e;background:#f2c14e;box-shadow:0 0 0 4px rgba(242,193,78,.3)}
+.ogth .num{font-size:13px;font-weight:800;color:var(--mut)}
+.ogth .cnb{border-left:0;padding:0;--lc:transparent}
+.ogbox .oglive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.ogc{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ogc h5{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.ogbig{margin:0 0 4px;font-size:15px}.ogbig b{font-size:24px;margin-right:6px}
+.ogsp{display:block;color:var(--acc,#e2553b);max-width:100%;height:auto;margin:4px 0}
+@media(max-width:820px){.oghd,.oggrid{grid-template-columns:minmax(0,1fr)}.ogbox .oglive{grid-template-columns:minmax(0,1fr)}}
 .fcbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .fcs{margin:0;padding-left:18px}.fcs li{margin:2px 0}.fcp{color:var(--mut);text-decoration:line-through}
 .fcmet{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}.fcmet h3{margin:0 0 6px;font-size:19px}.fcmet ol{margin:0;padding-left:20px}.fcmet li{margin:4px 0}.cst2b{color:#2f9e6a;font-weight:700}.cst1b{color:#3b6fd8;font-weight:700}.cst0b{color:#b5532a;font-weight:700}
@@ -3506,10 +3549,84 @@ new MutationObserver(()=>{const acts=$("#mdb .mdacts");if(acts&&mdKind==="e"&&!$
 if(TTS.ok)new MutationObserver(()=>{$$("#vvoci .vcard").forEach(c=>{if(c.querySelector("[data-say]"))return;const bt=c.querySelector("button");if(bt)bt.insertAdjacentHTML("beforebegin",`<button data-say="1" aria-pressed="false" class="saybtn">Ascolta</button>`)})}).observe($("#vvoci"),{childList:true});
 }
 
+
+/* ===================== RADICI E OGGI: connessione dal vivo ===================== */
+{
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const LIVE={ok:null,cache:{}};
+async function jget(url,ttl){const c=LIVE.cache[url];if(c&&Date.now()-c.t<(ttl||6e5))return c.v;
+ try{const s=sessionStorage.getItem("lv:"+url);if(s){const o=JSON.parse(s);if(Date.now()-o.t<(ttl||6e5)){LIVE.cache[url]=o;return o.v}}}catch(err){}
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+ try{const r=await fetch(url,{signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw new Error(r.status);const v=await r.json();LIVE.ok=true;const o={t:Date.now(),v};LIVE.cache[url]=o;try{sessionStorage.setItem("lv:"+url,JSON.stringify(o))}catch(err){}return v}
+ catch(err){clearTimeout(tm);if(LIVE.ok==null)LIVE.ok=false;throw err}}
+const NOLIVE=`<p class="ogmut">I dati dal vivo (meteo, letture di Wikipedia, ricorrenze del giorno) si vedono nella versione web dell'Atlante: <a href="https://euriqai7.github.io/Atlante/" target="_blank" rel="noopener">euriqai7.github.io/Atlante ↗</a></p>`;
+/* data del giorno dalle schede certificate */
+function dayOf(e){if(!e||e.id>=NB0)return null;const n=ORIG[e.id].n,txt=[(CERT[n]||{}).d,(FC[n]||{}).d].filter(Boolean).join(" ");
+ const m=txt.match(/\b(\d{1,2})(?:°|º)?\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{3,4}))?/i);return m?{d:+m[1],m:MESI.indexOf(m[2].toLowerCase()),y:m[3]?+m[3]:e.y}:null}
+const DAYS=E.map(e=>dayOf(e));
+function wikiTitle(e){if(!e||e.id>=NB0)return null;const f=FC[ORIG[e.id].n];if(!f||!f.s)return null;for(const[,u]of f.s){const m=String(u).match(/en\.wikipedia\.org\/wiki\/([^#?]+)/);if(m)return m[1]}return null}
+/* il filo: dalla radice in avanti fino al presente */
+function threadOf(e){const out=[e],seen=new Set([e.id]);let cur=e;
+ for(let k=0;k<7;k++){const fw=lnkOf(cur.id).map(l=>({l,o:E[l.o]})).filter(x=>x.o&&x.o.y>cur.y&&!seen.has(x.o.id));if(!fw.length)break;
+  const pr={cau:0,ide:1,rot:2,per:3};fw.sort((a,b)=>(pr[a.l.t]??4)-(pr[b.l.t]??4)||a.o.y-b.o.y);const nx=fw[0];nx.o._why=nx.l.n;out.push(nx.o);seen.add(nx.o.id);cur=nx.o}
+ if(out.length<3){const later=E.filter(x=>!x.hid&&x.y>cur.y&&!seen.has(x.id)&&(x.sc===e.sc||x.rg===e.rg)).sort((a,b)=>a.y-b.y);
+  const pickN=[];for(const x of later){if(!pickN.length||x.y-pickN[pickN.length-1].y>=Math.max(40,(2026-e.y)/6))pickN.push(x);if(pickN.length>=4)break}
+  pickN.forEach(x=>{x._why=x.sc===e.sc?"Stesso tema, più tardi: "+SUBN[x.sc].toLowerCase():"Stessa area, più tardi";out.push(x)})}
+ return out}
+const WMO={0:"cielo sereno",1:"quasi sereno",2:"poco nuvoloso",3:"coperto",45:"nebbia",48:"nebbia con brina",51:"pioviggine leggera",53:"pioviggine",55:"pioviggine intensa",61:"pioggia debole",63:"pioggia",65:"pioggia forte",66:"pioggia gelata",67:"pioggia gelata forte",71:"neve debole",73:"neve",75:"neve forte",77:"granelli di neve",80:"rovesci deboli",81:"rovesci",82:"rovesci violenti",85:"rovesci di neve",86:"forti rovesci di neve",95:"temporale",96:"temporale con grandine",99:"temporale con grandine forte"};
+const pad2=n=>String(n).padStart(2,"0");
+function solarTime(lo){const d=new Date(),m=(d.getUTCHours()*60+d.getUTCMinutes()+Math.round(lo*4)+1440)%1440;return pad2(Math.floor(m/60))+":"+pad2(m%60)}
+function spark(vals){const W=220,H=44,mx=Math.max(...vals,1),st=W/(vals.length-1||1);const pts=vals.map((v,i)=>`${(i*st).toFixed(1)},${(H-3-(v/mx)*(H-8)).toFixed(1)}`).join(" ");
+ return `<svg class="ogsp" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Letture giornaliere negli ultimi ${vals.length} giorni"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="${((vals.length-1)*st).toFixed(1)}" cy="${(H-3-(vals[vals.length-1]/mx)*(H-8)).toFixed(1)}" r="3.5" fill="currentColor"/></svg>`}
+const fmtN=n=>n.toLocaleString("it-IT");
+
+/* ---- nella scheda: Dalle radici a oggi ---- */
+function oggiHTML(e){const th=threadOf(e),last=th[th.length-1],gap=2026-last.y;
+ return `<details open class="ogbox" data-og="${e.id}"><summary>Dalle radici a oggi <span class="ct">dal vivo</span></summary>
+ <ol class="ogth">${th.map((x,i)=>`<li${i===0?' class="root"':""}><span class="num">${yTxt(x.y)}</span>${i===0?`<b>${esc(x.n)}</b>`:`<button class="cnb" data-id="${x.id}"><b>${esc(x.n)}</b></button>`}${i&&x._why?`<span class="ogw">${esc(x._why)}</span>`:""}</li>`).join("")}
+ <li class="now"><span class="num">2026</span><b>Oggi</b><span class="ogw">${gap>0?`${fmtN(2026-e.y)} anni dopo l'evento${th.length>1?`, ${gap} dall'ultimo anello del filo`:""}`:"Il filo arriva fino a quest'anno"}</span></li></ol>
+ <div class="oglive"><div class="ogc" data-ogw><h5>Adesso, sul luogo dell'evento</h5><p class="ogmut">Carico il meteo…</p></div><div class="ogc" data-ogp><h5>Quanto lo si legge oggi</h5><p class="ogmut">Carico le letture…</p></div></div></details>`}
+async function oggiFill(box,e){const w=box.querySelector("[data-ogw]"),p=box.querySelector("[data-ogp]");
+ const coord=`${Math.abs(e.la).toFixed(1)}° ${e.la>=0?"N":"S"}, ${Math.abs(e.lo).toFixed(1)}° ${e.lo>=0?"E":"O"}`;
+ try{const m=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${e.la.toFixed(2)}&longitude=${e.lo.toFixed(2)}&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=auto`);const c=m.current;
+  const lt=(c.time||"").slice(11,16)||solarTime(e.lo);
+  w.innerHTML=`<h5>Adesso, sul luogo dell'evento</h5><p class="ogbig"><b class="num">${Math.round(c.temperature_2m)} °C</b> ${esc(WMO[c.weather_code]||"")}</p><p class="ogmut">${esc(e.rg)} · ${coord}<br>Ora locale ${esc(lt)} · vento ${Math.round(c.wind_speed_10m)} km/h · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></p>`}
+ catch(err){w.innerHTML=`<h5>Adesso, sul luogo dell'evento</h5><p class="ogbig"><b class="num">${solarTime(e.lo)}</b> ora solare locale</p><p class="ogmut">${esc(e.rg)} · ${coord}</p>`}
+ const t=wikiTitle(e);if(!t){p.innerHTML=`<h5>Quanto lo si legge oggi</h5><p class="ogmut">Nessuna voce di Wikipedia collegata a questa scheda.</p>`;return}
+ const d1=new Date(Date.now()-864e5),d0=new Date(Date.now()-61*864e5),ymd=d=>d.getUTCFullYear()+pad2(d.getUTCMonth()+1)+pad2(d.getUTCDate());
+ try{const r=await jget(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${t}/daily/${ymd(d0)}/${ymd(d1)}`,36e5);const v=(r.items||[]).map(i=>i.views);if(!v.length)throw new Error("vuoto");
+  const tot=v.reduce((a,b)=>a+b,0),last=v[v.length-1],avg=Math.round(tot/v.length),peak=Math.max(...v);
+  p.innerHTML=`<h5>Quanto lo si legge oggi</h5><p class="ogbig"><b class="num">${fmtN(last)}</b> letture ieri</p>${spark(v)}<p class="ogmut">Voce «${esc(decodeURIComponent(t).replace(/_/g," "))}» su Wikipedia in inglese: ${fmtN(tot)} letture in ${v.length} giorni, media ${fmtN(avg)} al giorno${peak>avg*2.5?`, con un picco di ${fmtN(peak)}`:""}. <a href="https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=${t}" target="_blank" rel="noopener">Wikimedia ↗</a></p>`}
+ catch(err){p.innerHTML=LIVE.ok===false?`<h5>Quanto lo si legge oggi</h5>${NOLIVE}`:`<h5>Quanto lo si legge oggi</h5><p class="ogmut">Dati non disponibili in questo momento.</p>`}}
+new MutationObserver(()=>{if(mdKind!=="e"||mdId==null||$("#mdb .ogbox"))return;const e=E[mdId],sec=$("#mdb .mdsec");if(!e||!sec)return;sec.insertAdjacentHTML("afterbegin",oggiHTML(e));oggiFill($("#mdb .ogbox"),e)}).observe($("#mdb"),{childList:true});
+
+/* ---- sezione Radici e oggi ---- */
+const CITY=[["Roma","Europe/Rome","eu"],["Il Cairo","Africa/Cairo","af"],["Nuova Delhi","Asia/Kolkata","as"],["Pechino","Asia/Shanghai","as"],["San Paolo","America/Sao_Paulo","am"],["New York","America/New_York","am"],["Sydney","Australia/Sydney","oc"]];
+function clocks(){const el=$("#ogclk");if(!el)return;const d=new Date();el.innerHTML=CITY.map(([n,tz,c])=>{let t="";try{t=d.toLocaleTimeString("it-IT",{timeZone:tz,hour:"2-digit",minute:"2-digit"})}catch(err){}return `<li style="--cc:var(--${c})"><span>${n}</span><b class="num">${t}</b></li>`}).join("")}
+function todayTxt(){const t=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)}
+async function renderOggi(){const el=$("#oggi");if(!el)return;const d=new Date(),dm=d.getDate(),mo=d.getMonth();
+ $("#ogday").textContent=todayTxt();clocks();
+ // anniversari dall'archivio dell'Atlante
+ const near=[];E.forEach((e,i)=>{const x=DAYS[i];if(!x||e.hid)return;const dd=Math.round((Date.UTC(2001,x.m,x.d)-Date.UTC(2001,mo,dm))/864e5);if(Math.abs(dd)<=6)near.push({e,dd})});
+ near.sort((a,b)=>Math.abs(a.dd)-Math.abs(b.dd)||a.e.y-b.e.y);
+ $("#ogat").innerHTML=near.length?near.slice(0,6).map(({e,dd})=>`<li><button class="cnb" data-id="${e.id}"><span class="num">${yTxt(e.y)}</span> <b>${esc(e.n)}</b></button><span class="ogw">${(()=>{const x=DAYS[e.id],ago=d.getFullYear()-x.y;return dd===0?`Oggi, ${fmtN(ago)} anni fa`:`${x.d} ${MESI[x.m]} ${x.y} · ${fmtN(ago)} anni fa`})()}</span></li>`).join(""):`<li class="ogmut">Nessun evento dell'archivio con data certificata in questi giorni.</li>`;
+ // ricorrenze da Wikipedia in italiano
+ const w=$("#ogwk");w.innerHTML=`<li class="ogmut">Carico le ricorrenze da Wikipedia…</li>`;
+ try{const o=await jget(`https://api.wikimedia.org/feed/v1/wikipedia/it/onthisday/events/${pad2(mo+1)}/${pad2(dm)}`,36e5);const ev=(o.events||[]).filter(x=>x.year&&x.text).sort((a,b)=>a.year-b.year);
+  const pickN=[];if(ev.length){const k=Math.min(7,ev.length);for(let i=0;i<k;i++)pickN.push(ev[Math.round(i*(ev.length-1)/Math.max(1,k-1))])}
+  w.innerHTML=[...new Set(pickN)].map(x=>{const pg=x.pages&&x.pages[0]&&x.pages[0].content_urls&&x.pages[0].content_urls.desktop.page;return `<li><span class="num">${x.year}</span> ${esc(x.text)}${pg?` <a href="${esc(pg)}" target="_blank" rel="noopener">↗</a>`:""}</li>`}).join("")+`<li class="ogsrc">Da Wikipedia in italiano, «Accadde oggi», aggiornato ogni giorno.</li>`}
+ catch(err){w.innerHTML=LIVE.ok===false?`<li>${NOLIVE}</li>`:`<li class="ogmut">Ricorrenze non disponibili in questo momento.</li>`}
+ // un filo a caso, dalle radici a oggi
+ const roots=E.filter(e=>!e.hid&&e.y<1700&&lnkOf(e.id).some(l=>E[l.o]&&E[l.o].y>e.y));const r=roots[Math.floor((d.getFullYear()*372+mo*31+dm)%Math.max(1,roots.length))];
+ if(r){const th=threadOf(r);$("#ogfil").innerHTML=`<p class="ogk">Il filo del giorno</p><ol class="ogth">${th.map((x,i)=>`<li${i===0?' class="root"':""}><span class="num">${yTxt(x.y)}</span><button class="cnb" data-id="${x.id}"><b>${esc(x.n)}</b></button>${i&&x._why?`<span class="ogw">${esc(x._why)}</span>`:""}</li>`).join("")}<li class="now"><span class="num">${d.getFullYear()}</span><b>Oggi</b><span class="ogw">${fmtN(d.getFullYear()-r.y)} anni dopo la radice</span></li></ol>`}}
+document.addEventListener("click",ev=>{const b=ev.target.closest("#oggi .cnb[data-id]");if(b){const id=+b.dataset.id;select(id,true);openModal(id)}});
+renderOggi();setInterval(clocks,20000);
+}
+
 }
 </script>
 <script>{
-const V=[["esplora","Esplora",["griglia","linea","doppia","globo"]],["legami","Legami",["rete","epoche","confronto","aree","protagonisti","controfattuali"]],["popolo","Popolo",["popolo"]],["scuola","Scuola",["scuola","passaporto","editor"]],["fonti","Fonti",["fonti"]]];
+const V=[["esplora","Esplora",["oggi","griglia","linea","doppia","globo"]],["legami","Legami",["rete","epoche","confronto","aree","protagonisti","controfattuali"]],["popolo","Popolo",["popolo"]],["scuola","Scuola",["scuola","passaporto","editor"]],["fonti","Fonti",["fonti"]]];
 const of={};V.forEach(([k,,ss])=>ss.forEach(id=>of[id]=k));
 const nav=document.querySelector("nav.nv"),bar=document.createElement("div");
 bar.className="vw";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Aree dell'atlante");
