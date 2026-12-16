@@ -1,0 +1,6 @@
+Confini storici: Cliopatria, Seshat Global History Databank
+https://github.com/Seshat-Global-History-Databank/cliopatria
+Licenza: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/)
+Modifiche dell'Atlante: tenuti solo gli Stati (POLITY) dall'anno 1 in poi, solo i contorni esterni,
+geometrie semplificate (Douglas-Peucker, tolleranza 0,18 gradi; coordinate arrotondate a 0,1 gradi),
+file divisi per secolo.

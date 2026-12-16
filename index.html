@@ -57,6 +57,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 #guida .gdsk{margin-top:10px;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;min-height:40px;padding:0}
 #guida .gdx{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;font-size:1.6rem;color:inherit;cursor:pointer}
 .heroguide{margin-left:10px;min-height:44px;padding:8px 16px;border-radius:22px;background:transparent;color:inherit;border:1px solid currentColor;opacity:.85;cursor:pointer}
+.mdpol{font-size:.9rem;margin:.4em 0 0}.mdpol small{display:block;opacity:.7;font-size:.78rem}
 </style>
 </head>
 <body>
@@ -638,7 +639,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div class="fig" id="gl"><div class="gzoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">−</button><button id="gview">Vista</button></div></div>
    <div id="gmap" hidden></div>
    <div id="ggm" class="ggm" hidden></div><p id="ggcap" class="mapnote" hidden></p>
-   <p class="mapnote">Confini attuali dei Paesi (Natural Earth, tramite Datamaps), usati come riferimento geografico anche per gli anni passati.</p>
+   <p class="mapnote">Coste: Natural Earth, tramite Datamaps. Confini storici anno per anno: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a>, Seshat Global History Databank, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; geometrie semplificate dall'Atlante. I confini antichi sono una delle ricostruzioni possibili, non una certezza.</p>
    </div>
    <div class="gp">
     <div id="ggame" aria-live="polite"></div>
@@ -1673,10 +1674,11 @@ function landPath(){if(LANDP)return LANDP;const f=typeof realLand==="function"?r
  if(f&&window.d3){const pa=d3.geo.path().projection(d3.geo.equirectangular().scale(360/(2*Math.PI)).translate([180,90]).precision(.5));LANDP=f.map(x=>pa(x)||"").join("")}
  else LANDP=LAND.map(p=>"M"+p.map(([la,lo])=>`${(lo+180).toFixed(1)},${(90-la).toFixed(1)}`).join("L")+"Z").join("");return LANDP}
 function locator(e){const X=lo=>lo+180,Yc=la=>90-la;const emp=EMP.filter(m=>e.y>=m[3]&&e.y<=m[4]),rt=ROUTES.filter(r=>e.y>=r[5]&&e.y<=r[6]);
- return `<svg class="mdmap" viewBox="0 0 360 180" role="img" aria-label="Posizione: ${Math.abs(e.la).toFixed(1)} gradi ${e.la>=0?"nord":"sud"}, ${Math.abs(e.lo).toFixed(1)} gradi ${e.lo>=0?"est":"ovest"}"><rect width="360" height="180" class="sea"/><path d="${landPath()}" class="land"/>`+
- emp.map(m=>`<ellipse cx="${X(m[2])}" cy="${Yc(m[1])}" rx="${m[5]/Math.max(.35,Math.cos(m[1]*Math.PI/180))}" ry="${m[5]}" fill="${CN[m[6]].hx}" opacity=".18"/>`).join("")+
+ return `<svg class="mdmap" viewBox="0 0 360 180" role="img" aria-label="Posizione: ${Math.abs(e.la).toFixed(1)} gradi ${e.la>=0?"nord":"sud"}, ${Math.abs(e.lo).toFixed(1)} gradi ${e.lo>=0?"est":"ovest"}"><rect width="360" height="180" class="sea"/><path d="${landPath()}" class="land"/>`+(window.BORD&&BORD.has(e.y)?BORD.svg(e.y):"")+
+ (window.BORD&&BORD.has(e.y)?[]:emp).map(m=>`<ellipse cx="${X(m[2])}" cy="${Yc(m[1])}" rx="${m[5]/Math.max(.35,Math.cos(m[1]*Math.PI/180))}" ry="${m[5]}" fill="${CN[m[6]].hx}" opacity=".18"/>`).join("")+
  rt.map(r=>Math.abs(r[4]-r[2])>180?"":`<path d="M${X(r[2])},${Yc(r[1])} Q${(X(r[2])+X(r[4]))/2},${Math.min(Yc(r[1]),Yc(r[3]))-14} ${X(r[4])},${Yc(r[3])}" fill="none" stroke="#e0a400" stroke-width=".8" opacity=".7"/>`).join("")+
- `<circle cx="${X(e.lo)}" cy="${Yc(e.la)}" r="7" class="pulse" fill="${CN[e.c].hx}"/><circle cx="${X(e.lo)}" cy="${Yc(e.la)}" r="3.2" fill="#fff" stroke="${CN[e.c].hx}" stroke-width="1.6"/></svg>`}
+ `<circle cx="${X(e.lo)}" cy="${Yc(e.la)}" r="7" class="pulse" fill="${CN[e.c].hx}"/><circle cx="${X(e.lo)}" cy="${Yc(e.la)}" r="3.2" fill="#fff" stroke="${CN[e.c].hx}" stroke-width="1.6"/></svg>`+polLine(e)}
+function polLine(e){if(!window.BORD||!BORD.has(e.y))return"";const r=BORD.at(e.la,e.lo,e.y);const u=r&&BORD.wurl(r.w);return `<p class="mdpol">${r?`Nel ${yTxt?yTxt(e.y):e.y} questo luogo era dentro: <b>${esc(r.n)}</b>${u?` · <a href="${u}" target="_blank" rel="noopener">Wikipedia ↗</a>`:""}`:`Nel ${e.y} il dataset dei confini non assegna questo luogo a nessuno Stato.`} <small>Confini: Cliopatria (Seshat), CC BY 4.0, semplificati; i confini antichi sono approssimativi.</small></p>`}
 function mdList(arr,empty){return arr.length?`<ul class="mdl">${arr.map(o=>`<li><button data-id="${o.id}"><b class="num">${o.y}</b><i style="background:${CN[o.c].hx}"></i><span>${o.n}<small>${CN[o.c].n} · ${SUBN[o.sc]}</small></span></button></li>`).join("")}</ul>`:`<p class="mdmut">${empty}</p>`}
 function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc",`var(--${e.c})`);const b=BIB[e.s],er=eraOf(e.y),list=E.filter(inF).sort((a,c)=>a.y-c.y||a.id-c.id),i=list.findIndex(x=>x.id===e.id);
  const prev=i>0?list[i-1]:null,next=i>=0&&i<list.length-1?list[i+1]:null;
@@ -1987,9 +1989,11 @@ const G=(()=>{const box=$("#gl");
  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};const gro=new ResizeObserver(size);gro.observe(box);
  const mat=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1});
  const add=(g,c,o=1)=>{const m=new T.Mesh(g,mat(c,o));dyn.add(m);return m};
+ let G_bt=null;addEventListener("atlante:confini",()=>{try{update()}catch(e){}});
  function update(){for(const o of [...dyn.children]){dyn.remove(o);o.geometry.dispose();o.material.dispose()}picks=[];myst=null;const y=S.y;
   if(GM.on&&GM.cur&&!GM.done){const p=v3(GM.cur.la,GM.cur.lo,1.012);add(new T.SphereGeometry(.028,14,12),0xffffff).position.copy(p);myst=add(new T.SphereGeometry(.07,18,14),0xff6b42,.45);myst.position.copy(p);return}
-  if(L.imp)for(const m of EMP)if(y>=m[3]&&y<=m[4]){const me=add(new T.SphereGeometry(1.004,40,6,0,Math.PI*2,0,m[5]*D),CN[m[6]].hx,.22);me.quaternion.setFromUnitVectors(UP,v3(m[1],m[2]).normalize())}
+  if(L.imp&&window.BORD&&BORD.has(y)){const bc=BORD.canvas(y,(R.capabilities.maxTextureSize>=4096&&innerWidth>700)?4096:2048);if(bc){if(G_bt)G_bt.dispose();G_bt=new T.CanvasTexture(bc);G_bt.anisotropy=R.capabilities.getMaxAnisotropy();const bm=new T.Mesh(new T.SphereGeometry(1.003,72,48),new T.MeshBasicMaterial({map:G_bt,transparent:true,depthWrite:false}));bm.rotation.y=-Math.PI/2;dyn.add(bm)}}
+  else if(L.imp)for(const m of EMP)if(y>=m[3]&&y<=m[4]){const me=add(new T.SphereGeometry(1.004,40,6,0,Math.PI*2,0,m[5]*D),CN[m[6]].hx,.22);me.quaternion.setFromUnitVectors(UP,v3(m[1],m[2]).normalize())}
   if(L.com)for(const r of ROUTES)if(y>=r[5]&&y<=r[6]){const a=v3(r[1],r[2]),b=v3(r[3],r[4]),ang=a.angleTo(b),pts=[];for(let i=0;i<=48;i++){const t=i/48;pts.push(a.clone().lerp(b,t).normalize().multiplyScalar(1.005+Math.sin(Math.PI*t)*(.05+ang*.09)))}add(new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,.0045,6,false),0xffe08a,.85)}
   if(L.env)for(const n of NRG)if(y>=n[3]&&y<=n[4]){const m=add(new T.OctahedronGeometry(.022),0xff7a45);m.position.copy(v3(n[1],n[2],1.02))}
   if(L.pop)for(const c of CO){const p=pop(c.k,y),h=.04+Math.sqrt(p/4800)*.55,g=new T.CylinderGeometry(.035,.035,h,20);g.translate(0,h/2,0);const m=add(g,c.hx,.9);m.position.copy(v3(...CEN[c.k],1));m.quaternion.setFromUnitVectors(UP,v3(...CEN[c.k]).normalize())}
@@ -2049,7 +2053,7 @@ $("#gl4").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!
 function renderGInfo(){const e=E[S.sel],tc=tt&&ti>=0?TOUR[ti]:null;
  $("#ginfo").innerHTML=e?`${tc?`<p style="color:#fff;font-weight:700">Tappa ${ti+1} di ${TOUR.length} · ${tc[1]}</p>`:""}<h4>${e.y} · ${e.n}</h4><p>${CN[e.c].n} · ${TH[e.t]}</p><p>${e.d}</p>`:"<p>Tocca un marcatore sul globo.</p>";
  const y=S.y,parts=[];
- if(L.imp){const m=EMP.filter(r=>y>=r[3]&&y<=r[4]);parts.push(`<h4>Imperi e grandi Stati nel ${y}</h4><p>${m.map(r=>r[0]).join(", ")||"Nessuno in archivio"}.</p>`)}
+ if(L.imp){const bl=window.BORD&&BORD.list(y);const m=EMP.filter(r=>y>=r[3]&&y<=r[4]);parts.push(bl?`<h4>Gli Stati più estesi nel ${y}</h4><p>${bl.map(esc).join(", ")}.</p><p class="mapnote">Confini: Cliopatria, Seshat Global History Databank (CC BY 4.0), semplificati.</p>`:`<h4>Imperi e grandi Stati nel ${y}</h4><p>${m.map(r=>r[0]).join(", ")||"Nessuno in archivio"}.</p>`)}
  if(L.com){const r=ROUTES.filter(r=>y>=r[5]&&y<=r[6]);parts.push(`<h4>Rotte attive (in giallo)</h4><p>${r.map(r=>r[0]).join("; ")||"Nessuna rotta in archivio"}.</p>`)}
  if(L.env){const n=NRG.filter(r=>y>=r[3]&&y<=r[4]);parts.push(`<h4>Clima ed energia (in arancio)</h4><p>${n.map(r=>r[0]).join(", ")||"Nessun sito in archivio: siamo prima del carbone industriale"}.</p>`)}
  if(L.pop){const mx=Math.max(...CO.map(c=>pop(c.k,y)));parts.push(`<h4>Popolazione stimata nel ${y}</h4>`+CO.map(c=>{const p=pop(c.k,y);return `<div class="prow"><span>${c.n}</span><span class="br" style="width:${Math.max(2,p/mx*100)}%;background:${c.hx}"></span><span class="num nw" style="text-align:right">${fmt(p)}</span></div>`}).join(""))}
@@ -3902,7 +3906,7 @@ function baseTex(){if(FL.base)return FL.base;const c=document.createElement("can
  FL.base=c;return c}
 function buildTex(y){const c=FL.comp||(FL.comp=document.createElement("canvas"));c.width=TW;c.height=TH;const g=c.getContext("2d");g.drawImage(baseTex(),0,0);
  const X=lo=>(lo+180)/360*TW,Yp=la=>(90-la)/180*TH;
- EMP.filter(m=>y>=m[3]&&y<=m[4]).forEach(m=>{const col=COLC[m[6]]||[242,193,78],rx=m[5]/360*TW/Math.max(.25,Math.cos(m[1]*D2R)),ry=m[5]/180*TH;
+ (window.BORD&&BORD.has(y)&&BORD.draw(g,TW,TH,y,{fa:.32,sa:.95,sl:88,lw:2.2})?[]:EMP.filter(m=>y>=m[3]&&y<=m[4])).forEach(m=>{const col=COLC[m[6]]||[242,193,78],rx=m[5]/360*TW/Math.max(.25,Math.cos(m[1]*D2R)),ry=m[5]/180*TH;
   g.fillStyle=`rgba(${col},.30)`;g.strokeStyle=`rgba(${col},.9)`;g.lineWidth=3;g.beginPath();g.ellipse(X(m[2]),Yp(m[1]),rx,ry,0,0,7);g.fill();g.stroke()});
  g.strokeStyle="rgba(255,214,102,.95)";g.lineWidth=3.5;g.setLineDash([14,9]);
  ROUTES.filter(r=>y>=r[5]&&y<=r[6]).forEach(r=>{const a=vec(r[1],r[2]),b=vec(r[3],r[4]),om=Math.acos(Math.max(-1,Math.min(1,dot(a,b))))||1e-6;let px=null;g.beginPath();
@@ -3954,7 +3958,7 @@ function hud(){const[la,lo]=toLL(FL.P),Y=Math.round(FL.Y),er=eraOf(Y);$("#flyy")
  $("#flyrate").textContent=FL.rate===0?"tempo fermo":`${FL.rate>0?"+":""}${Math.round(FL.rate)} anni/s`;
  $("#flyalt").textContent=eraI(FL.Y).d(Math.round(FL.h*6371));$("#flyspd").textContent=eraI(FL.Y).sp(FL.v*111.2*(FL.keys.Shift?2.5:1));
  $("#flypos").textContent=`${Math.abs(la).toFixed(1)}° ${la>=0?"N":"S"} · ${Math.abs(lo).toFixed(1)}° ${lo>=0?"E":"O"}`;
- const near=E.filter(e=>!e.hid&&Math.abs(e.y-Y)<=200).map(e=>[e,arc(FL.P,vec(e.la,e.lo))]).sort((a,b)=>a[1]-b[1])[0];$("#flyreg").textContent=near&&near[1]<18?near[0].rg:"in volo sull'oceano";
+ const near=E.filter(e=>!e.hid&&Math.abs(e.y-Y)<=200).map(e=>[e,arc(FL.P,vec(e.la,e.lo))]).sort((a,b)=>a[1]-b[1])[0];$("#flyreg").textContent=near&&near[1]<18?near[0].rg:"in volo sull'oceano";try{if(window.BORD&&BORD.has(Y)){const [pla,plo]=toLL(FL.P),po=BORD.at(pla,plo,Y);if(po)$("#flyreg").textContent="Sorvoli: "+po.n}}catch(e){}
  const m=FL.miss;if(m){const tg=vec(m.e.la,m.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),ang=Math.atan2(dot(FL.P,cross(FL.F,t)),dot(FL.F,t)),km=Math.round(arc(FL.P,tg)*111.2),dy=m.e.y-Y;
   $("#flyarr").style.transform=`rotate(${-Math.PI/2-ang}rad)`;$("#flydist").textContent=`${km.toLocaleString("it-IT")} km`;$("#flydy").textContent=dy===0?"anno giusto":dy>0?`${dy} anni avanti`:`${-dy} anni indietro`}}
 function checks(){const Y=FL.Y,now=performance.now();
@@ -4168,6 +4172,35 @@ ov.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close
 const hb=document.getElementById("heroflt");if(hb){const g=document.createElement("button");g.className="heroguide";g.textContent="Come si usa";g.addEventListener("click",open);hb.after(g)}
 let seen=false;try{seen=localStorage.getItem(K)==="1"}catch(e){}
 if(!seen&&!location.hash)setTimeout(()=>{if(!document.querySelector(".md.on,#fly:not([hidden])"))open()},900);
+}
+
+/* ===== Confini storici anno per anno: Cliopatria (Seshat Global History Databank), CC BY 4.0, geometrie semplificate ===== */
+{
+const BASE="dati/confini/",CH={},PEND={},TXC={};let last=null;
+const hue=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%360};
+function decode(j){const q=j.q,gs=j.g.map(rings=>rings.map(f=>{const n=f.length/2,a=new Float32Array(f.length);let x=f[0],y=f[1];a[0]=x/q;a[1]=y/q;for(let i=1;i<n;i++){x+=f[2*i];y+=f[2*i+1];a[2*i]=x/q;a[2*i+1]=y/q}return a}));
+ return j.r.map(([n,f,t,g,w])=>{const rs=gs[g];let x0=180,x1=-180,y0=90,y1=-90,ar=0;for(const a of rs){for(let i=0;i<a.length;i+=2){const x=a[i],y=a[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}let s=0;for(let i=0;i<a.length-2;i+=2)s+=a[i]*a[i+3]-a[i+2]*a[i+1];ar+=Math.abs(s)/2*Math.cos(((y0+y1)/2)*Math.PI/180)}
+  return{n,f,t,w,rs,bb:[x0,y0,x1,y1],ar,h:hue(n)}})}
+const cOf=y=>Math.max(0,Math.min(20,Math.floor(Math.max(1,y)/100)));
+function load(y){const c=cOf(y);if(CH[c])return Promise.resolve(CH[c]);if(PEND[c])return PEND[c];
+ return PEND[c]=fetch(BASE+"c"+String(c).padStart(2,"0")+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{CH[c]=decode(j);dispatchEvent(new Event("atlante:confini"));return CH[c]}).catch(()=>{delete PEND[c];return null})}
+const act=y=>{const c=CH[cOf(y)];return c?c.filter(r=>y>=r.f&&y<=r.t):null};
+function has(y){if(CH[cOf(y)])return true;load(y);return false}
+function draw(g,W,H,y,o={}){const rs=act(y);if(!rs)return false;const X=lo=>(lo+180)/360*W,Y=la=>(90-la)/180*H;g.save();g.lineJoin="round";
+ for(const r of rs.sort((a,b)=>b.ar-a.ar)){g.beginPath();for(const a of r.rs){g.moveTo(X(a[0]),Y(a[1]));for(let i=2;i<a.length;i+=2)g.lineTo(X(a[i]),Y(a[i+1]));g.closePath()}
+  g.fillStyle=`hsla(${r.h},62%,52%,${o.fa??.30})`;g.fill();g.strokeStyle=`hsla(${r.h},70%,${o.sl??30}%,${o.sa??.85})`;g.lineWidth=o.lw??Math.max(1,W/1400);g.stroke()}
+ g.restore();return true}
+function canvas(y,W=2048){const k=y+"|"+W;if(TXC[k])return TXC[k];const c=document.createElement("canvas");c.width=W;c.height=W/2;if(!draw(c.getContext("2d"),W,W/2,y,{fa:.34,sa:.95,sl:92,lw:W/900}))return null;
+ const ks=Object.keys(TXC);if(ks.length>6)delete TXC[ks[0]];return TXC[k]=c}
+function pip(a,x,y){let ins=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function at(la,lo,y){const rs=act(y);if(!rs)return undefined;const hit=rs.filter(r=>lo>=r.bb[0]&&lo<=r.bb[2]&&la>=r.bb[1]&&la<=r.bb[3]&&r.rs.some(a=>pip(a,lo,la)));return hit.sort((a,b)=>a.ar-b.ar)[0]||null}
+function list(y,n=14){const rs=act(y);return rs?rs.slice().sort((a,b)=>b.ar-a.ar).slice(0,n).map(r=>r.n):null}
+function svg(y){const rs=act(y);if(!rs)return"";const X=lo=>(lo+180).toFixed(1),Y=la=>(90-la).toFixed(1);
+ return rs.map(r=>`<path d="${r.rs.map(a=>{let s="M"+X(a[0])+","+Y(a[1]);for(let i=2;i<a.length;i+=2)s+="L"+X(a[i])+","+Y(a[i+1]);return s+"Z"}).join("")}" fill="hsl(${r.h},60%,55%)" fill-opacity=".28" stroke="hsl(${r.h},60%,35%)" stroke-width=".25"><title>${esc(r.n)}</title></path>`).join("")}
+const wurl=w=>w?"https://en.wikipedia.org/wiki/"+encodeURIComponent(w.replace(/ /g,"_")):null;
+window.BORD={load,has,draw,canvas,at,list,svg,wurl,act};window.__ATL={E,select,openModal};
+addEventListener("atlante:confini",()=>{try{if(typeof mdId!=="undefined"&&mdId!=null&&document.querySelector("#md:not([hidden]),.md.on"))renderModal()}catch(e){}try{FL&&FL.on&&(FL.texY=null)}catch(e){}});
+load(S.y);
 }
 }
 </script>
