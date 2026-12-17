@@ -1219,6 +1219,12 @@ body[data-v="origini"] #dock{display:none}
 .pvc summary{cursor:pointer;font-weight:600;font-size:12.5px}
 .pvc dl{margin:6px 0 0;font-size:12px}.pvc dt{font-weight:700;color:var(--mut);margin-top:4px}.pvc dd{margin:0;word-break:break-word}
 .pvn,.pvl{font-size:12.5px;color:var(--mut);margin:8px 0 0}.pvl a{color:var(--ink)}
+#mdpv h4{margin:12px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.pvob{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:14px}
+.pvob dl{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;margin:6px 0 0;font-size:13px}.pvob dt{color:var(--mut);font-weight:700}.pvob dd{margin:0}
+.pvit{margin:0 0 8px;border-left:3px solid var(--acc);padding:6px 12px;background:var(--pan);border-radius:0 8px 8px 0}
+.pvit p{margin:0;font-family:Spectral,serif;font-size:17px}.pvit footer{font-size:12.5px;color:var(--mut);margin-top:4px}
+.pvtx{margin:0;padding-left:18px;font-size:14px}.pvtx a{color:var(--ink)}
 </style>
 <script>{
 const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"]};
@@ -2278,6 +2284,86 @@ function locator(e){const X=lo=>lo+180,Yc=la=>90-la;const emp=EMP.filter(m=>e.y>
  `<circle cx="${X(e.lo)}" cy="${Yc(e.la)}" r="7" class="pulse" fill="${CN[e.c].hx}"/><circle cx="${X(e.lo)}" cy="${Yc(e.la)}" r="3.2" fill="#fff" stroke="${CN[e.c].hx}" stroke-width="1.6"/></svg>`+polLine(e)}
 function polLine(e){if(!window.BORD||!BORD.has(e.y))return"";const r=BORD.at(e.la,e.lo,e.y);const u=r&&BORD.wurl(r.w);return `<p class="mdpol">${r?`Nel ${yTxt?yTxt(e.y):e.y} questo luogo era dentro: <b>${esc(BORD.nm(r))}</b>${u?` · <a href="${u}" target="_blank" rel="noopener">Wikipedia ↗</a>`:""}`:`Nel ${yTxt(e.y)} il dataset dei confini non assegna questo luogo a nessuno Stato.`} <small>Confini: Cliopatria (Seshat), CC BY 4.0, semplificati; i confini antichi sono approssimativi.</small></p>`}
 function mdList(arr,empty){return arr.length?`<ul class="mdl">${arr.map(o=>`<li><button data-id="${o.id}"><b class="num">${o.y}</b><i style="background:${CN[o.c].hx}"></i><span>${o.n}<small>${CN[o.c].n} · ${SUBN[o.sc]}</small></span></button></li>`).join("")}</ul>`:`<p class="mdmut">${empty}</p>`}
+/* ===== Viaggio temporale: reperti, documenti e testi per gli eventi ===== */
+const PVE={
+"La scrittura a Uruk":{q:"Uruk proto-cuneiform tablet"},
+"Unificazione dell'Egitto":{q:"Narmer Palette"},
+"Caral, la città più antica delle Americhe":{q:"Caral Supe pyramid"},
+"La Grande Piramide di Giza":{q:"Great Pyramid of Giza"},
+"Le città dell'Indo":{q:"Mohenjo-daro"},
+"Sargon di Akkad, il primo impero":{q:"Akkadian Sargon stele"},
+"Il Codice di Hammurabi":{q:"Code of Hammurabi stele Louvre",ob:[["Stele del Codice di Hammurabi","Musée du Louvre, Parigi","Sb 8","Susa (Iran), scavi di J. de Morgan, inverno 1901–1902","https://www.louvre.fr/en/the-code-of-hammurabi"]],
+ tx:[["Codice di Hammurabi, traduzione inglese di L. W. King (pubblico dominio)","https://avalon.law.yale.edu/ancient/hamcode.asp"],["La stessa traduzione su Wikisource","https://en.wikisource.org/wiki/Codex_Hammurabi_(King_translation)"]],
+ it:[["§ 196–197","Se un uomo cava l'occhio a un altro uomo, gli sarà cavato l'occhio. Se rompe l'osso a un altro uomo, gli sarà rotto l'osso.","dalla traduzione inglese di L. W. King"]]},
+"I navigatori Lapita":{q:"Lapita pottery"},
+"Dinastia Shang":{q:"Shang dynasty oracle bone"},
+"Gli Olmechi a San Lorenzo":{q:"Olmec colossal head San Lorenzo"},
+"Fondazione di Cartagine":{q:"Carthage Byrsa Punic"},
+"Le prime Olimpiadi":{q:"Ancient Olympia stadium"},
+"Fondazione di Roma":{q:"Palatine hill huts Iron Age Rome"},
+"Nasce Confucio":{q:"Confucius temple Qufu",tx:[["Dialoghi (Lunyu), testo cinese e traduzione di James Legge","https://ctext.org/analects/ens"]],
+ it:[["Dialoghi I,1","Non è forse piacevole imparare e mettere in pratica con costanza ciò che si è imparato?","dalla traduzione inglese di James Legge"]]},
+"La riforma di Clistene":{q:"Ostracon Athens Agora",tx:[["Aristotele, Costituzione degli Ateniesi 21, traduzione di F. G. Kenyon (pubblico dominio)","https://avalon.law.yale.edu/ancient/athe3.asp"]],
+ it:[["Costituzione degli Ateniesi 21","Distribuì tutta la popolazione in dieci tribù al posto delle quattro esistenti, per mescolare i membri delle diverse tribù e far partecipare più persone ai diritti di cittadinanza.","dalla traduzione inglese di F. G. Kenyon"]]},
+"Alessandro Magno in Asia":{q:"Alexander Mosaic Pompeii"},
+"Ashoka, imperatore buddhista":{q:"Edicts of Ashoka rock",tx:[["Editti su roccia di Ashoka, traduzione inglese di S. Dhammika (consultazione)","https://www.livius.org/sources/content/ashoka-s-rock-edicts/"]]},
+"Qin Shi Huang unifica la Cina":{q:"Terracotta Army Xi'an"},
+"Distruzione di Cartagine":{q:"Carthage Punic ruins",tx:[["Appiano, Guerre puniche 132 (traduzione inglese, consultazione)","https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-27"]]},
+"Morte di Giulio Cesare":{q:"Largo di Torre Argentina Curia of Pompey",tx:[["Svetonio, Vita di Cesare, testo latino e traduzione di J. C. Rolfe (pubblico dominio)","https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html"]],
+ it:[["Svetonio, Cesare 82","Fu colpito da ventitré pugnalate, emettendo un solo gemito al primo colpo, senza una parola; alcuni però hanno tramandato che, vedendo Marco Bruto avventarsi su di lui, disse in greco: «Anche tu, figlio?»","dalla traduzione inglese di J. C. Rolfe. Svetonio stesso presenta la frase come una tradizione, non come un fatto certo"]]},
+"Akhenaton e la città di Aton":{q:"Amarna Akhenaten relief"},
+"Battaglia di Qadesh":{q:"Battle of Kadesh relief Abu Simbel"},
+"I Popoli del Mare alle porte dell'Egitto":{q:"Medinet Habu Sea Peoples relief"},
+"Piye, il faraone venuto da Kush":{q:"Jebel Barkal Napata"},
+"Ciro conquista Babilonia":{q:"Cyrus Cylinder",ob:[["Cilindro di Ciro","British Museum, Londra","1880,0617.1941 (BM 90920)","Babilonia (Iraq), scavi di Hormuzd Rassam, marzo 1879","https://www.britishmuseum.org/collection/object/W_1880-0617-1941"]]},
+"Battaglia di Maratona":{q:"Marathon tumulus Soros",tx:[["Erodoto, Storie VI 112, traduzione inglese di A. D. Godley (1920)","https://cts.perseids.org/read/greekLit/tlg0016/tlg001/perseus-eng2/6.112.1-6.112.3"]],
+ it:[["Erodoto VI,112","Furono i primi Greci, per quanto sappiamo, a lanciarsi di corsa contro il nemico, e i primi a sostenere la vista della veste dei Medi e degli uomini che la indossavano.","dalla traduzione inglese di A. D. Godley"]]},
+"Si comincia il Partenone":{q:"Parthenon Acropolis"},
+"Battaglia di Canne":{q:"Cannae battlefield Canne della Battaglia",tx:[["Livio, libro XXII, traduzione inglese di W. M. Roberts (1905, pubblico dominio)","https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22"]]},
+"Zhang Qian apre la via verso occidente":{q:"Zhang Qian Mogao cave mural"},
+"Chavín de Huántar":{q:"Chavín de Huántar"},
+"Fondazione di Monte Albán":{q:"Monte Albán"},
+"La cultura Nok":{q:"Nok terracotta"}
+};
+const PVOK=l=>/^(cc0|public domain|pd|cc by(-sa)? ?\d|cc-by(-sa)?-\d|cc by(-sa)?$|attribution|no restrictions)/i.test(l||"")&&!/(^|[\s-])(nc|nd)([\s-]|$)/i.test(l||"");
+const pvStrip=h=>{const d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").replace(/\s+/g," ").trim()};
+function pvKind(t){t=t.toLowerCase();
+ if(/reconstruct|rekonstru|ricostru|reconstitution|sculpture of|bust of|artist'?s|illustrat|drawing|painting by|engraving by|imagin|depiction|19th.century|18th.century|lithograph|film|movie/.test(t))return["y","Rappresentazione moderna o ricostruzione: non è un reperto"];
+ if(/replica|cast\b|calco|copy|réplique|abguss|nachbildung|model\b|modell/.test(t))return["g","Calco, copia o modello di un reperto"];
+ if(/\bmap\b|mappa|diagram|chart|plan of/.test(t))return["y","Schema o mappa moderna"];
+ if(/ruins|site|excavat|aerial|view|landscape|panorama|temple|pyramid|wall|tumulus|hill|cave|city/.test(t))return["g","Fotografia del luogo o del monumento"];
+ return["g","Fotografia di reperto (verifica la didascalia)"]}
+const PVCACHE={};
+async function pvCommons(q){
+ if(PVCACHE[q])return PVCACHE[q];
+ const u="https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=24&gsrsearch="+encodeURIComponent(q)+"&prop=imageinfo|categories&cllimit=50&iiprop=url|extmetadata|mime&iiurlwidth=420";
+ return PVCACHE[q]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>Object.values((j.query||{}).pages||{}).map(p=>{const ii=(p.imageinfo||[])[0]||{},m=ii.extmetadata||{},cats=(p.categories||[]).map(c=>c.title).join(" ");
+  return{id:p.title,title:p.title.replace(/^File:/,"").replace(/\.[a-z0-9]+$/i,""),desc:pvStrip((m.ImageDescription||{}).value).slice(0,260),thumb:ii.thumburl,page:ii.descriptionurl,lic:pvStrip((m.LicenseShortName||{}).value),licurl:(m.LicenseUrl||{}).value||"",author:pvStrip((m.Artist||{}).value).slice(0,120),credit:pvStrip((m.Credit||{}).value).slice(0,140),date:pvStrip((m.DateTimeOriginal||{}).value).slice(0,40),mime:ii.mime||"",cats}})
+ .filter(x=>x.thumb&&/image\/(jpeg|png|webp|tiff)/.test(x.mime)&&PVOK(x.lic)&&!/ai-generated|generated by ai|artificial intelligence|midjourney|stable diffusion|dall-e/i.test(x.cats+" "+x.title+" "+x.desc))
+ .map(x=>({...x,k:pvKind(x.title+" "+x.desc+" "+x.cats)})).slice(0,8)).catch(e=>{delete PVCACHE[q];throw e})}
+function pvQuery(e){const c=PVE[e.n];if(c&&c.q)return c.q;const f=FC[e.n];const w=f&&f.s&&f.s.map(s=>s[1]).find(u=>/wikipedia\.org\/wiki\//.test(u));return w?decodeURIComponent(w.split("/wiki/")[1]).replace(/_/g," ").replace(/\(.*?\)/g,"").trim():e.n}
+function pvCard(x,e){const src=(FC[e.n]&&FC[e.n].s&&FC[e.n].s[0])||[BIB[e.s].a+", "+BIB[e.s].t,""];
+ return `<figure class="pvc"><a href="${esc(x.page)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.thumb)}" alt="${esc(x.title)}"></a>
+ <figcaption><span class="pvk ${x.k[0]}">${esc(x.k[1])}</span><details><summary>Scheda di provenienza</summary><dl>
+ <dt>Identificativo</dt><dd>${esc(x.id)}</dd>
+ <dt>Fornitore</dt><dd>${esc(x.credit||"Wikimedia Commons")}</dd>
+ <dt>Evento collegato</dt><dd>${esc(e.n)}, ${esc(yTxt(e.y))}${FC[e.n]&&FC[e.n].d?" ("+esc(FC[e.n].d)+")":""}</dd>
+ <dt>Fotografia</dt><dd>${esc(x.title)}${x.date?" · "+esc(x.date):""}${x.author?" · autore: "+esc(x.author):""}</dd>
+ ${x.desc?`<dt>Didascalia originale</dt><dd>${esc(x.desc)}</dd>`:""}
+ <dt>Licenza</dt><dd>${x.licurl?`<a href="${esc(x.licurl)}" target="_blank" rel="noopener">${esc(x.lic)}</a>`:esc(x.lic)}</dd>
+ <dt>Fonte storica</dt><dd>${src[1]?`<a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a>`:esc(src[0])}</dd>
+ <dt>Grado di certezza</dt><dd><b class="ob y">🟡 DA VERIFICARE</b> tipo di immagine e pertinenza assegnati automaticamente dal titolo e dalla didascalia</dd>
+ </dl></details></figcaption></figure>`}
+function pvStatic(e){const c=PVE[e.n]||{},q=encodeURIComponent(pvQuery(e));let h="";
+ if(c.ob)h+=`<h4>Reperto originale</h4>`+c.ob.map(([n,ist,inv,luogo,u])=>`<div class="pvob"><b>${esc(n)}</b> <b class="ob g">🟢 DOCUMENTATO</b><dl><dt>Istituzione</dt><dd>${esc(ist)}</dd><dt>Inventario</dt><dd>${esc(inv)}</dd><dt>Ritrovamento</dt><dd>${esc(luogo)}</dd><dt>Scheda del museo</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener">apri la scheda ufficiale</a></dd></dl></div>`).join("");
+ if(c.it)h+=`<h4>Testo antico in italiano</h4>`+c.it.map(([rif,t,da])=>`<blockquote class="pvit"><p>«${esc(t)}»</p><footer>${esc(rif)} · <b class="ob y">🟡 TRADUZIONE REDAZIONALE</b> ${esc(da)}, non dall'originale antico.</footer></blockquote>`).join("");
+ if(c.tx)h+=`<h4>Fonti scritte da leggere</h4><ul class="pvtx">${c.tx.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ul>`;
+ h+=`<h4>Fotografie e reperti con licenza libera</h4><div class="pvbox"><p class="mdmut">Cerco negli archivi…</p></div>`;
+ h+=`<p class="pvl">Cerca anche in: <a href="https://www.europeana.eu/it/search?query=${q}" target="_blank" rel="noopener">Europeana</a> · <a href="https://www.britishmuseum.org/collection/search?keyword=${q}" target="_blank" rel="noopener">British Museum</a> · <a href="https://collections.louvre.fr/recherche?q=${q}" target="_blank" rel="noopener">Louvre</a> · <a href="https://www.metmuseum.org/art/collection/search?q=${q}" target="_blank" rel="noopener">Metropolitan Museum</a> · <a href="https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Wikimedia Commons</a></p>`;
+ return h}
+function pvLoad(e){const box=document.getElementById("mdpv");if(!box)return;box.innerHTML=pvStatic(e);const g=box.querySelector(".pvbox");const id=e.id;
+ pvCommons(pvQuery(e)).then(a=>{if(mdId!==id||!g.isConnected)return;g.innerHTML=(a.length?`<div class="pvg">${a.map(x=>pvCard(x,e)).join("")}</div>`:`<p class="mdmut">Nessuna immagine con licenza libera trovata.</p>`)+`<p class="pvn">Solo immagini riutilizzabili (CC0, pubblico dominio, CC BY, CC BY-SA). Escluse le immagini generate dall'intelligenza artificiale e quelle con licenza non commerciale. Le rappresentazioni moderne sono etichettate come tali.</p>`})
+ .catch(()=>{if(g.isConnected)g.innerHTML=`<p class="mdmut">Archivio immagini non raggiungibile in questo momento.</p>`})}
 function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc",`var(--${e.c})`);const b=BIB[e.s],er=eraOf(e.y),list=E.filter(inF).sort((a,c)=>a.y-c.y||a.id-c.id),i=list.findIndex(x=>x.id===e.id);
  const prev=i>0?list[i-1]:null,next=i>=0&&i<list.length-1?list[i+1]:null;
  const near=CO.map(c=>[c,E.filter(o=>!o.hid&&o.c===c.k&&o.id!==e.id&&Math.abs(o.y-e.y)<=15).sort((a,z)=>Math.abs(a.y-e.y)-Math.abs(z.y-e.y))]).filter(x=>x[1].length);
@@ -2293,6 +2379,7 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
   <div class="mdside">${locator(e)}<p class="mdcap">Il punto segna il luogo; le aree colorate sono gli imperi e i grandi Stati attivi nel ${yTxt(e.y)}, le linee gialle le rotte.</p></div>
  </div>
  <div class="mdsec">
+  <details open class="pvd"><summary>Reperti, documenti e prove <span class="ct">schede di provenienza</span></summary><div id="mdpv"></div></details>
   <details open><summary>Nello stesso momento altrove <span class="ct">±15 anni</span></summary>${near.length?near.map(([c,a])=>`<h4 style="color:var(--${c.k})">${c.n}</h4>`+mdList(a.slice(0,4),"")).join(""):`<p class="mdmut">Nessun altro evento in archivio in quegli anni.</p>`}</details>
   ${(()=>{const lk=PP.filter(p=>!p.hid&&p.ev.includes(e.id)),al=PP.filter(p=>!p.hid&&!lk.includes(p)&&p.rg===e.rg&&alive(p,e.y));return lk.length||al.length?`<details open><summary>Protagonisti <span class="ct">${e.rg}</span></summary><div class="pchips">${lk.concat(al).map(p=>`<button class="pchip" data-pid="${p.id}"><i style="background:var(--${p.c})"></i><b>${p.n}</b><span>${lk.includes(p)?"coinvolto":"vivo nel "+yTxt(e.y)+", "+(e.y-p.b)+" anni"}</span></button>`).join("")}</div></details>`:""})()}
   <details${md.classList.contains("mdbig")?" open":""}><summary>Stesso tema, prima e dopo <span class="ct">${SUBN[e.sc]}</span></summary><div class="mdba"><div><h4>Prima</h4>${mdList(bef,"Nessun evento precedente.")}</div><div><h4>Dopo</h4>${mdList(aft,"Nessun evento successivo.")}</div></div></details>
@@ -2302,6 +2389,7 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
  <div class="mdf"><button id="mdprev" ${prev?"":"disabled"}>← ${prev?prev.y+" · "+prev.n:"Inizio"}</button><span class="mdpos num">${i>=0?(i+1)+" / "+list.length:"fuori dai filtri"}</span><button id="mdnext" ${next?"":"disabled"}>${next?next.y+" · "+next.n:"Fine"} →</button></div>`;
  md.dataset.prev=prev?prev.id:"";md.dataset.next=next?next.id:"";edInject()}
 function openModal(id){if(id==null||!E[id])return;const was=!md.hidden;mdKind="e";mdId=id;if(!was)mdBack=document.activeElement;md.hidden=false;document.documentElement.classList.add("mdopen");renderModal();mdb.scrollTop=0;if(!was)requestAnimationFrame(()=>{md.classList.add("on");$("#mdx").focus()})}
+{const _rm=renderModal;renderModal=function(){_rm();const e=E[mdId];if(e&&mdKind==="e")pvLoad(e)}}
 function closeModal(){md.classList.remove("on");md.hidden=true;document.documentElement.classList.remove("mdopen");mdId=null;if(mdBack&&mdBack.focus)mdBack.focus()}
 function mdGo(id){if(id==="")return;if(mdKind==="p"){openPerson(+id);return}select(+id,true);openModal(+id)}
 md.addEventListener("click",e=>{if(e.target===md){closeModal();return}const t=e.target.closest("button");if(!t)return;const ev=E[mdId];
