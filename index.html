@@ -486,6 +486,23 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 td.r,th.r{text-align:right}
 @media(max-width:600px){.dbl,.axis{grid-template-columns:72px minmax(0,1fr) 7.5em}.cmpc{grid-template-columns:1fr 1fr}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+.rst{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.rstl{flex:1 1 100%;font-size:14px;color:var(--ink)}.rstl small{margin-left:6px}
+.rsb{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:13px;color:#08222b}
+.rs-ok.rsb,.rst button.rs-ok[aria-pressed=true]{background:#7fd49a;border-color:#7fd49a;color:#08222b}
+.rs-dv.rsb,.rst button.rs-dv[aria-pressed=true]{background:#f2c14e;border-color:#f2c14e;color:#08222b}
+.rs-no.rsb,.rst button.rs-no[aria-pressed=true]{background:#c9c9c9;border-color:#c9c9c9;color:#08222b}
+.rs-pb.rsb{background:#bfe3c9}
+.rst button{font:inherit;font-size:14px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ilg{margin:10px 0 4px;display:grid;gap:8px}.ilr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ilh{min-width:58px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ilc{font:inherit;font-size:14px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ilc i{width:11px;height:11px;border-radius:50%;flex:none}.ilc[aria-pressed=false]{opacity:.78;text-decoration:line-through;background:transparent;color:inherit}.ilc[aria-pressed=mixed]{border-style:dashed}
+.ilv{background:var(--ink)}.ilv2{width:9px!important;height:9px!important;opacity:.75}.ilv3{width:7px!important;height:7px!important;opacity:.5}
+.ilk{flex:1;font-size:13px;color:var(--mut)}.ilall{font:inherit;font-size:14px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.ilall:disabled{opacity:.45;cursor:default}
+.glb .ilc[aria-pressed=false]{color:#e6eef0;border-color:#8fa9b0}.glb .ilh,.glb .ilk{color:#b9cbd0}
+.arl2 li{display:flex;gap:6px;align-items:stretch}.arl2 li>button:first-child{flex:1;min-width:0}
+.argo{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
 </style>
 <section class="band" id="confronto">
  <div class="in">
@@ -654,6 +671,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div class="vsw"><button id="vglobe" aria-pressed="true">Globo 3D</button><button id="vmap" aria-pressed="false">Mappa</button><button id="vgoo" aria-pressed="false">Google Maps</button><button id="gflt" class="gflt">Volo nel tempo 4D</button></div>
    <div class="fig" id="gl"><div class="gzoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">−</button><button id="gview">Vista</button></div></div>
    <div id="gmap" hidden></div>
+   <div class="ilg" id="ilg" aria-label="Legenda interattiva: livelli e temi"></div>
    <div id="ggm" class="ggm" hidden></div><p id="ggcap" class="mapnote" hidden></p>
    <p class="mapnote">Coste: Natural Earth, tramite Datamaps. Confini storici anno per anno: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a>, Seshat Global History Databank, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; geometrie semplificate dall'Atlante. I confini antichi sono una delle ricostruzioni possibili, non una certezza.</p>
    </div>
@@ -2186,9 +2204,18 @@ const cntF=(x,p)=>E.filter(e=>passF(e,x)&&p(e)).length;
 const nActive=()=>(F.cont.size<CO.length)+(F.sub.size<ALLSUB.length)+(F.lv.size<3)+(F.y0>YMIN||F.y1<2026)+(!!F.q);
 function resetF(){F.q="";F.cont.clear();CO.forEach(c=>F.cont.add(c.k));F.sub.clear();ALLSUB.forEach(k=>F.sub.add(k));F.lv.clear();[1,2,3].forEach(l=>F.lv.add(l));F.y0=1;F.y1=2026}
 function fixSel(){if(S.sel!=null&&!inF(E[S.sel])){const f=E.filter(inF).sort((a,b)=>Math.abs(a.y-S.y)-Math.abs(b.y-S.y))[0];if(f){S.sel=f.id;S.y=f.y}}}
-function applyF(){saveF();fixSel();render();if(PXY)buildMini();renderFSum();renderDrw();if(typeof sxRenderList==="function")sxRenderList()}
+function applyF(){saveF();fixSel();render();renderIlg();if(typeof renderCmp==="function")renderCmp();if(PXY)buildMini();renderFSum();renderDrw();if(typeof sxRenderList==="function")sxRenderList()}
+function renderIlg(){const el=$("#ilg");if(!el)return;const allOn=F.lv.size===3&&F.sub.size===ALLSUB.length;
+ const lv=[1,2,3].map(l=>`<button class="ilc" data-ilv="${l}" aria-pressed="${F.lv.has(l)}"><i class="ilv ilv${l}"></i>${LVN[l]}</button>`).join("");
+ const th=Object.entries(TAX).map(([m,M])=>{const ks=Object.keys(M.s),on=ks.filter(k=>F.sub.has(k)).length;return `<button class="ilc" data-ith="${m}" aria-pressed="${on===ks.length?"true":on?"mixed":"false"}"><i style="background:${M.c}"></i>${M.n}</button>`}).join("");
+ el.innerHTML=`<div class="ilr"><span class="ilh">Livello</span>${lv}</div><div class="ilr"><span class="ilh">Tema</span>${th}</div><div class="ilr ilf"><span class="ilk">Tocca una voce per nasconderla o mostrarla su mappa, linea del tempo e confronti.</span><button class="ilall" data-ilall="1" ${allOn?"disabled":""}>Mostra tutti</button></div>`}
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-ilv],[data-ith],[data-ilall]");if(!a||!a.closest("#ilg"))return;
+ if(a.dataset.ilall){F.lv.clear();[1,2,3].forEach(l=>F.lv.add(l));F.sub.clear();ALLSUB.forEach(k=>F.sub.add(k))}
+ else if(a.dataset.ilv){const l=+a.dataset.ilv;F.lv.has(l)?F.lv.delete(l):F.lv.add(l)}
+ else{const ks=Object.keys(TAX[a.dataset.ith].s),full=ks.every(k=>F.sub.has(k));ks.forEach(k=>full?F.sub.delete(k):F.sub.add(k))}
+ applyF()});
 function catLabel(){const parts=[];for(const m in TAX){const ks=Object.keys(TAX[m].s),on=ks.filter(k=>F.sub.has(k));if(!on.length)continue;parts.push(on.length===ks.length?TAX[m].n:TAX[m].n+": "+on.map(k=>SUBN[k]).join(", "))}return parts.join(" · ")||"nessuna"}
-function renderFSum(){const n=E.filter(inF).length,pills=[];
+function renderFSum(){renderIlg();const n=E.filter(inF).length,pills=[];
  if(F.cont.size<CO.length)pills.push(["cont","Continenti: "+(CO.filter(c=>F.cont.has(c.k)).map(c=>c.n).join(", ")||"nessuno")]);
  if(F.sub.size<ALLSUB.length)pills.push(["sub",catLabel()]);
  if(F.lv.size<3)pills.push(["lv",[...F.lv].sort().map(l=>LVN[l]).join(", ")||"nessun livello"]);
@@ -2782,11 +2809,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-pid]");if(
 
 /* Confronto tra aree geografiche */
 const AR={a:"Europa occidentale e centrale",b:"Asia orientale",c:"",y0:YMIN,y1:2026},ACOL=["#3b6fd8","#d9461f","#2f9e6a"];
-["#ara","#arb","#arc"].forEach((s,i)=>{$(s).innerHTML=(i===2?`<option value="">Nessuna</option>`:"")+CO.map(c=>`<optgroup label="${c.n}">${REGS.filter(r=>r[0]===c.k).map(r=>`<option>${r[1]}</option>`).join("")}</optgroup>`).join("")+`<optgroup label="Regioni polari"><option>Artico</option><option>Antartide</option></optgroup>`});
+["#ara","#arb","#arc"].forEach((s,i)=>{$(s).innerHTML=(i===2?`<option value="">Nessuna</option>`:"")+`<optgroup label="Continenti interi">${CO.map(c=>`<option value="@${c.k}">${c.n} (tutto il continente)</option>`).join("")}</optgroup>`+CO.map(c=>`<optgroup label="${c.n}">${REGS.filter(r=>r[0]===c.k).map(r=>`<option>${r[1]}</option>`).join("")}</optgroup>`).join("")+`<optgroup label="Regioni polari"><option>Artico</option><option>Antartide</option></optgroup>`});
 $("#ara").value=AR.a;$("#arb").value=AR.b;$("#arc").value=AR.c;
+const arIn=(n,c,rg)=>n[0]==="@"?c===n.slice(1):rg===n,arName=n=>n[0]==="@"?CN[n.slice(1)].n:n;
+function arList(arr,empty){return arr.length?`<ul class="mdl arl2">${arr.map(o=>`<li><button data-id="${o.id}"><b class="num">${yTxt(o.y)}</b><i style="background:${TAX[o.t].c}"></i><span>${o.n}<small>${o.rg} · ${SUBN[o.sc]}</small></span></button><button class="argo" data-argo="${o.id}" aria-label="Apri nell'atlante: ${o.n}">Apri</button></li>`).join("")}</ul>`:`<p class="mdmut">${empty}</p>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-argo]");if(!b)return;const id=+b.dataset.argo,e=E[id];if(!e)return;S.sel=id;S.y=e.y;if(e.y<S.w0||e.y>S.w1){S.w0=Math.max(YMIN,e.y-150);S.w1=Math.min(2026,e.y+150)}render();if(location.hash!=="#griglia")location.hash="#griglia";else $("#griglia").scrollIntoView();if(G)G.focus(e.la,e.lo);toast(`${yTxt(e.y)} · ${e.n}`)});
 function renderAreas(){const areas=[AR.a,AR.b,AR.c].filter(Boolean),y0=AR.y0,y1=AR.y1,inP=e=>e.y>=y0&&e.y<=y1;
  $$("[data-ap]").forEach(b=>{const[a,z]=b.dataset.ap.split(",").map(Number);b.setAttribute("aria-pressed",a===y0&&z===y1)});
- const D=areas.map((n,i)=>{const ev=E.filter(e=>e.rg===n&&inP(e)&&inF(e)).sort((a,b)=>a.y-b.y);return{n,i,col:ACOL[i],ev,key:ev.filter(e=>e.lv===1),pp:PP.filter(p=>p.rg===n&&pEnd(p)>=y0&&p.b<=y1&&pIn(p)),emp:EMP.filter(m=>regionOf(m[6],m[1],m[2])===n&&m[4]>=y0&&m[3]<=y1)}});
+ const D=areas.map((n,i)=>{const ev=E.filter(e=>arIn(n,e.c,e.rg)&&inP(e)&&inF(e)).sort((a,b)=>a.y-b.y);return{n:arName(n),i,col:ACOL[i],ev,key:ev.filter(e=>e.lv===1),pp:PP.filter(p=>arIn(n,p.c,p.rg)&&pEnd(p)>=y0&&p.b<=y1&&pIn(p)),emp:EMP.filter(m=>arIn(n,m[6],regionOf(m[6],m[1],m[2]))&&m[4]>=y0&&m[3]<=y1)}});
  const cols=`style="grid-template-columns:repeat(${D.length},minmax(0,1fr))"`;
  $("#artiles").innerHTML=`<div class="argrid" ${cols}>`+D.map(d=>`<div class="arcol" style="--ac:${d.col}"><h3>${d.n}</h3><div class="arn"><div><b class="num">${d.ev.length}</b><span>eventi</span></div><div><b class="num">${d.key.length}</b><span>svolte epocali</span></div><div><b class="num">${d.pp.length}</b><span>protagonisti</span></div><div><b class="num">${d.emp.length}</b><span>imperi e Stati</span></div></div></div>`).join("")+"</div>";
  $("#arprof").innerHTML=D.map(d=>{const tot=d.ev.length||1,seg=Object.keys(TAX).map(m=>[m,d.ev.filter(e=>e.t===m).length]).filter(x=>x[1]);return `<div class="arrow"><span class="arl" style="color:${d.col}">${d.n}</span><div class="arbar">${seg.map(([m,k])=>`<i style="width:${k/tot*100}%;background:${TAX[m].c}" title="${TAX[m].n}: ${k}">${k/tot>.07?k:""}</i>`).join("")||`<em>nessun evento</em>`}</div></div>`}).join("")+`<div class="arleg">${Object.entries(TAX).map(([m,M])=>`<span><i style="background:${M.c}"></i>${M.n}</span>`).join("")}</div>`;
@@ -2795,7 +2825,7 @@ function renderAreas(){const areas=[AR.a,AR.b,AR.c].filter(Boolean),y0=AR.y0,y1=
  $("#arcent").innerHTML=D.map((d,i)=>`<div class="arrow"><span class="arl" style="color:${d.col}">${d.n}</span><div class="arcs" style="grid-template-columns:repeat(${cents.length},minmax(0,1fr))">${cnt[i].map((k,j)=>`<div class="arc" title="Secolo ${ROM[cents[j]]}: ${k} eventi"><i style="height:${k/mx*100}%;background:${d.col}"></i>${k?`<b class="num">${k}</b>`:""}</div>`).join("")}</div></div>`).join("")+`<div class="arrow"><span></span><div class="arcs arax" style="grid-template-columns:repeat(${cents.length},minmax(0,1fr))">${cents.map(c=>`<span>${ROM[c]}</span>`).join("")}</div></div>`;
  const X=y=>(y-y0)/(y1-y0||1)*100;
  $("#arlines").innerHTML=D.map(d=>`<div class="arrow"><span class="arl" style="color:${d.col}">${d.n}</span><div class="arline">${d.ev.map(e=>`<button class="ard${e.lv===1?" k":""}" data-id="${e.id}" style="left:${X(e.y)}%;background:${TAX[e.t].c}" title="${yTxt(e.y)} · ${e.n}" aria-label="${yTxt(e.y)}, ${e.n}"></button>`).join("")}${S.y>=y0&&S.y<=y1?`<i class="arcur" style="left:${X(S.y)}%"></i>`:""}</div></div>`).join("")+`<div class="arrow"><span></span><div class="araxl"><span>${yTxt(y0)}</span><span>${Math.round((y0+y1)/2)}</span><span>${y1}</span></div></div>`;
- $("#arlists").innerHTML=`<div class="argrid" ${cols}>`+D.map(d=>`<div class="arcol" style="--ac:${d.col}"><h4>${d.n}</h4>${mdList(d.ev.filter(e=>e.lv<3).slice(0,30),"Nessun evento con questi filtri.")}${d.pp.length?`<h4>Protagonisti</h4><div class="pchips">${d.pp.map(p=>`<button class="pchip" data-pid="${p.id}"><i style="background:var(--${p.c})"></i><b>${p.n}</b><span>${pLife(p)}</span></button>`).join("")}</div>`:""}</div>`).join("")+"</div>";
+ $("#arlists").innerHTML=`<div class="argrid" ${cols}>`+D.map(d=>`<div class="arcol" style="--ac:${d.col}"><h4>${d.n}</h4>${arList(d.ev.filter(e=>e.lv<3).slice(0,30),"Nessun evento con questi filtri.")}${d.pp.length?`<h4>Protagonisti</h4><div class="pchips">${d.pp.map(p=>`<button class="pchip" data-pid="${p.id}"><i style="background:var(--${p.c})"></i><b>${p.n}</b><span>${pLife(p)}</span></button>`).join("")}</div>`:""}</div>`).join("")+"</div>";
  const best=D.slice().sort((a,b)=>b.ev.length-a.ev.length);$("#arfind").textContent=D.length<2?"Scegli almeno due aree.":`Tra ${yTxt(y0)} e ${y1}: ${best.map(d=>`${d.n} ${d.ev.length}`).join(" · ")} eventi in archivio con i filtri attivi.`}
 ["#ara","#arb","#arc"].forEach((s,i)=>$(s).onchange=e=>{AR["abc"[i]]=e.target.value;renderAreas()});
 $("#arpre").addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if(!b)return;[AR.y0,AR.y1]=b.dataset.ap.split(",").map(Number);renderAreas()});
@@ -2829,12 +2859,12 @@ const ero=new ResizeObserver(drawNet);ero.observe(esvg);
 let CA=1000,CB=2026;
 const act=(arr,y,f,t)=>arr.filter(r=>y>=r[f]&&y<=r[t]).length;
 function renderCmp(){const a=Math.min(CA,CB),b=Math.max(CA,CB);$("#ca").value=CA;$("#cb").value=CB;$("#cav").textContent=CA;$("#cbv").textContent=CB;
- const pa=wpop(CA),pb=wpop(CB),ne=E.filter(e=>e.y>a&&e.y<=b).length;
+ const pa=wpop(CA),pb=wpop(CB),ne=E.filter(e=>e.y>a&&e.y<=b&&passF(e,"y")).length;
  $("#tiles").innerHTML=[[`${fmt(pa)} → ${fmt(pb)}`,`Popolazione mondiale, ×${(pb/pa).toLocaleString("it-IT",{maximumFractionDigits:1})}`],[`${act(ROUTES,CA,5,6)} → ${act(ROUTES,CB,5,6)}`,"Grandi rotte attive in archivio"],[`${act(EMP,CA,3,4)} → ${act(EMP,CB,3,4)}`,"Imperi e grandi Stati sul globo"],[`${ne}`,`Eventi registrati tra ${a} e ${b}`]].map(t=>`<div class="tile"><b class="num">${t[0]}</b><span>${t[1]}</span></div>`).join("");
  $("#dbh").textContent=`Quota della popolazione mondiale: ${CA} (cerchio vuoto) e ${CB} (pieno)`;
  $("#dbl").innerHTML=CO.map(c=>{const sa=pop(c.k,CA)/pa*100,sb=pop(c.k,CB)/pb*100,X=v=>Math.min(v,60)/60*100;
   return `<div class="dbl"><b style="color:var(--${c.k})">${c.n}</b><div class="tk"><span class="ln" style="left:${X(Math.min(sa,sb))}%;width:${Math.abs(X(sa)-X(sb))}%;background:var(--${c.k})"></span><span class="pa" style="left:${X(sa)}%;border-color:var(--${c.k})"></span><span class="pb" style="left:${X(sb)}%;background:var(--${c.k})"></span></div><span class="v num nw">${sa.toFixed(1)}% → ${sb.toFixed(1)}%</span></div>`}).join("");
- $("#mtx").innerHTML=`<thead><tr><th>Continente</th><th class="r">Pop. ${CA}</th><th class="r">Pop. ${CB}</th><th class="r">Variazione</th><th class="r">Eventi</th><th>Ultimo evento dell'intervallo</th></tr></thead><tbody>`+CO.map(c=>{const A=pop(c.k,CA),B=pop(c.k,CB),ev=E.filter(e=>e.c===c.k&&e.y>a&&e.y<=b).sort((x,y)=>y.y-x.y);
+ $("#mtx").innerHTML=`<thead><tr><th>Continente</th><th class="r">Pop. ${CA}</th><th class="r">Pop. ${CB}</th><th class="r">Variazione</th><th class="r">Eventi</th><th>Ultimo evento dell'intervallo</th></tr></thead><tbody>`+CO.map(c=>{const A=pop(c.k,CA),B=pop(c.k,CB),ev=E.filter(e=>e.c===c.k&&e.y>a&&e.y<=b&&passF(e,"y")).sort((x,y)=>y.y-x.y);
   return `<tr><td data-l="Continente"><b style="color:var(--${c.k})">${c.n}</b></td><td class="r num nw" data-l="Pop. ${CA}">${fmt(A)}</td><td class="r num nw" data-l="Pop. ${CB}">${fmt(B)}</td><td class="r num nw" data-l="Variazione">×${(B/A).toLocaleString("it-IT",{maximumFractionDigits:1})}</td><td class="r num" data-l="Eventi">${ev.length}</td><td data-l="Ultimo evento">${ev[0]?ev[0].y+" · "+ev[0].n:"—"}</td></tr>`}).join("")+"</tbody>"}
 $("#ca").oninput=e=>{CA=+e.target.value;renderCmp()};$("#cb").oninput=e=>{CB=+e.target.value;renderCmp()};
 
@@ -3180,7 +3210,9 @@ const oIdx=n=>ORIG.findIndex(o=>o.n===n),pIdx=n=>PORIG.findIndex(o=>o.n===n);
 const UK="atlante-ugc",EDK="atlante-ed";
 const blankU=()=>({ev:[],pp:[],ov:{},pov:{},hid:[],phid:[],ver:{}});
 const sanVer=(m,names)=>{const r={};if(m&&typeof m==="object"&&!Array.isArray(m))for(const k of Object.keys(m).slice(0,600))if(names.has(k)&&m[k]&&/^\d{4}-\d{2}-\d{2}$/.test(m[k].d))r[k]={d:m[k].d};return r};
-let UG=blankU(),SH={ov:{},pov:{},hid:[],phid:[],ver:{},appr:[]},COMM={},ED={on:false},DB=null,USR=null,UID=null,OWN=false,CANW=true,SYNC="local",NAMES={},DL=null;
+let UG=blankU(),SH={ov:{},pov:{},hid:[],phid:[],ver:{},appr:[],st:{}},COMM={},ED={on:false},DB=null,USR=null,UID=null,OWN=false,CANW=true,SYNC="local",NAMES={},DL=null;
+const RST=["Approvato","Da verificare","Respinto"],RSK={"Approvato":"ok","Da verificare":"dv","Respinto":"no","Pubblicato":"pb"};
+const sanST=m=>{const r={};if(m&&typeof m==="object"&&!Array.isArray(m))for(const k of Object.keys(m).slice(0,2000))if(ENAMES.has(k)&&m[k]&&RST.includes(m[k].s))r[k]={s:m[k].s,d:typeof m[k].d==="string"?m[k].d.slice(0,10):""};return r};
 const num=(v,a,b,dflt)=>{if(v===""||v==null)return dflt;v=Number(v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):dflt};
 const arr=v=>Array.isArray(v)?v:[];
 const okU=u=>typeof u==="string"&&/^[a-z0-9]{4,24}$/.test(u);
@@ -3222,7 +3254,7 @@ let wq=Promise.resolve();
 const qw=f=>{wq=wq.then(f).then(()=>true,err=>{const c=err&&err.code;if(c==="invalid_argument"){CANW=false;renderEd();toast("Non hai il permesso di scrivere nell'archivio condiviso: il contenuto resta in questo browser")}else if(c==="quota_exceeded")toast("L'archivio condiviso è pieno: il contenuto resta in questo browser");else toast("Salvataggio condiviso non riuscito: il contenuto resta in questo browser");return false});return wq};
 function persistMine(){saveUG();if(DB&&UID&&CANW){const body={ev:UG.ev,pp:UG.pp,at:Date.now()};qw(()=>DB.doc("contributi/"+UID).set(body))}}
 const shared=()=>!!(DB&&OWN);
-function persistOv(){if(shared()){const body={ov:SH.ov,pov:SH.pov,hid:SH.hid,phid:SH.phid,ver:SH.ver,appr:SH.appr||[],at:Date.now()};qw(()=>DB.doc("correzioni/archivio").set(body))}saveUG()}
+function persistOv(){if(shared()){const body={ov:SH.ov,pov:SH.pov,hid:SH.hid,phid:SH.phid,ver:SH.ver,appr:SH.appr||[],st:SH.st||{},at:Date.now()};qw(()=>DB.doc("correzioni/archivio").set(body))}saveUG()}
 const tgt=()=>shared()?SH:UG;
 async function modRemove(uid,kind,u){const d=COMM[uid];if(!OWN||!DB||!d)return;const body={ev:d.ev.filter(x=>!(kind==="e"&&x.u===u)),pp:d.pp.filter(x=>!(kind==="p"&&x.u===u)),at:Date.now()};if(await qw(()=>DB.doc("contributi/"+uid).set(body)))toast("Contributo rimosso per tutti")}
 const whoLab=w=>w==="me"?"Creato da te":"Contributo di "+esc(NAMES[w]||"un altro utente");
@@ -3241,11 +3273,11 @@ let lastIds="";function resolveNames(){if(!USR||!USR.profiles)return;const ids=O
    else{UG.ev=mine?mine.ev:[];UG.pp=mine?mine.pp:[];saveUG()}}
   if(!snap.metadata.fromCache){clearTimeout(tm);SYNC="ok"}
   refresh();resolveNames()},err=>{clearTimeout(tm);SYNC="off";renderEd()});
- DB.doc("correzioni/archivio").onSnapshot(s=>{const v=s.exists?(s.data()||{}):{};SH={ov:sanOV(v.ov,ENAMES,sanE),pov:sanOV(v.pov,PNAMES,sanP),hid:[...new Set(arr(v.hid).filter(n=>ENAMES.has(n)))],phid:[...new Set(arr(v.phid).filter(n=>PNAMES.has(n)))],ver:sanVer(v.ver,ENAMES),appr:arr(v.appr).filter(x=>typeof x==="string"&&x.length<200).slice(0,20000)};refresh()},()=>{});
+ DB.doc("correzioni/archivio").onSnapshot(s=>{const v=s.exists?(s.data()||{}):{};SH={ov:sanOV(v.ov,ENAMES,sanE),pov:sanOV(v.pov,PNAMES,sanP),hid:[...new Set(arr(v.hid).filter(n=>ENAMES.has(n)))],phid:[...new Set(arr(v.phid).filter(n=>PNAMES.has(n)))],ver:sanVer(v.ver,ENAMES),appr:arr(v.appr).filter(x=>typeof x==="string"&&x.length<200).slice(0,20000),st:sanST(v.st)};refresh()},()=>{});
 }catch(err){}})();
 
 /* Etichette e pulsanti di modifica nelle schede */
-function edInject(){certInject();const tg=mdb.querySelector(".mdtags");const it=mdKind==="p"?PP[mdId]:mdKind==="e"?E[mdId]:null;if(!tg||!it)return;
+function edInject(){certInject();const tg=mdb.querySelector(".mdtags");const it=mdKind==="p"?PP[mdId]:mdKind==="e"?E[mdId]:null;if(!tg||!it)return;rstInject(it,tg);
  const lab=it.ug?whoLab(it.ug):it.mod?"Modificato":"";if(lab)tg.insertAdjacentHTML("beforeend",`<span class="ugt">${lab}</span>`);
  const dd=mdb.querySelector(".mdd");if(dd&&it.src)dd.insertAdjacentHTML("afterend",`<p class="mdsrc"><b>Fonte indicata:</b> ${esc(it.src)}</p>`);
  if(!ED.on)return;const acts=mdb.querySelector(".mdacts");if(!acts)return;let h="";
@@ -3253,6 +3285,10 @@ function edInject(){certInject();const tg=mdb.querySelector(".mdtags");const it=
  else if(it.ug){if(OWN&&DB)h=`<button data-ed="mod">Rimuovi il contributo</button>`}
  else h=`<button data-ed="edit">Modifica</button><button data-ed="hide">Nascondi</button>`+(it.mod?`<button data-ed="reset">Ripristina l'originale</button>`:"");
  if(h)acts.insertAdjacentHTML("afterbegin",`<span class="edtag">Modifica</span>`+h)}
+function rstInject(it,tg){if(mdKind!=="e"||!OWN||it.ug||mdId>=NB)return;const k=ORIG[mdId].n,v=(SH.st||{})[k],cur=v?v.s:"Pubblicato";
+ tg.insertAdjacentHTML("afterend",`<div class="rst" role="group" aria-label="Stato redazionale"><span class="rstl">Stato redazionale <b class="rsb rs-${RSK[cur]}">${cur}</b>${v&&v.d?`<small>dal ${v.d.split("-").reverse().join("/")}</small>`:""}</span>${RST.map(s=>`<button data-rst="${s}" class="rs-${RSK[s]}" aria-pressed="${cur===s}">${s}</button>`).join("")}</div>`)}
+md.addEventListener("click",ev=>{const b=ev.target.closest("[data-rst]");if(!b||!OWN||mdKind!=="e"||mdId>=NB)return;const k=ORIG[mdId].n,s=b.dataset.rst;
+ SH.st={...(SH.st||{}),[k]:{s,d:new Date().toISOString().slice(0,10)}};persistOv();reMd();toast(shared()?`Stato aggiornato: ${s}`:`Stato salvato su questo dispositivo: ${s}`)});
 function reMd(){if(md.hidden)return;mdKind==="p"?renderPerson():mdKind==="e"?renderModal():0}
 md.addEventListener("click",ev=>{const b=ev.target.closest("[data-ed]");if(!b)return;const k=mdKind,id=mdId,it=k==="p"?PP[id]:E[id];if(!it)return;const a=b.dataset.ed;
  if(a==="edit")openForm(k,id);
