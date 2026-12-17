@@ -208,7 +208,7 @@ html.mdopen{overflow:hidden}
  </div>
 </header>
 <nav class="nv" aria-label="Sezioni"><div class="in">
- <a href="#oggi">Oggi</a><a href="#chiedi">Chiedi</a><a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
+ <a href="#oggi">Oggi</a><a href="#chiedi">Chiedi</a><a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#origini">Origini dell'uomo</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
 </div></nav>
 <style>
 .sp{position:fixed;inset:0;z-index:70;background:rgba(6,20,26,.55);display:flex;justify-content:center;align-items:flex-start;padding:min(10vh,90px) 12px 12px;opacity:0;transition:opacity .15s}
@@ -396,7 +396,7 @@ html.mdopen{overflow:hidden}
 <section class="band tl" id="linea">
  <div class="in">
   <h2>Linea temporale: dal 3500 a.C. a oggi</h2>
-  <p class="lede">Cinquantacinque secoli di innovazione, storia e trasformazione globale. Ingrandisci, trascina e tocca una scheda per aprirla.</p>
+  <p class="lede">Cinquantacinque secoli di innovazione, storia e trasformazione globale. Ingrandisci, trascina e tocca una scheda per aprirla. <a href="#origini" class="tw" style="display:inline-block;margin-left:6px">Prima della storia: 7 milioni di anni di specie umane →</a></p>
   <div class="tbar">
    <div class="tz"><button id="tzo" aria-label="Riduci lo zoom">−</button><button id="tzi" aria-label="Aumenta lo zoom">+</button><input type="range" id="tzr" min="0" max="100" step="0.1" aria-label="Zoom della linea temporale"><button id="tfit" class="tw">Tutto</button><button id="tsel" class="tw">Vai all'evento</button></div>
    <div class="fsum" id="fsumT"></div>
@@ -1153,6 +1153,445 @@ body.dmin .sndp{bottom:72px}
  </div>
  <div class="ff"><button id="freset">Azzera tutto</button><button id="fgo" class="fgo">Mostra</button></div>
 </aside>
+
+<section class="band or" id="origini">
+ <div class="in">
+  <h2>Origini dell'uomo: 7 milioni di anni di specie che convivono</h2>
+  <p class="lede">Non una scala, ma un cespuglio: per lunghi periodi più specie di ominini hanno vissuto nello stesso momento. Ogni barra è una specie, ogni affermazione porta il suo grado di prova. Non presentiamo mai una ricostruzione come se fosse un fatto accertato.</p>
+  <div class="orleg" role="list" aria-label="Legenda dei gradi di prova">
+   <span role="listitem"><b class="ob g">🟢 DOCUMENTATO</b> prove materiali verificabili (fossili, reperti, DNA, datazioni pubblicate)</span>
+   <span role="listitem"><b class="ob y">🟡 RICOSTRUITO</b> interpretazione scientifica sostenuta da prove, ma discussa</span>
+   <span role="listitem"><b class="ob r">🔴 NON DIMOSTRATO</b> ipotesi senza conferme sufficienti</span>
+  </div>
+  <div class="orbar">
+   <div class="orgr" role="group" aria-label="Scala del tempo"><button id="orlog" class="tw on" aria-pressed="true">Scala logaritmica</button><button id="orlin" class="tw" aria-pressed="false">Scala lineare</button></div>
+   <div class="orgr" role="group" aria-label="Mostra per grado di prova"><button class="tw on" data-of="g" aria-pressed="true">🟢</button><button class="tw on" data-of="y" aria-pressed="true">🟡</button><button class="tw on" data-of="r" aria-pressed="true">🔴</button></div>
+   <label class="orcur">Cursore del tempo <input type="range" id="orrng" min="0" max="1000" step="1" value="560" aria-describedby="orco"></label>
+  </div>
+  <p id="orco" class="orco" aria-live="polite"></p>
+  <div class="orsc"><svg id="orsvg" role="img" aria-labelledby="ortt"><title id="ortt">Linea del tempo delle specie umane: barre parallele per specie coesistenti</title></svg></div>
+  <p class="mdmut orno">Barre piene: intervallo coperto da fossili datati. Tratteggio: estensione incerta o discussa. Tacche in basso: ipotesi e scoperte chiave. Tocca una barra o una tacca per la scheda.</p>
+  <div class="orgrid">
+   <div id="ordet" class="ordet" tabindex="-1"></div>
+   <div class="orhy"><h3>Ricostruzioni e ipotesi</h3><div id="orhl"></div></div>
+  </div>
+ </div>
+</section>
+<style>
+.or{background:var(--pan)}
+body[data-v="origini"] #dock{display:none}
+.orleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 14px;font-size:15px}
+.ob{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 9px;margin-right:6px;white-space:nowrap}
+.ob.g{background:#d9f2df;color:#14532d}.ob.y{background:#fdf0c4;color:#713f12}.ob.r{background:#fde0dc;color:#7f1d1d}
+.orbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 6px}
+.orgr{display:flex;gap:4px}.orgr .tw.on{background:var(--ink);color:var(--bg)}
+.orcur{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;flex:1;min-width:240px}.orcur input{flex:1}
+.orco{min-height:3em;margin:4px 0 8px;font-size:15px}
+.orsc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+#orsvg{display:block;min-width:780px;width:100%;font-family:"Source Sans 3",sans-serif}
+#orsvg .lb{font-size:12.5px;fill:var(--ink)}#orsvg .ax{font-size:11px;fill:var(--mut)}
+#orsvg .osp{cursor:pointer}#orsvg .osp:focus{outline:none}#orsvg .osp:focus .bx,#orsvg .osp.sel .bx{stroke:var(--ink);stroke-width:2}
+#orsvg .hm{cursor:pointer}#orsvg .hm.sel circle{stroke:var(--ink);stroke-width:2.5}
+.orno{font-size:13px;margin:6px 0 16px}
+.orgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.orgrid{grid-template-columns:1fr}}
+.ordet,.orhy{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ordet h3{margin:0 0 2px;font-size:24px}.ordet h3 i{font-family:Spectral,serif}
+.ordet .sub{color:var(--mut);margin:0 0 10px;font-size:15px}
+.orrow{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.orrow>b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+@media(max-width:560px){.orrow{grid-template-columns:1fr}}
+.orrow ul{margin:0;padding-left:18px}.orrow li{margin:2px 0}
+.ormap{width:100%;max-width:420px;height:auto;background:#cfe3ee;border-radius:10px;display:block;margin:4px 0}
+.ormap path{fill:#efe6d2;stroke:#b9ab8c;stroke-width:.4}
+.orhy h3{margin:0 0 8px;font-size:21px}
+.orh{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;margin:0 0 7px;font:inherit;font-size:15px;min-height:0}
+.orh:hover,.orh.sel{background:var(--pan);box-shadow:inset 3px 0 0 var(--acc)}
+.orh small{display:block;color:var(--mut);font-size:13px}
+.orsrc a{color:var(--ink);font-weight:600}
+.orprin{font-size:13px;color:var(--mut);margin:10px 0 0;font-style:italic}
+</style>
+<script>{
+const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"]};
+const WK=t=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(t.replace(/ /g,"_"));
+const DOI=d=>"https://doi.org/"+d;
+const SI=s=>"https://humanorigins.si.edu/evidence/human-fossils/species/"+s;
+const GC={ant:"#8a7f6d",aus:"#c0843a",par:"#7a5c99",hom:"#2f7d8c",sap:"#b23a48"};
+const GN={ant:"Primi ominini",aus:"Australopiteci e affini",par:"Parantropi (robusti)",hom:"Genere Homo",sap:"Homo sapiens"};
+/* r = intervallo documentato [inizio, fine] in anni fa; u = estensione incerta */
+const SP=[
+{id:"sah",n:"Sahelanthropus tchadensis",it:"Toumaï",g:"ant",r:[7e6,6e6],ev:"y",
+ per:["≈7–6 milioni di anni fa","y","Età stimata confrontando la fauna fossile associata (biocronologia), non con datazione radiometrica diretta."],
+ siti:[["Toros-Menalla, Ciad",16.0,17.3]],
+ fos:[["Cranio TM 266-01-060-1 «Toumaï», frammenti di mandibola e denti","g"],["Femore parziale e due ulne descritti nel 2022","g"]],
+ dat:[["Biocronologia (confronto con mammiferi fossili datati altrove)","y"]],
+ sco:"2001, équipe franco-ciadiana di Michel Brunet; descrizione in Nature, 2002.",
+ pos:["Il più antico candidato ominine. Il bipedismo è discusso: Daver et al. (2022) lo sostengono, Cazenave et al. (2024) lo contestano; per alcuni è una scimmia antropomorfa.","r"],
+ src:[["Smithsonian Human Origins",SI("sahelanthropus-tchadensis")],["Daver et al., Nature 2022",DOI("10.1038/s41586-022-04901-z")],["CNRS News: Toumaï era bipede?","https://news.cnrs.fr/articles/was-toumai-a-biped"]]},
+{id:"orr",n:"Orrorin tugenensis",it:"«uomo originario» in lingua tugen",g:"ant",r:[6.1e6,5.8e6],ev:"y",
+ per:["≈6,1–5,8 milioni di anni fa","g","Strati della Formazione Lukeino datati con metodi radiometrici."],
+ siti:[["Tugen Hills (Formazione Lukeino), Kenya",0.75,35.9]],
+ fos:[["Femore parziale BAR 1002'00","g"],["Frammenti di mandibola BAR 1000a/b'00, denti isolati, ossa degli arti: almeno 5 individui","g"]],
+ dat:[["Datazione radiometrica delle rocce vulcaniche della Formazione Lukeino","g"]],
+ sco:"Novembre 2000, Brigitte Senut e Martin Pickford con i Community Museums of Kenya; pubblicato nel 2001.",
+ pos:["Il femore suggerisce andatura bipede, ma il materiale è frammentario: alcuni lo collocano prima della separazione tra la linea umana e quella degli scimpanzé.","y"],
+ src:[["Smithsonian: BAR 1002'00","https://humanorigins.si.edu/evidence/human-fossils/fossils/bar-100200"],["Australian Museum","https://australian.museum/learn/science/human-evolution/orrorin-tugenensis/"]]},
+{id:"ark",n:"Ardipithecus kadabba",g:"ant",r:[5.8e6,5.6e6],ev:"y",
+ per:["≈5,8–5,6 milioni di anni fa","g","Datazione radiometrica di livelli vulcanici del Medio Awash."],
+ siti:[["Medio Awash, Etiopia",10.3,40.3]],
+ fos:[["Denti, frammenti di mandibola, falange del piede e ossa della mano e del braccio","g"]],
+ dat:[["40Ar/39Ar su tufi vulcanici","g"]],
+ sco:"1997, Yohannes Haile-Selassie; specie distinta dal 2004.",
+ pos:["Forse antenato di Ar. ramidus; il materiale è scarso e la sua posizione è un'ipotesi.","y"],
+ src:[["Smithsonian Human Origins",SI("ardipithecus-kadabba")],["Wikipedia",WK("Ardipithecus kadabba")]]},
+{id:"arr",n:"Ardipithecus ramidus",it:"«Ardi»",g:"ant",r:[4.5e6,4.3e6],ev:"g",
+ per:["≈4,4 milioni di anni fa","g","I fossili sono compresi tra due tufi vulcanici datati radiometricamente."],
+ siti:[["Aramis, Medio Awash, Etiopia",10.45,40.43]],
+ fos:[["Scheletro parziale ARA-VP-6/500 «Ardi»","g"],["Resti di oltre 30 individui","g"]],
+ dat:[["40Ar/39Ar sui tufi Gaala e Daam Aatu che racchiudono i depositi","g"]],
+ sco:"Primi resti 1992 (pubblicati 1994); lo scheletro di Ardi è descritto in Science nell'ottobre 2009 (team di Tim White).",
+ pos:["Mosaico di arrampicata sugli alberi e bipedismo a terra; il legame diretto con gli australopiteci è un'ipotesi.","y"],
+ src:[["Smithsonian Human Origins",SI("ardipithecus-ramidus")],["White et al., Science 2009",DOI("10.1126/science.1175802")]]},
+{id:"ana",n:"Australopithecus anamensis",g:"aus",r:[4.2e6,3.8e6],ev:"g",
+ per:["≈4,2–3,8 milioni di anni fa","g","Il cranio MRD è datato 3,8 milioni di anni con tufi vulcanici."],
+ siti:[["Kanapoi, Kenya",2.3,36.08],["Allia Bay, Kenya",3.6,36.3],["Woranso-Mille (Miro Dora), Etiopia",11.5,40.5]],
+ fos:[["Cranio quasi completo MRD-VP-1/1 (3,8 Ma)","g"],["Mandibole e denti di Kanapoi","g"]],
+ dat:[["40Ar/39Ar su livelli vulcanici sopra e sotto i fossili","g"]],
+ sco:"Specie nominata nel 1995 (Meave Leakey); il cranio MRD è trovato il 10 febbraio 2016 da Ali Bereino e pubblicato nel 2019.",
+ pos:["Considerato antenato di Au. afarensis, ma le due specie si sovrappongono per almeno 100.000 anni: niente passaggio lineare.","y"],
+ src:[["Haile-Selassie et al., Nature 2019",DOI("10.1038/s41586-019-1513-8")],["Max Planck: «Un volto per l'antenato di Lucy»","https://www.mpg.de/13828990/a-face-for-lucy-s-ancestor"]]},
+{id:"afa",n:"Australopithecus afarensis",it:"la specie di Lucy",g:"aus",r:[3.85e6,2.95e6],ev:"g",
+ per:["≈3,85–2,95 milioni di anni fa","g",""],
+ siti:[["Hadar, Etiopia",11.1,40.6],["Laetoli, Tanzania",-3.2,35.2],["Dikika, Etiopia",11.1,40.3]],
+ fos:[["Scheletro AL 288-1 «Lucy» (≈3,2 Ma)","g"],["Impronte di Laetoli (≈3,66 Ma)","g"],["Bambina di Dikika «Selam» (3,3 Ma)","g"]],
+ dat:[["40Ar/39Ar su tufi vulcanici delle formazioni di Hadar e Laetoli","g"]],
+ sco:"Lucy: 24 novembre 1974, Hadar (Johanson e Gray); specie nominata nel 1978.",
+ pos:["Bipede con arti adatti anche all'arrampicata; antenata di Homo per molti, ma non per tutti.","y"],
+ src:[["Smithsonian Human Origins",SI("australopithecus-afarensis")],["Wikipedia: Lucy",WK("Lucy (Australopithecus)")]]},
+{id:"ken",n:"Kenyanthropus platyops",it:"«uomo dal volto piatto»",g:"aus",r:[3.5e6,3.2e6],ev:"y",
+ per:["≈3,5–3,2 milioni di anni fa","g",""],
+ siti:[["Lomekwi, Turkana occidentale, Kenya",3.87,35.75]],
+ fos:[["Cranio deformato KNM-WT 40000 (1999)","g"],["Mascella KNM-WT 38350 (1998)","g"]],
+ dat:[["Interpolazione stratigrafica tra tufi datati","g"]],
+ sco:"1999, Justus Erus, spedizione di Meave e Louise Leakey; specie nominata nel 2001.",
+ pos:["Validità della specie discussa: per alcuni è un cranio deformato di Au. afarensis; analisi del 2010 e 2016 confermano differenze.","y"],
+ src:[["Spoor et al. 2010 (PMC)","https://pmc.ncbi.nlm.nih.gov/articles/PMC2981955"],["Smithsonian Magazine","https://www.smithsonianmag.com/science-nature/whatever-happened-to-kenyanthropus-platyops-76919304/"]]},
+{id:"afr",n:"Australopithecus africanus",it:"il bambino di Taung",g:"aus",r:[3.3e6,2.1e6],ev:"g",
+ per:["≈3,3–2,1 milioni di anni fa","y","Le grotte sudafricane sono difficili da datare: l'intervallo è più incerto che in Africa orientale."],
+ siti:[["Taung, Sudafrica",-27.53,24.78],["Sterkfontein, Sudafrica",-26.02,27.73],["Makapansgat, Sudafrica",-24.15,29.17]],
+ fos:[["Cranio del bambino di Taung (≈2,8 Ma)","g"],["Cranio Sts 5 «Mrs Ples» (1947)","g"]],
+ dat:[["Biocronologia, paleomagnetismo e uranio-piombo sulle concrezioni delle grotte","y"]],
+ sco:"1924, cava di Taung; descritta da Raymond Dart nel 1925. Accettata solo dopo le scoperte di Robert Broom negli anni '40.",
+ pos:["Primo australopiteco scoperto; il rapporto con Homo resta discusso.","y"],
+ src:[["Smithsonian Human Origins",SI("australopithecus-africanus")],["Australian Museum","https://australian.museum/learn/science/human-evolution/australopithecus-africanus/"]]},
+{id:"ld",n:"Homo sp. (LD 350-1)",it:"la più antica mandibola attribuita a Homo",g:"hom",r:[2.8e6,2.75e6],ev:"y",
+ per:["2,80–2,75 milioni di anni fa","g",""],
+ siti:[["Ledi-Geraru, Afar, Etiopia",11.3,40.8]],
+ fos:[["Mandibola parziale LD 350-1","g"]],
+ dat:[["40Ar/39Ar su tufi sopra e sotto il reperto","g"]],
+ sco:"29 gennaio 2013, Chalachew Seyoum; pubblicata in Science nel 2015.",
+ pos:["Attribuita al genere Homo, specie indeterminata: un solo reperto, attribuzione discussa.","y"],
+ src:[["Villmoare et al., Science 2015",DOI("10.1126/science.aaa1343")],["Wikipedia",WK("LD 350-1")]]},
+{id:"pae",n:"Paranthropus aethiopicus",it:"il «cranio nero»",g:"par",r:[2.7e6,2.3e6],ev:"g",
+ per:["≈2,7–2,3 milioni di anni fa","g",""],
+ siti:[["Turkana occidentale, Kenya",3.9,35.9],["Omo (Shungura), Etiopia",5.0,36.0]],
+ fos:[["Cranio KNM-WT 17000 «Black Skull» (≈2,5 Ma)","g"],["Mandibole di Omo","g"]],
+ dat:[["40Ar/39Ar su tufi del bacino del Turkana","g"]],
+ sco:"1985, Alan Walker e Richard Leakey.",
+ pos:["Forse antenato di P. boisei; genere (Paranthropus o Australopithecus) discusso.","y"],
+ src:[["Smithsonian Magazine: il cranio nero","https://www.smithsonianmag.com/science-nature/what-was-the-black-skull-32900408/"],["Australian Museum","https://australian.museum/learn/science/human-evolution/paranthropus-species/"]]},
+{id:"pbo",n:"Paranthropus boisei",it:"«Nutcracker Man»",g:"par",r:[2.3e6,1.2e6],ev:"g",
+ per:["≈2,3–1,2 milioni di anni fa","g",""],
+ siti:[["Gola di Olduvai, Tanzania",-2.99,35.35],["Koobi Fora, Kenya",3.95,36.2],["Omo, Etiopia",5.0,36.0]],
+ fos:[["Cranio OH 5 «Zinj» (≈1,8 Ma)","g"],["Cranio KNM-ER 406","g"]],
+ dat:[["40Ar/39Ar sui tufi di Olduvai e del Turkana","g"]],
+ sco:"17 luglio 1959, Mary Leakey a Olduvai; descritto da Louis Leakey come «Zinjanthropus boisei».",
+ pos:["Ramo laterale estinto senza discendenti: convisse con almeno tre specie di Homo.","g"],
+ src:[["Smithsonian Human Origins",SI("paranthropus-boisei")],["Australian Museum","https://australian.museum/learn/science/human-evolution/paranthropus-species/"]]},
+{id:"sed",n:"Australopithecus sediba",g:"aus",r:[1.98e6,1.97e6],u:[2.0e6,1.95e6],ev:"g",
+ per:["1,977 milioni di anni fa (±0,002)","g","Una delle datazioni più precise di tutta la paleoantropologia."],
+ siti:[["Malapa, Culla dell'Umanità, Sudafrica",-25.89,27.8]],
+ fos:[["Scheletri parziali MH1 (giovane) e MH2 (adulta)","g"],["Oltre 220 ossa di almeno 6 individui","g"]],
+ dat:[["Uranio-piombo su una concrezione che sigilla i fossili, più paleomagnetismo","g"]],
+ sco:"1 agosto 2008 Lee Berger individua il sito; il 15 agosto 2008 il figlio Matthew trova la clavicola MH1. Specie nominata nel 2010.",
+ pos:["Proposta come possibile antenata di Homo, ma Homo esisteva già prima (LD 350-1): ipotesi minoritaria.","r"],
+ src:[["Pickering et al., Science 2011",DOI("10.1126/science.1203697")],["Berger et al., Science 2010",DOI("10.1126/science.1184944")]]},
+{id:"hab",n:"Homo habilis",it:"«uomo abile»",g:"hom",r:[2.4e6,1.4e6],ev:"y",
+ per:["≈2,4–1,4 milioni di anni fa","y","Gli estremi dipendono da quali fossili si attribuiscono alla specie."],
+ siti:[["Gola di Olduvai, Tanzania",-2.99,35.35],["Koobi Fora, Kenya",3.95,36.2],["Ileret, Kenya",4.3,36.2]],
+ fos:[["OH 7 «Jonny's Child» (≈1,8 Ma), esemplare tipo","g"],["OH 62, OH 24, KNM-ER 1813","g"]],
+ dat:[["40Ar/39Ar sui tufi di Olduvai e Koobi Fora","g"]],
+ sco:"1960, Jonathan Leakey a Olduvai; specie nominata nel 1964 da Louis Leakey, Phillip Tobias e John Napier.",
+ pos:["L'inclusione nel genere Homo è controversa da 60 anni; il nome «abile» è un'ipotesi: utensili più antichi esistono già 3,3 Ma.","y"],
+ src:[["Natural History Museum, Londra","https://www.nhm.ac.uk/discover/homo-habilis-early-maker-stone-tools.html"],["Australian Museum","https://australian.museum/learn/science/human-evolution/homo-habilis/"]]},
+{id:"rud",n:"Homo rudolfensis",g:"hom",r:[2.0e6,1.78e6],u:[2.5e6,2.0e6],ev:"y",
+ per:["≈2,0–1,8 milioni di anni fa","g","Alcuni attribuiscono reperti fino a 2,5 Ma (tratteggio)."],
+ siti:[["Koobi Fora, Kenya",3.95,36.2],["Chiwondo, Malawi",-10.0,34.2]],
+ fos:[["Cranio KNM-ER 1470 (≈1,9 Ma)","g"],["Volto KNM-ER 62000 e mandibole (2012)","g"]],
+ dat:[["40Ar/39Ar sui tufi di Koobi Fora","g"]],
+ sco:"1972, Bernard Ngeneo (spedizione di Richard Leakey); nome proposto da Valerii Alexeev nel 1986.",
+ pos:["Specie distinta da H. habilis per molti, ma con pochissimi reperti certi.","y"],
+ src:[["Smithsonian: cranio KNM-ER 1470","https://si.edu/object/3d/homo-rudolfensis-cranium:6d2ecbf8-0d42-4277-a475-4a3d9208ecd3"],["Smithsonian Magazine: più specie di Homo","https://www.smithsonianmag.com/science-nature/multiple-species-of-early-homo-lived-in-africa-16094973/"]]},
+{id:"ere",n:"Homo erectus",g:"hom",r:[1.89e6,1.1e5],ev:"g",
+ per:["≈1,89 milioni – ≈110.000 anni fa","g","La specie più longeva del genere Homo."],
+ siti:[["Koobi Fora e Nariokotome, Kenya",3.95,36.2],["Dmanisi, Georgia",41.33,44.34],["Trinil, Giava",-7.37,111.35],["Zhoukoudian, Cina",39.69,115.93],["Ngandong, Giava",-7.1,111.6]],
+ fos:[["Scheletro di Nariokotome","g"],["Cinque crani di Dmanisi (1,85–1,77 Ma)","g"],["Calotta di Trinil (Dubois, 1891)","g"],["Crani di Ngandong (117.000–108.000 anni)","g"]],
+ dat:[["Paleomagnetismo e 40Ar/39Ar (Dmanisi)","g"],["Serie dell'uranio ed ESR (Ngandong)","g"]],
+ sco:"1891, Eugène Dubois a Trinil; a Dmanisi dal 1991.",
+ pos:["Prima specie documentata fuori dall'Africa; se H. ergaster africano sia la stessa specie è discusso.","y"],
+ src:[["Smithsonian Human Origins",SI("homo-erectus")],["Rizal et al., Nature 2020 (Ngandong)",DOI("10.1038/s41586-019-1863-2")],["Ferring et al., PNAS 2011 (Dmanisi)",DOI("10.1073/pnas.1106638108")]]},
+{id:"rob",n:"Paranthropus robustus",g:"par",r:[1.8e6,1.2e6],ev:"g",
+ per:["≈1,8–1,2 milioni di anni fa","y","Grotte sudafricane: datazione meno precisa."],
+ siti:[["Swartkrans, Sudafrica",-26.01,27.72],["Kromdraai, Sudafrica",-26.0,27.75]],
+ fos:[["Cranio SK 48","g"],["Mandibole e denti di Swartkrans","g"]],
+ dat:[["Biocronologia e uranio-piombo","y"]],
+ sco:"1938, Robert Broom a Kromdraai.",
+ pos:["Ramo robusto sudafricano; se discenda dagli stessi antenati di P. boisei è discusso.","y"],
+ src:[["Australian Museum","https://australian.museum/learn/science/human-evolution/paranthropus-species/"],["Smithsonian Magazine","https://www.smithsonianmag.com/science-nature/what-was-the-black-skull-32900408/"]]},
+{id:"ant",n:"Homo antecessor",g:"hom",r:[8.6e5,7.8e5],u:[1.2e6,8.6e5],ev:"y",
+ per:["≈850.000 – ≥780.000 anni fa","g","Tratteggio: Sima del Elefante (≈1,2–1,1 Ma), attribuzione incerta."],
+ siti:[["Gran Dolina (TD6), Atapuerca, Spagna",42.35,-3.52]],
+ fos:[["Resti di almeno 6 individui con tracce di macellazione (cannibalismo)","g"],["Volto ATE7-1 di Sima del Elefante (2022), «Homo aff. erectus»","g"]],
+ dat:[["Paleomagnetismo (sotto l'inversione Brunhes-Matuyama), ESR e serie dell'uranio","g"]],
+ sco:"1994 a Gran Dolina; specie nominata nel 1997 da Bermúdez de Castro e colleghi.",
+ pos:["Specie distinta per i suoi scopritori; per altri è una forma di H. erectus o heidelbergensis.","y"],
+ src:[["Bermúdez de Castro et al., Science 1997",DOI("10.1126/science.276.5317.1392")],["Wikipedia",WK("Homo antecessor")]]},
+{id:"hei",n:"Homo heidelbergensis",g:"hom",r:[7e5,2e5],ev:"y",
+ per:["≈700.000–200.000 anni fa","y","Intervallo che dipende da quali fossili si includono."],
+ siti:[["Mauer, Germania",49.34,8.79],["Kabwe, Zambia",-14.45,28.43],["Bodo, Etiopia",10.4,40.5]],
+ fos:[["Mandibola Mauer 1, esemplare tipo (609.000 ± 40.000 anni)","g"],["Cranio di Kabwe","g"]],
+ dat:[["ESR e serie dell'uranio (Mauer, 2010)","g"]],
+ sco:"21 ottobre 1907, l'operaio Daniel Hartmann in una cava di sabbia a Mauer; nominata nel 1908 da Otto Schoetensack.",
+ pos:["Spesso indicata come antenato comune di Neanderthal e sapiens, ma il DNA di Sima de los Huesos (430.000 anni) mostra che la linea neanderthaliana era già separata: categoria «contenitore» discussa.","y"],
+ src:[["Australian Museum","https://australian.museum/learn/science/human-evolution/homo-heidelbergensis/"],["Wikipedia: Mauer 1",WK("Mauer 1")]]},
+{id:"nea",n:"Homo neanderthalensis",it:"Neanderthal",g:"hom",r:[4.3e5,4.0e4],ev:"g",
+ per:["≈430.000 – 41.000/39.000 anni fa","g","Inizio: linea neanderthaliana a Sima de los Huesos. Fine: scomparsa tra 41.030 e 39.260 anni fa."],
+ siti:[["Valle di Neander, Germania",51.23,6.95],["Sima de los Huesos, Spagna",42.35,-3.52],["Shanidar, Iraq",36.83,44.22],["Grotta di Denisova, Russia",51.4,84.68]],
+ fos:[["Esemplare di Feldhofer (1856)","g"],["28 individui di Sima de los Huesos (≈430.000 anni)","g"],["Genomi completi da ossa di Croazia e Siberia","g"]],
+ dat:[["Radiocarbonio AMS con ultrafiltrazione (fine)","g"],["Serie dell'uranio e luminescenza (Sima)","g"]],
+ sco:"1856, valle di Neander; il nome di specie è del 1864.",
+ pos:["Lineaggio sorella dei sapiens; 1–2% del DNA dei non africani di oggi deriva dai Neanderthal.","g"],
+ src:[["Higham et al., Nature 2014",DOI("10.1038/nature13621")],["Meyer et al., Nature 2016",DOI("10.1038/nature17405")]]},
+{id:"nal",n:"Homo naledi",g:"hom",r:[3.35e5,2.36e5],ev:"g",
+ per:["335.000–236.000 anni fa","g","Fossili molto recenti per un cervello così piccolo (≈450–600 cm³)."],
+ siti:[["Rising Star, Culla dell'Umanità, Sudafrica",-26.02,27.71]],
+ fos:[["Oltre 1.500 elementi ossei di almeno 15 individui di ogni età","g"]],
+ dat:[["Serie dell'uranio, ESR, luminescenza (OSL) e paleomagnetismo","g"]],
+ sco:"2013, speleologi volontari della spedizione di Lee Berger; specie nominata nel 2015.",
+ pos:["Collocazione nell'albero incerta: mosaico di tratti antichi e moderni.","y"],
+ src:[["Dirks et al., eLife 2017",DOI("10.7554/eLife.24231")],["Berger et al., eLife 2015",DOI("10.7554/eLife.09560")]]},
+{id:"den",n:"Denisoviani",it:"forse «Homo longi»",g:"hom",r:[1.46e5,3.0e4],u:[2.0e5,1.46e5],ev:"g",
+ per:["≥146.000 – ≈30.000 anni fa","y","Estremi incerti: il gruppo è noto soprattutto da DNA e da pochissimi fossili."],
+ siti:[["Grotta di Denisova, Altai, Russia",51.4,84.68],["Harbin, Cina",45.75,126.63]],
+ fos:[["Falange di una ragazza (scavata nel 2008): genoma completo","g"],["Denti dalla grotta di Denisova","g"],["Cranio di Harbin (≥146.000 anni): proteine e DNA mitocondriale denisoviani (2025)","g"]],
+ dat:[["Stratigrafia e radiocarbonio a Denisova; serie dell'uranio a Harbin","y"]],
+ sco:"DNA mitocondriale (2010, Krause, Fu, Pääbo) e genoma nucleare (2010, Reich et al.) dalla falange di Denisova; identificazione molecolare del cranio di Harbin nel giugno 2025.",
+ pos:["Popolazione sorella dei Neanderthal, scoperta dal DNA prima che dai fossili. Il nome di specie «Homo longi» è proposto ma non condiviso da tutti.","y"],
+ src:[["Reich et al., Nature 2010",DOI("10.1038/nature09710")],["Krause et al., Nature 2010",DOI("10.1038/nature08976")]]},
+{id:"flo",n:"Homo floresiensis",it:"«hobbit»",g:"hom",r:[1.0e5,6.0e4],u:[1.9e5,5.0e4],ev:"g",
+ per:["Scheletri ≈100.000–60.000 anni fa","g","Tratteggio: utensili attribuiti alla specie, ≈190.000–50.000 anni fa."],
+ siti:[["Liang Bua, Flores, Indonesia",-8.53,120.46],["Mata Menge, Flores",-8.7,121.1]],
+ fos:[["Scheletro parziale LB1, alto circa un metro","g"],["Resti di Mata Menge (≈700.000 anni), forse antenati","g"]],
+ dat:[["Serie dell'uranio, luminescenza e 40Ar/39Ar (revisione 2016)","g"]],
+ sco:"2003, scavi indonesiano-australiani a Liang Bua.",
+ pos:["Specie insulare di piccola taglia; da quale antenato derivi è un'ipotesi aperta.","r"],
+ src:[["Sutikna et al., Nature 2016",DOI("10.1038/nature17179")],["Smithsonian Human Origins",SI("homo-floresiensis")]]},
+{id:"luz",n:"Homo luzonensis",g:"hom",r:[6.7e4,5.0e4],ev:"y",
+ per:["≥67.000–50.000 anni fa","g","Età minime."],
+ siti:[["Grotta di Callao, Luzon, Filippine",17.7,121.82]],
+ fos:[["Metatarso (2007) e 12 elementi di almeno 3 individui","g"]],
+ dat:[["Serie dell'uranio su denti e ossa","g"]],
+ sco:"2007 il metatarso; specie nominata nel 2019 (Détroit et al.).",
+ pos:["Specie distinta su pochi denti e ossa: attribuzione accettata ma ancora fragile.","y"],
+ src:[["Détroit et al., Nature 2019",DOI("10.1038/s41586-019-1067-9")],["Wikipedia",WK("Homo luzonensis")]]},
+{id:"sap",n:"Homo sapiens",it:"noi",g:"sap",r:[3.15e5,0],ev:"g",
+ per:["≈315.000 anni fa – oggi","g","Jebel Irhoud: 315.000 ± 34.000 anni (termoluminescenza); Omo I: almeno 233.000 ± 22.000 anni."],
+ siti:[["Jebel Irhoud, Marocco",31.85,-8.87],["Omo Kibish, Etiopia",5.4,35.9],["Misliya, Israele",32.73,35.0]],
+ fos:[["Crani e mandibole di Jebel Irhoud","g"],["Omo I e Omo II","g"],["Mascella di Misliya (194.000–177.000 anni): il più antico sapiens fuori dall'Africa","g"]],
+ dat:[["Termoluminescenza su selci bruciate ed ESR (Jebel Irhoud)","g"],["40Ar/39Ar e geochimica dei tufi (Omo)","g"]],
+ sco:"Jebel Irhoud: 1961, rianalisi pubblicata nel 2017; Omo: anni '60, ridatato nel 2022.",
+ pos:["Origine panafricana (più popolazioni collegate) o in una sola regione: ipotesi discussa.","y"],
+ src:[["Hublin et al., Nature 2017",DOI("10.1038/nature22336")],["Richter et al., Nature 2017",DOI("10.1038/nature22335")],["Vidal et al., Nature 2022",DOI("10.1038/s41586-021-04275-8")]]}
+];
+const HY=[
+{id:"h1",t:6.5e6,s:"y",n:"Toumaï camminava su due gambe?",
+ rec:"Sahelanthropus era già bipede a terra, pur arrampicandosi sugli alberi.",
+ pro:["Forma e posizione del foro occipitale del cranio","Femore con tubercolo per il legamento ileofemorale (Daver et al. 2022)"],
+ alt:["Il femore non mostra bipedismo abituale (Cazenave et al. 2024)","Sahelanthropus potrebbe essere una scimmia antropomorfa del Miocene"],
+ q:["Il femore appartiene davvero allo stesso individuo del cranio?","Quale criterio anatomico basta per dire «bipede»?"],
+ src:[["CNRS News","https://news.cnrs.fr/articles/was-toumai-a-biped"],["Cazenave et al., J. Hum. Evol. 2024","https://ouci.dntb.gov.ua/works/42BkMJK4"]]},
+{id:"h2",t:3.85e6,s:"y",n:"Anamensis e afarensis: discendenza o convivenza?",
+ rec:"Au. anamensis è antenato di Au. afarensis, ma non per trasformazione graduale di un'unica popolazione.",
+ pro:["Il cranio MRD (3,8 Ma) è anamensis","Il frontale di Belohdelie (3,9 Ma) è attribuito ad afarensis: le due specie si sovrappongono per almeno 100.000 anni"],
+ alt:["Modello «anagenetico»: un'unica linea che cambia nel tempo (contraddetto dal MRD)"],
+ q:["Dove e come si separò afarensis?"],
+ src:[["Haile-Selassie et al., Nature 2019",DOI("10.1038/s41586-019-1513-8")],["Max Planck","https://www.mpg.de/13828990/a-face-for-lucy-s-ancestor"]]},
+{id:"h3",t:3.3e6,s:"y",n:"Lomekwi: utensili prima di Homo",
+ rec:"Pietre scheggiate intenzionalmente già 3,3 milioni di anni fa, 700.000 anni prima dell'Olduvaiano.",
+ pro:["Nuclei, schegge e incudini scavati in strato non disturbato","Età tra due tufi datati (40Ar/39Ar) e inversioni magnetiche"],
+ alt:["Alcuni studiosi chiedono conferme sulla posizione stratigrafica dei reperti","Chi li fabbricò è sconosciuto: Kenyanthropus è un candidato non dimostrato"],
+ q:["Quale specie produsse gli utensili?","Esistono tecnologie ancora più antiche?"],
+ src:[["Harmand et al., Nature 2015",DOI("10.1038/nature14464")],["Columbia Climate School","https://news.climate.columbia.edu/2015/05/20/scientists-discover-worlds-oldest-stone-tools/"]]},
+{id:"h4",t:1.0e6,s:"y",n:"Il controllo del fuoco",
+ rec:"Ominini, probabilmente H. erectus, usavano il fuoco già un milione di anni fa a Wonderwerk.",
+ pro:["Ossa bruciate e ceneri vegetali in situ a 30 m dall'ingresso della grotta (micromorfologia e spettroscopia FTIR)"],
+ alt:["Uso occasionale di fuochi naturali, non accensione deliberata","L'uso abituale e sicuro del fuoco è documentato solo dopo 400.000 anni fa"],
+ q:["Quando gli ominini impararono ad accendere il fuoco?","Il fuoco spiega la crescita del cervello (ipotesi della cottura)?"],
+ src:[["Berna et al., PNAS 2012",DOI("10.1073/pnas.1117620109")],["Revisione (PMC)","https://pmc.ncbi.nlm.nih.gov/articles/PMC3356665"]]},
+{id:"h5",t:4.3e5,s:"g",n:"Sima de los Huesos: Neanderthal precoci",
+ rec:"I 28 individui di Atapuerca (≈430.000 anni) appartengono alla linea dei Neanderthal: la separazione Neanderthal–Denisova è più antica.",
+ pro:["DNA nucleare estratto da due esemplari (2016)"],
+ alt:["Prima del DNA erano classificati come H. heidelbergensis"],
+ q:["Perché il loro DNA mitocondriale somiglia a quello dei Denisoviani?"],
+ src:[["Meyer et al., Nature 2016",DOI("10.1038/nature17405")],["Max Planck","https://www.mpg.de/10364707/hominins-sima-de-los-huesos"]]},
+{id:"h6",t:2.4e5,s:"r",n:"H. naledi seppelliva i morti e incideva le pareti?",
+ rec:"Sepolture intenzionali e incisioni nella grotta Rising Star (proposta del 2023).",
+ pro:["Concentrazioni di ossa in cavità nei sedimenti","Segni incrociati sulle pareti"],
+ alt:["Copertura naturale dei corpi da parte dei sedimenti","Età delle incisioni non determinata; non dimostrato che le abbia fatte naledi"],
+ q:["Datazione diretta delle incisioni","Analisi tafonomiche indipendenti"],
+ src:[["UCL Human Evolution, 2023","https://www.ucl.ac.uk/human-evolution/news/2023/nov/no-scientific-evidence-homo-naledi-buried-their-dead-and-produced-rock-art"],["Revisioni eLife","https://elifesciences.org/reviewed-preprints/89106/reviews"]]},
+{id:"h7",t:1.85e5,s:"y",n:"Uscite dall'Africa precoci",
+ rec:"Gruppi di sapiens raggiunsero il Levante già 194.000–177.000 anni fa, senza lasciare discendenti tra i viventi.",
+ pro:["Mascella di Misliya datata con tre metodi indipendenti","Tecnologia Levallois associata"],
+ alt:["Attribuzione della mascella al clade sapiens contestata da alcuni","Le popolazioni attuali non derivano da queste uscite"],
+ q:["Quante dispersioni ci furono e perché fallirono?"],
+ src:[["Hershkovitz et al., Science 2018",DOI("10.1126/science.aap8369")],["PBS NewsHour","https://www.pbs.org/newshour/science/controversial-fossil-hints-homo-sapiens-blazed-a-trail-out-of-africa-earlier-than-thought"]]},
+{id:"h8",t:7.4e4,s:"r",n:"Toba e il collo di bottiglia umano",
+ rec:"La supereruzione di Toba avrebbe ridotto l'umanità a poche migliaia di individui.",
+ pro:["Toba fu l'eruzione più grande degli ultimi 2 milioni di anni"],
+ alt:["A Pinnacle Point (Sudafrica) le comunità prosperarono durante e dopo l'eruzione","I sedimenti del lago Malawi non mostrano un inverno vulcanico; i dati genetici non mostrano un collo di bottiglia a 74.000 anni"],
+ q:["Effetti regionali in Asia meridionale"],
+ src:[["Smith et al., Nature 2018",DOI("10.1038/nature25967")],["Yost et al., J. Hum. Evol. 2018","https://ui.adsabs.harvard.edu/abs/2018JHumE.116...75Y"]]},
+{id:"h9",t:5.5e4,s:"y",n:"La grande uscita dall'Africa",
+ rec:"Gli antenati di tutti i non africani lasciarono l'Africa tra circa 60.000 e 50.000 anni fa; l'espansione in Eurasia era compiuta entro 43.500 anni fa.",
+ pro:["Analisi di 300 genomi, inclusi 59 individui antichi (Iasi et al., Science 2024)","Fossili e siti archeologici in Eurasia"],
+ alt:["Più ondate e percorsi (costiero meridionale o settentrionale) con pesi diversi"],
+ q:["Percorso esatto e numero dei fondatori"],
+ src:[["Max Planck, dicembre 2024","https://www.mpg.de/23832006/new-timeline-for-neandertal-gene-flow-event"],["UC Berkeley News","https://news.berkeley.edu/2024/12/12/a-new-timeline-for-neanderthal-interbreeding-with-modern-humans/"]]},
+{id:"h10",t:4.7e4,s:"g",n:"Incroci con i Neanderthal",
+ rec:"Sapiens e Neanderthal ebbero figli insieme: i non africani portano l'1–2% di DNA neanderthaliano.",
+ pro:["Segmenti neanderthaliani nei genomi antichi e moderni","Unico periodo esteso di flusso genico, a partire da ≈50.500 anni fa e durato ≈7.000 anni"],
+ alt:["Sull'entità dei contatti sociali non ci sono prove dirette"],
+ q:["Quali geni neanderthaliani ci aiutarono ad adattarci?"],
+ src:[["Max Planck","https://www.mpg.de/23832006/new-timeline-for-neandertal-gene-flow-event"],["UC Berkeley","https://ls.berkeley.edu/node/1531"]]},
+{id:"h11",t:4.4e4,s:"g",n:"Incroci con i Denisoviani",
+ rec:"I Papua devono fino al 5% del genoma ai Denisoviani, con eredità da due linee denisoviane distinte.",
+ pro:["Genomi di Papua e Nuova Guinea (Jacobs et al., Cell 2019)","Effetti sui geni immunitari"],
+ alt:["Dove e quando avvennero gli incroci è ricostruito, non osservato"],
+ q:["Dove vivevano i Denisoviani del Sud-est asiatico?"],
+ src:[["Jacobs et al., Cell 2019",DOI("10.1016/j.cell.2019.02.035")],["Vespasiani et al., PLOS Genetics 2022",DOI("10.1371/journal.pgen.1010470")]]},
+{id:"h12",t:4.0e4,s:"r",n:"Perché scomparvero i Neanderthal?",
+ rec:"Le date della scomparsa sono note (41.030–39.260 anni fa); le cause no.",
+ pro:["Convivenza con i sapiens in Europa per migliaia di anni","Popolazioni neanderthaliane piccole e frammentate"],
+ alt:["Competizione con i sapiens","Instabilità climatica","Assorbimento genetico per incroci","Combinazione di fattori"],
+ q:["Quale peso ebbe ciascun fattore?"],
+ src:[["Higham et al., Nature 2014",DOI("10.1038/nature13621")],["UC Berkeley","https://ls.berkeley.edu/node/1531"]]},
+{id:"h13",t:8.0e4,s:"r",n:"Da chi discende l'«hobbit» di Flores?",
+ rec:"Nanismo insulare a partire da H. erectus giunto a Flores, oppure discendenza da un ominine più antico e piccolo.",
+ pro:["Resti di Mata Menge (≈700.000 anni) già di piccola taglia","Proporzioni corporee arcaiche di LB1"],
+ alt:["Le due ipotesi principali sono incompatibili e nessuna è dimostrata"],
+ q:["Come arrivarono gli ominini a Flores?"],
+ src:[["Sutikna et al., Nature 2016",DOI("10.1038/nature17179")],["Smithsonian",SI("homo-floresiensis")]]}
+];
+const svg=document.getElementById("orsvg");if(svg){
+const NS="http://www.w3.org/2000/svg";
+const O={log:true,show:{g:1,y:1,r:1},sel:null,cur:null};
+const TMAX=7.5e6,TMIN=1e4,L=190,R=20,LH=24,TOP=28;
+let Wd=900;
+const xOf=t=>{const w=Wd-L-R;if(O.log){const tt=Math.max(t,TMIN);return L+w*(Math.log10(TMAX)-Math.log10(tt))/(Math.log10(TMAX)-Math.log10(TMIN))}return L+w*(TMAX-t)/TMAX};
+const tOf=x=>{const w=Wd-L-R,f=Math.min(1,Math.max(0,(x-L)/w));return O.log?Math.pow(10,Math.log10(TMAX)-f*(Math.log10(TMAX)-Math.log10(TMIN))):TMAX*(1-f)};
+const fmt=t=>t>=1e6?(t/1e6).toLocaleString("it-IT",{maximumFractionDigits:2})+(Math.abs(t/1e6-1)<.005?" milione di anni fa":" milioni di anni fa"):t>=1e3?Math.round(t/1e3).toLocaleString("it-IT")+".000 anni fa":Math.round(t)+" anni fa";
+const fmtS=t=>t>=1e6?(t/1e6).toLocaleString("it-IT",{maximumFractionDigits:1})+" Ma":Math.round(t/1e3)+" ka";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bd=s=>`<b class="ob ${B[s][0]}">${B[s][1]}</b>`;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const vis=()=>SP.filter(s=>O.show[s.ev]);
+const visH=()=>HY.filter(h=>O.show[h.s]);
+function draw(){
+ const sc=svg.parentNode;Wd=Math.max(780,sc.clientWidth||900);
+ const list=vis(),H=TOP+list.length*LH+70;
+ svg.setAttribute("viewBox",`0 0 ${Wd} ${H}`);svg.setAttribute("height",H);
+ [...svg.querySelectorAll(":scope>*:not(title)")].forEach(n=>n.remove());
+ const defs=el("defs",{},svg);
+ Object.entries(GC).forEach(([k,c])=>{const p=el("pattern",{id:"orh"+k,width:6,height:6,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);el("rect",{width:6,height:6,fill:"#fff",opacity:.6},p);el("line",{x1:0,y1:0,x2:0,y2:6,stroke:c,"stroke-width":2.4},p)});
+ const ticks=O.log?[7e6,5e6,3e6,2e6,1e6,5e5,3e5,2e5,1e5,5e4,3e4,2e4,1e4]:[7e6,6e6,5e6,4e6,3e6,2e6,1e6,0];
+ const gb=TOP+list.length*LH;
+ ticks.forEach(t=>{const x=xOf(t);el("line",{x1:x,x2:x,y1:TOP-6,y2:gb+4,stroke:"var(--line)","stroke-width":1},svg);const tx=el("text",{x,y:TOP-10,"text-anchor":"middle",class:"ax"},svg);tx.textContent=t===0?"oggi":fmtS(t)});
+ const lt=el("text",{x:8,y:TOP-10,class:"ax"},svg);lt.textContent=O.log?"anni fa (scala log)":"anni fa (scala lineare)";
+ list.forEach((s,i)=>{
+  const y=TOP+i*LH,g=el("g",{class:"osp"+(O.sel===s.id?" sel":""),tabindex:0,role:"button","aria-label":`${s.n}, ${s.per[0]}, ${B[s.ev][1]}`,"data-oid":s.id},svg);
+  el("rect",{x:0,y,width:Wd,height:LH,fill:i%2?"var(--pan)":"transparent",opacity:i%2?.45:1},g);
+  el("circle",{cx:12,cy:y+LH/2,r:5,fill:s.ev==="g"?"#2f9e57":s.ev==="y"?"#e0a800":"#d1453b"},g);
+  const tl=el("text",{x:22,y:y+LH/2+4,class:"lb"},g);tl.textContent=s.n.length>27?s.n.replace("Australopithecus","Au.").replace("Paranthropus","P.").replace("Ardipithecus","Ar."):s.n;
+  if(s.u){const x1=xOf(s.u[0]),x2=xOf(s.u[1]);el("rect",{x:Math.min(x1,x2),y:y+6,width:Math.max(3,Math.abs(x2-x1)),height:LH-12,rx:3,fill:`url(#orh${s.g})`},g)}
+  const x1=xOf(s.r[0]),x2=s.r[1]===0?Wd-R:xOf(s.r[1]);
+  el("rect",{class:"bx",x:x1,y:y+5,width:Math.max(4,x2-x1),height:LH-10,rx:4,fill:GC[s.g]},g);
+  if(s.r[1]===0){el("path",{d:`M${Wd-R} ${y+4} l10 ${LH/2-4} l-10 ${LH/2-4}z`,fill:GC[s.g]},g)}
+ });
+ const hy=gb+22;el("line",{x1:L,x2:Wd-R,y1:hy,y2:hy,stroke:"var(--line)"},svg);
+ const ht=el("text",{x:8,y:hy+4,class:"lb"},svg);ht.textContent="Ipotesi e scoperte";
+ visH().forEach((h,k)=>{const x=xOf(h.t),g=el("g",{class:"hm"+(O.sel===h.id?" sel":""),tabindex:0,role:"button","aria-label":`${h.n}: ${B[h.s][1]}`,"data-oid":h.id},svg);
+  el("line",{x1:x,x2:x,y1:TOP,y2:hy,stroke:h.s==="g"?"#2f9e57":h.s==="y"?"#e0a800":"#d1453b","stroke-dasharray":"2 3",opacity:.55,"pointer-events":"none"},g);
+  el("circle",{cx:x,cy:hy+(k%2?14:0),r:7,fill:h.s==="g"?"#2f9e57":h.s==="y"?"#e0a800":"#d1453b"},g);
+  const t=el("title",{},g);t.textContent=h.n});
+ const cx=O.cur==null?null:xOf(O.cur);
+ if(cx!=null){el("line",{id:"orcl",x1:cx,x2:cx,y1:TOP-4,y2:gb,stroke:"var(--ink)","stroke-width":1.6,"pointer-events":"none"},svg)}
+}
+function coex(){
+ if(O.cur==null)return;
+ const t=O.cur,a=SP.filter(s=>t<=s.r[0]&&t>=s.r[1]),b=SP.filter(s=>s.u&&!a.includes(s)&&t<=Math.max(...s.u)&&t>=Math.min(...s.u));
+ const box=document.getElementById("orco");
+ box.innerHTML=`<b>${esc(fmt(t))}</b>: ${a.length?`${a.length===1?"una specie documentata":a.length+" specie documentate contemporaneamente"} — ${a.map(s=>`<i>${esc(s.n)}</i>`).join(", ")}`:"nessuna specie con fossili datati in questo momento (vuoto della documentazione, non assenza di ominini)"}${b.length?`. Possibili, con datazione incerta: ${b.map(s=>`<i>${esc(s.n)}</i>`).join(", ")}`:""}.`;
+}
+const rng=document.getElementById("orrng");
+const setCur=(t,fromR)=>{O.cur=t;if(!fromR){const f=(xOf(t)-L)/(Wd-L-R);rng.value=Math.round(f*1000)}draw();coex()};
+rng.addEventListener("input",()=>setCur(tOf(L+(Wd-L-R)*rng.value/1000),true));
+svg.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*Wd/r.width;if(x<L)return;O.cur=tOf(x);const l=document.getElementById("orcl");const xx=xOf(O.cur);if(l){l.setAttribute("x1",xx);l.setAttribute("x2",xx)}rng.value=Math.round((xx-L)/(Wd-L-R)*1000);coex()});
+const MAPS=(n,la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
+const LAND=[[[-17,21],[-16,28],[-10,30],[-6,36],[10,37],[11,33],[20,31],[25,32],[32,31],[34,28],[39,22],[43,12],[51,12],[51,10],[44,2],[40,-3],[40,-11],[40,-16],[35,-24],[32,-29],[27,-34],[20,-35],[18,-32],[14,-23],[12,-15],[13,-5],[9,-1],[9,4],[5,6],[-5,5],[-8,4],[-13,8],[-17,13]],
+[[-9,43],[-9,37],[-5,36],[3,43],[8,44],[12,44],[16,40],[18,40],[13,46],[19,42],[23,37],[26,40],[29,41],[36,36],[35,33],[34,28],[39,21],[43,13],[45,13],[52,16],[57,19],[59,22],[56,26],[51,27],[48,30],[50,30],[57,25],[62,25],[67,24],[73,21],[77,8],[80,13],[80,16],[87,21],[91,22],[94,17],[98,16],[98,8],[101,3],[104,1],[103,9],[105,9],[109,12],[108,21],[117,23],[121,30],[122,37],[118,38],[121,40],[125,40],[129,35],[129,42],[135,43],[141,48],[140,60],[10,60],[8,55],[5,53],[-4,48],[-1,46]],
+[[-5,50],[1,51],[2,53],[-3,58],[-6,57],[-3,54]],[[95,5],[98,4],[104,-2],[106,-6],[101,-3],[95,3]],[[105,-6],[114,-7],[114,-8.5],[106,-7]],[[109,1],[111,2],[117,7],[119,5],[118,1],[116,-4],[110,-3]],[[119.8,-8.3],[123,-8.2],[123,-8.8],[120,-8.9]],[[120,18.5],[122.3,18.5],[122,14],[124,13],[120.5,14.5]],[[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],[[130,31],[135,34],[140,36],[141,41],[139,38],[132,34]]];
+function mini(sites){
+ const lo0=-20,lo1=140,la0=-36,la1=60,W=420,H=Math.round(W*(la1-la0)/(lo1-lo0));
+ const P=(lo,la)=>[((lo-lo0)/(lo1-lo0)*W).toFixed(1),((la1-la)/(la1-la0)*H).toFixed(1)];
+ return `<svg class="ormap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mappa schematica dei siti di ritrovamento">${LAND.map(p=>`<path d="M${p.map(q=>P(q[0],q[1]).join(" ")).join("L")}Z"/>`).join("")}${sites.map(([n,la,lo])=>{const[x,y]=P(lo,la);return `<circle cx="${x}" cy="${y}" r="5" fill="#b23a48" stroke="#fff" stroke-width="1.5"><title>${esc(n)}</title></circle>`}).join("")}</svg>`;
+}
+const srcs=a=>`<ul class="orsrc">${a.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ul>`;
+function showS(s){
+ const d=document.getElementById("ordet");
+ d.innerHTML=`<h3><i>${esc(s.n)}</i></h3><p class="sub">${s.it?esc(s.it)+" · ":""}${esc(GN[s.g])} · scheda complessiva ${bd(s.ev)}</p>
+ <div class="orrow"><b>Periodo</b><div>${bd(s.per[1])} ${esc(s.per[0])}${s.per[2]?`<br><span class="mdmut">${esc(s.per[2])}</span>`:""}</div></div>
+ <div class="orrow"><b>Luoghi dei ritrovamenti</b><div>${mini(s.siti)}<ul>${s.siti.map(([n,la,lo])=>`<li>${esc(n)} · <a href="${MAPS(n,la,lo)}" target="_blank" rel="noopener">mappa</a></li>`).join("")}</ul></div></div>
+ <div class="orrow"><b>Fossili e reperti</b><ul>${s.fos.map(([t,b])=>`<li>${bd(b)} ${esc(t)}</li>`).join("")}</ul></div>
+ <div class="orrow"><b>Metodi di datazione</b><ul>${s.dat.map(([t,b])=>`<li>${bd(b)} ${esc(t)}</li>`).join("")}</ul></div>
+ <div class="orrow"><b>Scoperta</b><div>${bd("g")} ${esc(s.sco)}</div></div>
+ <div class="orrow"><b>Posizione nell'albero</b><div>${bd(s.pos[1])} ${esc(s.pos[0])}</div></div>
+ <div class="orrow"><b>Fonti verificabili</b>${srcs(s.src)}</div>
+ <p class="orprin">Le barre indicano dove ci sono fossili datati, non l'intera vita della specie: comparsa e scomparsa reali possono essere più antiche o più recenti.</p>`;
+}
+function showH(h){
+ const d=document.getElementById("ordet");
+ d.innerHTML=`<h3>${esc(h.n)}</h3><p class="sub">${esc(fmt(h.t))} · ${bd(h.s)}</p>
+ <div class="orrow"><b>Ricostruzione proposta</b><div>${esc(h.rec)}</div></div>
+ <div class="orrow"><b>Prove a sostegno</b><ul>${h.pro.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <div class="orrow"><b>Interpretazioni alternative</b><ul>${h.alt.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <div class="orrow"><b>Questioni aperte</b><ul>${h.q.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <div class="orrow"><b>Fonti verificabili</b>${srcs(h.src)}</div>
+ <p class="orprin">${h.s==="g"?"Documentato: le prove materiali sono pubblicate e replicabili.":h.s==="y"?"Ricostruito: è l'interpretazione più sostenuta, ma non un fatto accertato.":"Non dimostrato: ipotesi senza conferme sufficienti. Non va presentata come un fatto."}</p>`;
+}
+function hlist(){document.getElementById("orhl").innerHTML=visH().slice().sort((a,b)=>b.t-a.t).map(h=>`<button class="orh${O.sel===h.id?" sel":""}" data-oid="${h.id}">${bd(h.s)} ${esc(h.n)}<small>${esc(fmt(h.t))}</small></button>`).join("")}
+function pick(id,focus){O.sel=id;const s=SP.find(x=>x.id===id),h=HY.find(x=>x.id===id);if(s){showS(s);if(O.cur==null||!(O.cur<=s.r[0]&&O.cur>=s.r[1]))O.cur=s.r[1]===0?s.r[0]/2:(s.r[0]+s.r[1])/2}else if(h){showH(h);O.cur=h.t}setCur(O.cur);hlist();if(focus){const d=document.getElementById("ordet");d.focus({preventScroll:true});d.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+svg.addEventListener("click",e=>{const g=e.target.closest("[data-oid]");if(g)pick(g.dataset.oid,true)});
+svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest("[data-oid]");if(g){e.preventDefault();pick(g.dataset.oid,true)}});
+document.getElementById("orhl").addEventListener("click",e=>{const b=e.target.closest("[data-oid]");if(b)pick(b.dataset.oid,true)});
+const lg=document.getElementById("orlog"),ln=document.getElementById("orlin");
+const sc=v=>{O.log=v;lg.classList.toggle("on",v);ln.classList.toggle("on",!v);lg.setAttribute("aria-pressed",v);ln.setAttribute("aria-pressed",!v);setCur(O.cur)};
+lg.onclick=()=>sc(true);ln.onclick=()=>sc(false);
+document.querySelectorAll("#origini [data-of]").forEach(b=>b.onclick=()=>{const k=b.dataset.of;O.show[k]=O.show[k]?0:1;if(!O.show.g&&!O.show.y&&!O.show.r)O.show[k]=1;b.classList.toggle("on",!!O.show[k]);b.setAttribute("aria-pressed",!!O.show[k]);draw();hlist()});
+addEventListener("resize",()=>{if(svg.getBoundingClientRect().width)setCur(O.cur)});
+window.__ORI={SP,HY};
+pick("sap");O.cur=2e6;setCur(O.cur);
+}}</script>
 
 <section class="band fo" id="fonti">
  <div class="in">
@@ -4508,7 +4947,7 @@ window.VIAGGI=VG;
 }
 </script>
 <script>{
-const V=[["esplora","Esplora",["oggi","chiedi","griglia","linea","doppia","globo"]],["legami","Legami",["viaggi","rete","epoche","confronto","aree","protagonisti","controfattuali"]],["popolo","Popolo",["popolo"]],["scuola","Scuola",["scuola","passaporto","editor"]],["fonti","Fonti",["fonti"]]];
+const V=[["esplora","Esplora",["oggi","chiedi","griglia","linea","doppia","globo"]],["origini","Origini",["origini"]],["legami","Legami",["viaggi","rete","epoche","confronto","aree","protagonisti","controfattuali"]],["popolo","Popolo",["popolo"]],["scuola","Scuola",["scuola","passaporto","editor"]],["fonti","Fonti",["fonti"]]];
 const of={};V.forEach(([k,,ss])=>ss.forEach(id=>of[id]=k));
 const nav=document.querySelector("nav.nv"),bar=document.createElement("div");
 bar.className="vw";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Aree dell'atlante");
