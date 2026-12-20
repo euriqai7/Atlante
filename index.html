@@ -75,34 +75,63 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .ckfig figcaption{padding:6px 9px;font-size:12px;line-height:1.35;color:#d7e6ec}
 @media (max-width:700px){.fly.orb .flytl2{height:96px}.fly.orb .flyck{bottom:296px}}
 /* ===== Modalità gioco: HUD fantascienza (tema attivabile) ===== */
-:root[data-game]{color-scheme:dark;--bg:#050b14;--ink:#d8f6ff;--mut:#6fa3b8;--line:#123a4d;--pan:#0a1826;--sea:#03101c;--acc:#29e3ff;--eu:#5aa8ff;--am:#ff4fa3;--as:#ffc94a;--af:#3dffa8;--oc:#b77bff;--hud:#29e3ff;--hud2:#ff3dbe;--glow:0 0 6px rgba(41,227,255,.55),0 0 18px rgba(41,227,255,.25)}
-:root[data-game] body{background:radial-gradient(1200px 600px at 70% -10%,rgba(41,227,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(255,61,190,.08),transparent 60%),linear-gradient(rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,#050b14;background-attachment:fixed}
-:root[data-game] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-:root[data-game] h1,:root[data-game] h2,:root[data-game] h3,:root[data-game] .big,:root[data-game] .yy,:root[data-game] .mdy,:root[data-game] #dky,:root[data-game] .tabs button,:root[data-game] .tc b{font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Consolas,monospace!important;letter-spacing:.04em;text-transform:uppercase}
-:root[data-game] h2,:root[data-game] h3{color:var(--hud);text-shadow:var(--glow)}
-:root[data-game] h2::before{content:"// ";color:var(--hud2);text-shadow:none}
-:root[data-game] .top{background:linear-gradient(180deg,rgba(3,16,28,.92),rgba(5,11,20,.6));border-bottom:1px solid var(--hud);box-shadow:0 1px 0 rgba(41,227,255,.3),0 10px 40px rgba(41,227,255,.08)}
-:root[data-game] .top h1{color:#eafcff;text-shadow:var(--glow)}
-:root[data-game] .big{color:var(--hud);text-shadow:0 0 10px rgba(41,227,255,.8),0 0 30px rgba(41,227,255,.4);font-variant-numeric:tabular-nums}
-:root[data-game] .big small{color:var(--hud2);letter-spacing:.2em}
-:root[data-game] nav.nv{background:rgba(3,12,22,.88);border-bottom:1px solid var(--hud)}
-:root[data-game] nav.nv a{font-family:ui-monospace,Consolas,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border-radius:2px}
-:root[data-game] nav.nv a:hover{color:var(--hud);background:rgba(41,227,255,.08);box-shadow:inset 0 -2px 0 var(--hud)}
-:root[data-game] .band{position:relative}
-:root[data-game] .card,:root[data-game] .gbox,:root[data-game] .spb,:root[data-game] #mdb,:root[data-game] .mdb,:root[data-game] .askans{background:linear-gradient(var(--hud),var(--hud)) top left/14px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) top left/2px 14px no-repeat,linear-gradient(var(--hud),var(--hud)) bottom right/14px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) bottom right/2px 14px no-repeat,rgba(8,22,36,.82)!important;border:1px solid rgba(41,227,255,.28)!important;border-radius:4px!important;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 24px rgba(41,227,255,.08)}
-:root[data-game] button,:root[data-game] .chip{border-radius:3px;border-color:rgba(41,227,255,.45);background:rgba(41,227,255,.06);color:var(--ink);font-family:ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
-:root[data-game] button:hover,:root[data-game] .chip:hover{background:rgba(41,227,255,.16);box-shadow:var(--glow);color:#fff}
-:root[data-game] button.on,:root[data-game] .chip.on,:root[data-game] [aria-pressed=true],:root[data-game] [aria-selected=true]{background:var(--hud)!important;color:#021018!important;border-color:var(--hud)!important;box-shadow:var(--glow)}
-:root[data-game] .heroimm,:root[data-game] .gamebtn{background:transparent;color:var(--hud2);border:1px solid var(--hud2);box-shadow:0 0 10px rgba(255,61,190,.35)}
-:root[data-game] .dock{background:rgba(3,12,22,.94)!important;border-top:1px solid var(--hud);box-shadow:0 -8px 30px rgba(41,227,255,.12)}
-:root[data-game] .dock #dky{color:var(--hud);text-shadow:var(--glow)}
-:root[data-game] a{color:var(--hud)}
-:root[data-game] input,:root[data-game] textarea,:root[data-game] select{background:rgba(3,12,22,.9);color:var(--ink);border:1px solid rgba(41,227,255,.4);border-radius:3px;font-family:ui-monospace,Consolas,monospace}
-:root[data-game] input:focus,:root[data-game] textarea:focus{outline:1px solid var(--hud);box-shadow:var(--glow)}
-:root[data-game] footer{border-top:1px solid var(--line);color:var(--mut);font-family:ui-monospace,Consolas,monospace;font-size:12px}
-:root[data-game] ::selection{background:var(--hud2);color:#fff}
-:root[data-game] img{filter:none!important}
-@media (prefers-reduced-motion:no-preference){:root[data-game] .big{animation:hudpulse 3.2s ease-in-out infinite}@keyframes hudpulse{50%{text-shadow:0 0 16px rgba(41,227,255,.95),0 0 42px rgba(41,227,255,.5)}}}
+:root[data-game=hud]{color-scheme:dark;--bg:#050b14;--ink:#d8f6ff;--mut:#6fa3b8;--line:#123a4d;--pan:#0a1826;--sea:#03101c;--acc:#29e3ff;--eu:#5aa8ff;--am:#ff4fa3;--as:#ffc94a;--af:#3dffa8;--oc:#b77bff;--hud:#29e3ff;--hud2:#ff3dbe;--glow:0 0 6px rgba(41,227,255,.55),0 0 18px rgba(41,227,255,.25)}
+:root[data-game=hud] body{background:radial-gradient(1200px 600px at 70% -10%,rgba(41,227,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(255,61,190,.08),transparent 60%),linear-gradient(rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,#050b14;background-attachment:fixed}
+:root[data-game=hud] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+:root[data-game=hud] h1,:root[data-game=hud] h2,:root[data-game=hud] h3,:root[data-game=hud] .big,:root[data-game=hud] .yy,:root[data-game=hud] .mdy,:root[data-game=hud] #dky,:root[data-game=hud] .tabs button,:root[data-game=hud] .tc b{font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Consolas,monospace!important;letter-spacing:.04em;text-transform:uppercase}
+:root[data-game=hud] h2,:root[data-game=hud] h3{color:var(--hud);text-shadow:var(--glow)}
+:root[data-game=hud] h2::before{content:"// ";color:var(--hud2);text-shadow:none}
+:root[data-game=hud] .top{background:linear-gradient(180deg,rgba(3,16,28,.92),rgba(5,11,20,.6));border-bottom:1px solid var(--hud);box-shadow:0 1px 0 rgba(41,227,255,.3),0 10px 40px rgba(41,227,255,.08)}
+:root[data-game=hud] .top h1{color:#eafcff;text-shadow:var(--glow)}
+:root[data-game=hud] .big{color:var(--hud);text-shadow:0 0 10px rgba(41,227,255,.8),0 0 30px rgba(41,227,255,.4);font-variant-numeric:tabular-nums}
+:root[data-game=hud] .big small{color:var(--hud2);letter-spacing:.2em}
+:root[data-game=hud] nav.nv{background:rgba(3,12,22,.88);border-bottom:1px solid var(--hud)}
+:root[data-game=hud] nav.nv a{font-family:ui-monospace,Consolas,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border-radius:2px}
+:root[data-game=hud] nav.nv a:hover{color:var(--hud);background:rgba(41,227,255,.08);box-shadow:inset 0 -2px 0 var(--hud)}
+:root[data-game=hud] .band{position:relative}
+:root[data-game=hud] .card,:root[data-game=hud] .gbox,:root[data-game=hud] .spb,:root[data-game=hud] #mdb,:root[data-game=hud] .mdb,:root[data-game=hud] .askans{background:linear-gradient(var(--hud),var(--hud)) top left/14px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) top left/2px 14px no-repeat,linear-gradient(var(--hud),var(--hud)) bottom right/14px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) bottom right/2px 14px no-repeat,rgba(8,22,36,.82)!important;border:1px solid rgba(41,227,255,.28)!important;border-radius:4px!important;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 24px rgba(41,227,255,.08)}
+:root[data-game=hud] button,:root[data-game=hud] .chip{border-radius:3px;border-color:rgba(41,227,255,.45);background:rgba(41,227,255,.06);color:var(--ink);font-family:ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+:root[data-game=hud] button:hover,:root[data-game=hud] .chip:hover{background:rgba(41,227,255,.16);box-shadow:var(--glow);color:#fff}
+:root[data-game=hud] button.on,:root[data-game=hud] .chip.on,:root[data-game=hud] [aria-pressed=true],:root[data-game=hud] [aria-selected=true]{background:var(--hud)!important;color:#021018!important;border-color:var(--hud)!important;box-shadow:var(--glow)}
+:root[data-game=hud] .heroimm,:root[data-game=hud] .gamebtn{background:transparent;color:var(--hud2);border:1px solid var(--hud2);box-shadow:0 0 10px rgba(255,61,190,.35)}
+:root[data-game=hud] .dock{background:rgba(3,12,22,.94)!important;border-top:1px solid var(--hud);box-shadow:0 -8px 30px rgba(41,227,255,.12)}
+:root[data-game=hud] .dock #dky{color:var(--hud);text-shadow:var(--glow)}
+:root[data-game=hud] a{color:var(--hud)}
+:root[data-game=hud] input,:root[data-game=hud] textarea,:root[data-game=hud] select{background:rgba(3,12,22,.9);color:var(--ink);border:1px solid rgba(41,227,255,.4);border-radius:3px;font-family:ui-monospace,Consolas,monospace}
+:root[data-game=hud] input:focus,:root[data-game=hud] textarea:focus{outline:1px solid var(--hud);box-shadow:var(--glow)}
+:root[data-game=hud] footer{border-top:1px solid var(--line);color:var(--mut);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+:root[data-game=hud] ::selection{background:var(--hud2);color:#fff}
+:root[data-game=hud] img{filter:none!important}
+@media (prefers-reduced-motion:no-preference){:root[data-game=hud] .big{animation:hudpulse 3.2s ease-in-out infinite}@keyframes hudpulse{50%{text-shadow:0 0 16px rgba(41,227,255,.95),0 0 42px rgba(41,227,255,.5)}}}
+/* ===== Modalità gioco: Mondo a blocchi (tema attivabile) ===== */
+:root[data-game=blocchi]{color-scheme:light;--bg:#ffffff;--ink:#1b1f24;--mut:#4d5866;--line:#1b1f24;--pan:#f3f6fa;--sea:#2f8bff;--acc:#ff3b30;--eu:#1e6bff;--am:#ff3b6b;--as:#ffb400;--af:#14b84b;--oc:#8a3cff;--bk:#1b1f24;--blk:0 5px 0 #1b1f24}
+:root[data-game=blocchi] body{background:linear-gradient(#8fd3ff 0,#bfe8ff 380px,#e9f7ff 900px,#f6fbff 100%) fixed;font-weight:600}
+:root[data-game=blocchi] h1,:root[data-game=blocchi] h2,:root[data-game=blocchi] h3,:root[data-game=blocchi] .big,:root[data-game=blocchi] .yy,:root[data-game=blocchi] .mdy,:root[data-game=blocchi] #dky,:root[data-game=blocchi] .tabs button,:root[data-game=blocchi] .tc b{font-family:"Source Sans 3",system-ui,sans-serif!important;font-weight:900!important;letter-spacing:-.01em}
+:root[data-game=blocchi] .top{background:radial-gradient(circle at 10px 10px,rgba(255,255,255,.28) 0 5px,rgba(0,0,0,.12) 6px,transparent 7px) 0 0/24px 24px,linear-gradient(#2f8bff,#1e6bff);border-bottom:6px solid var(--bk);box-shadow:0 6px 0 #14b84b,0 12px 0 #0e8a37}
+:root[data-game=blocchi] .top h1,:root[data-game=blocchi] .big{color:#fff;text-shadow:-3px -3px 0 var(--bk),3px -3px 0 var(--bk),-3px 3px 0 var(--bk),3px 3px 0 var(--bk),0 7px 0 var(--bk)}
+:root[data-game=blocchi] .top p{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+:root[data-game=blocchi] .big small{color:#ffe14d;text-shadow:0 2px 0 var(--bk)}
+:root[data-game=blocchi] h2{color:var(--bk);display:inline-block;background:#ffd21f;border:4px solid var(--bk);border-radius:12px;padding:6px 16px 8px;box-shadow:var(--blk);transform:rotate(-1deg)}
+:root[data-game=blocchi] nav.nv{background:#fff;border-bottom:4px solid var(--bk)}
+:root[data-game=blocchi] nav.nv a{font-weight:800;border-radius:10px}
+:root[data-game=blocchi] nav.nv a:hover{background:#ffd21f}
+:root[data-game=blocchi] .card,:root[data-game=blocchi] .gbox,:root[data-game=blocchi] .spb,:root[data-game=blocchi] #mdb,:root[data-game=blocchi] .mdb,:root[data-game=blocchi] .askans{background:#fff!important;border:4px solid var(--bk)!important;border-radius:14px!important;box-shadow:0 7px 0 var(--bk)!important}
+:root[data-game=blocchi] button,:root[data-game=blocchi] .chip{font-weight:900;border:3px solid var(--bk);border-radius:12px;background:#fff;color:var(--bk);box-shadow:0 4px 0 var(--bk);transition:transform .06s,box-shadow .06s}
+:root[data-game=blocchi] button:hover,:root[data-game=blocchi] .chip:hover{background:#ffe86b}
+:root[data-game=blocchi] button:active,:root[data-game=blocchi] .chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bk)}
+:root[data-game=blocchi] button.on,:root[data-game=blocchi] .chip.on,:root[data-game=blocchi] [aria-pressed=true],:root[data-game=blocchi] [aria-selected=true]{background:#14b84b!important;color:#fff!important;border-color:var(--bk)!important}
+:root[data-game=blocchi] .heroimm{background:#ffd21f;color:var(--bk)}
+:root[data-game=blocchi] .dock{background:radial-gradient(circle at 10px 10px,rgba(255,255,255,.18) 0 5px,transparent 6px) 0 0/24px 24px,#1e6bff!important;border-top:5px solid var(--bk);box-shadow:0 -5px 0 #14b84b}
+:root[data-game=blocchi] .dock #dky{color:#fff;text-shadow:-2px -2px 0 var(--bk),2px -2px 0 var(--bk),-2px 2px 0 var(--bk),2px 2px 0 var(--bk),0 4px 0 var(--bk)}
+:root[data-game=blocchi] .dock,:root[data-game=blocchi] .dock small,:root[data-game=blocchi] .dock label{color:#fff}
+:root[data-game=blocchi] .dock .dkn{border:0;box-shadow:none;background:transparent;color:#fff}
+:root[data-game=blocchi] .vw button{border:0;box-shadow:none;background:transparent}
+:root[data-game=blocchi] .vw button.on,:root[data-game=blocchi] .vw button[aria-selected=true],:root[data-game=blocchi] .vw button[aria-pressed=true]{background:#14b84b!important;color:#fff!important;border:3px solid var(--bk)!important;box-shadow:0 4px 0 var(--bk)}
+:root[data-game=blocchi] input,:root[data-game=blocchi] textarea,:root[data-game=blocchi] select{border:3px solid var(--bk);border-radius:12px;background:#fff;color:var(--bk);font-weight:700}
+:root[data-game=blocchi] a{color:#1e6bff;font-weight:800}
+:root[data-game=blocchi] footer{border-top:4px solid var(--bk);background:#14b84b;color:#fff}
+:root[data-game=blocchi] ::selection{background:#ffd21f;color:var(--bk)}
+:root[data-game=blocchi] img{filter:none!important}
 .gamebtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#eef6f8;font:800 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
 .gamebtn:hover{background:rgba(255,255,255,.1)}
 </style>
@@ -5349,10 +5378,11 @@ addEventListener("hashchange",fromHash);fromHash();
 }</script>
 <script>
 (function(){const R=document.documentElement,b=document.getElementById("gamebtn");if(!b)return;
-const set=on=>{if(on)R.setAttribute("data-game","");else R.removeAttribute("data-game");b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?"Esci dal gioco":"Modalità gioco";try{localStorage.setItem("atl-game",on?"1":"0")}catch(e){}};
-let s=null;try{s=localStorage.getItem("atl-game")}catch(e){}
-if(s==="1")set(true);
-b.addEventListener("click",()=>set(!R.hasAttribute("data-game")));})();
+const M=["","hud","blocchi"],L={"":"Modalità gioco","hud":"Gioco: astronave","blocchi":"Gioco: mondo a blocchi"};
+const set=m=>{if(m)R.setAttribute("data-game",m);else R.removeAttribute("data-game");b.setAttribute("aria-pressed",m?"true":"false");b.querySelector("span").textContent=L[m];b.title=m?"Clic per cambiare stile o tornare all'aspetto normale":"Attiva la grafica in stile videogioco";try{localStorage.setItem("atl-game",m)}catch(e){}};
+let s="";try{s=localStorage.getItem("atl-game")||"";if(s==="1")s="hud";if(s==="0")s=""}catch(e){}
+if(M.includes(s)&&s)set(s);
+b.addEventListener("click",()=>{const c=R.getAttribute("data-game")||"";set(M[(M.indexOf(c)+1)%M.length])});})();
 </script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
