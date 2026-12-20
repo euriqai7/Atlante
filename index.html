@@ -272,7 +272,7 @@ html.mdopen{overflow:hidden}
  </div>
 </header>
 <nav class="nv" aria-label="Sezioni"><div class="in">
- <a href="#oggi">Oggi</a><a href="#chiedi">Chiedi</a><a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#origini">Origini dell'uomo</a><a href="#musei">Musei e archivi</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
+ <a href="#oggi">Oggi</a><a href="#chiedi">Chiedi</a><a href="#griglia">Griglia</a><a href="#linea">Linea del tempo</a><a href="#doppia">Vista doppia</a><a href="#popolo">Vita del popolo</a><a href="#epoche">Epoche e connessioni</a><a href="#confronto">Confronto</a><a href="#aree">Aree</a><a href="#protagonisti">Protagonisti</a><a href="#scuola">Scuola</a><a href="#globo">Globo e mappa</a><a href="#rete">Connessioni</a><a href="#gioca">Macchina del tempo</a><a href="#controfattuali">What-if</a><a href="#editor">I tuoi contenuti</a><a href="#passaporto">Passaporto</a><a href="#origini">Origini dell'uomo</a><a href="#mappa-storica">Mappa storica</a><a href="#musei">Musei e archivi</a><a href="#fonti">Fonti</a><button id="snav" class="fnav snav" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Cerca <kbd style="font-size:12px;opacity:.6">/</kbd></button><button id="fnav" class="fnav" aria-pressed="false" aria-controls="fdrw">Filtri</button>
 </div></nav>
 <style>
 .sp{position:fixed;inset:0;z-index:70;background:rgba(6,20,26,.55);display:flex;justify-content:center;align-items:flex-start;padding:min(10vh,90px) 12px 12px;opacity:0;transition:opacity .15s}
@@ -1810,6 +1810,26 @@ window.__ORI={SP,HY};
 pick("sap");O.cur=2e6;setCur(O.cur);
 }}</script>
 
+<section class="band hm" id="mappa-storica">
+ <div class="in">
+  <h2>Mappa storica: il mondo com'era nell'anno scelto</h2>
+  <p class="lede">Una mappa vettoriale navigabile (MapLibre) che cambia con l'anno: strade, confini, città ed edifici di OpenHistoricalMap esistenti in quel momento, i luoghi antichi del gazzetteer Pleiades e gli eventi dell'Atlante. I dati arrivano come tessere vettoriali, un archivio PMTiles e GeoJSON.</p>
+  <div class="hmbar">
+   <label class="hmy">Anno <input type="range" id="hmr" min="-3000" max="2026" step="1" value="1500" aria-describedby="hmyv"><b id="hmyv" class="num">1500</b></label>
+   <input id="hmn" type="number" min="-3000" max="2026" value="1500" aria-label="Anno esatto" class="hmn">
+   <button class="tw" id="hmsync">Anno dell'Atlante</button>
+  </div>
+  <div class="hmbar hmlay" role="group" aria-label="Livelli">
+   <label><input type="checkbox" id="hmo" checked> 🗺️ OpenHistoricalMap</label>
+   <label><input type="checkbox" id="hmp" checked> 🏛️ Luoghi antichi (Pleiades)</label>
+   <label><input type="checkbox" id="hmpa"> solo quelli attestati nell'anno</label>
+   <label><input type="checkbox" id="hme" checked> 📍 Eventi dell'Atlante (±<select id="hmw"><option>10</option><option>25</option><option selected>50</option><option>100</option><option>250</option></select> anni)</label>
+   <button class="tw" id="hmgj">Scarica GeoJSON</button>
+  </div>
+  <div id="hmap" class="hmap" role="region" aria-label="Mappa storica interattiva"><p class="hmload">La mappa si carica quando arrivi qui…</p></div>
+  <p class="mdmut hmcr">Fonti: <a href="https://www.openhistoricalmap.org/" target="_blank" rel="noopener">OpenHistoricalMap</a> (dati CC0, contributori OHM) · <a href="https://pleiades.stoa.org/" target="_blank" rel="noopener">Pleiades</a> 4.1, 28 maggio 2025 (CC BY 3.0, «Pleiades: A Gazetteer of Past Places») · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · eventi: redazione dell'Atlante. La copertura di OpenHistoricalMap è disomogenea: dove la mappa è vuota non mancavano città, mancano ancora i dati.</p>
+ </div>
+</section>
 <section class="band mu" id="musei">
  <div class="in">
   <h2>Musei e archivi: oggetti 3D, manoscritti, fotografie</h2>
@@ -5470,6 +5490,58 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("[data-mu]");if
  const e=ev.target.closest("[data-muev]");if(e&&window.__ATL){window.__ATL.openModal(+e.dataset.muev)}});
 list();$("#muview").innerHTML='<p class="mdmut">Scegli un oggetto: si apre il visualizzatore 3D della Smithsonian. Trascina per ruotarlo.</p>';
 window.__MU={O3,MS,PH,show,search};})();
+</script>
+<style>
+.hm .hmbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.hm .hmy{display:flex;gap:10px;align-items:center;flex:1;min-width:260px;font-weight:700}.hm .hmy input{flex:1}.hm .hmy b{min-width:90px}.hm .hmn{width:100px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 8px;font:inherit}.hm .tw{min-height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.hm .hmlay label{display:flex;gap:6px;align-items:center;font-size:15px}.hm select{font:inherit;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.hmap{position:relative;width:100%;height:min(72vh,640px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfe0e8}.hmload{padding:20px;color:#345}.hmcr{font-size:13px;margin-top:8px}
+.hmap .maplibregl-popup-content{font:14px/1.4 "Source Sans 3",system-ui,sans-serif;color:#10293c;max-width:280px}.hmap .maplibregl-popup-content b{display:block;font-size:15px;margin-bottom:2px}.hmap .maplibregl-popup-content button{margin-top:6px;border:1px solid #9ab;border-radius:8px;background:#fff;padding:4px 8px;cursor:pointer}
+</style><script>
+(()=>{const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yT=y=>y<1?(-y)+" a.C.":String(y);let Y=1500,map=null,ohmL=[],ready=false;
+const CDN="https://cdn.jsdelivr.net/npm/";
+const load=(u,css)=>new Promise((ok,ko)=>{const e=document.createElement(css?"link":"script");if(css){e.rel="stylesheet";e.href=u}else e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
+const LEG=["==","!=","in","!in","has","!has","<",">","<=",">=","none"];
+const legacy=f=>Array.isArray(f)&&(((f[0]==="all"||f[0]==="any")&&f.slice(1).some(legacy))||(LEG.includes(f[0])&&typeof f[1]==="string"));
+/* L'Atlante e Pleiades scrivono -480 per il 480 a.C. (niente anno 0); OHM usa date astronomiche ISO, dove il 480 a.C. è -479 */
+const dec=y=>y<0?y+1:y;
+function dateF(y){const a=dec(y),b=a+1;return["all",["any",["!",["has","start_decdate"]],["<",["get","start_decdate"],b]],["any",["!",["has","end_decdate"]],[">=",["get","end_decdate"],a]]]}
+function plF(){const base=["all"];if($("#hmpa").checked)base.push(["<=",["coalesce",["get","a"],-99999],Y],[">=",["coalesce",["get","b"],99999],Y]);return base}
+function evGJ(){const w=+$("#hmw").value,A=window.__ATL;if(!A)return{type:"FeatureCollection",features:[]};
+ return{type:"FeatureCollection",features:A.E.filter(e=>Number.isFinite(e.la)&&Math.abs(e.y-Y)<=w).map(e=>({type:"Feature",geometry:{type:"Point",coordinates:[e.lo,e.la]},properties:{id:e.id,n:e.n,y:e.y,c:e.c,d:Math.abs(e.y-Y)}}))}}
+function apply(){if(!ready)return;$("#hmyv").textContent=yT(Y);$("#hmr").value=Y;$("#hmn").value=Y;
+ const vis=$("#hmo").checked?"visible":"none";for(const l of ohmL){if(!l.leg)map.setFilter(l.id,l.f?["all",l.f,dateF(Y)]:dateF(Y));map.setLayoutProperty(l.id,"visibility",vis)}
+ map.setLayoutProperty("pl-c","visibility",$("#hmp").checked?"visible":"none");map.setLayoutProperty("pl-l","visibility",$("#hmp").checked?"visible":"none");map.setFilter("pl-c",plF());map.setFilter("pl-l",plF());
+ map.getSource("ev").setData(evGJ());["ev-c","ev-l"].forEach(i=>map.setLayoutProperty(i,"visibility",$("#hme").checked?"visible":"none"))}
+let tmr=0;const setY=y=>{Y=Math.max(-3000,Math.min(2026,Math.round(+y||0)));$("#hmyv").textContent=yT(Y);clearTimeout(tmr);tmr=setTimeout(apply,120)};
+async function init(){if(map)return;const el=$("#hmap");el.innerHTML='<p class="hmload">Carico MapLibre, OpenHistoricalMap e Pleiades…</p>';
+ try{await Promise.all([load(CDN+"maplibre-gl@4.7.1/dist/maplibre-gl.css",1),load(CDN+"maplibre-gl@4.7.1/dist/maplibre-gl.js"),load(CDN+"pmtiles@3.2.1/dist/pmtiles.js")]);
+ const proto=new pmtiles.Protocol();maplibregl.addProtocol("pmtiles",proto.tile);
+ const style=await fetch("https://www.openhistoricalmap.org/map-styles/main/main.json").then(r=>r.json());
+ style.layers.forEach(l=>{if(l.source==="ohm")ohmL.push({id:l.id,f:l.filter&&l.filter!==""?l.filter:null,leg:legacy(l.filter)})});
+ const pm=new URL("pleiades.pmtiles",location.href).href;
+ style.sources.pl={type:"vector",url:"pmtiles://"+pm,attribution:'<a href="https://pleiades.stoa.org/" target="_blank">Pleiades</a> CC BY 3.0'};
+ style.sources.ev={type:"geojson",data:{type:"FeatureCollection",features:[]}};
+ style.sources.ohm.attribution='<a href="https://www.openhistoricalmap.org/copyright" target="_blank">OpenHistoricalMap</a>';
+ const C=["match",["get","t"],"Insediamento","#b5532a","Fortezza","#6b4f8a","Tempio","#2f7f6f","Santuario","#2f7f6f","Porto","#2a6fb5","Sito archeologico","#8a6d2f","#6b6b6b"];
+ style.layers.push({id:"pl-c",type:"circle",source:"pl","source-layer":"pleiades",paint:{"circle-color":C,"circle-radius":["interpolate",["linear"],["zoom"],1,2,5,3.5,8,5,12,7],"circle-stroke-color":"#fff","circle-stroke-width":1,"circle-opacity":.9}},
+  {id:"pl-l",type:"symbol",source:"pl","source-layer":"pleiades",minzoom:5,layout:{"text-field":["get","n"],"text-font":["OpenHistorical Italic"],"text-size":12,"text-offset":[0,.9],"text-anchor":"top","text-optional":true},paint:{"text-color":"#4a2a14","text-halo-color":"#fff","text-halo-width":1.2}},
+  {id:"ev-c",type:"circle",source:"ev",paint:{"circle-color":"#d9461f","circle-radius":["interpolate",["linear"],["get","d"],0,9,250,4],"circle-stroke-color":"#fff","circle-stroke-width":2}},
+  {id:"ev-l",type:"symbol",source:"ev",layout:{"text-field":["concat",["get","n"]],"text-font":["OpenHistorical Bold"],"text-size":13,"text-offset":[0,1.1],"text-anchor":"top","text-optional":true},paint:{"text-color":"#7a1f08","text-halo-color":"#fff","text-halo-width":1.5}});
+ el.innerHTML="";map=new maplibregl.Map({container:el,style,center:[20,38],zoom:2.6,attributionControl:{compact:true},cooperativeGestures:false});
+ map.addControl(new maplibregl.NavigationControl(),"top-right");map.addControl(new maplibregl.ScaleControl({unit:"metric"}));
+ map.on("load",()=>{ready=true;apply()});
+ map.on("click","pl-c",ev=>{const p=ev.features[0].properties;const r=(p.a!=null||p.b!=null)?`Attestato: ${p.a!=null?yT(p.a):"?"} – ${p.b!=null?yT(p.b):"?"}`:"Periodo di attestazione non indicato";
+  new maplibregl.Popup().setLngLat(ev.lngLat).setHTML(`<b>${esc(p.n)}</b>${esc(p.t)}<br>${r}<br>Precisione della posizione: ${p.p==="precise"?"precisa":"approssimativa"}<br><a href="https://pleiades.stoa.org/places/${+p.id}" target="_blank" rel="noopener">Scheda Pleiades ↗</a> · CC BY 3.0`).addTo(map)});
+ map.on("click","ev-c",ev=>{const p=ev.features[0].properties;new maplibregl.Popup().setLngLat(ev.lngLat).setHTML(`<b>${esc(p.n)}</b>${yT(p.y)}<br><button data-hmev="${+p.id}">Apri la scheda</button>`).addTo(map)});
+ ["pl-c","ev-c"].forEach(i=>{map.on("mouseenter",i,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",i,()=>map.getCanvas().style.cursor="")});
+ }catch(e){el.innerHTML='<p class="hmload">La mappa non si è caricata ('+esc(e.message||e)+'). Controlla la connessione e ricarica la pagina.</p>';map=null}}
+const atlY=()=>{const t=($("#hy")||{}).textContent||"";const m=t.match(/-?\d+/);return m?(/a\.C/.test(t)?-Math.abs(+m[0]):+m[0]):1500};
+$("#hmr").addEventListener("input",e=>setY(e.target.value));$("#hmn").addEventListener("change",e=>setY(e.target.value));
+$("#hmsync").addEventListener("click",()=>setY(atlY()));["#hmo","#hmp","#hmpa","#hme","#hmw"].forEach(s=>$(s).addEventListener("change",apply));
+$("#hmgj").addEventListener("click",()=>{const g=evGJ();g.metadata={anno:Y,finestra:+$("#hmw").value,fonte:"Atlante sincronico del mondo",licenza:"testi della redazione; vedi le fonti nelle schede"};const b=new Blob([JSON.stringify(g,null,1)],{type:"application/geo+json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`atlante-eventi-${Y}.geojson`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-hmev]");if(b&&window.__ATL)window.__ATL.openModal(+b.dataset.hmev)});
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();Y=atlY();$("#hmr").value=Y;$("#hmyv").textContent=yT(Y);init()}},{rootMargin:"300px"});io.observe($("#hmap"));
+window.__HM={setY,get map(){return map},get ready(){return ready}};})();
 </script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
