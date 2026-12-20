@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Viaggio temporale · Nassau 1717 · Atlante sincronico del mondo</title>
+<meta name="description" content="Entra nella Nassau del 1717 in terza persona: porto, taverna, nave, forte in rovina e personaggi con cui parlare. Ogni frase dichiara se è documentata, ricostruita o inventata.">
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="config.js"></script>
+<style>
+:root{--ink:#f6f1e7;--mut:#cdbfa6;--bg:rgba(18,14,10,.86);--line:rgba(246,241,231,.22);--acc:#f0b24a;--g:#3fbf7f;--y:#e9c04b;--r:#e0566a;--m:#b48cf0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0c1418;color:var(--ink);font:16px/1.45 "Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif}
+canvas{display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.ui{position:fixed;z-index:5}
+#top{top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:linear-gradient(#000a,#0000);pointer-events:none}
+#top>*{pointer-events:auto}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.chip b{color:var(--acc)}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:none}
+.sp{flex:1}
+#mode{font-weight:700}
+#banner{top:58px;left:50%;transform:translateX(-50%);max-width:min(760px,94vw);background:rgba(233,192,75,.14);border:1px solid rgba(233,192,75,.55);border-radius:12px;padding:6px 12px;font-size:13px;color:#f6e7c0;text-align:center}
+#prompt{left:50%;bottom:150px;transform:translateX(-50%);display:none}
+#prompt button{background:var(--acc);color:#1b1208;border:0;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 6px 20px #0008}
+#dlg{left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,96vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:none;box-shadow:0 10px 40px #000a}
+#dlg h3{margin:0 0 2px;font-size:19px}
+#dlg .who{color:var(--mut);font-size:13px;margin-bottom:8px}
+.line{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.bd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:1px}
+.bd.g{background:rgba(63,191,127,.2);color:#9ff0c6}.bd.y{background:rgba(233,192,75,.2);color:#f8e29b}.bd.r{background:rgba(224,86,106,.22);color:#ffb3bf}.bd.m{background:rgba(180,140,240,.22);color:#dcc8ff}.bd.a{background:rgba(120,180,255,.2);color:#bcd8ff}
+.src{font-size:13px;color:var(--mut);margin-top:4px}.src a{color:#ffd58a}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opts button{text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.opts button:hover,.opts button:focus-visible{border-color:var(--acc);outline:none}
+.ask{display:flex;gap:6px;margin-top:10px}.ask input{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);padding:0 12px;font:inherit}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:22px;color:var(--mut)}
+#quest{top:64px;right:12px;width:min(300px,46vw);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;display:none}
+#quest h4{margin:0 0 6px;font-size:14px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+#quest li{margin:3px 0}#quest li.ok{color:#9ff0c6;text-decoration:line-through}
+#quest ol{margin:0;padding-left:18px}
+#overlay{inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(40,28,14,.82),rgba(6,8,10,.96));z-index:20;overflow:auto;padding:20px}
+.card{max-width:860px;width:100%;background:rgba(20,15,10,.9);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h1{margin:0;font:700 clamp(26px,4vw,40px)/1.1 Georgia,"Times New Roman",serif;color:#ffe6b8}
+.card .sub{color:var(--mut);margin:6px 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.mcard{text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mcard.on{border-color:var(--acc);background:rgba(240,178,74,.12)}
+.mcard b{display:block;font-size:17px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row label{display:flex;gap:6px;align-items:center}
+.row select,.row input{font:inherit;color:var(--ink);background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.go{background:var(--acc);color:#1b1208;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.era{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;background:rgba(255,255,255,.04);text-align:left}
+.era.on{border-color:var(--acc)}.era small{display:block;color:var(--mut)}
+#joy{left:18px;bottom:18px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);display:none;touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(240,178,74,.75)}
+#tbtn{right:18px;bottom:22px;display:none;flex-direction:column;gap:8px}
+#tbtn button{width:64px;height:64px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:800}
+#help{left:12px;bottom:12px;font-size:12.5px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+#drawer{top:0;right:0;bottom:0;width:min(420px,96vw);background:rgba(16,12,8,.97);border-left:1px solid var(--line);padding:16px;overflow:auto;display:none;z-index:15}
+#drawer h2{margin:0 0 8px;font:700 22px Georgia,serif;color:#ffe6b8}
+#drawer li{margin:6px 0}#drawer a{color:#ffd58a}
+#toast{left:50%;top:110px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--acc);border-radius:12px;padding:8px 14px;display:none;font-weight:700}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mut);z-index:30;background:#0c1418}
+</style>
+</head>
+<body>
+<div id="load">Carico il porto di Nassau…</div>
+<div id="top" class="ui">
+ <span class="chip">📍 <b>Nassau</b>, New Providence</span><span class="chip">🕰️ <b>1717</b></span><span class="chip" id="mode">🌍 Esplorazione</span>
+ <span class="sp"></span>
+ <button class="btn" id="bsnd" aria-pressed="true">🔊</button>
+ <button class="btn" id="bsrc">📜 Prove</button>
+ <button class="btn" id="bmenu">⏳ Viaggio nel tempo</button>
+ <a class="btn" href="./#mappa-storica" style="text-decoration:none">↩ Atlante</a>
+</div>
+<div id="banner" class="ui">🟡 <b>Ricostruzione</b>: edifici, navi e folla sono un'ipotesi visiva, non una riproduzione esatta. I dialoghi dichiarano sempre se una frase è documentata, ricostruita o inventata.</div>
+<div id="quest" class="ui"></div>
+<div id="prompt" class="ui"><button id="bparla">💬 PARLA <span id="pname"></span> <small>(E)</small></button></div>
+<div id="dlg" class="ui" role="dialog" aria-live="polite"></div>
+<div id="toast" class="ui"></div>
+<div id="help" class="ui">WASD o frecce per muoverti · Maiusc per correre · mouse o trascinamento per girare la visuale · E per parlare</div>
+<div id="joy" class="ui"><div id="knob"></div></div>
+<div id="tbtn" class="ui"><button id="trun">CORRI</button></div>
+<aside id="drawer" class="ui" aria-label="Le prove"></aside>
+<div id="overlay" class="ui"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(!window.THREE){$("#load").textContent="Non riesco a caricare il motore 3D: controlla la connessione e ricarica la pagina.";return}
+
+/* ============ FONTI ============ */
+const S={
+ csp1716:["Calendar of State Papers Colonial, America and West Indies, vol. 29 (1716-1717), luglio 1716: lettera del luogotenente governatore Spotswood e deposizioni sulle Bahamas (pubblico dominio)","https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol29/pp139-159"],
+ csp1717:["Calendar of State Papers Colonial, vol. 29, 1-15 luglio 1717: rapporto del capitano Mathew Musson sui pirati di Providence (pubblico dominio)","https://www.british-history.ac.uk/cal-state-papers/colonial/america-west-indies/vol29/pp336-344"],
+ csp1721:["Calendar of State Papers Colonial, maggio 1721: nel porto di Nassau circa 40 navi portate dai pirati, bruciate o affondate (pubblico dominio)","https://www.british-history.ac.uk/node/64646"],
+ procl:["Proclamazione per la soppressione dei pirati, 5 settembre 1717 (Brigham, British Royal Proclamations relating to America, 1911, pp. 176-180), sintesi","https://en.wikipedia.org/wiki/1717%E2%80%931718_Acts_of_Grace"],
+ qar:["Queen Anne's Revenge Project, North Carolina: «Did You Know Pirates Were Granted a Pardon?» (2017)","https://www.qaronline.org/blog/2017-09-05/did-you-know-pirates-were-granted-a-pardon"],
+ rogers:["World History Encyclopedia, Woodes Rogers (arrivo a New Providence nel luglio 1718)","https://www.worldhistory.org/Woodes_Rogers/"],
+ rep:["Wikipedia, Republic of Pirates (sintesi; il termine viene da Colin Woodard, The Republic of Pirates, 2007)","https://en.wikipedia.org/wiki/Republic_of_Pirates"],
+ johnson:["Wikipedia, A General History of the Pyrates (Charles Johnson, 1724): fonte antica importante ma romanzata","https://en.wikipedia.org/wiki/A_General_History_of_the_Pyrates"],
+ fort:["Crouch Rare Books, An Exact Plan of the Harbour of Providence: il forte «Nassau» fatto costruire nel 1695 dal governatore Nicholas Trott","https://crouchrarebooks.com/?p=79247"],
+ rogersletter:["Raremaps: lettera di Woodes Rogers sulle Bahamas (circa mille pirati contro circa duecento famiglie, stima)","https://raremaps.com/gallery/detail/89438/the-twilight-of-piracy-in-the-bahamas-a-description-of-the-rogers"],
+ stevenson:["Robert Louis Stevenson, Treasure Island (1883), testo integrale su Wikisource (pubblico dominio)","https://en.wikisource.org/wiki/Treasure_Island"],
+ flintw:["Wikipedia, Captain Flint (personaggio creato da Stevenson)","https://en.wikipedia.org/wiki/Captain_Flint"],
+ bb:["Wikipedia, Blackbeard (Edward Teach o Thatch)","https://en.wikipedia.org/wiki/Blackbeard"],
+ qarw:["Wikipedia, Queen Anne's Revenge (la nave di Barbanera, già La Concorde)","https://en.wikipedia.org/wiki/Queen_Anne%27s_Revenge"]
+};
+const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"],m:["m","🎭 INVENTATO"],a:["a","🤖 ASSISTENTE AI"]};
+
+/* ============ PERSONAGGI E DIALOGHI ============
+   ogni battuta: [badge, testo, [chiavi fonte]] */
+const NPC=[
+ {id:"guida",n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[4,-6],col:0x2f6f8f,hat:"none",start:"g0",
+  T:{g0:{L:[["m","Benvenuto nella Nassau del 1717. Io sono una guida inventata: le mie parole servono a orientarti, i fatti li trovi nelle fonti."],["g","In quegli anni Nassau, sull'isola di New Providence, era il rifugio di molte ciurme di pirati: i rapporti inviati a Londra lo descrivono già nel 1716.",["csp1716"]],["y","Sul molo, accanto allo sloop con la bandiera nera, troverai Edward Teach, Barbanera. Avvicinati e premi PARLA."]],
+   O:[["Che cosa significano i colori?","g1"],["Dove trovo le prove?","g2"],["Ciao","end"]]},
+   g1:{L:[["g","Verde: la frase è sostenuta da un documento o da uno studio citato."],["y","Giallo: è una ricostruzione plausibile, ma nessuna fonte la dice parola per parola."],["r","Rosso: è una tradizione o una leggenda senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o Captain Flint."]],O:[["Torna indietro","g0"]]},
+   g2:{L:[["m","Premi «📜 Prove» in alto: c'è l'elenco dei documenti usati, con i link agli originali."]],O:[["Grazie","end"]]}}},
+ {id:"marinaio",n:"Un marinaio sul molo",k:"Personaggio ricostruito: non è una persona reale",kind:"y",pos:[2,-16],col:0x8a3b2a,hat:"scarf",start:"m0",
+  T:{m0:{L:[["y","Ehi, forestiero. Scarichi o carichi? Qui nessuno chiede da dove vengono le merci."]],O:[["Com'è vivere a Nassau nel 1717?","m1"],["Quante navi ci sono nel porto?","m2"],["Chi comanda qui?","m3"],["Arrivederci","end"]]},
+   m1:{L:[["y","Si vive tra il molo, le taverne e le capanne: poca legge, molto rum, navi da riparare sulla spiaggia."],["g","Già nel 1716 un capitano inglese, Thomas Walker, denunciava che i pirati usavano Providence come base; secondo la deposizione minacciarono di bruciargli la casa.",["csp1716"]],["g","Nel 1717 lo stesso Walker e altri coloni se n'erano andati «per la villania dei pirati», come riferisce il capitano Musson.",["csp1717"]]],O:[["E chi c'era, a Nassau?","m3"],["Grazie","end"]]},
+   m2:{L:[["y","Contale tu, sono tante. Alcune sono prede, altre aspettano un equipaggio."],["g","Pochi anni dopo i funzionari inglesi contarono nel porto circa quaranta navi portate dai pirati, bruciate o affondate.",["csp1721"]]],O:[["Grazie","end"]]},
+   m3:{L:[["g","Il nome che tutti fanno è Benjamin Hornigold: nel 1716 disse che tutti i pirati erano sotto la sua protezione, secondo un rapporto inviato a Londra.",["csp1716"]],["g","Nella primavera del 1717 il capitano Musson elencò cinque capitani pirati che usavano il porto come base.",["csp1717"]],["y","Lo trovi vicino al forte in rovina, di solito."]],O:[["Grazie","end"]]}}},
+ {id:"mercante",n:"Una mercante al mercato",k:"Personaggio ricostruito",kind:"y",pos:[-14,6],col:0x6d5a2a,hat:"none",start:"c0",
+  T:{c0:{L:[["y","Stoffe, sale, zucchero, polvere da sparo: chi ha monete compra, chi ha bottino baratta."]],O:[["Da dove arrivano le merci?","c1"],["Quante persone vivono qui?","c2"],["Arrivederci","end"]]},
+   c1:{L:[["y","Molte sono merci prese alle navi in mare. Il resto arriva con chi commercia senza fare troppe domande."],["r","Che i mercanti di altre colonie comprassero apertamente il bottino a Nassau si racconta spesso, ma qui non abbiamo un documento che lo dica per il 1717."]],O:[["Grazie","end"]]},
+   c2:{L:[["g","Una stima riportata nelle carte di Woodes Rogers parla di circa mille pirati contro circa duecento famiglie di coloni.",["rogersletter"]],["y","Sono stime: nessuno fece un censimento dei pirati."]],O:[["Grazie","end"]]}}},
+ {id:"oste",n:"L'oste della taverna",k:"Personaggio ricostruito",kind:"y",pos:[-22,-2.5],col:0x3e5a2f,hat:"none",start:"o0",inside:true,
+  T:{o0:{L:[["y","Siediti. Il rum è annacquato, le notizie no."]],O:[["Che notizie ci sono?","o1"],["C'è qualcuno di interessante qui?","o2"],["Arrivederci","end"]]},
+   o1:{L:[["g","Il 5 settembre 1717 re Giorgio I firmò una proclamazione: perdono per i pirati che si fossero arresi a un governatore entro un anno.",["procl","qar"]],["g","Il perdono valeva per i crimini commessi prima del 5 gennaio 1718; poi la scadenza fu prorogata.",["procl"]],["y","Quando e come la notizia arrivò in questa taverna è una ricostruzione: qui la sentiamo come una voce che gira."]],O:[["E dopo che cosa succederà?","o3"],["Grazie","end"]]},
+   o2:{L:[["m","Nell'angolo c'è un vecchio che dice di chiamarsi Flint. Racconta storie di mappe e tesori… io non ci credo."]],O:[["Grazie","end"]]},
+   o3:{L:[["g","Nel luglio 1718 arriverà a New Providence il nuovo governatore Woodes Rogers, mandato a chiudere il covo dei pirati.",["rogers"]],["m","Ma questo, oste, tu non puoi ancora saperlo: te lo dice il museo."]],O:[["Grazie","end"]]}}},
+ {id:"hornigold",n:"Benjamin Hornigold",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[-58,-10],col:0x23324a,hat:"tricorn",start:"h0",
+  T:{h0:{L:[["y","(Parole ricostruite) Chi sei? Qui comandiamo noi."]],O:[["È vero che proteggi i pirati?","h1"],["Che cosa farai con il perdono del re?","h2"],["Chi è Edward Teach?","h3"],["Me ne vado","end"]]},
+   h1:{L:[["g","Secondo un rapporto del 1716, quando un capitano tentò di arrestare un pirata a Providence, Hornigold lo fece liberare e disse che tutti i pirati erano sotto la sua protezione.",["csp1716"]]],O:[["Altro","h0"]]},
+   h2:{L:[["y","(Ricostruito) Sono un corsaro, non un ladro di poveri: vedremo."],["g","Nella realtà Hornigold accettò il perdono e diventò poi un cacciatore di pirati al servizio del governatore Rogers.",["rep","rogers"]]],O:[["Altro","h0"]]},
+   h3:{L:[["g","Teach, il futuro Barbanera, navigò con Hornigold, che fu il suo maestro nella pirateria.",["rep","johnson"]],["y","Lo trovi sul molo, vicino allo sloop."]],O:[["Altro","h0"]]}}},
+ {id:"teach",n:"Edward Teach, «Barbanera»",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[19,-40],col:0x1a1a1a,hat:"tricorn",beard:true,start:"t0",deck:true,
+  T:{t0:{L:[["y","(Parole ricostruite) Non ho tempo, si salpa con la marea."]],O:[["Come ti chiami davvero?","t4"],["Sei davvero il capo di Nassau?","t1"],["Perché ti chiamano Barbanera?","t2"],["Qual è la tua nave?","t5"],["Che fine farai?","t3"],["Buon viaggio","end"]]},
+   t4:{L:[["g","Nei documenti il suo cognome compare in più forme, come Teach e Thatch; il nome di battesimo e il luogo di nascita non sono certi.",["bb"]]],O:[["Altro","t0"]]},
+   t5:{L:[["g","Nel novembre 1717 Teach catturò la nave francese La Concorde, che trasportava africani ridotti in schiavitù, e la trasformò nella sua ammiraglia, la Queen Anne's Revenge.",["qarw","bb"]],["y","Qui, nel 1717, lo vedi ancora su uno sloop: la scena è collocata prima di quella cattura."]],O:[["Altro","t0"]]},
+   t1:{L:[["g","Nel 1716-1717 Teach era uno dei capitani legati a Hornigold, a Nassau.",["rep","johnson"]],["r","Si racconta che i pirati lo avessero eletto «magistrato» di Nassau. È una tradizione molto citata, ma non ha una fonte d'epoca verificata: per ora resta non dimostrata.",["rep"]]],O:[["Altro","t0"]]},
+   t2:{L:[["g","L'immagine della barba nera con le micce accese viene soprattutto dalla General History of the Pyrates del 1724, scritta per vendere: va letta con cautela.",["johnson"]]],O:[["Altro","t0"]]},
+   t3:{L:[["g","Teach morì in combattimento nel novembre 1718, al largo della Carolina del Nord.",["johnson"]],["m","Ma questo, nel 1717, nessuno può saperlo: è il museo che te lo dice."]],O:[["Altro","t0"]]}}},
+ {id:"flint",n:"Captain Flint",k:"🎭 Personaggio immaginario di Robert Louis Stevenson (1883)",kind:"m",pos:[-27,0.5],col:0x5a1f2a,hat:"tricorn",start:"f0",inside:true,onlyMode:"nar",
+  T:{f0:{L:[["m","Avvicinati, ragazzo. Io sono Flint, capitano del Walrus. Ho seppellito più oro di quanto tu ne vedrai in tutta la vita."],["g","Flint non è mai esistito: è il pirata inventato da Stevenson in L'isola del tesoro (1883), già morto quando comincia il romanzo.",["stevenson","flintw"]]],O:[["Mostrami la mappa","f1"],["Sei una persona vera?","f2"],["Addio","end"]]},
+   f1:{L:[["m","L'ho strappata in tre pezzi e li ho nascosti a Nassau: uno in un barile della taverna, uno sullo sloop al molo, uno tra le pietre del forte. Trovali e la mappa è tua."]],O:[["Accetto la sfida","quest"],["Più tardi","end"]]},
+   f2:{L:[["m","Vero quanto la tua immaginazione."],["g","Nel romanzo il suo nome passa anche al pappagallo di Long John Silver, che si chiama «Capitan Flint».",["stevenson","flintw"]]],O:[["Altro","f0"]]}}}
+];
+
+/* ============ STATO ============ */
+const store={get(k,d){try{const v=localStorage.getItem("nassau-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("nassau-"+k,JSON.stringify(v))}catch(e){}}};
+const P=Object.assign({name:"Viaggiatore",shirt:"#c9b48a",hat:"tricorn",skin:"#c68e64",mode:"exp"},store.get("player",{}));
+const QD=[{id:"fort",t:"Visita il forte in rovina"},{id:"hornigold",t:"Ascolta Benjamin Hornigold"},{id:"oste",t:"Chiedi le notizie all'oste (la proclamazione)"},{id:"teach",t:"Separa fatti e leggenda con Barbanera"},{id:"src",t:"Apri le prove"}];
+const QN=[{id:"p1",t:"Pezzo di mappa nel barile della taverna"},{id:"p2",t:"Pezzo di mappa sullo sloop al molo"},{id:"p3",t:"Pezzo di mappa tra le pietre del forte"}];
+let done=new Set(store.get("done",[])),narOn=store.get("narOn",false);
+
+/* ============ SCENA ============ */
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd3e6);scene.fog=new THREE.Fog(0x9fd3e6,90,320);
+const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);
+const hemi=new THREE.HemisphereLight(0xfff4dc,0x4a6a50,.75);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe6b8,1.0);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-90;sc.right=90;sc.top=90;sc.bottom=-90;sc.far=300;scene.add(sun);scene.add(sun.target);
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+const mats={sand:M(0xe6d3a3),grass:M(0x7fa456),wood:M(0x7a5232),dark:M(0x4b321e),plank:M(0x9a6b40),stone:M(0xb8ad97),roof:M(0x8a6a3a),thatch:M(0xb59a5a),white:M(0xf1e9d6),sail:M(0xf3ead2),rope:M(0x6b5a3e),leaf:M(0x3f7d3a),trunk:M(0x8a6a44),barrel:M(0x6a4526),cloth1:M(0xa3412f),cloth2:M(0x2f5a7a),cloth3:M(0x7a6a2f),fire:new THREE.MeshBasicMaterial({color:0xffb347})};
+const add=(g,m,x,y,z,o={})=>{const me=new THREE.Mesh(g,m);me.position.set(x,y,z);if(o.ry)me.rotation.y=o.ry;if(o.rx)me.rotation.x=o.rx;if(o.rz)me.rotation.z=o.rz;me.castShadow=o.cs!==false;me.receiveShadow=true;(o.p||scene).add(me);return me};
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+
+/* terreno: il porto guarda a nord (z negativo = mare) */
+const SEA=0;
+function hAt(x,z){ // altezza del suolo
+ let h=(z+18)*0.12;                         // spiaggia che sale verso sud
+ h+=Math.max(0,(z-20))*0.18;                 // colline a sud
+ h+=Math.sin(x*0.05)*0.6+Math.cos(z*0.07+x*0.02)*0.5*(z>-5?1:0);
+ if(x<-45&&x>-80&&z>-24&&z<4)h=Math.max(h,1.6); // terrapieno del forte
+ return h;
+}
+const TER=new THREE.PlaneGeometry(320,260,160,130);TER.rotateX(-Math.PI/2);
+{const p=TER.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)+40;p.setZ(i,z-40);const h=hAt(x,z);p.setY(i,h);const col=new THREE.Color(h<0.6?0xe6d3a3:h<1.8?0xd8c690:0x7fa456);c.push(col.r,col.g,col.b)}TER.setAttribute("color",new THREE.Float32BufferAttribute(c,3));TER.computeVertexNormals();}
+const ter=new THREE.Mesh(TER,new THREE.MeshLambertMaterial({vertexColors:true}));ter.position.z=40;ter.receiveShadow=true;scene.add(ter);
+/* correzione: la geometria è centrata su z=0, la spostiamo di 40 verso sud */
+{const p=TER.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)+40;p.setY(i,hAt(x,z))}TER.computeVertexNormals();}
+/* mare animato */
+const SG=new THREE.PlaneGeometry(700,500,90,70);SG.rotateX(-Math.PI/2);
+const sea=new THREE.Mesh(SG,new THREE.MeshLambertMaterial({color:0x2f8fa8,transparent:true,opacity:.86}));sea.position.set(0,SEA,-150);sea.receiveShadow=true;scene.add(sea);
+const SG0=Float32Array.from(SG.attributes.position.array);
+/* Hog Island (oggi Paradise Island) all'orizzonte */
+add(box(260,3,26),mats.sand,10,0.6,-150,{cs:false});add(box(240,5,18),mats.grass,10,2.5,-152,{cs:false});
+
+/* ---------- collisioni ---------- */
+const COL=[];// {x0,x1,z0,z1}
+const PLAT=[];// {x0,x1,z0,z1,y}
+const solid=(x,z,w,d)=>COL.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});
+/* palme */
+function palm(x,z,s=1){const y=hAt(x,z);const t=add(new THREE.CylinderGeometry(.18*s,.3*s,6*s,6),mats.trunk,x,y+3*s,z,{rz:.12});for(let i=0;i<6;i++){const l=add(new THREE.ConeGeometry(.5*s,3.6*s,4),mats.leaf,x+Math.cos(i)*1.3*s,y+6*s,z+Math.sin(i)*1.3*s);l.rotation.z=Math.PI/2.4*Math.cos(i);l.rotation.x=Math.PI/2.4*Math.sin(i)}solid(x,z,.8,.8)}
+/* case: legno, tetto di paglia */
+function house(x,z,w,d,h,ry=0,thatch=true){const y=hAt(x,z);const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+ add(box(w,h,d),Math.random()<.5?mats.plank:mats.white,0,h/2,0,{p:g});
+ const r=add(new THREE.ConeGeometry(Math.max(w,d)*.78,h*.7,4),thatch?mats.thatch:mats.roof,0,h+h*.35,0,{p:g,ry:Math.PI/4});r.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+ add(box(1.1,2,.1),mats.dark,0,1,d/2+.06,{p:g});
+ const c=Math.abs(Math.cos(ry))>.7;solid(x,z,c?w:d,c?d:w)}
+/* barili, casse */
+const barrels=[];function barrel(x,z,y){const yy=y??hAt(x,z);const b=add(new THREE.CylinderGeometry(.45,.45,1.1,10),mats.barrel,x,yy+.55,z);barrels.push(b);return b}
+function crate(x,z,y){add(box(1,1,1),mats.plank,x,(y??hAt(x,z))+.5,z)}
+
+/* ----- MOLO ----- */
+const DOCK={x0:-3,x1:5,z0:-46,z1:-16,y:0.9};
+add(box(8,.4,30),mats.plank,1,DOCK.y-.2,-31);PLAT.push(DOCK);
+for(let z=-45;z<=-17;z+=4){add(new THREE.CylinderGeometry(.22,.22,3,6),mats.dark,-3.2,-.6,z);add(new THREE.CylinderGeometry(.22,.22,3,6),mats.dark,5.2,-.6,z)}
+for(let i=0;i<7;i++)barrel(-1.5+Math.random()*5,-22-Math.random()*16,DOCK.y),i%3||crate(3.5,-20-i*3,DOCK.y);
+/* banchina lungo la spiaggia */
+add(box(60,.4,5),mats.plank,-8,0.35,-16.5);PLAT.push({x0:-38,x1:22,z0:-19,z1:-14,y:0.55});
+
+/* ----- NAVI ----- */
+function ship(x,z,len,ry,o={}){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+ const W=len*.3,H=len*.18;
+ const sh=new THREE.Shape();sh.moveTo(-len/2,H);sh.lineTo(-len/2+len*.08,0);sh.lineTo(len/2-len*.2,0);sh.quadraticCurveTo(len/2,H*.2,len/2+len*.05,H*1.1);sh.lineTo(-len/2,H*1.1);
+ const hg=new THREE.ExtrudeGeometry(sh,{depth:W,bevelEnabled:false});hg.translate(0,-H*.45,-W/2);
+ add(hg,mats.wood,0,0,0,{p:g});add(box(len*.92,.2,W*.94),mats.plank,-len*.03,H*.62,0,{p:g});
+ const masts=o.masts||2;for(let i=0;i<masts;i++){const mx=len*(.15-.32*i);const hm=len*.85;add(new THREE.CylinderGeometry(.18,.25,hm,6),mats.dark,mx,H*.6+hm/2,0,{p:g});
+  for(let k=0;k<2;k++){const sg=new THREE.PlaneGeometry(W*1.6,hm*.28,6,3);const pa=sg.attributes.position;for(let j=0;j<pa.count;j++)pa.setZ(j,Math.cos(pa.getX(j)/(W*.8)*1.2)*.6);sg.computeVertexNormals();const s=add(sg,mats.sail,mx+.4,H*.6+hm*(.38+k*.32),0,{p:g,ry:Math.PI/2});s.material=mats.sail;s.material.side=THREE.DoubleSide}
+  add(box(.08,hm*.9,.08),mats.rope,mx-len*.18,H*.6+hm*.45,W*.45,{p:g,rz:.35})}
+ if(o.flag){const f=add(new THREE.PlaneGeometry(2.4,1.5),new THREE.MeshLambertMaterial({color:0x111111,side:THREE.DoubleSide}),len*.15,H*.6+len*.9,0,{p:g,ry:Math.PI/2})}
+ g.userData={bob:Math.random()*6,len,ry};return g}
+const ships=[ship(-30,-70,22,.4,{masts:3}),ship(28,-78,26,-.3,{masts:3,flag:true}),ship(-70,-60,16,1.2),ship(60,-58,14,2.4),ship(-8,-100,30,.1,{masts:3})];
+/* sloop ormeggiato e visitabile (parallelo al molo) */
+const SLOOP={x:13,z:-38,len:18};const sl=ship(SLOOP.x,SLOOP.z,SLOOP.len,Math.PI/2,{masts:1,flag:true});sl.userData.dock=true;
+const DECKY=SLOOP.len*.18*.62+.1;PLAT.push({x0:SLOOP.x-2.4,x1:SLOOP.x+2.4,z0:SLOOP.z-9,z1:SLOOP.z+8,y:DECKY});
+/* passerella */
+add(box(4,.2,1.4),mats.plank,7,(DOCK.y+DECKY)/2,-34,{rz:-.08});PLAT.push({x0:4.8,x1:10.7,z0:-34.8,z1:-33.2,y:(DOCK.y+DECKY)/2});
+barrel(SLOOP.x+1,SLOOP.z+4,DECKY);crate(SLOOP.x-1,SLOOP.z-3,DECKY);
+
+/* ----- TAVERNA (entrabile) ----- */
+const TV={x:-24,z:-1,w:14,d:9,h:4.2};{const y=hAt(TV.x,TV.z)+.05;TV.y=y;const g=new THREE.Group();g.position.set(TV.x,y,TV.z);scene.add(g);
+ const wall=(w,h,d,x,yy,z)=>add(box(w,h,d),mats.plank,x,yy,z,{p:g});
+ wall(TV.w,TV.h,.3,0,TV.h/2,-TV.d/2);wall(.3,TV.h,TV.d,-TV.w/2,TV.h/2,0);wall(.3,TV.h,TV.d,TV.w/2,TV.h/2,0);
+ wall(TV.w/2-1.2,TV.h,.3,-(TV.w/4+.6),TV.h/2,TV.d/2);wall(TV.w/2-1.2,TV.h,.3,(TV.w/4+.6),TV.h/2,TV.d/2);wall(2.4,TV.h-2.6,.3,0,TV.h-(TV.h-2.6)/2,TV.d/2);
+ add(box(TV.w,.1,TV.d),mats.dark,0,.05,0,{p:g});
+ const roof=add(new THREE.ConeGeometry(TV.w*.75,3,4),mats.roof,0,TV.h+1.5,0,{p:g,ry:Math.PI/4});roof.scale.set(1,1,TV.d/TV.w);
+ /* insegna */add(box(2.6,1,.1),mats.cloth1,0,TV.h+.2,TV.d/2+.3,{p:g});
+ /* bancone e tavoli */add(box(5,1.1,1),mats.dark,-2,.55,-TV.d/2+1.3,{p:g});
+ for(const [tx,tz] of [[-4,1.5],[2,1.8],[4.5,-1.5]]){add(new THREE.CylinderGeometry(.9,.9,.12,10),mats.wood,tx,1,tz,{p:g});add(new THREE.CylinderGeometry(.12,.12,1,6),mats.dark,tx,.5,tz,{p:g})}
+ const lamp=new THREE.PointLight(0xffa64d,1.2,14);lamp.position.set(0,3.2,0);g.add(lamp);add(new THREE.SphereGeometry(.18,8,6),mats.fire,0,3.2,0,{p:g,cs:false});
+ const lamp2=new THREE.PointLight(0xffa64d,.8,8);lamp2.position.set(0,2.3,TV.d/2+.6);g.add(lamp2);
+ /* collisioni pareti con porta */
+ const X=TV.x,Z=TV.z;COL.push({x0:X-TV.w/2,x1:X+TV.w/2,z0:Z-TV.d/2-.2,z1:Z-TV.d/2+.2},{x0:X-TV.w/2-.2,x1:X-TV.w/2+.2,z0:Z-TV.d/2,z1:Z+TV.d/2},{x0:X+TV.w/2-.2,x1:X+TV.w/2+.2,z0:Z-TV.d/2,z1:Z+TV.d/2},{x0:X-TV.w/2,x1:X-1.2,z0:Z+TV.d/2-.2,z1:Z+TV.d/2+.2},{x0:X+1.2,x1:X+TV.w/2,z0:Z+TV.d/2-.2,z1:Z+TV.d/2+.2},{x0:X-4.5,x1:X+.5,z0:Z-TV.d/2+.8,z1:Z-TV.d/2+1.8});
+}
+const tavBarrel=barrel(TV.x+5.6,TV.z-3.2,TV.y);tavBarrel.material=M(0x8a5a2e);
+
+/* ----- FORTE IN ROVINA (Fort Nassau, 1695) ----- */
+const FORT={x:-62,z:-10};{const y=1.6;for(const [w,d,x,z,h] of [[24,1.4,0,-11,3.2],[1.4,22,-12,0,2.4],[1.4,9,12,-6,3],[10,1.4,-6,11,1.8],[1.4,6,12,8,1.2]]){add(box(w,h,d),mats.stone,FORT.x+x,y+h/2,FORT.z+z);solid(FORT.x+x,FORT.z+z,w,d)}
+ for(let i=0;i<14;i++)add(box(1+Math.random(),.6+Math.random(),1+Math.random()),mats.stone,FORT.x-8+Math.random()*18,y+.3,FORT.z-6+Math.random()*14,{ry:Math.random()*3});
+ for(let i=0;i<4;i++){const c=add(new THREE.CylinderGeometry(.35,.42,2.6,10),M(0x2b2b2b),FORT.x-8+i*5,y+3.6,FORT.z-11.9,{rx:Math.PI/2});}
+}
+const fortStone=add(box(1.2,.7,1.2),M(0xd1c6ad),FORT.x+6,2.0,FORT.z+5);
+
+/* ----- PAESE ----- */
+const HS=[[-6,4,6,5,3.2,0],[6,6,5,5,3,0.2],[14,4,6,4.5,3.4,-.2],[-12,14,5,5,3,0.1],[2,16,6,5,3.2,0],[12,17,5,5,3,-.3],[22,10,5,6,3,.4],[-34,10,6,5,3.2,.2],[-40,20,5,5,3,0],[28,22,6,5,3.2,-.1],[-20,22,5,4,2.8,.3],[34,6,5,5,3,0],[-4,26,6,5,3.4,0],[18,30,5,5,3,.2]];
+HS.forEach(([x,z,w,d,h,ry])=>house(x,z,w,d,h,ry,Math.random()<.7));
+/* bancarelle del mercato */
+for(const [x,z,m] of [[-16,6,mats.cloth1],[-11,8,mats.cloth2],[-18,10,mats.cloth3]]){const y=hAt(x,z);add(box(3,1,1.6),mats.plank,x,y+.5,z);add(box(3.4,.1,2),m,x,y+2.4,z);for(const dx of [-1.5,1.5])add(new THREE.CylinderGeometry(.08,.08,2.4,5),mats.dark,x+dx,y+1.2,z+.8);solid(x,z,3,1.6)}
+for(let i=0;i<10;i++)barrel(-30+Math.random()*50,-12+Math.random()*4);
+for(let i=0;i<34;i++){const x=-120+Math.random()*240,z=-14+Math.random()*90;if(Math.abs(x-TV.x)<10&&Math.abs(z-TV.z)<8)continue;if(x<-45&&x>-80&&z<5)continue;if(Math.abs(x)<10&&z<-8)continue;palm(x,z,.8+Math.random()*.5)}
+/* falò sulla spiaggia */
+{const x=-36,z=-10,y=hAt(x,z);add(new THREE.ConeGeometry(.7,1.2,6),mats.fire,x,y+.6,z,{cs:false});const fl=new THREE.PointLight(0xff8a3d,1.4,16);fl.position.set(x,y+1.4,z);scene.add(fl);window.__fire=fl}
+
+/* ============ PERSONAGGI 3D ============ */
+function figure(col,hat,o={}){const g=new THREE.Group();const skin=M(o.skin||0xc68e64);
+ const body=add(new THREE.CylinderGeometry(.42,.48,1.2,10),M(col),0,1.25,0,{p:g});
+ const legs=[add(box(.26,.85,.3),mats.dark,-.17,.42,0,{p:g}),add(box(.26,.85,.3),mats.dark,.17,.42,0,{p:g})];
+ const arms=[add(box(.2,.9,.22),M(col),-.56,1.3,0,{p:g}),add(box(.2,.9,.22),M(col),.56,1.3,0,{p:g})];
+ arms.forEach(a=>{a.geometry.translate(0,-.35,0);a.position.y+=.35});legs.forEach(l=>{l.geometry.translate(0,-.38,0);l.position.y+=.38});
+ add(new THREE.SphereGeometry(.34,14,10),skin,0,2.12,0,{p:g});
+ if(o.beard)add(new THREE.ConeGeometry(.26,.55,8),M(0x111111),0,1.82,.2,{p:g,rx:Math.PI});
+ if(hat==="tricorn"){const h=add(new THREE.CylinderGeometry(.55,.55,.12,3),M(0x1d1a16),0,2.45,0,{p:g});add(new THREE.CylinderGeometry(.26,.3,.3,10),M(0x1d1a16),0,2.58,0,{p:g})}
+ else if(hat==="scarf")add(new THREE.SphereGeometry(.36,12,8,0,Math.PI*2,0,Math.PI/2),M(0xa3412f),0,2.2,0,{p:g});
+ else if(hat==="straw"){add(new THREE.CylinderGeometry(.62,.62,.06,14),M(0xd9c27a),0,2.42,0,{p:g});add(new THREE.CylinderGeometry(.28,.32,.32,12),M(0xd9c27a),0,2.58,0,{p:g})}
+ g.userData={legs,arms,ph:Math.random()*6};return g}
+/* giocatore */
+let player;function buildPlayer(){if(player)scene.remove(player);player=figure(new THREE.Color(P.shirt).getHex(),P.hat,{skin:new THREE.Color(P.skin).getHex()});scene.add(player);player.position.set(1,DOCK.y,-22);player.rotation.y=Math.PI}
+buildPlayer();
+/* PNG parlanti */
+const talkers=NPC.map(n=>{const g=figure(n.col,n.hat,{beard:n.beard});let x=n.pos[0],z=n.pos[1],y=hAt(x,z);if(n.inside)y=TV.y;if(n.deck)y=DECKY;if(n.id==="marinaio")y=DOCK.y;if(n.id==="guida")y=Math.max(hAt(x,z),.55);g.position.set(x,y,z);scene.add(g);
+ const ring=add(new THREE.RingGeometry(.7,.85,24),new THREE.MeshBasicMaterial({color:n.kind==="m"?0xb48cf0:n.kind==="g"?0x3fbf7f:0xe9c04b,side:THREE.DoubleSide,transparent:true,opacity:.85}),x,y+.06,z,{rx:-Math.PI/2,cs:false});
+ return{n,g,ring}});
+/* folla: marinai che lavorano e passanti */
+const crowd=[];const CC=[0x8a3b2a,0x2f5a7a,0x6d5a2a,0x5a4a3a,0x7a2f4a,0x3e5a2f,0xb59a5a];
+const paths=[[[-30,-12],[20,-12]],[[-2,-18],[3,-44]],[[-20,6],[25,8]],[[-40,15],[-10,20]],[[5,12],[30,26]],[[-14,-6],[-14,12]],[[10,-12],[10,10]],[[-55,-4],[-30,-8]]];
+for(let i=0;i<16;i++){const p=paths[i%paths.length];const g=figure(CC[i%CC.length],["none","scarf","straw","tricorn"][i%4]);scene.add(g);crowd.push({g,p,t:Math.random(),sp:.02+Math.random()*.03,dir:1,work:i%5===0})}
+
+/* ============ AUDIO (generato, nessun file esterno) ============ */
+let AC=null,master=null,sndOn=store.get("snd",true);
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=sndOn?.5:0;master.connect(AC.destination);
+ const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const wave=()=>{const s=AC.createBufferSource();s.buffer=nb;s.loop=true;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=500;const g=AC.createGain();g.gain.value=.0;s.connect(f).connect(g).connect(master);s.start();const lfo=()=>{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(.35,t+2.2);g.gain.linearRampToValueAtTime(.08,t+5.5);setTimeout(lfo,5500)};lfo()};wave();
+ const s2=AC.createBufferSource();s2.buffer=nb;s2.loop=true;const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=700;bp.Q.value=.8;const g2=AC.createGain();g2.gain.value=.05;s2.connect(bp).connect(g2).connect(master);s2.start();window.__crowdG=g2;
+ const gull=()=>{if(!sndOn){setTimeout(gull,4000);return}const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="triangle";o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(900,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.linearRampToValueAtTime(0,t+.4);o.connect(g).connect(master);o.start(t);o.stop(t+.45);setTimeout(gull,5000+Math.random()*9000)};setTimeout(gull,3000);
+ }catch(e){AC=null}}
+$("#bsnd").onclick=()=>{sndOn=!sndOn;store.set("snd",sndOn);$("#bsnd").textContent=sndOn?"🔊":"🔇";$("#bsnd").setAttribute("aria-pressed",sndOn);audio();if(master)master.gain.value=sndOn?.5:0};
+$("#bsnd").textContent=sndOn?"🔊":"🔇";
+
+/* ============ CONTROLLI ============ */
+const keys={};let yaw=Math.PI,pitch=.32,dist=7,run=false,joy={x:0,y:0},dlgOpen=false,near=null;
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;keys[e.key.toLowerCase()]=true;if(e.key==="Shift")run=true;if((e.key==="e"||e.key==="E")&&near&&!dlgOpen)talk(near);if(e.key==="Escape")closeDlg()});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")run=false});
+let drag=null;R.domElement.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};audio()});
+addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.006;pitch=Math.max(.05,Math.min(1.1,pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
+addEventListener("pointerup",e=>{if(drag&&drag.id===e.pointerId)drag=null});
+R.domElement.addEventListener("wheel",e=>{dist=Math.max(3.5,Math.min(14,dist+e.deltaY*.01))},{passive:true});
+const touch=matchMedia("(pointer:coarse)").matches;if(touch){$("#joy").style.display="block";$("#tbtn").style.display="flex";$("#help").style.display="none"}
+{const J=$("#joy"),K=$("#knob");let jid=null;J.addEventListener("pointerdown",e=>{jid=e.pointerId;J.setPointerCapture(jid);audio();mv(e)});const mv=e=>{if(e.pointerId!==jid)return;const r=J.getBoundingClientRect();let dx=e.clientX-r.left-65,dy=e.clientY-r.top-65;const l=Math.hypot(dx,dy);if(l>50){dx*=50/l;dy*=50/l}K.style.left=(40+dx)+"px";K.style.top=(40+dy)+"px";joy={x:dx/50,y:dy/50}};J.addEventListener("pointermove",mv);J.addEventListener("pointerup",()=>{jid=null;joy={x:0,y:0};K.style.left="40px";K.style.top="40px"});
+ $("#trun").addEventListener("pointerdown",()=>run=!run)}
+function groundY(x,z,cur){let best=null;for(const p of PLAT)if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&p.y<=cur+1.3&&(best===null||p.y>best))best=p.y;const h=hAt(x,z);if(best!==null&&best>=h-.2)return best;if(x>TV.x-TV.w/2&&x<TV.x+TV.w/2&&z>TV.z-TV.d/2&&z<TV.z+TV.d/2)return TV.y;return h<0.1?null:h}
+function blocked(x,z,y){for(const c of COL)if(x>c.x0-.35&&x<c.x1+.35&&z>c.z0-.35&&z<c.z1+.35){if(y>DOCK.y+1.4)continue;return true}return false}
+
+/* ============ DIALOGHI ============ */
+const srcHTML=k=>(k||[]).map(s=>S[s]?`<a href="${esc(S[s][1])}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`:"").filter(Boolean).join(" · ");
+function lineHTML(l){const b=B[l[0]];return `<div class="line"><span class="bd ${b[0]}">${b[1]}</span>${esc(l[1])}${l[2]?`<div class="src">Fonte: ${srcHTML(l[2])}</div>`:""}</div>`}
+let cur=null;
+function talk(t,node){cur=t;dlgOpen=true;const n=t.n,k=node||n.start,N=n.T[k];if(!N){closeDlg();return}
+ if(QD.some(q=>q.id===n.id)&&P.mode==="did")mark(n.id);
+ const kb=B[n.kind];
+ $("#dlg").innerHTML=`<button class="x" aria-label="Chiudi" onclick="window.__closeDlg()">×</button><h3>${esc(n.n)}</h3><div class="who"><span class="bd ${kb[0]}">${kb[1].split(" ")[0]}</span>${esc(n.k)}</div>${N.L.map(lineHTML).join("")}
+ <div class="opts">${N.O.map(([t,go])=>`<button data-go="${go}">${esc(t)}</button>`).join("")}</div>
+ <form class="ask" id="askf"><input id="askq" placeholder="Fai una domanda libera su Nassau 1717…" maxlength="300" aria-label="Domanda libera"><button class="btn">Chiedi</button></form><div id="askr"></div>`;
+ $("#dlg").style.display="block";$("#prompt").style.display="none";
+ $("#dlg").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="end")return closeDlg();if(g==="quest"){narOn=true;store.set("narOn",true);setMode("nar");toast("🎭 Avventura: trova i tre pezzi della mappa di Flint");return closeDlg()}talk(t,g)});
+ $("#askf").onsubmit=e=>{e.preventDefault();ask($("#askq").value,n)}}
+function closeDlg(){dlgOpen=false;$("#dlg").style.display="none"}window.__closeDlg=closeDlg;
+async function ask(q,n){q=(q||"").trim();if(q.length<4)return;const out=$("#askr");const hook=(window.ATLANTE_CFG||{}).hook;
+ if(!hook){out.innerHTML=lineHTML(["a","La domanda libera funziona sul sito dell'Atlante (atlante-sincronico.pages.dev), dove è collegato l'assistente."]);return}
+ out.innerHTML=lineHTML(["a","Cerco nelle schede dell'Atlante…"]);
+ try{const r=await fetch(hook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({azione:"chiedi",domanda:`[Viaggio temporale, Nassau 1717, il visitatore parla con: ${n.n}] ${q}`.slice(0,600)})});const t=await r.text();
+  out.innerHTML=`<div class="line"><span class="bd a">🤖 ASSISTENTE AI</span>${esc(t||"Nessuna risposta.")}<div class="src">Risposta generata dall'assistente usando solo le schede verificate dell'Atlante; non è una battuta del personaggio. Se le schede non bastano, lo dice.</div></div>`}
+ catch(e){out.innerHTML=lineHTML(["a","L'assistente non risponde ora: riprova tra poco."])}}
+
+/* ============ MISSIONI ============ */
+function setMode(m){P.mode=m;store.set("player",P);$("#mode").textContent=m==="exp"?"🌍 Esplorazione":m==="did"?"📚 Viaggio didattico":"🎭 Avventura narrativa";
+ talkers.forEach(t=>{const vis=!t.n.onlyMode||t.n.onlyMode===m;t.g.visible=vis;t.ring.visible=vis});renderQuest()}
+function mark(id){if(done.has(id))return;done.add(id);store.set("done",[...done]);renderQuest();const all=(P.mode==="did"?QD:P.mode==="nar"?QN:[]);if(all.length&&all.every(q=>done.has(q.id)))setTimeout(()=>finish(P.mode),600)}
+function renderQuest(){const L=P.mode==="did"?QD:P.mode==="nar"?QN:null;const el=$("#quest");if(!L){el.style.display="none";return}
+ el.innerHTML=`<h4>${P.mode==="did"?"📚 Come sappiamo che Nassau era un covo di pirati?":"🎭 La mappa di Captain Flint (finzione)"}</h4><ol>${L.map(q=>`<li class="${done.has(q.id)?"ok":""}">${esc(q.t)}</li>`).join("")}</ol>`;el.style.display="block"}
+function finish(m){$("#dlg").innerHTML=m==="did"?`<button class="x" onclick="window.__closeDlg()">×</button><h3>🎓 Viaggio didattico completato</h3>${lineHTML(["g","Hai visto da dove vengono le cose che sappiamo: rapporti ufficiali del 1716 e 1717, la proclamazione del re, gli studi moderni."])}${lineHTML(["r","E hai visto che cosa non sappiamo: per esempio l'«elezione» di Barbanera a magistrato."])}<div class="opts"><button onclick="window.__closeDlg()">Continua a esplorare</button></div>`
+ :`<button class="x" onclick="window.__closeDlg()">×</button><h3>🗺️ La mappa è completa!</h3>${lineHTML(["m","Sulla mappa ricomposta c'è una sola parola, scritta da Flint: «Leggi». Il vero tesoro di Flint è un libro."])}${lineHTML(["g","L'isola del tesoro di Stevenson è di pubblico dominio: puoi leggerla gratis.",["stevenson"]])}<div class="opts"><button onclick="window.__closeDlg()">Continua a esplorare</button></div>`;$("#dlg").style.display="block";dlgOpen=true}
+let tt=0;function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",3200)}
+
+/* ============ PROVE (cassetto) ============ */
+$("#bsrc").onclick=()=>{const d=$("#drawer");if(d.style.display==="block"){d.style.display="none";return}if(P.mode==="did")mark("src");
+ d.innerHTML=`<button class="x" onclick="this.parentNode.style.display='none'">×</button><h2>📜 Le prove dietro questa Nassau</h2>
+ <p>Che cosa è documentato, che cosa è ricostruito e che cosa è inventato.</p>
+ <h3>🟢 Documenti e studi usati nei dialoghi</h3><ul>${Object.values(S).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul>
+ <h3>🟡 Che cosa è ricostruito</h3><ul><li>La forma delle case, del molo e della taverna: ipotesi generica per un porto caraibico di legno dei primi del Settecento, senza un rilievo della Nassau del 1717.</li><li>Le navi: forme semplificate di sloop e navi a tre alberi del periodo, non navi specifiche.</li><li>Il forte: la posizione a ovest del porto e lo stato di rovina seguono le fonti; la pianta qui è inventata.</li><li>La folla, le voci, i suoni: atmosfera, non documenti.</li><li>Le parole di Hornigold e Barbanera tra parentesi «(ricostruito)»: invenzioni dichiarate; i fatti che li riguardano hanno il badge verde con la fonte.</li></ul>
+ <h3>🎭 Che cosa è inventato</h3><ul><li>Lucia, la guida del museo.</li><li>Captain Flint, personaggio di Stevenson (1883): qui è quello del romanzo, non quello delle serie televisive.</li><li>La caccia alla mappa.</li></ul>
+ <p class="src">Le risposte dell'assistente AI usano solo le schede verificate dell'Atlante e sono marcate 🤖.</p>`;d.style.display="block"};
+
+/* ============ MENU INIZIALE E VIAGGIO NEL TEMPO ============ */
+const ERAS=[["Nassau","1717","Età della pirateria",true],["Roma","I secolo d.C.","Impero romano"],["Tebe, Egitto","circa 1250 a.C.","Nuovo Regno"],["Firenze","1490","Rinascimento"],["Parigi","1789","Rivoluzione francese"],["Africa orientale","100.000 anni fa","Homo sapiens"]];
+function menu(first){const o=$("#overlay");o.style.display="flex";
+ o.innerHTML=`<div class="card"><h1>⏳ Viaggio temporale</h1><p class="sub">Scegli dove e quando entrare. Ogni epoca è un mondo distinto; per ora è giocabile Nassau 1717, le altre sono in costruzione.</p>
+ <div class="eras">${ERAS.map(e=>`<button class="era ${e[3]?"on":""}" ${e[3]?"":"disabled"}><b>📍 ${e[0]}</b><small>🕰️ ${e[1]} · ${e[2]}</small><small>${e[3]?"▶ Giocabile":"In costruzione"}</small></button>`).join("")}</div>
+ <h3 style="margin:16px 0 6px">Come vuoi vivere Nassau 1717?</h3>
+ <div class="grid3">${[["exp","🌍 Esplorazione libera","Cammini, osservi, parli con chi vuoi."],["did","📚 Viaggio didattico","Una visita guidata dalle prove: cinque tappe, ogni frase con la sua fonte."],["nar","🎭 Avventura narrativa","Incontri anche personaggi immaginari, come Captain Flint, sempre dichiarati come tali."]].map(m=>`<button class="mcard ${P.mode===m[0]?"on":""}" data-m="${m[0]}"><b>${m[1]}</b>${m[2]}</button>`).join("")}</div>
+ <h3 style="margin:16px 0 6px">Il tuo personaggio</h3>
+ <div class="row"><label>Nome <input id="pn" value="${esc(P.name)}" maxlength="20"></label><label>Camicia <input id="ps" type="color" value="${esc(P.shirt)}"></label><label>Pelle <select id="pk">${[["#f1c9a5","chiara"],["#c68e64","media"],["#8d5a3b","scura"],["#5a3826","molto scura"]].map(s=>`<option value="${s[0]}" ${P.skin===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label><label>Cappello <select id="ph">${[["tricorn","tricorno"],["scarf","fazzoletto"],["straw","paglia"],["none","nessuno"]].map(s=>`<option value="${s[0]}" ${P.hat===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label></div>
+ <div class="legend"><span class="bd g">🟢 DOCUMENTATO</span><span class="bd y">🟡 RICOSTRUITO</span><span class="bd r">🔴 NON DIMOSTRATO</span><span class="bd m">🎭 INVENTATO</span><span class="bd a">🤖 ASSISTENTE AI</span></div>
+ <div class="row" style="margin-top:16px"><button class="go" id="enter">${first?"Entra a Nassau, 1717":"Torna a Nassau"}</button>${first?"":`<button class="btn" id="reset">Ricomincia le missioni</button>`}</div></div>`;
+ o.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{o.querySelectorAll("[data-m]").forEach(x=>x.classList.remove("on"));b.classList.add("on");P.mode=b.dataset.m});
+ if($("#reset"))$("#reset").onclick=()=>{done=new Set();store.set("done",[]);toast("Missioni azzerate")};
+ $("#enter").onclick=()=>{P.name=$("#pn").value.trim()||"Viaggiatore";P.shirt=$("#ps").value;P.skin=$("#pk").value;P.hat=$("#ph").value;store.set("player",P);const pos=player.position.clone(),ry=player.rotation.y;buildPlayer();if(!first){player.position.copy(pos);player.rotation.y=ry}setMode(P.mode);o.style.display="none";audio();if(first)setTimeout(()=>talk(talkers[0]),700)}}
+$("#bmenu").onclick=()=>menu(false);
+
+/* ============ CICLO ============ */
+const clock=new THREE.Clock();const tmp=new THREE.Vector3();
+function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ /* mare */const pa=SG.attributes.position;for(let i=0;i<pa.count;i++){const x=SG0[i*3],z=SG0[i*3+2];pa.setY(i,Math.sin(x*.08+t*1.1)*.18+Math.cos(z*.11+t*.8)*.16)}pa.needsUpdate=true;
+ ships.concat([sl]).forEach(s=>{const u=s.userData;s.position.y=Math.sin(t*.8+u.bob)*(u.dock?.06:.18);s.rotation.z=Math.sin(t*.6+u.bob)*(u.dock?.008:.03)});
+ if(window.__fire)window.__fire.intensity=1.2+Math.sin(t*13)*.25+Math.random()*.2;
+ /* giocatore */
+ let fx=0,fz=0;if(!dlgOpen&&$("#overlay").style.display==="none"){if(keys.w||keys.arrowup)fz-=1;if(keys.s||keys.arrowdown)fz+=1;if(keys.a||keys.arrowleft)fx-=1;if(keys.d||keys.arrowright)fx+=1;fx+=joy.x;fz+=joy.y}
+ const mvL=Math.hypot(fx,fz),sp=(run?7.5:3.6);const P0=player.position;
+ if(mvL>.1){const a=Math.atan2(fx,fz)+yaw-Math.PI;const dx=Math.sin(a)*sp*dt*Math.min(1,mvL),dz=Math.cos(a)*sp*dt*Math.min(1,mvL);
+  const tryMove=(nx,nz)=>{const gy=groundY(nx,nz,P0.y);if(gy===null||gy-P0.y>1.2||blocked(nx,nz,gy))return false;P0.x=nx;P0.z=nz;P0.y+= (gy-P0.y)*Math.min(1,dt*14);return true};
+  if(!tryMove(P0.x+dx,P0.z+dz)){tryMove(P0.x+dx,P0.z)||tryMove(P0.x,P0.z+dz)}
+  const target=Math.atan2(dx,dz);let d=target-player.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));player.rotation.y+=d*Math.min(1,dt*10)}
+ else{const gy=groundY(P0.x,P0.z,P0.y);if(gy!==null)P0.y+=(gy-P0.y)*Math.min(1,dt*14)}
+ const ws=mvL>.1?(run?12:8):0;const u=player.userData;u.ph+=dt*ws;const sw=Math.sin(u.ph)*.6*(mvL>.1?1:0);u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;u.arms[0].rotation.x=-sw*.8;u.arms[1].rotation.x=sw*.8;
+ /* telecamera alle spalle */
+ const inside=P0.x>TV.x-TV.w/2&&P0.x<TV.x+TV.w/2&&P0.z>TV.z-TV.d/2&&P0.z<TV.z+TV.d/2;const dd=inside?Math.min(dist,3.8):dist;
+ tmp.set(P0.x+Math.sin(yaw)*Math.cos(pitch)*dd,P0.y+1.6+Math.sin(pitch)*dd,P0.z+Math.cos(yaw)*Math.cos(pitch)*dd);if(inside)tmp.y=Math.min(tmp.y,TV.y+3.6);
+ cam.position.lerp(tmp,Math.min(1,dt*6));cam.lookAt(P0.x,P0.y+1.6,P0.z);
+ sun.position.set(P0.x+60,90,P0.z+40);sun.target.position.copy(P0);
+ /* folla */
+ crowd.forEach(c=>{const [a,b]=c.p;if(c.work){c.g.position.set(a[0]+(b[0]-a[0])*.5,hAt(a[0],a[1])>0?Math.max(hAt(a[0],a[1]),.55):.55,a[1]);c.g.userData.arms[0].rotation.x=Math.sin(t*3+c.t*9)*1.1;return}
+  c.t+=c.sp*dt*c.dir;if(c.t>1||c.t<0){c.dir*=-1;c.t=Math.max(0,Math.min(1,c.t))}const x=a[0]+(b[0]-a[0])*c.t,z=a[1]+(b[1]-a[1])*c.t;const gy=groundY(x,z,5);c.g.position.set(x,gy===null?.55:gy,z);c.g.rotation.y=Math.atan2((b[0]-a[0])*c.dir,(b[1]-a[1])*c.dir);const uu=c.g.userData;uu.ph+=dt*7;const s=Math.sin(uu.ph)*.5;uu.legs[0].rotation.x=s;uu.legs[1].rotation.x=-s;uu.arms[0].rotation.x=-s;uu.arms[1].rotation.x=s});
+ /* PNG: guardano il giocatore, anello pulsante */
+ near=null;let nd=3.2;talkers.forEach(tk=>{if(!tk.g.visible)return;const d=tk.g.position.distanceTo(P0);tk.ring.material.opacity=.5+Math.sin(t*3)*.3;if(d<8){tk.g.rotation.y=Math.atan2(P0.x-tk.g.position.x,P0.z-tk.g.position.z)}if(d<nd){nd=d;near=tk}});
+ if(near&&!dlgOpen){$("#prompt").style.display="block";$("#pname").textContent="con "+near.n.n}else $("#prompt").style.display="none";
+ /* luoghi della missione */
+ if(P.mode==="did"&&!done.has("fort")&&Math.hypot(P0.x-FORT.x,P0.z-FORT.z)<14){mark("fort");toast("📍 Il forte di Nassau, fatto costruire nel 1695 e poi lasciato andare in rovina");setTimeout(()=>{$("#dlg").innerHTML=`<button class="x" onclick="window.__closeDlg()">×</button><h3>Il forte di Nassau</h3>${lineHTML(["g","Il governatore Nicholas Trott ricostruì la città e fece un forte nel 1695, chiamandolo «Nassau» in onore di Guglielmo III d'Orange-Nassau.",["fort"]])}${lineHTML(["y","Qui lo vedi in rovina: le fonti parlano di attacchi spagnoli e di abbandono, ma la forma di queste mura è un'ipotesi."])}<div class="opts"><button onclick="window.__closeDlg()">Continua</button></div>`;$("#dlg").style.display="block";dlgOpen=true},300)}
+ if(P.mode==="nar"&&narOn){if(!done.has("p1")&&P0.distanceTo(tavBarrel.position)<2.2){mark("p1");toast("🗺️ Primo pezzo della mappa, nel barile della taverna!")}
+  if(!done.has("p2")&&Math.abs(P0.y-DECKY)<.4&&Math.hypot(P0.x-SLOOP.x,P0.z-SLOOP.z)<6){mark("p2");toast("🗺️ Secondo pezzo, sotto una cima dello sloop!")}
+  if(!done.has("p3")&&P0.distanceTo(fortStone.position)<2.6){mark("p3");toast("🗺️ Terzo pezzo, sotto la pietra chiara del forte!")}}
+ if(window.__crowdG&&AC){const dc=Math.hypot(P0.x+5,P0.z-5);window.__crowdG.gain.value=Math.max(.01,.09-dc*.0012)}
+ R.render(scene,cam);requestAnimationFrame(step)}
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+$("#bparla").onclick=()=>near&&talk(near);
+setMode(P.mode);$("#load").remove();menu(true);step();
+window.__NASSAU={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+})();
+</script>
+</body>
+</html>
