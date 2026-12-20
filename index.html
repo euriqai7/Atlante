@@ -74,6 +74,37 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .ckfig img,.ckfig video{display:block;width:100%;max-height:220px;object-fit:cover;background:#000}
 .ckfig figcaption{padding:6px 9px;font-size:12px;line-height:1.35;color:#d7e6ec}
 @media (max-width:700px){.fly.orb .flytl2{height:96px}.fly.orb .flyck{bottom:296px}}
+/* ===== Modalità gioco: HUD fantascienza (tema attivabile) ===== */
+:root[data-game]{color-scheme:dark;--bg:#050b14;--ink:#d8f6ff;--mut:#6fa3b8;--line:#123a4d;--pan:#0a1826;--sea:#03101c;--acc:#29e3ff;--eu:#5aa8ff;--am:#ff4fa3;--as:#ffc94a;--af:#3dffa8;--oc:#b77bff;--hud:#29e3ff;--hud2:#ff3dbe;--glow:0 0 6px rgba(41,227,255,.55),0 0 18px rgba(41,227,255,.25)}
+:root[data-game] body{background:radial-gradient(1200px 600px at 70% -10%,rgba(41,227,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(255,61,190,.08),transparent 60%),linear-gradient(rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,#050b14;background-attachment:fixed}
+:root[data-game] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+:root[data-game] h1,:root[data-game] h2,:root[data-game] h3,:root[data-game] .big,:root[data-game] .yy,:root[data-game] .mdy,:root[data-game] #dky,:root[data-game] .tabs button,:root[data-game] .tc b{font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Consolas,monospace!important;letter-spacing:.04em;text-transform:uppercase}
+:root[data-game] h2,:root[data-game] h3{color:var(--hud);text-shadow:var(--glow)}
+:root[data-game] h2::before{content:"// ";color:var(--hud2);text-shadow:none}
+:root[data-game] .top{background:linear-gradient(180deg,rgba(3,16,28,.92),rgba(5,11,20,.6));border-bottom:1px solid var(--hud);box-shadow:0 1px 0 rgba(41,227,255,.3),0 10px 40px rgba(41,227,255,.08)}
+:root[data-game] .top h1{color:#eafcff;text-shadow:var(--glow)}
+:root[data-game] .big{color:var(--hud);text-shadow:0 0 10px rgba(41,227,255,.8),0 0 30px rgba(41,227,255,.4);font-variant-numeric:tabular-nums}
+:root[data-game] .big small{color:var(--hud2);letter-spacing:.2em}
+:root[data-game] nav.nv{background:rgba(3,12,22,.88);border-bottom:1px solid var(--hud)}
+:root[data-game] nav.nv a{font-family:ui-monospace,Consolas,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border-radius:2px}
+:root[data-game] nav.nv a:hover{color:var(--hud);background:rgba(41,227,255,.08);box-shadow:inset 0 -2px 0 var(--hud)}
+:root[data-game] .band{position:relative}
+:root[data-game] .card,:root[data-game] .gbox,:root[data-game] .spb,:root[data-game] #mdb,:root[data-game] .mdb,:root[data-game] .askans{background:linear-gradient(var(--hud),var(--hud)) top left/14px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) top left/2px 14px no-repeat,linear-gradient(var(--hud),var(--hud)) bottom right/14px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) bottom right/2px 14px no-repeat,rgba(8,22,36,.82)!important;border:1px solid rgba(41,227,255,.28)!important;border-radius:4px!important;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 24px rgba(41,227,255,.08)}
+:root[data-game] button,:root[data-game] .chip{border-radius:3px;border-color:rgba(41,227,255,.45);background:rgba(41,227,255,.06);color:var(--ink);font-family:ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+:root[data-game] button:hover,:root[data-game] .chip:hover{background:rgba(41,227,255,.16);box-shadow:var(--glow);color:#fff}
+:root[data-game] button.on,:root[data-game] .chip.on,:root[data-game] [aria-pressed=true],:root[data-game] [aria-selected=true]{background:var(--hud)!important;color:#021018!important;border-color:var(--hud)!important;box-shadow:var(--glow)}
+:root[data-game] .heroimm,:root[data-game] .gamebtn{background:transparent;color:var(--hud2);border:1px solid var(--hud2);box-shadow:0 0 10px rgba(255,61,190,.35)}
+:root[data-game] .dock{background:rgba(3,12,22,.94)!important;border-top:1px solid var(--hud);box-shadow:0 -8px 30px rgba(41,227,255,.12)}
+:root[data-game] .dock #dky{color:var(--hud);text-shadow:var(--glow)}
+:root[data-game] a{color:var(--hud)}
+:root[data-game] input,:root[data-game] textarea,:root[data-game] select{background:rgba(3,12,22,.9);color:var(--ink);border:1px solid rgba(41,227,255,.4);border-radius:3px;font-family:ui-monospace,Consolas,monospace}
+:root[data-game] input:focus,:root[data-game] textarea:focus{outline:1px solid var(--hud);box-shadow:var(--glow)}
+:root[data-game] footer{border-top:1px solid var(--line);color:var(--mut);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+:root[data-game] ::selection{background:var(--hud2);color:#fff}
+:root[data-game] img{filter:none!important}
+@media (prefers-reduced-motion:no-preference){:root[data-game] .big{animation:hudpulse 3.2s ease-in-out infinite}@keyframes hudpulse{50%{text-shadow:0 0 16px rgba(41,227,255,.95),0 0 42px rgba(41,227,255,.5)}}}
+.gamebtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#eef6f8;font:800 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.gamebtn:hover{background:rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
@@ -202,7 +233,7 @@ html.mdopen{overflow:hidden}
    <h1>Atlante sincronico del mondo, 3500 a.C.–2026</h1>
    <p>Cinque continenti sulla stessa scala del tempo: scegli un anno e guarda che cosa accadeva, nello stesso momento, dall'altra parte del pianeta.</p>
    <div class="legend" id="leg"></div>
-   <button id="heroimm" class="heroimm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Esperienza immersiva</button><button id="heroflt" class="heroimm heroflt">Volo nel tempo 4D</button>
+   <button id="heroimm" class="heroimm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Esperienza immersiva</button><button id="gamebtn" class="gamebtn" aria-pressed="false" title="Attiva o disattiva la grafica in stile videogioco"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 13H9l-1.6 1.8A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10.5v3M5.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg><span>Modalità gioco</span></button><button id="heroflt" class="heroimm heroflt">Volo nel tempo 4D</button>
   </div>
   <div class="big num"><small>Anno selezionato</small><span id="hy">1789</span></div>
  </div>
@@ -5316,6 +5347,13 @@ addEventListener("hashchange",fromHash);fromHash();
  b.onclick=()=>{const o=el.classList.toggle("open");b.textContent=o?"Mostra meno":"Mostra tutto";if(!o)siv.call(el,{block:"start"});chk()};
  new MutationObserver(chk).observe(el,{childList:true,subtree:true});addEventListener("resize",chk);setTimeout(chk,300)});
 }</script>
+<script>
+(function(){const R=document.documentElement,b=document.getElementById("gamebtn");if(!b)return;
+const set=on=>{if(on)R.setAttribute("data-game","");else R.removeAttribute("data-game");b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?"Esci dal gioco":"Modalità gioco";try{localStorage.setItem("atl-game",on?"1":"0")}catch(e){}};
+let s=null;try{s=localStorage.getItem("atl-game")}catch(e){}
+if(s==="1")set(true);
+b.addEventListener("click",()=>set(!R.hasAttribute("data-game")));})();
+</script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
 <div id="pwat" style="flex:1">Installa l'Atlante sul telefono: si apre come un'app e funziona anche offline.</div>
