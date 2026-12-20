@@ -961,7 +961,13 @@ body.dmin .sndp{bottom:72px}
 .svbadge:not(:empty){display:inline-block;width:fit-content;max-width:calc(100% - 80px);padding:6px 12px;border-radius:999px;background:rgba(5,10,20,.82);border:1px solid #f2c14e;color:#fff;font:700 13px/1.35 "Source Sans 3",system-ui,sans-serif}
 .svdate{position:absolute;top:48px;left:12px;margin:0;z-index:2;font-size:12px;color:#dfe7ea;text-shadow:0 1px 3px #000;pointer-events:none}
 .svpanel{position:absolute;left:max(2vw,10px);bottom:12px;z-index:2;width:min(560px,calc(100% - 24px));max-height:42%;overflow:auto;padding:12px 16px;border-radius:14px;background:rgba(5,10,20,.86);border:1px solid rgba(255,255,255,.18);font-size:15.5px;line-height:1.5}
-.svpanel[hidden]{display:none}.svpanel p{margin:0 0 8px}.svpanel b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#f2c14e;margin-bottom:2px}
+.svpanel[hidden]{display:none}
+.svold{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;pointer-events:none}.svold[hidden]{display:none}
+.svold img{flex:1;min-height:0;width:100%;object-fit:contain;background:rgba(0,0,0,.25);transition:opacity .15s}
+.svoldcap{pointer-events:auto;padding:8px 12px;background:rgba(5,10,20,.9);border-top:1px solid #f2c14e;font-size:13.5px;line-height:1.4}
+.svoldcap p{margin:0 0 6px}.svoldcap a{color:#9fd8ff}.svoldcap .tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#1f7a3a;color:#fff;font-weight:800;font-size:11.5px}
+.svoldctl{display:flex;align-items:center;gap:10px;font-weight:700}.svoldctl label{display:flex;align-items:center;gap:8px;flex:1}.svoldctl input{flex:1;accent-color:#f2c14e}
+.svoldctl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}.svpanel p{margin:0 0 8px}.svpanel b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#f2c14e;margin-bottom:2px}
 .svpanel a{color:#9fd8ff}.svd{font-weight:600}
 @media (max-width:640px){.svpanel{max-height:46%;font-size:14.5px}.svbar .g3dnote{display:none}}
 .g3dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px)}
@@ -1146,8 +1152,9 @@ body.dmin .sndp{bottom:72px}
 <div id="sv" class="sv" hidden role="dialog" aria-modal="true" aria-labelledby="svt">
  <div class="g3dtop"><div><span id="svy" class="num"></span><h2 id="svt"></h2></div><button id="svx" aria-label="Esci da Street View">×</button></div>
  <div class="svwrap"><div id="svpano" class="svpano"></div><p id="svbadge" class="svbadge"></p><p id="svdate" class="svdate"></p>
-  <div id="svpanel" class="svpanel"><div id="svtx"></div></div></div>
- <div class="g3dbar svbar"><button id="svsay" aria-pressed="false">Ascolta il racconto</button><button id="svsnd" aria-pressed="true">Suono acceso</button><button id="svtxt" aria-pressed="true">Nascondi testo</button><button id="sv3d">Google 3D</button><button id="svmd">Apri la scheda</button><a id="svmaps" target="_blank" rel="noopener">Apri in Google Maps ↗</a><span class="g3dnote">Le immagini sono di oggi. Com'era allora lo raccontano il testo e i documenti: nessuna immagine qui è una ricostruzione.</span></div>
+  <div id="svpanel" class="svpanel"><div id="svtx"></div></div>
+  <div id="svold" class="svold" hidden><img id="svimg" alt=""><div class="svoldcap"><p id="svcap"></p><div class="svoldctl"><button id="svprev" aria-label="Foto precedente">‹</button><label>Allora<input id="svmix" type="range" min="0" max="100" value="0" aria-label="Dissolvenza tra allora e oggi"></label><span>Oggi</span><button id="svnext" aria-label="Foto successiva">›</button></div></div></div></div>
+ <div class="g3dbar svbar"><button id="svthen" aria-pressed="false" hidden>Allora: foto d'archivio</button><button id="svsay" aria-pressed="false">Ascolta il racconto</button><button id="svsnd" aria-pressed="true">Suono acceso</button><button id="svtxt" aria-pressed="true">Nascondi testo</button><button id="sv3d">Google 3D</button><button id="svmd">Apri la scheda</button><a id="svmaps" target="_blank" rel="noopener">Apri in Google Maps ↗</a><span class="g3dnote">Le immagini sono di oggi. Com'era allora lo raccontano il testo e i documenti: nessuna immagine qui è una ricostruzione.</span></div>
 </div>
 <div id="fly" class="fly" hidden role="dialog" aria-modal="true" aria-label="Simulatore di volo nel tempo">
  <canvas id="flyc"></canvas>
@@ -4403,6 +4410,11 @@ function immClose(){if(!IMM.open)return;IMM.open=false;cancelAnimationFrame(IMM.
  const b=$("#sndb");if(b)b.focus()}
 /* ---- Sei lì: Street View sul luogo dell'evento (immagini di oggi, dichiarate come tali) ---- */
 const SVP={"Caduta del Muro di Berlino":[52.51628,13.37605,90,8],"Caduta di Costantinopoli":[41.0207,28.9216,250,5],"Morte di Giulio Cesare":[41.8954,12.4767,200,0],"Hiroshima e Nagasaki":[34.3953,132.4536,350,10],"Attentati dell'11 settembre":[40.7115,-74.013,300,15],"Rivoluzione francese":[48.8532,2.3692,0,10],"Repubblica popolare cinese":[39.905,116.3975,0,8],"Le 95 tesi di Lutero":[51.8661,12.6386,60,10],"Battaglia di Hastings":[50.9137,.4873,180,0]};
+/* foto d'archivio autentiche (licenza libera, verificata sulla pagina della fonte) */
+const CMF=f=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1600`,CMP=f=>`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g,"_"))}`;
+const SVA={"Caduta del Muro di Berlino":[
+ {f:"BerlinWall-BrandenburgGate.jpg",d:"9 novembre 1989",t:"Persone sul Muro vicino alla Porta di Brandeburgo. Sul cartello «Achtung! Sie verlassen jetzt West-Berlin» qualcuno ha scritto «Wie denn?» (E come?).",a:"Sue Ream",l:"CC BY 3.0",lu:"https://creativecommons.org/licenses/by/3.0/",h:90},
+ {f:"Crane removed part of Wall Brandenburg Gate.jpg",d:"21 dicembre 1989",t:"Una gru ha appena tolto un tratto del Muro accanto alla Porta di Brandeburgo: tedeschi dell'Est e dell'Ovest si incontrano nel varco.",a:"SSgt F. Lee Corkran, Dipartimento della Difesa degli Stati Uniti",l:"Pubblico dominio",lu:"",h:90}]};
 let SV=null;
 const svUrl=(la,lo,h)=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${la.toFixed(5)},${lo.toFixed(5)}${h!=null?"&heading="+h:""}`;
 function svDist(a,b){const t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*6371e3*Math.asin(Math.sqrt(x))}
@@ -4416,7 +4428,7 @@ async function svOpen(id){const e=E[id];if(!e)return;closeModal();try{TTS.ok&&sp
  const doc=((PVE[e.n]||{}).ob||[])[0],vc=voceOf(e);
  $("#svtx").innerHTML=`<p class="svd">${esc(e.d)}</p>`+(e.imm?`<p><b>${e.imm_r?"Racconto evocativo · 🟡 scena ricostruita":"Racconto"}</b>${esc(e.imm)}</p>`:"")+(vc?`<p><b>Voce dal basso · ${vc.w}</b>${vc.t}</p>`:"")+(doc?`<p><b>${doc[5]==="y"?"🟡":"🟢"} Documento di allora</b>${esc(doc[0])} · ${esc(doc[1])}${doc[4]?` · <a href="${esc(doc[4])}" target="_blank" rel="noopener">vedi la fonte ↗</a>`:""}</p>`:"");
  $("#svpanel").hidden=false;$("#svtxt").setAttribute("aria-pressed","true");$("#svtxt").textContent="Nascondi testo";$("#svsay").setAttribute("aria-pressed","false");$("#svsay").textContent="Ascolta il racconto";
- SV={id,e,prevSnd:SND.on};window.__SVON=true;const box=$("#svpano");box.innerHTML="";$("#svx").focus();
+ SV={id,e,prevSnd:SND.on};window.__SVON=true;SV.arch=SVA[ORIG[e.id]?ORIG[e.id].n:e.n]||SVA[e.n]||null;SV.ai=0;$("#svold").hidden=true;$("#svthen").hidden=!SV.arch;$("#svthen").setAttribute("aria-pressed","false");$("#svthen").textContent="Allora: foto d'archivio";const box=$("#svpano");box.innerHTML="";$("#svx").focus();
  try{const c=sndCtx();if(c){startScene(immScene(e).sc);svSound(!IMM.mute)}}catch(err){}
  if(!(window.__G3D&&__G3D.key())){box.innerHTML=`<div class="g3dno"><p><b>Street View si attiva sul sito pubblicato, con la chiave di Google Maps.</b></p><p>Intanto puoi aprire lo stesso punto in Google Maps con il pulsante qui sotto.</p></div>`;return}
  box.innerHTML=`<p class="g3dload">Cerco il punto di vista più vicino…</p>`;
@@ -4435,6 +4447,13 @@ function svClose(){if(!SV)return;const prev=SV.prevSnd;SV=null;window.__SVON=fal
  const ov=$("#sv");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true;$("#svpano").innerHTML=""},250);document.documentElement.classList.remove("mdopen");
  if(SND.ctx){if(prev){SND.key="";sndTick()}else{SND.master.gain.setTargetAtTime(0,SND.ctx.currentTime,.4);setTimeout(()=>{if(!SND.on&&!IMM.open&&!SV)stopLive(.4)},1200)}}}
 $("#svx").onclick=svClose;
+function svArch(i){if(!SV||!SV.arch)return;const n=SV.arch.length;SV.ai=(i+n)%n;const x=SV.arch[SV.ai];const im=$("#svimg");im.src=CMF(x.f);im.alt=x.t;im.style.opacity=1-$("#svmix").value/100;
+ $("#svcap").innerHTML=`<span class="tag">🟢 FOTO AUTENTICA</span><b>${esc(x.d)}</b> · ${esc(x.t)} · Foto: ${esc(x.a)} · ${x.lu?`<a href="${x.lu}" target="_blank" rel="noopener">${esc(x.l)}</a>`:esc(x.l)} · <a href="${CMP(x.f)}" target="_blank" rel="noopener">fonte: Wikimedia Commons ↗</a>${n>1?` · ${SV.ai+1}/${n}`:""}`;
+ $("#svprev").hidden=$("#svnext").hidden=n<2;try{SV.pano&&x.h!=null&&SV.pano.setPov({heading:x.h,pitch:0})}catch(err){}}
+$("#svthen").onclick=()=>{if(!SV||!SV.arch)return;const on=$("#svold").hidden;$("#svold").hidden=!on;$("#svthen").setAttribute("aria-pressed",on);$("#svthen").textContent=on?"Torna a oggi":"Allora: foto d'archivio";if(on){$("#svmix").value=0;svArch(SV.ai||0);$("#svpanel").hidden=true;$("#svtxt").setAttribute("aria-pressed","false");$("#svtxt").textContent="Mostra testo"}};
+$("#svmix").oninput=()=>{$("#svimg").style.opacity=1-$("#svmix").value/100};
+$("#svprev").onclick=()=>svArch((SV&&SV.ai||0)-1);$("#svnext").onclick=()=>svArch((SV&&SV.ai||0)+1);
+$("#svimg").onerror=()=>{$("#svcap").insertAdjacentHTML("beforeend",`<br><i>La foto non si è caricata: aprila dalla fonte.</i>`)};
 $("#svsnd").onclick=()=>{const on=$("#svsnd").getAttribute("aria-pressed")!=="true";IMM.mute=!on;svSound(on)};
 $("#svtxt").onclick=()=>{const p=$("#svpanel"),h=!p.hidden;p.hidden=h;$("#svtxt").setAttribute("aria-pressed",!h);$("#svtxt").textContent=h?"Mostra testo":"Nascondi testo"};
 $("#svsay").onclick=()=>{if(!SV)return;const e=SV.e;say(plain(e.d+". "+(e.imm||"")),$("#svsay"))};
