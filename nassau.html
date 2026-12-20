@@ -385,7 +385,7 @@ function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  /* giocatore */
  let fx=0,fz=0;if(!dlgOpen&&$("#overlay").style.display==="none"){if(keys.w||keys.arrowup)fz-=1;if(keys.s||keys.arrowdown)fz+=1;if(keys.a||keys.arrowleft)fx-=1;if(keys.d||keys.arrowright)fx+=1;fx+=joy.x;fz+=joy.y}
  const mvL=Math.hypot(fx,fz),sp=(run?7.5:3.6);const P0=player.position;
- if(mvL>.1){const a=Math.atan2(fx,fz)+yaw-Math.PI;const dx=Math.sin(a)*sp*dt*Math.min(1,mvL),dz=Math.cos(a)*sp*dt*Math.min(1,mvL);
+ if(mvL>.1){const a=Math.atan2(fx,fz)+yaw;const dx=Math.sin(a)*sp*dt*Math.min(1,mvL),dz=Math.cos(a)*sp*dt*Math.min(1,mvL);
   const tryMove=(nx,nz)=>{const gy=groundY(nx,nz,P0.y);if(gy===null||gy-P0.y>1.2||blocked(nx,nz,gy))return false;P0.x=nx;P0.z=nz;P0.y+= (gy-P0.y)*Math.min(1,dt*14);return true};
   if(!tryMove(P0.x+dx,P0.z+dz)){tryMove(P0.x+dx,P0.z)||tryMove(P0.x,P0.z+dz)}
   const target=Math.atan2(dx,dz);let d=target-player.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));player.rotation.y+=d*Math.min(1,dt*10)}
