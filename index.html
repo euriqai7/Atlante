@@ -306,7 +306,7 @@ html.mdopen{overflow:hidden}
 <section class="band" id="chiedi">
  <div class="in">
   <h2>Chiedi all'Atlante</h2>
-  <p class="lede">Fai una domanda in italiano: Gemini risponde leggendo solo le schede verificate dell'archivio e ti indica quali ha usato. <span id="askst" class="askst"></span></p>
+  <p class="lede">Fai una domanda: l'assistente AI risponde leggendo solo le schede verificate dell'archivio e ti indica quali ha usato. <span id="askst" class="askst"></span></p>
   <div class="askbox"><textarea id="askq" rows="2" placeholder="Per esempio: che cosa succedeva in Africa mentre in Europa si diffondeva la peste nera?" aria-label="La tua domanda"></textarea><button id="askgo" class="pri">Chiedi</button></div>
   <div id="askout" class="askout" aria-live="polite"></div>
  </div>
@@ -4758,7 +4758,7 @@ new MutationObserver(()=>{if(mdKind!=="e"||mdId==null)return;const e=E[mdId],act
  if(e.en_n||e.en_d)main.insertAdjacentHTML("beforeend",`<details class="mden"><summary>In English</summary>${e.en_n?`<p><b>${esc(e.en_n)}</b></p>`:""}${e.en_d?`<p>${esc(e.en_d)}</p>`:""}${e.imm_en?`<p class="mdenimm"><i>Evocative scene · 🟡 reconstructed from documented facts:</i> ${esc(e.imm_en)}</p>`:""}</details>`)}).observe($("#mdb"),{childList:true});
 document.addEventListener("click",ev=>{const b=ev.target.closest("#mdg3d");if(b&&mdId!=null)g3dOpen(mdId)});
 
-/* ---- Chiedi all'Atlante (Gemini tramite Make) ---- */
+/* ---- Chiedi all'Atlante (AI di Make) ---- */
 const STOP=new Set("della delle degli dello dalla dalle dagli nella nelle negli sulla sulle sugli come cosa quale quali quando dove perché perche sono stato stata essere anche questo questa quello quella molto tutti tutte prima dopo durante mentre succedeva accadeva successo accaduto stava erano aveva avevano mondo storia"
  .split(" "));
 function askCtx(q){const t=q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!STOP.has(w));const yrs=(q.match(/\b\d{3,4}\b/g)||[]).map(Number);
@@ -4767,18 +4767,18 @@ function askCtx(q){const t=q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"
  return E.map(e=>[e,sc(e)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0])}
 async function askRun(){const q=$("#askq").value.trim(),out=$("#askout");if(q.length<4){out.innerHTML=`<p class="ogmut">Scrivi una domanda un po' più lunga.</p>`;return}
  const ctx=askCtx(q),chips=ctx.length?`<p class="ogk">Schede usate per rispondere</p><div class="askchips">${ctx.map(e=>`<button class="cnb" data-id="${e.id}"><span class="num">${yTxt(e.y)}</span> <b>${esc(e.n)}</b></button>`).join("")}</div>`:"";
- if(!CFG.hook){out.innerHTML=`<p class="ogmut">L'assistente Gemini si attiva quando è collegato tramite Make. Intanto ecco le schede dell'archivio più vicine alla tua domanda.</p>${chips||`<p class="ogmut">Nessuna scheda trovata.</p>`}`;return}
- out.innerHTML=`<p class="ogmut">Gemini sta leggendo ${ctx.length} schede dell'archivio…</p>${chips}`;$("#askgo").disabled=true;
+ if(!CFG.hook){out.innerHTML=`<p class="ogmut">L'assistente AI è disponibile nella versione web dell'Atlante. Intanto ecco le schede dell'archivio più vicine alla tua domanda.</p>${chips||`<p class="ogmut">Nessuna scheda trovata.</p>`}`;return}
+ out.innerHTML=`<p class="ogmut">L'assistente AI sta leggendo ${ctx.length} schede dell'archivio…</p>${chips}`;$("#askgo").disabled=true;
  const body=new URLSearchParams({azione:"chiedi",domanda:q,contesto:ctx.map(e=>`[${e.id}] ${yTxt(e.y)} · ${e.n} (${e.rg}): ${e.d}`).join("\n")});
  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);const r=await fetch(CFG.hook,{method:"POST",body,signal:ctl.signal});clearTimeout(tm);let txt=await r.text();
   try{const j=JSON.parse(txt);txt=j.risposta||j.answer||j.text||txt}catch(err){}
   const html=esc(txt).replace(/\[(\d{1,4})\]/g,(m,n)=>E[+n]?`<button class="askref cnb" data-id="${+n}">${esc(E[+n].n)}</button>`:m).replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>");
-  out.innerHTML=`<div class="askans"><p>${html}</p><p class="ogmut">Risposta generata da Gemini a partire dalle schede dell'Atlante: verifica sempre sulle fonti delle schede.</p></div>${chips}`}
+  out.innerHTML=`<div class="askans"><p>${html}</p><p class="ogmut">Risposta generata da un'intelligenza artificiale (AI di Make) a partire dalle schede dell'Atlante: verifica sempre sulle fonti delle schede.</p></div>${chips}`}
  catch(err){out.innerHTML=`<p class="ogmut">L'assistente non ha risposto in tempo. Riprova tra poco.</p>${chips}`}
  finally{$("#askgo").disabled=false}}
 $("#askgo").onclick=askRun;$("#askq").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();askRun()}});
 document.addEventListener("click",ev=>{const b=ev.target.closest("#ask .cnb[data-id]");if(b){const id=+b.dataset.id;select(id,true);openModal(id)}});
-$("#askst").textContent=CFG.hook?"Gemini collegato":"In attesa di collegare Gemini";
+$("#askst").textContent=CFG.hook?"Assistente AI attivo":"";
 }
 
 
