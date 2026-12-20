@@ -1702,7 +1702,7 @@ async function loadProve(s){
   if(O.sel!==s.id)return;
   const all=[...(si||[]),...(e||[]),...c];
   box.innerHTML=(all.length?`<div class="pvg">${all.map(x=>card(x,s)).join("")}</div>`:`<p class="mdmut">Nessuna immagine con licenza libera trovata per questa specie.</p>`)+
-   `<p class="pvn">Mostriamo solo immagini con licenza che ne permette il riuso (CC0, pubblico dominio, CC BY, CC BY-SA). Escludiamo le immagini generate dall'intelligenza artificiale. Le ricostruzioni artistiche sono sempre etichettate come tali.${e&&si?"":" Le immagini di Europeana e dello Smithsonian sono disponibili nella versione web dell'Atlante."}</p>`+links(s);
+   `<p class="pvn">Mostriamo solo immagini con licenza che ne permette il riuso (CC0, pubblico dominio, CC BY, CC BY-SA). Escludiamo le immagini generate dall'intelligenza artificiale. Le ricostruzioni artistiche sono sempre etichettate come tali.${e?"":" Le immagini di Europeana sono disponibili nella versione web dell'Atlante."}</p>`+links(s);
  }catch(err){box.innerHTML=`<p class="mdmut">Archivio non raggiungibile in questo momento.</p>`+links(s)}
 }
 function showS(s){
