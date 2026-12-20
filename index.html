@@ -4413,8 +4413,8 @@ const SVP={"Caduta del Muro di Berlino":[52.51628,13.37605,90,8],"Caduta di Cost
 /* foto d'archivio autentiche (licenza libera, verificata sulla pagina della fonte) */
 const CMF=f=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1600`,CMP=f=>`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g,"_"))}`;
 const SVA={"Caduta del Muro di Berlino":[
- {f:"BerlinWall-BrandenburgGate.jpg",d:"9 novembre 1989",t:"Persone sul Muro vicino alla Porta di Brandeburgo. Sul cartello «Achtung! Sie verlassen jetzt West-Berlin» qualcuno ha scritto «Wie denn?» (E come?).",a:"Sue Ream",l:"CC BY 3.0",lu:"https://creativecommons.org/licenses/by/3.0/",h:90},
- {f:"Crane removed part of Wall Brandenburg Gate.jpg",d:"21 dicembre 1989",t:"Una gru ha appena tolto un tratto del Muro accanto alla Porta di Brandeburgo: tedeschi dell'Est e dell'Ovest si incontrano nel varco.",a:"SSgt F. Lee Corkran, Dipartimento della Difesa degli Stati Uniti",l:"Pubblico dominio",lu:"",h:90}]};
+ {f:"BerlinWall-BrandenburgGate.jpg",d:"novembre 1989 (la fonte indica il 9, data contestata: più probabilmente nei giorni subito dopo)",t:"Persone sul Muro vicino alla Porta di Brandeburgo. Sul cartello «Achtung! Sie verlassen jetzt West-Berlin» qualcuno ha scritto «Wie denn?» (E come?).",a:"Sue Ream",l:"CC BY 3.0",lu:"https://creativecommons.org/licenses/by/3.0/",h:90},
+ {f:"Crane removed part of Wall Brandenburg Gate.jpg",d:"21 dicembre 1989",t:"Una gru ha appena tolto un tratto del Muro accanto alla Porta di Brandeburgo: tedeschi dell'Est e dell'Ovest si incontrano nel varco.",a:"SSgt F. Lee Corkran, U.S. Air Force · National Archives USA, NAID 6460677",l:"Pubblico dominio",lu:"",h:90}]};
 let SV=null;
 const svUrl=(la,lo,h)=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${la.toFixed(5)},${lo.toFixed(5)}${h!=null?"&heading="+h:""}`;
 function svDist(a,b){const t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*6371e3*Math.asin(Math.sqrt(x))}
