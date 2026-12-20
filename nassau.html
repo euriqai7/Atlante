@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <button class="btn" id="bsnd" aria-pressed="true">🔊</button>
  <button class="btn" id="bsrc">📜 Prove</button>
  <button class="btn" id="bmenu">⏳ Viaggio nel tempo</button>
- <a class="btn" href="./#mappa-storica" style="text-decoration:none">↩ Atlante</a>
+ <a class="btn" href="./#mappa-storica" style="text-decoration:none;color:var(--ink)">↩ Atlante</a>
 </div>
 <div id="banner" class="ui">🟡 <b>Ricostruzione</b>: edifici, navi e folla sono un'ipotesi visiva, non una riproduzione esatta. I dialoghi dichiarano sempre se una frase è documentata, ricostruita o inventata.</div>
 <div id="quest" class="ui"></div>
@@ -141,7 +141,7 @@ const NPC=[
    h1:{L:[["g","Secondo un rapporto del 1716, quando un capitano tentò di arrestare un pirata a Providence, Hornigold lo fece liberare e disse che tutti i pirati erano sotto la sua protezione.",["csp1716"]]],O:[["Altro","h0"]]},
    h2:{L:[["y","(Ricostruito) Sono un corsaro, non un ladro di poveri: vedremo."],["g","Nella realtà Hornigold accettò il perdono e diventò poi un cacciatore di pirati al servizio del governatore Rogers.",["rep","rogers"]]],O:[["Altro","h0"]]},
    h3:{L:[["g","Teach, il futuro Barbanera, navigò con Hornigold, che fu il suo maestro nella pirateria.",["rep","johnson"]],["y","Lo trovi sul molo, vicino allo sloop."]],O:[["Altro","h0"]]}}},
- {id:"teach",n:"Edward Teach, «Barbanera»",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[19,-40],col:0x1a1a1a,hat:"tricorn",beard:true,start:"t0",deck:true,
+ {id:"teach",n:"Edward Teach, «Barbanera»",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[13,-43],col:0x1a1a1a,hat:"tricorn",beard:true,start:"t0",deck:true,
   T:{t0:{L:[["y","(Parole ricostruite) Non ho tempo, si salpa con la marea."]],O:[["Come ti chiami davvero?","t4"],["Sei davvero il capo di Nassau?","t1"],["Perché ti chiamano Barbanera?","t2"],["Qual è la tua nave?","t5"],["Che fine farai?","t3"],["Buon viaggio","end"]]},
    t4:{L:[["g","Nei documenti il suo cognome compare in più forme, come Teach e Thatch; il nome di battesimo e il luogo di nascita non sono certi.",["bb"]]],O:[["Altro","t0"]]},
    t5:{L:[["g","Nel novembre 1717 Teach catturò la nave francese La Concorde, che trasportava africani ridotti in schiavitù, e la trasformò nella sua ammiraglia, la Queen Anne's Revenge.",["qarw","bb"]],["y","Qui, nel 1717, lo vedi ancora su uno sloop: la scena è collocata prima di quella cattura."]],O:[["Altro","t0"]]},
@@ -214,7 +214,7 @@ function crate(x,z,y){add(box(1,1,1),mats.plank,x,(y??hAt(x,z))+.5,z)}
 const DOCK={x0:-3,x1:5,z0:-46,z1:-16,y:0.9};
 add(box(8,.4,30),mats.plank,1,DOCK.y-.2,-31);PLAT.push(DOCK);
 for(let z=-45;z<=-17;z+=4){add(new THREE.CylinderGeometry(.22,.22,3,6),mats.dark,-3.2,-.6,z);add(new THREE.CylinderGeometry(.22,.22,3,6),mats.dark,5.2,-.6,z)}
-for(let i=0;i<7;i++)barrel(-1.5+Math.random()*5,-22-Math.random()*16,DOCK.y),i%3||crate(3.5,-20-i*3,DOCK.y);
+for(let i=0;i<7;i++){barrel(i%2?-2.3:4.3,-26-i*2.6,DOCK.y);i%3||crate(i%2?4.2:-2.2,-28-i*2.5,DOCK.y)}
 /* banchina lungo la spiaggia */
 add(box(60,.4,5),mats.plank,-8,0.35,-16.5);PLAT.push({x0:-38,x1:22,z0:-19,z1:-14,y:0.55});
 
@@ -307,7 +307,7 @@ $("#bsnd").onclick=()=>{sndOn=!sndOn;store.set("snd",sndOn);$("#bsnd").textConte
 $("#bsnd").textContent=sndOn?"🔊":"🔇";
 
 /* ============ CONTROLLI ============ */
-const keys={};let yaw=Math.PI,pitch=.32,dist=7,run=false,joy={x:0,y:0},dlgOpen=false,near=null;
+const keys={};let yaw=0,pitch=.3,dist=7.5,run=false,joy={x:0,y:0},dlgOpen=false,near=null;
 addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;keys[e.key.toLowerCase()]=true;if(e.key==="Shift")run=true;if((e.key==="e"||e.key==="E")&&near&&!dlgOpen)talk(near);if(e.key==="Escape")closeDlg()});
 addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")run=false});
 let drag=null;R.domElement.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};audio()});
