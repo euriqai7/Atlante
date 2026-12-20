@@ -8,6 +8,7 @@ window.ATLANTE_CFG = {
   mapsKey: "${ATLANTE_MAPS_KEY:-}",
   myMapsMid: "${ATLANTE_MYMAPS_MID:-}",
   europeanaKey: "${ATLANTE_EUROPEANA_KEY:-}",
+  siKey: "${ATLANTE_SMITHSONIAN_KEY:-}",
   hook: "${ATLANTE_HOOK:-}"
 };
 CFG
