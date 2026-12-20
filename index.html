@@ -953,6 +953,17 @@ body.dmin .sndp{bottom:72px}
 /* Google 3D, assistente, redazione */
 .g3d{position:fixed;inset:0;z-index:92;background:#050a14;color:#f4f1ea;display:grid;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .25s}
 .g3d.on{opacity:1}.g3d[hidden]{display:none}
+.sv{position:fixed;inset:0;z-index:93;background:#050a14;color:#f4f1ea;display:grid;grid-template-rows:auto 1fr auto;opacity:0;transition:opacity .25s}
+.sv.on{opacity:1}.sv[hidden]{display:none}
+#svx{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer}
+.svwrap{position:relative;min-height:0}.svpano{position:absolute;inset:0}
+.svbadge{position:absolute;top:10px;left:10px;right:70px;margin:0;z-index:2;pointer-events:none}
+.svbadge:not(:empty){display:inline-block;width:fit-content;max-width:calc(100% - 80px);padding:6px 12px;border-radius:999px;background:rgba(5,10,20,.82);border:1px solid #f2c14e;color:#fff;font:700 13px/1.35 "Source Sans 3",system-ui,sans-serif}
+.svdate{position:absolute;top:48px;left:12px;margin:0;z-index:2;font-size:12px;color:#dfe7ea;text-shadow:0 1px 3px #000;pointer-events:none}
+.svpanel{position:absolute;left:max(2vw,10px);bottom:12px;z-index:2;width:min(560px,calc(100% - 24px));max-height:42%;overflow:auto;padding:12px 16px;border-radius:14px;background:rgba(5,10,20,.86);border:1px solid rgba(255,255,255,.18);font-size:15.5px;line-height:1.5}
+.svpanel[hidden]{display:none}.svpanel p{margin:0 0 8px}.svpanel b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#f2c14e;margin-bottom:2px}
+.svpanel a{color:#9fd8ff}.svd{font-weight:600}
+@media (max-width:640px){.svpanel{max-height:46%;font-size:14.5px}.svbar .g3dnote{display:none}}
 .g3dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px)}
 .g3dtop h2{margin:2px 0 0;font:700 clamp(20px,3vw,30px)/1.1 "Source Serif 4",Georgia,serif}.g3dtop .num{color:#f2c14e;font-weight:800}
 #g3dx{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer}
@@ -1130,7 +1141,13 @@ body.dmin .sndp{bottom:72px}
 <div id="g3d" class="g3d" hidden role="dialog" aria-modal="true" aria-labelledby="g3dt">
  <div class="g3dtop"><div><span id="g3dy" class="num"></span><h2 id="g3dt"></h2></div><button id="g3dx" aria-label="Chiudi la vista 3D">×</button></div>
  <div id="g3dmap" class="g3dmap"></div>
- <div class="g3dbar"><button id="g3dorbit">Gira intorno</button><button id="g3dimm">Immergiti</button><a id="g3dearth" target="_blank" rel="noopener">Apri in Google Earth ↗</a><a id="g3dmaps" target="_blank" rel="noopener">Apri in Google Maps ↗</a><span class="g3dnote">Immagini di oggi: i luoghi com'erano allora li racconta la scheda.</span></div>
+ <div class="g3dbar"><button id="g3dorbit">Gira intorno</button><button id="g3dsv">Street View</button><button id="g3dimm">Immergiti</button><a id="g3dearth" target="_blank" rel="noopener">Apri in Google Earth ↗</a><a id="g3dmaps" target="_blank" rel="noopener">Apri in Google Maps ↗</a><span class="g3dnote">Immagini di oggi: i luoghi com'erano allora li racconta la scheda.</span></div>
+</div>
+<div id="sv" class="sv" hidden role="dialog" aria-modal="true" aria-labelledby="svt">
+ <div class="g3dtop"><div><span id="svy" class="num"></span><h2 id="svt"></h2></div><button id="svx" aria-label="Esci da Street View">×</button></div>
+ <div class="svwrap"><div id="svpano" class="svpano"></div><p id="svbadge" class="svbadge"></p><p id="svdate" class="svdate"></p>
+  <div id="svpanel" class="svpanel"><div id="svtx"></div></div></div>
+ <div class="g3dbar svbar"><button id="svsay" aria-pressed="false">Ascolta il racconto</button><button id="svsnd" aria-pressed="true">Suono acceso</button><button id="svtxt" aria-pressed="true">Nascondi testo</button><button id="sv3d">Google 3D</button><button id="svmd">Apri la scheda</button><a id="svmaps" target="_blank" rel="noopener">Apri in Google Maps ↗</a><span class="g3dnote">Le immagini sono di oggi. Com'era allora lo raccontano il testo e i documenti: nessuna immagine qui è una ricostruzione.</span></div>
 </div>
 <div id="fly" class="fly" hidden role="dialog" aria-modal="true" aria-label="Simulatore di volo nel tempo">
  <canvas id="flyc"></canvas>
@@ -4351,7 +4368,7 @@ const MUSN={antico:"lira e aulo dell'antichità",lutto:"accordi gravi e lenti",m
 function sndPick(){const e=S.sel!=null&&E[S.sel]&&Math.abs(E[S.sel].y-S.y)<=80?E[S.sel]:null;
  if(e)return e;let best=null,bd=1e9;for(const x of E){if(x.hid||!inF(x))continue;const d=Math.abs(x.y-S.y)+(x.lv===1?0:8);if(d<bd){bd=d;best=x}}return best}
 function sceneKey(e){const sc=sceneOf(S.y,e);return sc.amb.map(a=>a[0]).join()+"|"+sc.mus}
-function sndTick(){if(!SND.on||IMM.open)return;const e=sndPick(),k=sceneKey(e)+"|"+(e?e.id:"");if(k===SND.key){SND.cand=k;return}if(k===SND.cand)return;SND.cand=k;
+function sndTick(){if(!SND.on||IMM.open||window.__SVON)return;const e=sndPick(),k=sceneKey(e)+"|"+(e?e.id:"");if(k===SND.key){SND.cand=k;return}if(k===SND.cand)return;SND.cand=k;
  clearTimeout(SND.pend);SND.pend=setTimeout(()=>{const e2=sndPick(),k2=sceneKey(e2)+"|"+(e2?e2.id:"");if(k2!==SND.key){const old=SND.key.split("|").slice(0,2).join("|"),nw=k2.split("|").slice(0,2).join("|");SND.key=k2;if(old!==nw)startScene(sceneOf(S.y,e2));else{const lab=$("#sndnow");if(lab&&e2)lab.innerHTML=`${esc(e2.n)} · ${yTxt(e2.y)} · <span>${MUSN[SND.scene&&SND.scene.mus]||""}</span>`}}},700)}
 function sndSet(on){const c=sndCtx();if(!c){toast("Il browser non supporta l'audio generato");return}SND.on=on;SND.master.gain.setTargetAtTime(on?1:0,c.currentTime,.4);
  $("#sndb").setAttribute("aria-pressed",on);$("#sndb").classList.toggle("on",on);$("#sndp").hidden=!on;document.body.classList.toggle("sndon",on);
@@ -4384,6 +4401,48 @@ function immClose(){if(!IMM.open)return;IMM.open=false;cancelAnimationFrame(IMM.
  const ov=$("#imm");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true},300);document.documentElement.classList.remove("mdopen");
  if(SND.ctx){if(IMM.prevSnd){SND.key="";SND.cand="";sndTick()}else{SND.master.gain.setTargetAtTime(0,SND.ctx.currentTime,.4);setTimeout(()=>{if(!SND.on&&!IMM.open)stopLive(.4)},1200)}}
  const b=$("#sndb");if(b)b.focus()}
+/* ---- Sei lì: Street View sul luogo dell'evento (immagini di oggi, dichiarate come tali) ---- */
+const SVP={"Caduta del Muro di Berlino":[52.51628,13.37605,90,8],"Caduta di Costantinopoli":[41.0207,28.9216,250,5],"Morte di Giulio Cesare":[41.8954,12.4767,200,0],"Hiroshima e Nagasaki":[34.3953,132.4536,350,10],"Attentati dell'11 settembre":[40.7115,-74.013,300,15],"Rivoluzione francese":[48.8532,2.3692,0,10],"Repubblica popolare cinese":[39.905,116.3975,0,8],"Le 95 tesi di Lutero":[51.8661,12.6386,60,10],"Battaglia di Hastings":[50.9137,.4873,180,0]};
+let SV=null;
+const svUrl=(la,lo,h)=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${la.toFixed(5)},${lo.toFixed(5)}${h!=null?"&heading="+h:""}`;
+function svDist(a,b){const t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*6371e3*Math.asin(Math.sqrt(x))}
+function svBear(a,b){const t=Math.PI/180,y=Math.sin((b.lng-a.lng)*t)*Math.cos(b.lat*t),x=Math.cos(a.lat*t)*Math.sin(b.lat*t)-Math.sin(a.lat*t)*Math.cos(b.lat*t)*Math.cos((b.lng-a.lng)*t);return (Math.atan2(y,x)/t+360)%360}
+function svSound(on){const c=SND.ctx||(on?sndCtx():null);if(!c)return;SND.master.gain.setTargetAtTime(on?1:0,c.currentTime,.5);$("#svsnd").setAttribute("aria-pressed",on);$("#svsnd").textContent=on?"Suono acceso":"Suono spento"}
+async function svOpen(id){const e=E[id];if(!e)return;closeModal();try{TTS.ok&&speechSynthesis.cancel()}catch(err){}
+ const v=SVP[ORIG[e.id]?ORIG[e.id].n:e.n]||SVP[e.n],pt={lat:v?v[0]:e.la,lng:v?v[1]:e.lo};
+ const ov=$("#sv");ov.hidden=false;document.documentElement.classList.add("mdopen");requestAnimationFrame(()=>ov.classList.add("on"));
+ $("#svt").textContent=e.n;$("#svy").textContent=yTxt(e.y);$("#svmaps").href=svUrl(pt.lat,pt.lng,v?v[2]:null);$("#svdate").textContent="";
+ $("#svbadge").textContent=`📷 Oggi · Google Street View: il luogo com'è adesso, non nel ${yTxt(e.y)}`;
+ const doc=((PVE[e.n]||{}).ob||[])[0],vc=voceOf(e);
+ $("#svtx").innerHTML=`<p class="svd">${esc(e.d)}</p>`+(e.imm?`<p><b>${e.imm_r?"Racconto evocativo · 🟡 scena ricostruita":"Racconto"}</b>${esc(e.imm)}</p>`:"")+(vc?`<p><b>Voce dal basso · ${vc.w}</b>${vc.t}</p>`:"")+(doc?`<p><b>${doc[5]==="y"?"🟡":"🟢"} Documento di allora</b>${esc(doc[0])} · ${esc(doc[1])}${doc[4]?` · <a href="${esc(doc[4])}" target="_blank" rel="noopener">vedi la fonte ↗</a>`:""}</p>`:"");
+ $("#svpanel").hidden=false;$("#svtxt").setAttribute("aria-pressed","true");$("#svtxt").textContent="Nascondi testo";$("#svsay").setAttribute("aria-pressed","false");$("#svsay").textContent="Ascolta il racconto";
+ SV={id,e,prevSnd:SND.on};window.__SVON=true;const box=$("#svpano");box.innerHTML="";$("#svx").focus();
+ try{const c=sndCtx();if(c){startScene(immScene(e).sc);svSound(!IMM.mute)}}catch(err){}
+ if(!(window.__G3D&&__G3D.key())){box.innerHTML=`<div class="g3dno"><p><b>Street View si attiva sul sito pubblicato, con la chiave di Google Maps.</b></p><p>Intanto puoi aprire lo stesso punto in Google Maps con il pulsante qui sotto.</p></div>`;return}
+ box.innerHTML=`<p class="g3dload">Cerco il punto di vista più vicino…</p>`;
+ try{__G3D.boot();const {StreetViewPanorama,StreetViewService,StreetViewSource,StreetViewPreference}=await google.maps.importLibrary("streetView");if(!SV||SV.id!==id)return;
+  const svc=new StreetViewService();let r=null;
+  for(const rad of [80,400,2000,10000]){try{r=await svc.getPanorama({location:pt,radius:rad,preference:StreetViewPreference.NEAREST,sources:[StreetViewSource.OUTDOOR]});if(r&&r.data&&r.data.location)break}catch(err){r=null}}
+  if(!SV||SV.id!==id)return;
+  if(!r||!r.data||!r.data.location){box.innerHTML=`<div class="g3dno"><p><b>Qui Google non ha immagini a livello della strada.</b></p><p>Succede in mare aperto, nei deserti e nelle zone non coperte. Prova la vista Google 3D, oppure leggi la scheda.</p></div>`;return}
+  const L=r.data.location.latLng,q={lat:L.lat(),lng:L.lng()},d=svDist(pt,q);
+  const head=v?v[2]:(d>15?svBear(q,pt):0);
+  box.innerHTML="";SV.pano=new StreetViewPanorama(box,{pano:r.data.location.pano,pov:{heading:head,pitch:v?v[3]:0},zoom:0,addressControl:false,fullscreenControl:false,motionTracking:false,showRoadLabels:false});
+  if(d>150)$("#svbadge").textContent+=` · a ${d<1000?Math.round(d)+" m":(d/1000).toFixed(1).replace(".",",")+" km"} dal punto dell'evento`;
+  if(r.data.imageDate)$("#svdate").textContent=`Fotografia Google del ${r.data.imageDate.split("-").reverse().join("/")}`}
+ catch(err){box.innerHTML=`<div class="g3dno"><p><b>Street View non si è caricato.</b> Controlla che la chiave sia attiva per «Maps JavaScript API» e limitata al dominio del sito.</p><p>Puoi comunque aprire il punto in Google Maps.</p></div>`}}
+function svClose(){if(!SV)return;const prev=SV.prevSnd;SV=null;window.__SVON=false;try{TTS.ok&&speechSynthesis.cancel()}catch(err){}
+ const ov=$("#sv");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true;$("#svpano").innerHTML=""},250);document.documentElement.classList.remove("mdopen");
+ if(SND.ctx){if(prev){SND.key="";sndTick()}else{SND.master.gain.setTargetAtTime(0,SND.ctx.currentTime,.4);setTimeout(()=>{if(!SND.on&&!IMM.open&&!SV)stopLive(.4)},1200)}}}
+$("#svx").onclick=svClose;
+$("#svsnd").onclick=()=>{const on=$("#svsnd").getAttribute("aria-pressed")!=="true";IMM.mute=!on;svSound(on)};
+$("#svtxt").onclick=()=>{const p=$("#svpanel"),h=!p.hidden;p.hidden=h;$("#svtxt").setAttribute("aria-pressed",!h);$("#svtxt").textContent=h?"Mostra testo":"Nascondi testo"};
+$("#svsay").onclick=()=>{if(!SV)return;const e=SV.e;say(plain(e.d+". "+(e.imm||"")),$("#svsay"))};
+$("#sv3d").onclick=()=>{const id=SV&&SV.id;svClose();if(id!=null)setTimeout(()=>__G3D.open(id),280)};
+$("#svmd").onclick=()=>{const id=SV&&SV.id;svClose();if(id!=null)setTimeout(()=>window.__ATL.openModal(id),280)};
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#sv").hidden){ev.preventDefault();svClose()}});
+document.addEventListener("click",ev=>{const b=ev.target.closest("#mdsv,#g3dsv");if(!b)return;const id=b.id==="g3dsv"?__G3D.cur():mdId;if(id==null)return;if(b.id==="g3dsv")__G3D.close();setTimeout(()=>svOpen(id),b.id==="g3dsv"?280:0)});
+
 function immNext(dir){const e=E[IMM.id];const pool=E.filter(x=>!x.hid&&inF(x)).sort((a,b)=>a.y-b.y||a.id-b.id);let i=pool.indexOf(e);if(i<0)i=0;
  const n=pool[Math.max(0,Math.min(pool.length-1,i+dir))];if(n&&n!==e){select(n.id,false);immShow(n.id)}}
 function immShow(id){const e=E[id];IMM.id=id;IMM.step=0;clearTimeout(IMM.tmr);try{TTS.ok&&speechSynthesis.cancel()}catch(err){}
@@ -4582,13 +4641,14 @@ async function g3dOpen(id){const e=E[id];if(!e)return;closeModal();const ov=$("#
  catch(err){box.innerHTML=`<div class="g3dno"><p><b>Google 3D non si è caricato.</b> Controlla che la chiave sia attiva per «Maps JavaScript API» e limitata al dominio del sito.</p><p>Puoi comunque aprire il luogo in Google Earth.</p></div>`}}
 function g3dClose(){const ov=$("#g3d");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true;$("#g3dmap").innerHTML=""},250);document.documentElement.classList.remove("mdopen");GM3=null}
 $("#g3dx").onclick=g3dClose;
+window.__G3D={open:g3dOpen,close:g3dClose,boot:gmapsBoot,key:()=>CFG.mapsKey,cur:()=>GM3&&GM3.id};
 $("#g3dorbit").onclick=()=>{if(GM3&&GM3.map&&GM3.cam)try{GM3.map.flyCameraAround({camera:GM3.cam,durationMillis:RM?1:40000,rounds:1})}catch(err){}};
 $("#g3dimm").onclick=()=>{const id=GM3&&GM3.id;g3dClose();if(id!=null)setTimeout(()=>{const b=document.createElement("button");b.id="mdimm";mdId=id;document.body.append(b);b.click();b.remove()},280)};
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#g3d").hidden){ev.preventDefault();g3dClose()}});
 
 /* ---- nella scheda: Google 3D, Google Earth, inglese, fonti della redazione ---- */
 new MutationObserver(()=>{if(mdKind!=="e"||mdId==null)return;const e=E[mdId],acts=$("#mdb .mdacts");if(!e||!acts||$("#mdg3d"))return;
- acts.insertAdjacentHTML("beforeend",`<button id="mdg3d">Google 3D</button><a class="mdlk" href="${earthUrl(e)}" target="_blank" rel="noopener">Google Earth ↗</a>`);
+ acts.insertAdjacentHTML("beforeend",`<button id="mdsv">Sei lì · Street View</button><button id="mdg3d">Google 3D</button><a class="mdlk" href="${earthUrl(e)}" target="_blank" rel="noopener">Google Earth ↗</a>`);
  const main=$("#mdb .mdmain");if(!main)return;
  if(e.fonti&&e.fonti.length)main.insertAdjacentHTML("beforeend",`<p class="redsrc"><b>Fonti della redazione:</b> ${e.fonti.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">fonte ${i+1} ↗</a>`).join(" · ")}</p>`);
  if(e.en_n||e.en_d)main.insertAdjacentHTML("beforeend",`<details class="mden"><summary>In English</summary>${e.en_n?`<p><b>${esc(e.en_n)}</b></p>`:""}${e.en_d?`<p>${esc(e.en_d)}</p>`:""}${e.imm_en?`<p class="mdenimm"><i>Evocative scene · 🟡 reconstructed from documented facts:</i> ${esc(e.imm_en)}</p>`:""}</details>`)}).observe($("#mdb"),{childList:true});
