@@ -4486,7 +4486,7 @@ async function svOpen(id){const e=E[id];if(!e)return;closeModal();try{TTS.ok&&sp
  $("#svpanel").hidden=false;$("#svtxt").setAttribute("aria-pressed","true");$("#svtxt").textContent="Nascondi testo";$("#svsay").setAttribute("aria-pressed","false");$("#svsay").textContent="Ascolta il racconto";
  SV={id,e,prevSnd:SND.on};window.__SVON=true;stBuild(e);SV.ai=0;$("#svold").hidden=true;$("#svthen").hidden=!SV.arch;$("#svthen").setAttribute("aria-pressed","false");$("#svthen").textContent="Allora: foto d'archivio";const box=$("#svpano");box.innerHTML="";$("#svx").focus();
  try{const c=sndCtx();if(c){startScene(immScene(e).sc);svSound(!IMM.mute)}}catch(err){}
- if(!(window.__G3D&&__G3D.key())){box.innerHTML=`<div class="g3dno"><p><b>Street View è disponibile nella versione web dell'Atlante:</b> <a href="https://atlante-sincronico.netlify.app/" target="_blank" rel="noopener">atlante-sincronico.netlify.app ↗</a></p><p>Qui intorno trovi comunque i documenti d'epoca; puoi anche aprire lo stesso punto in Google Maps con il pulsante qui sotto.</p></div>`;return}
+ if(!(window.__G3D&&__G3D.key())){box.innerHTML=`<div class="g3dno"><p><b>Street View è disponibile nella versione web dell'Atlante:</b> <a href="https://atlante-sincronico.pages.dev/" target="_blank" rel="noopener">atlante-sincronico.pages.dev ↗</a></p><p>Qui intorno trovi comunque i documenti d'epoca; puoi anche aprire lo stesso punto in Google Maps con il pulsante qui sotto.</p></div>`;return}
  box.innerHTML=`<p class="g3dload">Cerco il punto di vista più vicino…</p>`;
  try{__G3D.boot();const {StreetViewPanorama,StreetViewService,StreetViewSource,StreetViewPreference}=await google.maps.importLibrary("streetView");if(!SV||SV.id!==id)return;
   const svc=new StreetViewService();let r=null;
@@ -4642,7 +4642,7 @@ async function jget(url,ttl){const c=LIVE.cache[url];if(c&&Date.now()-c.t<(ttl||
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
  try{const r=await fetch(url,{signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw new Error(r.status);const v=await r.json();LIVE.ok=true;const o={t:Date.now(),v};LIVE.cache[url]=o;try{sessionStorage.setItem("lv:"+url,JSON.stringify(o))}catch(err){}return v}
  catch(err){clearTimeout(tm);if(LIVE.ok==null)LIVE.ok=false;throw err}}
-const NOLIVE=`<p class="ogmut">I dati dal vivo (meteo, letture di Wikipedia, ricorrenze del giorno) si vedono nella versione web dell'Atlante: <a href="https://atlante-sincronico.netlify.app/" target="_blank" rel="noopener">atlante-sincronico.netlify.app ↗</a></p>`;
+const NOLIVE=`<p class="ogmut">I dati dal vivo (meteo, letture di Wikipedia, ricorrenze del giorno) si vedono nella versione web dell'Atlante: <a href="https://atlante-sincronico.pages.dev/" target="_blank" rel="noopener">atlante-sincronico.pages.dev ↗</a></p>`;
 /* data del giorno dalle schede certificate */
 function dayOf(e){if(e&&e.dx){const m=e.dx.match(/\b(\d{1,2})(?:°|º)?\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{3,4}))?/i);if(m)return{d:+m[1],m:MESI.indexOf(m[2].toLowerCase()),y:m[3]?+m[3]:e.y}}if(!e||e.id>=NB0)return null;const n=ORIG[e.id].n,txt=[(CERT[n]||{}).d,(FC[n]||{}).d].filter(Boolean).join(" ");
  const m=txt.match(/\b(\d{1,2})(?:°|º)?\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{3,4}))?/i);return m?{d:+m[1],m:MESI.indexOf(m[2].toLowerCase()),y:m[3]?+m[3]:e.y}:null}
@@ -4733,7 +4733,7 @@ function gmapsBoot(){if(window.google&&google.maps&&google.maps.importLibrary)re
 async function g3dOpen(id){const e=E[id];if(!e)return;closeModal();const ov=$("#g3d");ov.hidden=false;document.documentElement.classList.add("mdopen");requestAnimationFrame(()=>ov.classList.add("on"));
  $("#g3dt").textContent=e.n;$("#g3dy").textContent=yTxt(e.y);$("#g3dearth").href=earthUrl(e);$("#g3dmaps").href=gmapUrl(e);GM3={id};
  const box=$("#g3dmap");box.innerHTML="";$("#g3dx").focus();
- if(!CFG.mapsKey){box.innerHTML=`<div class="g3dno"><p><b>La vista Google 3D è disponibile nella versione web dell'Atlante:</b> <a href="https://atlante-sincronico.netlify.app/" target="_blank" rel="noopener">atlante-sincronico.netlify.app ↗</a></p><p>Intanto puoi aprire lo stesso luogo in Google Earth o in Google Maps con i pulsanti qui sotto.</p></div>`;return}
+ if(!CFG.mapsKey){box.innerHTML=`<div class="g3dno"><p><b>La vista Google 3D è disponibile nella versione web dell'Atlante:</b> <a href="https://atlante-sincronico.pages.dev/" target="_blank" rel="noopener">atlante-sincronico.pages.dev ↗</a></p><p>Intanto puoi aprire lo stesso luogo in Google Earth o in Google Maps con i pulsanti qui sotto.</p></div>`;return}
  box.innerHTML=`<p class="g3dload">Carico la Terra in 3D…</p>`;
  try{gmapsBoot();const {Map3DElement,Marker3DElement}=await google.maps.importLibrary("maps3d");if(!GM3||GM3.id!==id)return;
   const cam={center:{lat:e.la,lng:e.lo,altitude:0},range:e.lv===1?6000:3500,tilt:62,heading:20};
@@ -4790,7 +4790,7 @@ const GM={map:null,mk:[],ov:[],key:"",kml:null,on:false,loading:false};
 function gmBoot(){if(window.google&&google.maps&&google.maps.importLibrary)return;
  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({key:CFG.mapsKey,v:"weekly",language:"it",region:"IT"})}
 async function gmMake(){if(GM.map||GM.loading)return;
- if(!CFG.mapsKey){box.innerHTML=`<div class="ggno"><p><b>La mappa satellitare di Google è disponibile nella versione web dell'Atlante.</b></p><p>Lì vedi gli eventi dell'anno scelto, gli imperi e le rotte sulla mappa di Google: <a href="https://atlante-sincronico.netlify.app/" target="_blank" rel="noopener">atlante-sincronico.netlify.app ↗</a></p></div>`;return}
+ if(!CFG.mapsKey){box.innerHTML=`<div class="ggno"><p><b>La mappa satellitare di Google è disponibile nella versione web dell'Atlante.</b></p><p>Lì vedi gli eventi dell'anno scelto, gli imperi e le rotte sulla mappa di Google: <a href="https://atlante-sincronico.pages.dev/" target="_blank" rel="noopener">atlante-sincronico.pages.dev ↗</a></p></div>`;return}
  GM.loading=true;box.innerHTML=`<p class="ggload">Carico Google Maps…</p>`;
  try{gmBoot();const {Map}=await google.maps.importLibrary("maps");
   box.innerHTML=`<div class="ggmap"></div><div class="ggbar"><label><input type="checkbox" id="ggimp" checked> Imperi</label><label><input type="checkbox" id="ggrot" checked> Rotte</label>${CFG.myMapsMid?`<label><input type="checkbox" id="ggmy" checked> La mia mappa (My Maps)</label>`:""}<button id="gg3d">Google 3D sull'evento scelto</button></div>`;
