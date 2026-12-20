@@ -5517,7 +5517,7 @@ async function init(){if(map)return;const el=$("#hmap");el.innerHTML='<p class="
  try{await Promise.all([load(CDN+"maplibre-gl@4.7.1/dist/maplibre-gl.css",1),load(CDN+"maplibre-gl@4.7.1/dist/maplibre-gl.js"),load(CDN+"pmtiles@3.2.1/dist/pmtiles.js")]);
  const proto=new pmtiles.Protocol();maplibregl.addProtocol("pmtiles",proto.tile);
  /* l'archivio PMTiles (2,6 MB) si scarica una volta e si legge a intervalli in memoria: funziona anche se il server non accetta le richieste Range */
- const pmU=new URL("pleiades.pmtiles",location.href).href;let whole=null;
+ const pmU=/pages\.dev$|netlify\.app$|^localhost$/.test(location.hostname)?new URL("pleiades.pmtiles",location.href).href:"https://atlante-sincronico.pages.dev/pleiades.pmtiles";let whole=null;
  const src={getKey:()=>pmU,getBytes:async(o,l)=>{if(!whole)whole=fetch(pmU).then(r=>{if(!r.ok)throw new Error("pleiades.pmtiles "+r.status);return r.arrayBuffer()});const b=await whole;return{data:b.slice(o,o+l)}}};
  proto.add(new pmtiles.PMTiles(src));
  const style=await fetch("https://www.openhistoricalmap.org/map-styles/main/main.json").then(r=>r.json());
