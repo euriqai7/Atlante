@@ -67,6 +67,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 #toast{left:50%;top:110px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--acc);border-radius:12px;padding:8px 14px;display:none;font-weight:700}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mut);z-index:30;background:#0c1418}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="tema-museo-notte">
+/* TEMA MUSEO DI NOTTE, uguale all'Atlante: nero, oro, profondità */
+:root{--ink:#ece6d8;--mut:#a9a294;--bg:rgba(17,18,20,.9);--line:rgba(216,180,106,.22);--acc:#d8b46a}
+html,body{font-family:Inter,system-ui,sans-serif;background:#0c0d0f}
+.chip,.btn{background:rgba(17,18,20,.88);border-color:rgba(216,180,106,.28);border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04)}
+.chip b{color:var(--acc)}
+#banner{background:rgba(17,18,20,.86);border-color:rgba(216,180,106,.45);border-radius:4px;color:#e9dfc6}
+#prompt button{background:var(--acc);color:#111214;border-radius:4px;font-weight:600}
+#dlg{background:linear-gradient(160deg,#17181c,#0f1012);border:1px solid rgba(216,180,106,.3);border-top:1px solid var(--acc);border-radius:6px;box-shadow:0 30px 60px -20px #000,0 0 0 1px rgba(255,255,255,.02) inset}
+#dlg h3,#quest h4{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:0;text-transform:none}
+#dlg h3{font-size:21px;color:#f3e7c8}
+.line{border-radius:4px;background:linear-gradient(145deg,#1b1c21,#141518);border:1px solid #26241f}
+.opts button{border-radius:4px;background:linear-gradient(145deg,#1d1e23,#141518);box-shadow:0 2px 0 rgba(0,0,0,.5);transition:transform .2s}
+.opts button:hover{transform:translateX(3px)}
+.ask input{border-radius:4px}
+#quest{background:linear-gradient(160deg,#17181c,#0f1012);border-color:rgba(216,180,106,.3);border-radius:6px}
+#quest h4{font-size:16px;color:var(--acc)}
+#overlay{background:radial-gradient(120% 80% at 50% 0,#1c1d22 0,#0b0b0d 70%)}
+.card{background:linear-gradient(160deg,#16171b,#0f1012);border:1px solid rgba(216,180,106,.25);border-top:1px solid var(--acc);border-radius:6px;box-shadow:0 40px 80px -30px #000}
+.card h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:#f3e7c8;letter-spacing:.005em}
+.card h1::before{content:"";display:inline-block;width:26px;height:26px;margin-right:14px;vertical-align:-3px;border:1px solid var(--acc);background:rgba(216,180,106,.1);transform:perspective(120px) rotateX(-20deg) rotateY(35deg);animation:cuboG 9s linear infinite}
+@keyframes cuboG{to{transform:perspective(120px) rotateX(-20deg) rotateY(395deg)}}
+.mcard,.era{border-radius:6px;background:linear-gradient(145deg,#1d1e23,#141518);border-color:#2b2925;box-shadow:0 14px 28px -16px #000,inset 0 1px 0 rgba(255,255,255,.04);transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.mcard:hover,.era:hover{border-color:rgba(216,180,106,.55);box-shadow:0 22px 40px -18px #000,0 0 0 1px rgba(216,180,106,.25)}
+.mcard.on,.era.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 30px -6px rgba(216,180,106,.45)}
+.bd{border-radius:4px;font-weight:600}
+.src a{color:#e8c98a}
+@media (prefers-reduced-motion:reduce){.card h1::before{animation:none}}
+</style>
+<script>
+/* inclinazione 3D delle schede del menu */
+addEventListener("pointermove",ev=>{if(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const el=ev.target.closest&&ev.target.closest(".mcard,.era");document.querySelectorAll("[data-tilt]").forEach(o=>{if(o!==el){o.removeAttribute("data-tilt");o.style.transform=""}});if(!el)return;const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.setAttribute("data-tilt","");el.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(8px)`},{passive:true});
+</script>
 </head>
 <body>
 <div id="load">Carico il Foro di Roma…</div>

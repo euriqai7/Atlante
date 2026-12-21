@@ -24,7 +24,7 @@
    COLOUR white ground, deep-sea bands, five continent inks, vermilion cursor
    TYPE Spectral 700 display + Source Sans 3 text
    LAYOUT laptop: chart 2/3 + event card 1/3; phone: title, chart, controls, card */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1417);--ink:light-dark(#121a21,#e8eef0);--mut:light-dark(#56626b,#97a7ae);--line:light-dark(#dde4e7,#22323a);--pan:light-dark(#f2f6f7,#121e23);--sea:light-dark(#0f3d4c,#08262f);--acc:light-dark(#d9461f,#ff6b42);--eu:light-dark(#3b6fd8,#6f9bff);--am:light-dark(#d23f5d,#ff7690);--as:light-dark(#c98a10,#f0b84a);--af:light-dark(#278f5f,#4fc78f);--oc:light-dark(#7d4fc0,#b48cf0)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1417);--ink:light-dark(#121a21,#e8eef0);--mut:light-dark(#56626b,#97a7ae);--line:light-dark(#dde4e7,#22323a);--pan:light-dark(#f2f6f7,#121e23);--sea:light-dark(#151519,#0c0d0f);--acc:light-dark(#d9461f,#ff6b42);--eu:light-dark(#3b6fd8,#6f9bff);--am:light-dark(#d23f5d,#ff7690);--as:light-dark(#c98a10,#f0b84a);--af:light-dark(#278f5f,#4fc78f);--oc:light-dark(#7d4fc0,#b48cf0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
@@ -53,7 +53,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 #guida h2{margin:.4em 0 .3em;font-size:1.35rem}#guida p{margin:0 0 1em;line-height:1.5}
 #guida .gdp{display:flex;gap:6px}#guida .gdp i{width:26px;height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 20%,transparent)}#guida .gdp i.on{background:#e2502e}
 #guida .gdb{display:flex;gap:10px;flex-wrap:wrap}#guida .gdb button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:600}
-#guida .gdtry{background:#f2c14e;color:#111;border:0}#guida .gdnx{background:transparent;border:1px solid currentColor;color:inherit}
+#guida .gdtry{background:#d8b46a;color:#111;border:0}#guida .gdnx{background:transparent;border:1px solid currentColor;color:inherit}
 #guida .gdsk{margin-top:10px;background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;min-height:40px;padding:0}
 #guida .gdx{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;font-size:1.6rem;color:inherit;cursor:pointer}
 .heroguide{margin-left:10px;min-height:44px;padding:8px 16px;border-radius:22px;background:transparent;color:inherit;border:1px solid currentColor;opacity:.85;cursor:pointer}
@@ -61,8 +61,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 
 .vgl{display:flex;gap:6px;flex-wrap:wrap;margin:.6em 0}.vgl button{min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.vgl button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .vgw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:800px){.vgw{grid-template-columns:1fr}}
-.vgmap{width:100%;height:auto;border-radius:6px;background:#cfe6ee}.vgmap .land{fill:#efe6d2}
-.vgbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.vgbar button{min-height:44px;padding:6px 12px;border-radius:22px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.vgbar button.pri{background:#f2c14e;color:#111;border:0;font-weight:700}.vgbar input{flex:1 1 140px}
+.vgmap{width:100%;height:auto;border-radius:6px;background:#ece6d8}.vgmap .land{fill:#efe6d2}
+.vgbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.vgbar button{min-height:44px;padding:6px 12px;border-radius:22px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.vgbar button.pri{background:#d8b46a;color:#111;border:0;font-weight:700}.vgbar input{flex:1 1 140px}
 .vgcap{font-size:1.05rem;line-height:1.45;margin:.6em 0}.vgcap b{font-size:1.15rem}.vgsrc{font-size:.85rem;opacity:.85}
 .edpend{font-size:.8rem;color:#b5532a;font-weight:700;margin-right:6px}.edok{font-size:.8rem;color:#2f9e6a;font-weight:700;margin-right:6px}
 
@@ -75,7 +75,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .ckfig figcaption{padding:6px 9px;font-size:12px;line-height:1.35;color:#d7e6ec}
 @media (max-width:700px){.fly.orb .flytl2{height:96px}.fly.orb .flyck{bottom:296px}}
 /* ===== Modalità gioco: HUD fantascienza (tema attivabile) ===== */
-:root[data-game=hud]{color-scheme:dark;--bg:#050b14;--ink:#d8f6ff;--mut:#6fa3b8;--line:#123a4d;--pan:#0a1826;--sea:#03101c;--acc:#29e3ff;--eu:#5aa8ff;--am:#ff4fa3;--as:#ffc94a;--af:#3dffa8;--oc:#b77bff;--hud:#29e3ff;--hud2:#ff3dbe;--glow:0 0 6px rgba(41,227,255,.55),0 0 18px rgba(41,227,255,.25)}
+:root[data-game=hud]{color-scheme:dark;--bg:#050b14;--ink:#ece6d8;--mut:#6fa3b8;--line:#123a4d;--pan:#0a1826;--sea:#03101c;--acc:#29e3ff;--eu:#5aa8ff;--am:#ff4fa3;--as:#ffc94a;--af:#3dffa8;--oc:#b77bff;--hud:#29e3ff;--hud2:#ff3dbe;--glow:0 0 6px rgba(41,227,255,.55),0 0 18px rgba(41,227,255,.25)}
 :root[data-game=hud] body{background:radial-gradient(1200px 600px at 70% -10%,rgba(41,227,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(255,61,190,.08),transparent 60%),linear-gradient(rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(41,227,255,.045) 1px,transparent 1px) 0 0/32px 32px,#050b14;background-attachment:fixed}
 :root[data-game=hud] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 :root[data-game=hud] h1,:root[data-game=hud] h2,:root[data-game=hud] h3,:root[data-game=hud] .big,:root[data-game=hud] .yy,:root[data-game=hud] .mdy,:root[data-game=hud] #dky,:root[data-game=hud] .tabs button,:root[data-game=hud] .tc b{font-family:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Consolas,monospace!important;letter-spacing:.04em;text-transform:uppercase}
@@ -133,22 +133,22 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 :root[data-game=blocchi] ::selection{background:#ffd21f;color:var(--bk)}
 :root[data-game=blocchi] img{filter:none!important}
 .fcb.fcw{background:#fff3c4;color:#6b4a00;border:1px solid #e6c04a}
-.wdnote{margin:12px 0;padding:10px 14px;border-radius:6px;background:color-mix(in srgb,#f2c14e 16%,var(--bg));border:1px solid #e6c04a;font-size:14px;line-height:1.5}
-.wdbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px dashed rgba(255,255,255,.5);background:transparent;color:#eef6f8;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
-.wdbtn[aria-pressed=true]{background:#f2c14e;color:#161616;border-style:solid}
-.gamebtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#eef6f8;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.wdnote{margin:12px 0;padding:10px 14px;border-radius:6px;background:color-mix(in srgb,#d8b46a 16%,var(--bg));border:1px solid #e6c04a;font-size:14px;line-height:1.5}
+.wdbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px dashed rgba(255,255,255,.5);background:transparent;color:#ece6d8;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+.wdbtn[aria-pressed=true]{background:#d8b46a;color:#161616;border-style:solid}
+.gamebtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#ece6d8;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
 .gamebtn:hover{background:rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--sea);color:#eef6f8}
+.top{background:var(--sea);color:#ece6d8}
 .top .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
 .top h1{font-size:clamp(34px,4.6vw,52px)}
-.top p{margin:10px 0 0;color:#bcd3da;max-width:60ch}
+.top p{margin:10px 0 0;color:#a9a294;max-width:60ch}
 .big{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(56px,8vw,96px);line-height:.9;letter-spacing:-.03em;color:#fff;text-align:right}
-.big small{display:block;font:600 14px Inter,sans-serif;letter-spacing:0;color:#bcd3da;margin-bottom:6px}
+.big small{display:block;font:600 14px Inter,sans-serif;letter-spacing:0;color:#a9a294;margin-bottom:6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px;color:#dbe9ed}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 nav.nv{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -162,7 +162,7 @@ nav.nv a:hover{background:var(--pan)}
 .pill>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46ch}
 .pill button{min-height:30px;width:30px;padding:0;border:0;background:transparent;font-size:18px;line-height:1}
 .fsum>button{min-height:36px;font-size:14px}
-.tl .pill{background:rgba(255,255,255,.06);border-color:#3d6876;color:#e7f1f4}.tl .pill button{color:#e7f1f4}
+.tl .pill{background:rgba(255,255,255,.06);border-color:#3a352b;color:#ece6d8}.tl .pill button{color:#ece6d8}
 .tl .fsum{margin:0;flex:1 1 320px}
 #fbk{position:fixed;inset:0;background:rgba(5,15,20,.45);z-index:55}
 .fdrw{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--bg);color:var(--ink);z-index:60;box-shadow:-20px 0 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
@@ -193,19 +193,19 @@ nav.nv a:hover{background:var(--pan)}
 .fper{display:flex;gap:12px;margin-bottom:8px}.fper label{display:flex;align-items:center;gap:6px;font-size:15px}
 .fper input{width:6.5em;font:inherit;font-size:16px;min-height:42px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .ff{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;isolation:isolate;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px max(2vw,12px) calc(8px + env(safe-area-inset-bottom,0px));background:#161616;color:#e7f1f4;border-top:1px solid #2f5966;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;isolation:isolate;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px max(2vw,12px) calc(8px + env(safe-area-inset-bottom,0px));background:#161616;color:#ece6d8;border-top:1px solid #3a352b;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
 .dkr{display:flex;flex-direction:column;min-width:0}
-.dkl{font-size:12px;color:#9fbac2;font-weight:600}
+.dkl{font-size:12px;color:#a9a294;font-weight:600}
 #dky{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1;color:#fff}
-.dkn{all:unset;cursor:pointer;font-size:13px;color:#cfe0e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:4px}
+.dkn{all:unset;cursor:pointer;font-size:13px;color:#ece6d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:4px}
 .dkn:hover{color:#fff;text-decoration:underline}.dkn:focus-visible{outline:2px solid #ff6b42}
 .dkb{height:78px;position:relative}
 #dkc{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;border-radius:6px;background:rgba(0,0,0,.22)}
 #dkc:active{cursor:grabbing}#dkc:focus-visible{outline:2px solid #ff6b42;outline-offset:2px}
 .dkk{display:flex;gap:6px;align-items:center}
 .dks{display:flex;gap:4px}
-.dock .dkk button{min-height:40px;border-radius:6px;background:transparent;color:#e7f1f4;border:1px solid #3d6876;padding:4px 10px;font-size:14px}
-.dock .dkk button[aria-pressed=true]{background:#e7f1f4;color:#0f3d4c;border-color:#e7f1f4}
+.dock .dkk button{min-height:40px;border-radius:6px;background:transparent;color:#ece6d8;border:1px solid #3a352b;padding:4px 10px;font-size:14px}
+.dock .dkk button[aria-pressed=true]{background:#ece6d8;color:#151519;border-color:#ece6d8}
 #dkp,#dkx{width:44px;padding:0!important;font-size:15px!important}
 .dock.min{grid-template-columns:minmax(0,1fr) auto;padding-block:6px}
 .dock.min .dkb,.dock.min .dks,.dock.min #dkp,.dock.min .dkl{display:none}
@@ -399,11 +399,11 @@ html.mdopen{overflow:hidden}
 </section>
 
 <style>
-.tl{background:linear-gradient(180deg,#0f3d4c,#161616);color:#e7f1f4}
+.tl{background:linear-gradient(180deg,#151519,#161616);color:#ece6d8}
 .tl h2{color:#fff;text-align:center}
-.tl .lede{color:#b5ccd3;text-align:center;margin-inline:auto}
-.tbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border:1px solid #2f5966;border-radius:6px;padding:10px 12px;margin:18px 0 14px}
-.tbar button{background:transparent;color:#e7f1f4;border-color:#3d6876}
+.tl .lede{color:#a9a294;text-align:center;margin-inline:auto}
+.tbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border:1px solid #3a352b;border-radius:6px;padding:10px 12px;margin:18px 0 14px}
+.tbar button{background:transparent;color:#ece6d8;border-color:#3a352b}
 .tz{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto}
 .tz input{width:150px;flex:0 1 150px}
 .tz button{width:44px;padding:0;font-size:20px;border-radius:6px}
@@ -411,9 +411,9 @@ html.mdopen{overflow:hidden}
 .tcat button{border-radius:6px;border-width:2px;font-weight:600}
 .tcat button[aria-pressed=false]{opacity:.45}
 .tcat button[aria-pressed=true]{background:rgba(255,255,255,.08);color:#fff}
-#tq{font:inherit;font-size:16px;min-height:42px;padding:6px 12px;border:1px solid #3d6876;border-radius:6px;background:#1e1e1c;color:#e7f1f4;flex:0 1 240px}
-#tq::placeholder{color:#7fa3ad}
-.tscroll{touch-action:pan-x pan-y;overflow-x:auto;overflow-y:hidden;border-radius:6px;background:rgba(0,0,0,.15);cursor:grab;scrollbar-color:#2f5966 transparent}
+#tq{font:inherit;font-size:16px;min-height:42px;padding:6px 12px;border:1px solid #3a352b;border-radius:6px;background:#1e1e1c;color:#ece6d8;flex:0 1 240px}
+#tq::placeholder{color:#a9a294}
+.tscroll{touch-action:pan-x pan-y;overflow-x:auto;overflow-y:hidden;border-radius:6px;background:rgba(0,0,0,.15);cursor:grab;scrollbar-color:#3a352b transparent}
 .tscroll:active{cursor:grabbing}
 .ttrack{position:relative;height:600px}
 .tera{position:absolute;top:0;height:510px}
@@ -421,12 +421,12 @@ html.mdopen{overflow:hidden}
 .tax{position:absolute;top:268px;height:4px;border-radius:2px}
 .ttk{position:absolute;top:262px;width:1px;height:16px;background:rgba(255,255,255,.28)}
 .ttk.mj{height:24px;top:258px;background:rgba(255,255,255,.5)}
-.tlb{position:absolute;top:286px;transform:translateX(-50%);font-size:13px;font-weight:600;color:#9fbac2}
+.tlb{position:absolute;top:286px;transform:translateX(-50%);font-size:13px;font-weight:600;color:#a9a294}
 .tcn{position:absolute;width:1px;background:rgba(255,255,255,.35)}
 .tnd{position:absolute;top:260px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid;background:#161616;padding:0;min-height:0;cursor:pointer}
 .tnd.k{width:24px;height:24px;margin-left:-12px;top:258px}
 .tnd.sel{background:#fff;box-shadow:0 0 0 4px rgba(255,107,66,.6)}
-.tc{position:absolute;height:58px;display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:6px;background:rgba(15,50,62,.94);border:1px solid;color:#e7f1f4;font:inherit;text-align:left;cursor:pointer;min-height:0}
+.tc{position:absolute;height:58px;display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:6px;background:rgba(15,50,62,.94);border:1px solid;color:#ece6d8;font:inherit;text-align:left;cursor:pointer;min-height:0}
 .tc.lb{background:rgba(13,44,55,.92);border-color:rgba(255,255,255,.12)!important}
 .tc.sel{box-shadow:0 0 0 2px #ff6b42}
 .tc:hover{background:rgba(25,70,85,.98)}
@@ -437,25 +437,25 @@ html.mdopen{overflow:hidden}
 .tbk{position:absolute;top:520px;height:10px;border:2px solid;border-top:0;border-radius:0 0 6px 6px}
 .tbl{position:absolute;top:540px;transform:translateX(-50%);text-align:center;white-space:nowrap}
 .tbl b{display:block;font-size:17px;color:#fff;line-height:1.15}
-.tbl span{font-size:14px;color:#cfe0e5;line-height:1.2}
+.tbl span{font-size:14px;color:#ece6d8;line-height:1.2}
 .ttk.mo{height:8px;top:266px;opacity:.45}
 .tc.deep{align-items:flex-start;padding:10px 12px}
-.tc .dd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.3;color:#b5ccd3;margin-top:4px}
+.tc .dd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.3;color:#a9a294;margin-top:4px}
 .tw{width:auto!important;padding:0 12px!important;font-size:14px!important;white-space:nowrap}
 .tmrow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
 .tmini{position:relative;flex:1;height:34px;border-radius:8px;background:rgba(0,0,0,.25);cursor:pointer;touch-action:none;overflow:hidden}
 .tmini .me{position:absolute;bottom:0;height:5px;opacity:.9}
 .tmini .md{position:absolute;top:6px;width:2px;height:14px;opacity:.75}
-.tmini b{position:absolute;bottom:6px;transform:translateX(2px);font-size:11px;color:#7fa3ad;font-weight:600;pointer-events:none}
+.tmini b{position:absolute;bottom:6px;transform:translateX(2px);font-size:11px;color:#a9a294;font-weight:600;pointer-events:none}
 #tmmv{position:absolute;top:2px;bottom:2px;border:2px solid #fff;border-radius:6px;background:rgba(255,255,255,.12);pointer-events:none}
-#tscale{font-size:14px;color:#cfe0e5;white-space:nowrap;min-width:13em;text-align:right}
+#tscale{font-size:14px;color:#ece6d8;white-space:nowrap;min-width:13em;text-align:right}
 @media(max-width:600px){.tmrow{flex-wrap:wrap}#tscale{text-align:left}}
-.tnow{position:absolute;top:214px;transform:translateX(-50%);background:#e7f1f4;color:#0f3d4c;font-weight:700;font-size:14px;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.tnow{position:absolute;top:214px;transform:translateX(-50%);background:#ece6d8;color:#151519;font-weight:700;font-size:14px;padding:4px 12px;border-radius:8px;white-space:nowrap}
 .tnow+i{position:absolute;top:252px;width:32px;height:32px;margin-left:-16px;border-radius:50%;border:3px solid #fff;background:#a57cf0;box-shadow:0 0 18px #a57cf0}
-.tdet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;margin-top:14px;border:1px solid #2f5966;border-radius:6px;padding:14px 18px}
-.tdet h3{color:#fff;font-size:24px}.tdet p{margin:4px 0;color:#cfe0e5}
-.tdet .acts button{background:transparent;color:#e7f1f4;border-color:#3d6876}
-.tnote{font-size:14px;color:#9fbac2;margin:8px 0 0}
+.tdet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;margin-top:14px;border:1px solid #3a352b;border-radius:6px;padding:14px 18px}
+.tdet h3{color:#fff;font-size:24px}.tdet p{margin:4px 0;color:#ece6d8}
+.tdet .acts button{background:transparent;color:#ece6d8;border-color:#3a352b}
+.tnote{font-size:14px;color:#a9a294;margin:8px 0 0}
 @media(max-width:700px){.tdet{grid-template-columns:1fr}.tbar{justify-content:flex-start}}
 </style>
 <section class="band tl" id="linea">
@@ -556,7 +556,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .rstl{flex:1 1 100%;font-size:14px;color:var(--ink)}.rstl small{margin-left:6px}
 .rsb{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:13px;color:#161616}
 .rs-ok.rsb,.rst button.rs-ok[aria-pressed=true]{background:#7fd49a;border-color:#7fd49a;color:#161616}
-.rs-dv.rsb,.rst button.rs-dv[aria-pressed=true]{background:#f2c14e;border-color:#f2c14e;color:#161616}
+.rs-dv.rsb,.rst button.rs-dv[aria-pressed=true]{background:#d8b46a;border-color:#d8b46a;color:#161616}
 .rs-no.rsb,.rst button.rs-no[aria-pressed=true]{background:#c9c9c9;border-color:#c9c9c9;color:#161616}
 .rs-pb.rsb{background:#bfe3c9}
 .rst button{font:inherit;font-size:14px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -566,7 +566,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .ilc i{width:11px;height:11px;border-radius:50%;flex:none}.ilc[aria-pressed=false]{opacity:.78;text-decoration:line-through;background:transparent;color:inherit}.ilc[aria-pressed=mixed]{border-style:dashed}
 .ilv{background:var(--ink)}.ilv2{width:9px!important;height:9px!important;opacity:.75}.ilv3{width:7px!important;height:7px!important;opacity:.5}
 .ilk{flex:1;font-size:13px;color:var(--mut)}.ilall{font:inherit;font-size:14px;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.ilall:disabled{opacity:.45;cursor:default}
-.glb .ilc[aria-pressed=false]{color:#e6eef0;border-color:#8fa9b0}.glb .ilh,.glb .ilk{color:#b9cbd0}
+.glb .ilc[aria-pressed=false]{color:#e6eef0;border-color:#8fa9b0}.glb .ilh,.glb .ilk{color:#a9a294}
 .arl2 li{display:flex;gap:6px;align-items:stretch}.arl2 li>button:first-child{flex:1;min-width:0}
 .argo{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
 </style>
@@ -666,53 +666,53 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  </div>
 </section>
 <style>
-.glb{background:var(--sea);color:#e7f1f4}
-.glb .lede{color:#b5ccd3}
+.glb{background:var(--sea);color:#ece6d8}
+.glb .lede{color:#a9a294}
 .glb h2{color:#fff}
 .gg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch}
 #gl{min-height:min(560px,80vw);border-radius:6px;background:radial-gradient(circle at 50% 45%,#16485a,#121211 70%);overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab}
 #gl:active{cursor:grabbing}
-.gfail{position:absolute;inset:auto 20px 20px 20px;color:#e7f1f4}
+.gfail{position:absolute;inset:auto 20px 20px 20px;color:#ece6d8}
 .gzoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
-.glb button{background:transparent;color:#e7f1f4;border-color:#3d6876}
-.glb button[aria-pressed=true]{background:#e7f1f4;color:#0f3d4c;border-color:#e7f1f4}
-.glb button:hover{border-color:#e7f1f4}
+.glb button{background:transparent;color:#ece6d8;border-color:#3a352b}
+.glb button[aria-pressed=true]{background:#ece6d8;color:#151519;border-color:#ece6d8}
+.glb button:hover{border-color:#ece6d8}
 .gp{display:flex;flex-direction:column;gap:14px}
 .gp .yy{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:52px;line-height:1;color:#fff}
-.gbox{border:1px solid #2f5966;border-radius:6px;padding:14px 16px;font-size:15px}
+.gbox{border:1px solid #3a352b;border-radius:6px;padding:14px 16px;font-size:15px}
 .gbox h4{margin:0 0 6px;font-size:16px;color:#fff}
-.gbox p{margin:6px 0;color:#cfe0e5}
+.gbox p{margin:6px 0;color:#ece6d8}
 .prow{display:grid;grid-template-columns:76px minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
 .prow .br{height:8px;border-radius:4px}
-.gk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0e5}
+.gk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#ece6d8}
 .gk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 @media(max-width:900px){.gg{grid-template-columns:1fr}}
-#gmap{position:relative;aspect-ratio:2/1;border-radius:6px;background:#1f6a83;overflow:hidden}
+#gmap{position:relative;aspect-ratio:2/1;border-radius:6px;background:#3a352b;overflow:hidden}
 #gmap svg{display:block}
 .gleft{display:flex;flex-direction:column;gap:10px}
 .vsw{display:flex;gap:6px}
 .hoverinfo{font:600 14px Inter,sans-serif!important;color:#121a21!important;padding:6px 10px!important;border-radius:8px!important;max-width:240px}
-.mapnote{font-size:13px;color:#9fbac2;margin:0}
+.mapnote{font-size:13px;color:#a9a294;margin:0}
 .mode{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .mode button{font-weight:700;min-height:46px}
 #ggame{display:none;flex-direction:column;gap:14px}
 .gg.play #gexp{display:none}.gg.play #ggame{display:flex}
 #gexp{display:flex;flex-direction:column;gap:14px}
-.hud{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:#cfe0e5}
+.hud{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:#ece6d8}
 .hud b{color:#fff}
-.steps{display:flex;gap:4px}.steps i{flex:1;height:6px;border-radius:3px;background:#2f5966}.steps i.ok{background:#ffe08a}.steps i.now{background:#ff6b42}
-.clue .where{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:999px;color:#0b1f26;margin-bottom:8px}
+.steps{display:flex;gap:4px}.steps i{flex:1;height:6px;border-radius:3px;background:#3a352b}.steps i.ok{background:#ffe08a}.steps i.now{background:#ff6b42}
+.clue .where{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:999px;color:#151519;margin-bottom:8px}
 .clue .ttl{font-family:Fraunces,Georgia,serif;font-size:22px;color:#fff;margin:4px 0}
-.clue .hid{color:#7fa3ad;font-style:italic}
+.clue .hid{color:#a9a294;font-style:italic}
 .hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .hints button{font-size:14px;min-height:38px}
-.dial{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#121211;border:1px solid #2f5966;border-radius:6px;padding:10px 12px}
+.dial{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#121211;border:1px solid #3a352b;border-radius:6px;padding:10px 12px}
 .dial .yy{font-size:clamp(48px,7vw,68px);letter-spacing:.02em;color:#ffe08a;text-shadow:0 0 18px rgba(255,224,138,.35)}
 .dial button{min-width:44px;padding:4px 8px;font-size:15px}
 .go{width:100%;min-height:52px;font-size:18px;font-weight:700;background:#ff6b42!important;color:#fff!important;border-color:#ff6b42!important}
 .res{border-left:4px solid #ffe08a;padding:10px 14px;background:#1e1e1c;border-radius:0 12px 12px 0}
 .res .pts{font-family:Fraunces,Georgia,serif;font-size:36px;color:#ffe08a;line-height:1.1}
-.res p{margin:4px 0;color:#cfe0e5}
+.res p{margin:4px 0;color:#ece6d8}
 .rank{font-family:Fraunces,Georgia,serif;font-size:34px;color:#fff;line-height:1.1;margin:4px 0}
 .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .opts button{text-align:left;border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
@@ -720,12 +720,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .glb button:disabled{opacity:.4;cursor:default}
 .ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
 .ocard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border-radius:14px!important;padding:14px!important;min-height:150px}
-.ocard .where{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;color:#0b1f26}
+.ocard .where{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;color:#151519}
 .ocard .ttl{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.2}
 .ocard .oy{margin-top:auto;font-family:Fraunces,Georgia,serif;font-size:30px;color:#ffe08a}
 .ocard.win{border-color:#4fc78f!important;box-shadow:0 0 0 2px #4fc78f}
 .ocard.lose{opacity:.75}
-.ocard:disabled{opacity:1;color:#e7f1f4}
+.ocard:disabled{opacity:1;color:#ece6d8}
 </style>
 <section class="band glb" id="globo">
  <div class="in">
@@ -866,7 +866,7 @@ html.classe .ldesc,html.classe .lnote p,html.classe .qzo button{font-size:24px}h
 .edl2{list-style:none;padding:0;margin:0}.edl2 li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
 .edl2 li>button{flex:1;display:flex;gap:10px;align-items:baseline;text-align:left;border:0;background:none;padding:6px 2px;min-height:0}.edl2 li>button:hover span{text-decoration:underline}
 .edh{flex:1;color:var(--mut)}.edra{display:flex;gap:6px;flex:none}.edra button{font-size:13px;min-height:32px;padding:4px 10px}
-.ugt{background:#fff!important;color:#0f3d4c}
+.ugt{background:#fff!important;color:#151519}
 .edtag{align-self:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#2f9e6a}
 .mdsrc{font-size:14px;color:var(--mut);margin:-6px 0 12px}
 .edf{padding:18px 22px 22px}.edf h2{margin:0 0 14px}
@@ -949,16 +949,16 @@ nav.nv .in{padding-top:4px}
 @media(pointer:coarse){section button:not(.dot):not(.tnd):not(.lbar):not(.ard):not(.dkn),section select,nav.nv a,nav.nv button{min-height:44px}}
 
 /* immersione sensoriale */
-.sndb{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(231,241,244,.35);background:transparent;color:#e7f1f4;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;flex:none}
-.sndb .w1,.sndb .w2{opacity:.35}.sndb.on{background:#f2c14e;color:#161616;border-color:#f2c14e}.sndb.on .w1,.sndb.on .w2{opacity:1}
+.sndb{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(231,241,244,.35);background:transparent;color:#ece6d8;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.sndb .w1,.sndb .w2{opacity:.35}.sndb.on{background:#d8b46a;color:#161616;border-color:#d8b46a}.sndb.on .w1,.sndb.on .w2{opacity:1}
 .sndb.on .w2{animation:sndw 1.6s ease-in-out infinite}@keyframes sndw{50%{opacity:.3}}
-.sndp{position:fixed;right:max(2vw,12px);bottom:calc(var(--dkh,110px) + 10px);z-index:46;width:min(340px,calc(100vw - 24px));background:#161616;color:#e7f1f4;border:1px solid rgba(231,241,244,.18);border-radius:6px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;gap:8px}
-.sndp[hidden]{display:none}.sndt{display:flex;justify-content:space-between;align-items:center}#sndhide{width:36px;height:36px;border-radius:50%;border:1px solid rgba(231,241,244,.3);background:none;color:#e7f1f4;font-size:20px;cursor:pointer}.sndh{margin:0;font-size:12px;font-weight:800;color:#f2c14e}.sndnow{margin:0;font-weight:700;line-height:1.35}.sndnow span{font-weight:400;color:#b8cdd4}
-.sndp label{display:grid;grid-template-columns:76px 1fr;align-items:center;font-size:14px;gap:8px}.sndp input{accent-color:#f2c14e;width:100%}
-.sndp .pri{min-height:44px;border-radius:6px;border:0;background:#f2c14e;color:#161616;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
-.sndnote{margin:0;font-size:12.5px;line-height:1.4;color:#9fb6bd}
+.sndp{position:fixed;right:max(2vw,12px);bottom:calc(var(--dkh,110px) + 10px);z-index:46;width:min(340px,calc(100vw - 24px));background:#161616;color:#ece6d8;border:1px solid rgba(231,241,244,.18);border-radius:6px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;gap:8px}
+.sndp[hidden]{display:none}.sndt{display:flex;justify-content:space-between;align-items:center}#sndhide{width:36px;height:36px;border-radius:50%;border:1px solid rgba(231,241,244,.3);background:none;color:#ece6d8;font-size:20px;cursor:pointer}.sndh{margin:0;font-size:12px;font-weight:800;color:#d8b46a}.sndnow{margin:0;font-weight:700;line-height:1.35}.sndnow span{font-weight:400;color:#b8cdd4}
+.sndp label{display:grid;grid-template-columns:76px 1fr;align-items:center;font-size:14px;gap:8px}.sndp input{accent-color:#d8b46a;width:100%}
+.sndp .pri{min-height:44px;border-radius:6px;border:0;background:#d8b46a;color:#161616;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.sndnote{margin:0;font-size:12.5px;line-height:1.4;color:#a9a294}
 body.dmin .sndp{bottom:72px}
-.heroimm{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#f2c14e;color:#161616;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.heroimm{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#d8b46a;color:#161616;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
 .heroimm:hover{background:#ffd36a}
 .imm{position:fixed;inset:0;z-index:90;background:#050a14;color:#f4f1ea;display:grid;grid-template-rows:auto 1fr auto auto;opacity:0;transition:opacity .35s;padding:max(16px,env(safe-area-inset-top)) max(4vw,16px) max(12px,env(safe-area-inset-bottom))}
 .imm.on{opacity:1}.imm[hidden]{display:none}
@@ -967,28 +967,28 @@ body.dmin .sndp{bottom:72px}
 .immtop{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .immy{font:700 clamp(44px,9vw,104px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .imm h2{margin:6px 0 4px;font:700 clamp(24px,4vw,44px)/1.08 "Source Serif 4",Georgia,serif;max-width:22ch;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.imml{margin:0;color:#d6e2e6;font-size:15px}
+.imml{margin:0;color:#ece6d8;font-size:15px}
 #immx{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer}
 .immtx{align-self:end;max-width:min(720px,100%);max-height:46vh;overflow:auto;padding-right:6px;margin-bottom:12px}
 .iml{margin:0 0 12px;font-size:clamp(17px,2.2vw,21px);line-height:1.5;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s;display:none;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .iml.on{opacity:1;transform:none;display:block}
-.iml b{display:block;font-size:13px;letter-spacing:.02em;color:#f2c14e;margin-bottom:4px;text-shadow:none}
-.iml.v,.iml.p,.iml.n{background:rgba(5,10,20,.55);border-left:3px solid #f2c14e;padding:10px 14px;border-radius:0 10px 10px 0}
+.iml b{display:block;font-size:13px;letter-spacing:.02em;color:#d8b46a;margin-bottom:4px;text-shadow:none}
+.iml.v,.iml.p,.iml.n{background:rgba(5,10,20,.55);border-left:3px solid #d8b46a;padding:10px 14px;border-radius:0 10px 10px 0}
 .immbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .immbar button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(5,10,20,.5);color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
-.immbar button[aria-pressed=true]{background:#f2c14e;color:#161616;border-color:#f2c14e}
+.immbar button[aria-pressed=true]{background:#d8b46a;color:#161616;border-color:#d8b46a}
 #immmore{background:#fff;color:#161616;border-color:#fff}
-.immbar button:focus-visible,#immx:focus-visible,.sndb:focus-visible,.heroimm:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.immbar button:focus-visible,#immx:focus-visible,.sndb:focus-visible,.heroimm:focus-visible{outline:3px solid #d8b46a;outline-offset:2px}
 .immsp{flex:1}
-.immsn{margin:8px 0 0;font-size:12.5px;color:#aebfc6}
+.immsn{margin:8px 0 0;font-size:12.5px;color:#a9a294}
 .saybtn{margin-right:6px}
 @media(max-width:600px){.immbar .immsp{display:none}.immbar button{padding:0 12px;font-size:14px}.immtx{max-height:40vh}.sndb span{display:none}.sndb{padding:0 10px}}
 
 /* radici e oggi */
 .og{background:linear-gradient(180deg,var(--pan),var(--bg))}
 .oghd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
-.ogtoday{background:#161616;color:#e7f1f4;border-radius:6px;padding:16px 18px}
-.ogtoday small{display:block;color:#f2c14e;font-weight:800;font-size:13px}
+.ogtoday{background:#161616;color:#ece6d8;border-radius:6px;padding:16px 18px}
+.ogtoday small{display:block;color:#d8b46a;font-weight:800;font-size:13px}
 .ogtoday b{display:block;font:700 24px/1.15 "Source Serif 4",Georgia,serif;margin:2px 0 10px}
 .ogclk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px 12px}
 .ogclk li{display:flex;justify-content:space-between;gap:6px;border-left:3px solid var(--cc);padding-left:7px;font-size:13.5px}
@@ -1006,7 +1006,7 @@ body.dmin .sndp{bottom:72px}
 .ogth li{position:relative;display:grid;gap:2px}
 .ogth li::before{content:"";position:absolute;left:-21px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--mut)}
 .ogth li.root::before{border-color:var(--acc,#e2553b);background:var(--acc,#e2553b)}
-.ogth li.now::before{border-color:#f2c14e;background:#f2c14e;box-shadow:0 0 0 4px rgba(242,193,78,.3)}
+.ogth li.now::before{border-color:#d8b46a;background:#d8b46a;box-shadow:0 0 0 4px rgba(242,193,78,.3)}
 .ogth .num{font-size:13px;font-weight:800;color:var(--mut)}
 .ogth .cnb{border-left:0;padding:0;--lc:transparent}
 .ogbox .oglive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
@@ -1024,51 +1024,51 @@ body.dmin .sndp{bottom:72px}
 #svx{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer}
 .svwrap{position:relative;min-height:0}.svpano{position:absolute;inset:0}
 .svbadge{position:absolute;top:10px;left:10px;right:70px;margin:0;z-index:2;pointer-events:none}
-.svbadge:not(:empty){display:inline-block;width:fit-content;max-width:calc(100% - 80px);padding:6px 12px;border-radius:999px;background:rgba(5,10,20,.82);border:1px solid #f2c14e;color:#fff;font:700 13px/1.35 Inter,system-ui,sans-serif}
-.svdate{position:absolute;top:48px;left:12px;margin:0;z-index:2;font-size:12px;color:#dfe7ea;text-shadow:0 1px 3px #000;pointer-events:none}
+.svbadge:not(:empty){display:inline-block;width:fit-content;max-width:calc(100% - 80px);padding:6px 12px;border-radius:999px;background:rgba(5,10,20,.82);border:1px solid #d8b46a;color:#fff;font:700 13px/1.35 Inter,system-ui,sans-serif}
+.svdate{position:absolute;top:48px;left:12px;margin:0;z-index:2;font-size:12px;color:#ece6d8;text-shadow:0 1px 3px #000;pointer-events:none}
 .svpanel{position:absolute;left:max(2vw,10px);bottom:12px;z-index:2;width:min(560px,calc(100% - 24px));max-height:36%;overflow:auto;padding:12px 16px;border-radius:6px;background:rgba(5,10,20,.86);border:1px solid rgba(255,255,255,.18);font-size:15.5px;line-height:1.5}
 .svpanel[hidden]{display:none}
 .sv{grid-template-rows:auto 1fr auto auto}
 .svcards{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .stc{position:absolute;top:9%;width:178px;pointer-events:auto;transform:translate(-50%,0);background:rgba(5,10,20,.86);border:1px solid rgba(242,193,78,.7);border-radius:6px;padding:6px 6px 8px;color:#fff;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.55);font:600 12.5px/1.3 Inter,system-ui,sans-serif;transition:opacity .25s;backdrop-filter:blur(3px)}
 .stc img{display:block;width:100%;height:104px;object-fit:cover;border-radius:8px;background:#0b1626}
-.stc .k{display:block;margin:5px 2px 1px;color:#f2c14e;font-size:11px;font-weight:800;letter-spacing:.03em}.stc .dt{color:#cfe0e6;font-size:11.5px;margin:0 2px}.stc .tt{display:block;margin:2px 2px 0}
-.stc.ART{border-color:#a99bdc}.stc.R{border-color:#e0b84a}.stc:focus-visible{outline:3px solid #f2c14e}
+.stc .k{display:block;margin:5px 2px 1px;color:#d8b46a;font-size:11px;font-weight:800;letter-spacing:.03em}.stc .dt{color:#ece6d8;font-size:11.5px;margin:0 2px}.stc .tt{display:block;margin:2px 2px 0}
+.stc.ART{border-color:#a99bdc}.stc.R{border-color:#e0b84a}.stc:focus-visible{outline:3px solid #d8b46a}
 .stc .noimg{display:grid;place-items:center;height:104px;border-radius:8px;background:#0b1626;font-size:34px}
 .svtl{display:flex;gap:8px;overflow-x:auto;padding:8px max(3vw,14px);border-top:1px solid rgba(255,255,255,.12);scrollbar-width:thin}
 .svtl:empty{display:none}
 .svtl button{flex:0 0 auto;max-width:240px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svtl button.ev{background:#f2c14e;color:#161616;border-color:#f2c14e;font-weight:800}
+.svtl button.ev{background:#d8b46a;color:#161616;border-color:#d8b46a;font-weight:800}
 .stv{position:absolute;inset:0;z-index:6;background:rgba(3,6,12,.95);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.stv[hidden]{display:none}
 .stvm{position:relative;min-height:0;overflow:hidden;display:grid;place-items:center;background:#02050a}
 .stvm img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;transition:transform .2s}.stvm img.z{cursor:zoom-out;transform:scale(2.4)}
 .stvm video,.stvm audio{max-width:100%;max-height:100%;width:100%}
 .stvi{position:relative;overflow:auto;padding:16px 18px 18px;border-left:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.5}
 #stvx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:24px;cursor:pointer}
-.stvg{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;color:#fff;font-weight:800;font-size:12px}.stvk{margin:0;color:#f2c14e;font-weight:800;font-size:12.5px}
-.stvi h3{margin:4px 46px 4px 0;font:700 21px/1.2 "Source Serif 4",Georgia,serif}.stvd{margin:0 0 8px;color:#cfe0e6;font-weight:700}
-.stvp{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0;font-size:13.5px}.stvp dt{color:#aebfc6}.stvp dd{margin:0}
+.stvg{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;color:#fff;font-weight:800;font-size:12px}.stvk{margin:0;color:#d8b46a;font-weight:800;font-size:12.5px}
+.stvi h3{margin:4px 46px 4px 0;font:700 21px/1.2 "Source Serif 4",Georgia,serif}.stvd{margin:0 0 8px;color:#ece6d8;font-weight:700}
+.stvp{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0;font-size:13.5px}.stvp dt{color:#a9a294}.stvp dd{margin:0}
 .stvi a{color:#9fd8ff}.stvb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.stvb [hidden],.svbar [hidden],.svoldctl [hidden]{display:none!important}
 .stvb button,.stvb a{min-height:42px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font:700 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.stvb button{background:#f2c14e;color:#161616;border-color:#f2c14e}
+.stvb button{background:#d8b46a;color:#161616;border-color:#d8b46a}
 @media (max-width:760px){.stv{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}.stvi{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.stc{width:128px;font-size:11.5px}.stc img,.stc .noimg{height:74px}}
 .svold{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;pointer-events:none}.svold[hidden]{display:none}
 .svold img{flex:1;min-height:0;width:100%;object-fit:contain;background:rgba(0,0,0,.25);transition:opacity .15s}
-.svoldcap{pointer-events:auto;padding:8px 12px;background:rgba(5,10,20,.9);border-top:1px solid #f2c14e;font-size:13.5px;line-height:1.4}
+.svoldcap{pointer-events:auto;padding:8px 12px;background:rgba(5,10,20,.9);border-top:1px solid #d8b46a;font-size:13.5px;line-height:1.4}
 .svoldcap p{margin:0 0 6px}.svoldcap a{color:#9fd8ff}.svoldcap .tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#1f7a3a;color:#fff;font-weight:800;font-size:11.5px}
-.svoldctl{display:flex;align-items:center;gap:10px;font-weight:700}.svoldctl label{display:flex;align-items:center;gap:8px;flex:1}.svoldctl input{flex:1;accent-color:#f2c14e}
-.svoldctl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}.svpanel p{margin:0 0 8px}.svpanel b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#f2c14e;margin-bottom:2px}
+.svoldctl{display:flex;align-items:center;gap:10px;font-weight:700}.svoldctl label{display:flex;align-items:center;gap:8px;flex:1}.svoldctl input{flex:1;accent-color:#d8b46a}
+.svoldctl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}.svpanel p{margin:0 0 8px}.svpanel b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#d8b46a;margin-bottom:2px}
 .svpanel a{color:#9fd8ff}.svd{font-weight:600}
 @media (max-width:640px){.svpanel{max-height:46%;font-size:14.5px}.svbar .g3dnote{display:none}}
 .g3dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px)}
-.g3dtop h2{margin:2px 0 0;font:700 clamp(20px,3vw,30px)/1.1 "Source Serif 4",Georgia,serif}.g3dtop .num{color:#f2c14e;font-weight:800}
+.g3dtop h2{margin:2px 0 0;font:700 clamp(20px,3vw,30px)/1.1 "Source Serif 4",Georgia,serif}.g3dtop .num{color:#d8b46a;font-weight:800}
 #g3dx{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer}
 .g3dmap{position:relative;min-height:0}.g3dmap gmp-map-3d{display:block;width:100%;height:100%}
 .g3dno,.g3dload{max-width:560px;margin:12vh auto 0;padding:0 18px;font-size:17px;line-height:1.5;text-align:center}
 .g3dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,14px) max(12px,env(safe-area-inset-bottom))}
 .g3dbar button,.g3dbar a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.g3dbar button:first-child{background:#f2c14e;color:#161616;border-color:#f2c14e}
-.g3dnote{font-size:12.5px;color:#aebfc6;flex:1;min-width:200px}
+.g3dbar button:first-child{background:#d8b46a;color:#161616;border-color:#d8b46a}
+.g3dnote{font-size:12.5px;color:#a9a294;flex:1;min-width:200px}
 .mdlk{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .redsrc{font-size:14px;color:var(--mut)}.mden{margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:8px 12px}.mden summary{cursor:pointer;font-weight:700}
 .redinfo{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--acc,#e2553b)}.redinfo:empty{display:none}
@@ -1077,16 +1077,16 @@ body.dmin .sndp{bottom:72px}
 .askbox .pri{min-height:48px;padding:0 22px;border-radius:6px;border:0;background:#161616;color:#fff;font:800 16px Inter,system-ui,sans-serif;cursor:pointer}
 .askbox .pri:disabled{opacity:.5}
 .askst{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;color:var(--mut)}
-.askout{max-width:860px;margin-top:14px}.askans{border-left:4px solid #f2c14e;padding:6px 0 6px 14px;margin-bottom:12px;line-height:1.55}
+.askout{max-width:860px;margin-top:14px}.askans{border-left:4px solid #d8b46a;padding:6px 0 6px 14px;margin-bottom:12px;line-height:1.55}
 .askchips{display:flex;flex-wrap:wrap;gap:6px 14px}.askref{display:inline;border:0;padding:0;font-weight:700;text-decoration:underline}
 @media(max-width:600px){.askbox{grid-template-columns:minmax(0,1fr)}}
 
 .ggm{position:relative;border-radius:6px;overflow:hidden;background:#1e1e1c;min-height:360px}
 .ggmap{width:100%;aspect-ratio:16/10;min-height:340px}
-.ggbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;background:#161616;color:#e7f1f4;font-size:14px}
-.ggbar label{display:inline-flex;gap:6px;align-items:center;min-height:36px}.ggbar input{accent-color:#f2c14e;width:18px;height:18px}
-.ggbar button{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#f2c14e;color:#161616;font-weight:800;cursor:pointer}
-.ggno,.ggload{color:#e7f1f4;padding:28px 24px;line-height:1.5;max-width:560px}.ggno code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:5px}
+.ggbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;background:#161616;color:#ece6d8;font-size:14px}
+.ggbar label{display:inline-flex;gap:6px;align-items:center;min-height:36px}.ggbar input{accent-color:#d8b46a;width:18px;height:18px}
+.ggbar button{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#d8b46a;color:#161616;font-weight:800;cursor:pointer}
+.ggno,.ggload{color:#ece6d8;padding:28px 24px;line-height:1.5;max-width:560px}.ggno code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:5px}
 
 /* simulatore di volo nel tempo */
 .fly{position:fixed;inset:0;z-index:94;background:#02060d;color:#fff;opacity:0;transition:opacity .25s;overflow:hidden;font-family:Inter,system-ui,sans-serif;touch-action:none;user-select:none}
@@ -1095,56 +1095,56 @@ body.dmin .sndp{bottom:72px}
 .fly>div,.fly>p{position:absolute;z-index:1}
 .flytl{left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .flyy{font:700 clamp(44px,8vw,86px)/1 "Source Serif 4",Georgia,serif}
-.flyera{font-weight:700;color:#f2c14e;font-size:15px}.flyrate{font-size:14px;color:#cfe0e6;margin-top:2px}
+.flyera{font-weight:700;color:#d8b46a;font-size:15px}.flyrate{font-size:14px;color:#ece6d8;margin-top:2px}
 .flytr{right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
 .flytr button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
-.flysc{text-align:right;margin-right:6px;text-shadow:0 2px 10px rgba(0,0,0,.7)}.flysc small{display:block;font-size:12px;color:#cfe0e6}.flysc b{font-size:22px}
+.flysc{text-align:right;margin-right:6px;text-shadow:0 2px 10px rgba(0,0,0,.7)}.flysc small{display:block;font-size:12px;color:#ece6d8}.flysc b{font-size:22px}
 .flymis{right:max(14px,env(safe-area-inset-right));top:78px;width:min(280px,46vw);background:rgba(5,12,24,.7);border:1px solid rgba(242,193,78,.5);border-radius:6px;padding:10px 12px;display:grid;gap:2px;backdrop-filter:blur(6px)}
-.flymis span{font-size:13.5px;color:#d6e2e6}.flyk{margin:0;font-size:12px;font-weight:800;color:#f2c14e}
-.flynav{display:flex;gap:10px;align-items:center;margin-top:6px}.flynav i{font-style:normal;font-size:26px;color:#f2c14e;display:inline-block;transition:transform .15s}
-.flymsg{left:50%;top:18%;transform:translateX(-50%);margin:0;background:#f2c14e;color:#161616;border-radius:6px;padding:12px 16px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:90vw}
+.flymis span{font-size:13.5px;color:#ece6d8}.flyk{margin:0;font-size:12px;font-weight:800;color:#d8b46a}
+.flynav{display:flex;gap:10px;align-items:center;margin-top:6px}.flynav i{font-style:normal;font-size:26px;color:#d8b46a;display:inline-block;transition:transform .15s}
+.flymsg{left:50%;top:18%;transform:translateX(-50%);margin:0;background:#d8b46a;color:#161616;border-radius:6px;padding:12px 16px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:90vw}
 .flymsg[hidden],.flycard[hidden],.flyhb[hidden]{display:none}
 .flymsg button,.flycard button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#161616;color:#fff;font-weight:800;cursor:pointer}
 .flycard{left:50%;bottom:150px;transform:translateX(-50%);width:min(520px,92vw);background:rgba(5,12,24,.85);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:14px 16px;backdrop-filter:blur(8px)}
 .flycard h3{margin:2px 0 6px;font:700 22px/1.15 "Source Serif 4",Georgia,serif}.flycard p{margin:0 0 10px;line-height:1.45}
-.flycard div{display:flex;flex-wrap:wrap;gap:8px}.flycard button:first-child{background:#f2c14e;color:#161616}
-.flybl{left:max(16px,env(safe-area-inset-left));bottom:118px;display:grid;gap:2px;font-size:13.5px;color:#d6e2e6;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.flycard div{display:flex;flex-wrap:wrap;gap:8px}.flycard button:first-child{background:#d8b46a;color:#161616}
+.flybl{left:max(16px,env(safe-area-inset-left));bottom:118px;display:grid;gap:2px;font-size:13.5px;color:#ece6d8;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .flybl span:first-child{font-weight:800;color:#fff;font-size:15px}
 .flyctl{left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:12px max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
 .flyctl button{min-width:52px;min-height:52px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(5,12,24,.6);color:#fff;font-size:20px;font-weight:800;cursor:pointer;touch-action:none;backdrop-filter:blur(6px)}
 .flypad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px}
 .flypad [data-hold=cu]{grid-column:2}.flypad [data-hold=tl]{grid-column:1;grid-row:2}.flypad [data-hold=cd]{grid-column:2;grid-row:2}.flypad [data-hold=tr]{grid-column:3;grid-row:2}
-.flytime{display:flex;gap:6px}.flytime button{background:rgba(242,193,78,.2);border-color:#f2c14e}
-.flyspd{display:flex;gap:6px;align-items:center}#flyauto{font-size:14px;padding:0 12px}#flyauto[aria-pressed=true]{background:#f2c14e;color:#161616}
+.flytime{display:flex;gap:6px}.flytime button{background:rgba(242,193,78,.2);border-color:#d8b46a}
+.flyspd{display:flex;gap:6px;align-items:center}#flyauto{font-size:14px;padding:0 12px}#flyauto[aria-pressed=true]{background:#d8b46a;color:#161616}
 .flyhb{left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,90vw);background:rgba(5,12,24,.92);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:16px 18px;line-height:1.6;font-size:15px}
-.heroflt{margin-left:8px;background:#e7f1f4}.gflt{background:#f2c14e!important;color:#161616!important;font-weight:800}
+.heroflt{margin-left:8px;background:#ece6d8}.gflt{background:#d8b46a!important;color:#161616!important;font-weight:800}
 @media(max-width:640px){.flymis{top:118px;right:12px;width:min(220px,56vw)}.flybl{bottom:196px;font-size:12.5px}.flyctl{flex-wrap:wrap}.flypad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}.flyctl button{min-width:46px;min-height:46px}.flycard{bottom:auto;top:28%}.heroflt{margin-left:0;margin-top:8px}}
 
 .flyins{display:block;width:min(330px,88vw);height:120px}
 .flyinst{margin:2px 0 4px;font-size:13px;line-height:1.35;color:#f6e6b8;max-width:min(420px,88vw)}.flyinst span{color:#cfd8dc;font-size:12px}
-.flyunder{color:#f2c14e;font-weight:700}.flysr{font-size:12.5px}.flysr .ckmut{font-size:11.5px}
+.flyunder{color:#d8b46a;font-weight:700}.flysr{font-size:12.5px}.flysr .ckmut{font-size:11.5px}
 .flybl{bottom:120px}
 .flyck{right:max(14px,env(safe-area-inset-right));top:250px;bottom:120px;width:min(330px,40vw);background:rgba(5,12,24,.82);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:12px 14px;overflow:auto;backdrop-filter:blur(8px);font-size:13.5px;line-height:1.45}
-.flyck[hidden]{display:none}.ckhd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}.ckhd b{color:#f2c14e}
-.flyck h4{margin:2px 0 6px;font:700 18px/1.2 "Source Serif 4",Georgia,serif}.flyck h4 .num{color:#f2c14e;margin-right:4px}
-.flyck p{margin:0 0 7px}.flyck a{color:#9fd3ff}.ckmut{color:#9fb6bd}
+.flyck[hidden]{display:none}.ckhd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}.ckhd b{color:#d8b46a}
+.flyck h4{margin:2px 0 6px;font:700 18px/1.2 "Source Serif 4",Georgia,serif}.flyck h4 .num{color:#d8b46a;margin-right:4px}
+.flyck p{margin:0 0 7px}.flyck a{color:#9fd3ff}.ckmut{color:#a9a294}
 .ckbadge{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ckbadge .fcb{font-size:12px}
 .ckimgs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 8px}.ckimgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:#123}
-.ckacts{display:flex;gap:6px;flex-wrap:wrap}.ckacts button{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#f2c14e;color:#161616;font-weight:800;cursor:pointer}.ckacts button+button{background:#e7f1f4}
-.flytr .flyckb{width:auto;border-radius:999px;padding:0 14px;font-size:15px;font-weight:800}.flyckb[aria-pressed=true]{background:#f2c14e!important;color:#161616!important;border-color:#f2c14e!important}
-.fly[data-era=antica] .flyy,.fly[data-era=medievale] .flyy{color:#f1dfb6}.fly[data-era=radar] .flyy{color:#a8ffcb;font-family:Inter,monospace}.fly[data-era=gps] .flyy{color:#d8f6ff}
+.ckacts{display:flex;gap:6px;flex-wrap:wrap}.ckacts button{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#d8b46a;color:#161616;font-weight:800;cursor:pointer}.ckacts button+button{background:#ece6d8}
+.flytr .flyckb{width:auto;border-radius:999px;padding:0 14px;font-size:15px;font-weight:800}.flyckb[aria-pressed=true]{background:#d8b46a!important;color:#161616!important;border-color:#d8b46a!important}
+.fly[data-era=antica] .flyy,.fly[data-era=medievale] .flyy{color:#f1dfb6}.fly[data-era=radar] .flyy{color:#a8ffcb;font-family:Inter,monospace}.fly[data-era=gps] .flyy{color:#ece6d8}
 .fly[data-era=radar] .flyck,.fly[data-era=radar] .flymis{border-color:#38e07a}.fly[data-era=antica] .flyck,.fly[data-era=medievale] .flyck,.fly[data-era=esplorazione] .flyck{border-color:#c9a66b}
 @media(max-width:900px){.flyck{top:auto;left:12px;right:12px;bottom:200px;width:auto;max-height:42vh}}
 @media(max-width:640px){.flyins{height:96px}.flybl{bottom:190px}.flyinst span,.flysr{display:none}}
 
 .flytlw{left:0;right:0;bottom:136px;display:flex;align-items:stretch;gap:6px;padding:0 max(12px,env(safe-area-inset-left))}
 .flytl2{flex:1;min-width:0;height:58px;border-radius:6px;cursor:pointer;display:block}
-.flytlw button{flex:none;min-height:58px;padding:0 10px;border-radius:6px;border:1px solid rgba(242,193,78,.6);background:rgba(5,12,24,.7);color:#f2c14e;font-weight:800;font-size:13px;cursor:pointer}
+.flytlw button{flex:none;min-height:58px;padding:0 10px;border-radius:6px;border:1px solid rgba(242,193,78,.6);background:rgba(5,12,24,.7);color:#d8b46a;font-weight:800;font-size:13px;cursor:pointer}
 .flyctl{padding-top:6px;pointer-events:none}.flyctl>*{pointer-events:auto}
 .flybl{bottom:204px}.flyck{bottom:204px}
 .flylog{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:70vh;overflow:auto;background:rgba(5,12,24,.94);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:14px 16px;font-size:14px;line-height:1.5}
 .flylog[hidden]{display:none}.flylog ol{margin:0;padding-left:20px;display:grid;gap:8px}.flylog a{color:#9fd3ff}
-.flylog .ckhd button{min-height:36px;padding:0 12px;margin-left:6px;border-radius:999px;border:0;background:#f2c14e;color:#161616;font-weight:800;cursor:pointer}.flylog #flylogx{background:#e7f1f4}
+.flylog .ckhd button{min-height:36px;padding:0 12px;margin-left:6px;border-radius:999px;border:0;background:#d8b46a;color:#161616;font-weight:800;cursor:pointer}.flylog #flylogx{background:#ece6d8}
 .flytr{flex-wrap:wrap;justify-content:flex-end;max-width:62vw}
 @media(max-width:640px){.flytlw{bottom:172px}.flytlw button{font-size:0;min-width:40px;padding:0}.flytlw button[data-cert="-1"]::before{content:"◀";font-size:16px}.flytlw button[data-cert="1"]::before{content:"▶";font-size:16px}.flytl2{height:52px}.flybl{bottom:232px}.flyck{bottom:232px}.flytr .flyckb{padding:0 10px;font-size:13px;height:40px}.flytr{max-width:78vw}.flymis{top:150px}}
 .fcbox{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0 12px}.fch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
@@ -2308,7 +2308,7 @@ const tro=new ResizeObserver(()=>renderGrid());tro.observe(trk);
 
 /* Linea temporale */
 let PXY=0;
-const ERA=[[-10000,-3500,"Prime società agricole: villaggi, semi, ceramica","#8f9a5a"],[-3500,1,"Le prime civiltà: fiumi, città, scrittura","#c98b4e"],[1,300,"Roma e Han, imperi paralleli","#e0a43a"],[300,600,"Crisi e nuove fedi","#5b9bf0"],[600,800,"L'espansione dell'Islam","#4fb3c8"],[800,1250,"Califfi, imperi e carovane","#4fb3c8"],[1250,1492,"Il mondo mongolo e le grandi rotte","#e0a43a"],[1492,1650,"Scoperte e conquiste","#f08a3c"],[1650,1800,"Imperi e rivoluzioni","#5b9bf0"],[1800,1850,"L'era industriale","#4fb3c8"],[1850,1900,"Seconda rivoluzione industriale","#e0a43a"],[1900,1950,"Le grandi crisi e la modernità","#f08a3c"],[1950,2000,"Guerra fredda ed era digitale","#5b9bf0"],[2000,2026,"L'era dell'informazione","#a57cf0"]];
+const ERA=[[-10000,-3500,"Prime società agricole: villaggi, semi, ceramica","#8f9a5a"],[-3500,1,"Le prime civiltà: fiumi, città, scrittura","#c98b4e"],[1,300,"Roma e Han, imperi paralleli","#e0a43a"],[300,600,"Crisi e nuove fedi","#5b9bf0"],[600,800,"L'espansione dell'Islam","#d8b46a"],[800,1250,"Califfi, imperi e carovane","#d8b46a"],[1250,1492,"Il mondo mongolo e le grandi rotte","#e0a43a"],[1492,1650,"Scoperte e conquiste","#f08a3c"],[1650,1800,"Imperi e rivoluzioni","#5b9bf0"],[1800,1850,"L'era industriale","#d8b46a"],[1850,1900,"Seconda rivoluzione industriale","#e0a43a"],[1900,1950,"Le grandi crisi e la modernità","#f08a3c"],[1950,2000,"Guerra fredda ed era digitale","#5b9bf0"],[2000,2026,"L'era dell'informazione","#a57cf0"]];
 const eraCol=y=>(ERA.find(e=>y>=e[0]&&y<e[1])||ERA[ERA.length-1])[3];
 const KEY=new Set(["Massima estensione dell'Impero romano","Carta di Cai Lun","Fine dell'Impero romano d'Occidente","Egira","Incoronazione di Carlo Magno","Casa della saggezza a Baghdad","I Vichinghi a Terranova","Gengis Khan","Pellegrinaggio di Mansa Musa","Peste nera","Viaggi di Zheng He","Bibbia di Gutenberg","Colombo a Guanahani","Argento di Potosí","Principia di Newton","Rivoluzione francese","Locomotiva a vapore","Telegrafo di Morse","Primavera dei popoli","Canale di Suez","Lampadina di Edison","Automobile Benz","Cinema dei Lumière","Volo dei fratelli Wright","Prima guerra mondiale","Seconda guerra mondiale","Nascita dell'ONU","Sputnik","Apollo 11","Caduta del Muro di Berlino","World Wide Web","Smartphone","Pandemia di Covid-19","Intelligenza artificiale generativa"]);
 E.forEach(e=>e.lv=KEY.has(e.n)?1:LV3.has(e.n)?3:2);
@@ -2365,7 +2365,7 @@ const tmm=$("#tmm");let tmd=false;const mmGo=e=>{const r=tmm.getBoundingClientRe
 tmm.addEventListener("pointerdown",e=>{tmd=true;tmm.setPointerCapture(e.pointerId);mmGo(e)});tmm.addEventListener("pointermove",e=>{if(tmd)mmGo(e)});tmm.addEventListener("pointerup",()=>tmd=false);
 let tw=0;const tlo=new ResizeObserver(()=>{if(!PXY)initTL();else if(Math.abs(tsc.clientWidth-tw)>40){ZMIN=(tsc.clientWidth-2*PAD-60)/YSPAN;if(PXY<ZMIN)PXY=ZMIN;renderTL()}tw=tsc.clientWidth});tlo.observe(tsc);
 function renderTL(){if(!PXY)return;drawTrack();
- const e=E[S.sel];$("#tdet").innerHTML=e?`<div><div class="tags" style="margin-bottom:6px"><span style="color:${CN[e.c].hx};background:transparent;border-color:#3d6876">${CN[e.c].n}</span><span style="background:transparent;border-color:#3d6876">${TH[e.t]+" · "+SUBN[e.sc]}</span></div><h3>${yTxt(e.y)} · ${e.n}</h3><p>${e.d}</p></div><div class="acts"><button id="texp">Scheda completa</button><button id="tgrid">Apri nella griglia</button><button id="tglobe">Vedi sul globo</button></div>`:""}
+ const e=E[S.sel];$("#tdet").innerHTML=e?`<div><div class="tags" style="margin-bottom:6px"><span style="color:${CN[e.c].hx};background:transparent;border-color:#3a352b">${CN[e.c].n}</span><span style="background:transparent;border-color:#3a352b">${TH[e.t]+" · "+SUBN[e.sc]}</span></div><h3>${yTxt(e.y)} · ${e.n}</h3><p>${e.d}</p></div><div class="acts"><button id="texp">Scheda completa</button><button id="tgrid">Apri nella griglia</button><button id="tglobe">Vedi sul globo</button></div>`:""}
 
 /* Filtri dinamici */
 const ALLSUB=Object.keys(SUBN),FK="atlante-filtri";
@@ -2441,7 +2441,7 @@ function dDraw(){const W=dc.clientWidth,H=dc.clientHeight;if(!W||dk.classList.co
  g.fillStyle="rgba(0,0,0,.4)";if(X(1)>0)g.fillRect(0,0,X(1),H);if(X(2026)<W)g.fillRect(X(2026),0,W-X(2026),H);
  const st=[1/12,1,2,5,10,25,50,100,200,500].find(s=>s*p>=7)||500,lb=[1,2,5,10,25,50,100,200,500,1000].find(s=>s*p>=70&&s>=st)||1000;
  g.font='600 12px Inter,system-ui,sans-serif';g.textAlign="center";
- for(let k=Math.ceil(Math.max(YMIN,a)/st);k*st<=Math.min(2026,b);k++){const y=k*st,x=Math.round(X(y)),iy=Math.abs(y-Math.round(y))<1e-6,mj=iy&&Math.round(y)%lb===0,h=mj?14:iy?8:4;g.fillStyle=mj?"rgba(255,255,255,.6)":"rgba(255,255,255,.22)";g.fillRect(x,H-5-h,1,h);if(mj){g.fillStyle="#9fbac2";g.fillText(yTxt(Math.round(y)),x,H-22)}}
+ for(let k=Math.ceil(Math.max(YMIN,a)/st);k*st<=Math.min(2026,b);k++){const y=k*st,x=Math.round(X(y)),iy=Math.abs(y-Math.round(y))<1e-6,mj=iy&&Math.round(y)%lb===0,h=mj?14:iy?8:4;g.fillStyle=mj?"rgba(255,255,255,.6)":"rgba(255,255,255,.22)";g.fillRect(x,H-5-h,1,h);if(mj){g.fillStyle="#a9a294";g.fillText(yTxt(Math.round(y)),x,H-22)}}
  for(const e of E){if(e.y<a-2||e.y>b+2||!inF(e))continue;const x=X(e.y),top=e.lv===1?9:e.lv===2?17:25,bot=H-36;g.fillStyle=TAX[e.t].c;g.globalAlpha=e.id===S.sel?1:.8;g.fillRect(Math.round(x)-(e.lv===1?1:0),top,e.lv===1?3:2,Math.max(2,bot-top));g.beginPath();g.arc(x,top,e.lv===1?4.5:3,0,7);g.fill();if(e.id===S.sel){g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.arc(x,top,7,0,7);g.stroke()}}g.globalAlpha=1;
  g.fillStyle="#ff6b42";g.fillRect(cx-1,0,2,H);g.beginPath();g.moveTo(cx-7,0);g.lineTo(cx+7,0);g.lineTo(cx,9);g.fill();
  dc.setAttribute("aria-valuenow",Math.round(Y));dRead()}
@@ -2811,7 +2811,7 @@ const LAND=[
 [[-34.5,173],[-37,176],[-38,178],[-41,175],[-39,174],[-37,174.5]],[[-40.5,173],[-42,174],[-46,170],[-46.5,167],[-44,168],[-41,172]],
 [[23,-82],[22,-77],[20,-74],[20,-77],[22,-80]],[[20,-73],[19.5,-68.5],[18,-68.5],[18,-74]]];
 function drawEarth(cv,K=1){const W=2048*K,H=1024*K;cv.width=W;cv.height=H;const x=cv.getContext("2d"),X=lo=>(lo+180)/360*W,Y=la=>(90-la)/180*H;let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
- const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,"#16475b");og.addColorStop(.5,"#1f6a83");og.addColorStop(1,"#16475b");x.fillStyle=og;x.fillRect(0,0,W,H);
+ const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,"#16475b");og.addColorStop(.5,"#3a352b");og.addColorStop(1,"#16475b");x.fillStyle=og;x.fillRect(0,0,W,H);
  for(let i=0;i<5000*K*K;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.035})`;x.fillRect(rnd()*W,rnd()*H,2+rnd()*6,1+rnd()*2)}
  x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=1.2*K;for(let l=-75;l<=75;l+=15){x.beginPath();x.moveTo(0,Y(l));x.lineTo(W,Y(l));x.stroke()}for(let l=-180;l<180;l+=15){x.beginPath();x.moveTo(X(l),0);x.lineTo(X(l),H);x.stroke()}
  const lg=x.createLinearGradient(0,0,0,H);[[0,"#eef3f1"],[.1,"#9fb489"],[.22,"#7f9f68"],[.33,"#d9bb7c"],[.4,"#c9a467"],[.5,"#5d9656"],[.6,"#7da35f"],[.68,"#c8a96c"],[.78,"#8fa877"],[.9,"#e9efee"]].forEach(s=>lg.addColorStop(s[0],s[1]));
@@ -4935,8 +4935,8 @@ function gmUpdate(){if(!GM.map)return;const y0=S.y-50,y1=S.y,imp=$("#ggimp")?.ch
  const BD=!!(imp&&window.BORD&&BORD.has(S.y));const key=[y0,y1,imp,rot,S.sel,E.filter(e=>!e.hid&&inF(e)).length,BD].join("|");if(key===GM.key)return;GM.key=key;
  GM.mk.forEach(m=>m.setMap(null));GM.ov.forEach(o=>o.setMap(null));GM.mk=[];GM.ov=[];
  if(BD)BORD.act(S.y).forEach(r=>GM.ov.push(new google.maps.Polygon({map:GM.map,paths:r.rs.map(a=>{const q=[];for(let i=0;i<a.length;i+=2)q.push({lat:a[i+1],lng:a[i]});return q}),strokeColor:`hsl(${r.h},60%,35%)`,strokeOpacity:.8,strokeWeight:1,fillColor:`hsl(${r.h},60%,55%)`,fillOpacity:.22,clickable:false})));
- else if(imp)EMP.filter(m=>S.y>=m[3]&&S.y<=m[4]).forEach(m=>GM.ov.push(new google.maps.Circle({map:GM.map,center:{lat:m[1],lng:m[2]},radius:m[5]*111e3,strokeColor:COL[m[6]]||"#f2c14e",strokeOpacity:.7,strokeWeight:1.5,fillColor:COL[m[6]]||"#f2c14e",fillOpacity:.12,clickable:false})));
- if(rot)ROUTES.filter(r=>S.y>=r[5]&&S.y<=r[6]).forEach(r=>GM.ov.push(new google.maps.Polyline({map:GM.map,path:[{lat:r[1],lng:r[2]},{lat:r[3],lng:r[4]}],geodesic:true,strokeColor:"#f2c14e",strokeOpacity:.85,strokeWeight:2})));
+ else if(imp)EMP.filter(m=>S.y>=m[3]&&S.y<=m[4]).forEach(m=>GM.ov.push(new google.maps.Circle({map:GM.map,center:{lat:m[1],lng:m[2]},radius:m[5]*111e3,strokeColor:COL[m[6]]||"#d8b46a",strokeOpacity:.7,strokeWeight:1.5,fillColor:COL[m[6]]||"#d8b46a",fillOpacity:.12,clickable:false})));
+ if(rot)ROUTES.filter(r=>S.y>=r[5]&&S.y<=r[6]).forEach(r=>GM.ov.push(new google.maps.Polyline({map:GM.map,path:[{lat:r[1],lng:r[2]},{lat:r[3],lng:r[4]}],geodesic:true,strokeColor:"#d8b46a",strokeOpacity:.85,strokeWeight:2})));
  E.filter(e=>!e.hid&&inF(e)&&e.y>=y0&&e.y<=y1).forEach(e=>{const sel=e.id===S.sel,m=new google.maps.Marker({map:GM.map,position:{lat:e.la,lng:e.lo},title:`${yTxt(e.y)} · ${e.n}`,zIndex:sel?999:(4-e.lv),
   icon:{path:google.maps.SymbolPath.CIRCLE,scale:sel?10:e.lv===1?7:5,fillColor:COL[e.c],fillOpacity:.95,strokeColor:sel?"#fff":"#161616",strokeWeight:sel?3:1.5}});
   m.addListener("click",()=>{select(e.id,false);openModal(e.id)});GM.mk.push(m)});
@@ -4964,7 +4964,7 @@ function baseTex(){if(FL.base)return FL.base;const c=document.createElement("can
  const oc=g.createLinearGradient(0,0,0,TH);oc.addColorStop(0,"#1b3550");oc.addColorStop(.25,"#1d4a6e");oc.addColorStop(.5,"#1f5d86");oc.addColorStop(.75,"#1d4a6e");oc.addColorStop(1,"#1b3550");g.fillStyle=oc;g.fillRect(0,0,TW,TH);
  let path=null;try{path=new Path2D(landPath())}catch(err){}
  if(path){g.save();g.scale(TW/360,TH/180);g.clip(path);g.setTransform(1,0,0,1,0,0);
-  const lb=g.createLinearGradient(0,0,0,TH),st=[[0,"#eef3f6"],[.12,"#dfe7ea"],[.17,"#5f7a52"],[.27,"#6f8d4f"],[.36,"#8a9a58"],[.41,"#c9b27a"],[.45,"#b9a46e"],[.48,"#4f7c3a"],[.52,"#3f7232"],[.56,"#8f9b55"],[.6,"#c6ad76"],[.66,"#8c9a5a"],[.75,"#6c8a58"],[.85,"#e3eaee"],[1,"#f4f7f9"]];
+  const lb=g.createLinearGradient(0,0,0,TH),st=[[0,"#eef3f6"],[.12,"#ece6d8"],[.17,"#5f7a52"],[.27,"#6f8d4f"],[.36,"#8a9a58"],[.41,"#c9b27a"],[.45,"#b9a46e"],[.48,"#4f7c3a"],[.52,"#3f7232"],[.56,"#8f9b55"],[.6,"#c6ad76"],[.66,"#8c9a5a"],[.75,"#6c8a58"],[.85,"#e3eaee"],[1,"#f4f7f9"]];
   st.forEach(([o,c2])=>lb.addColorStop(o,c2));g.fillStyle=lb;g.fillRect(0,0,TW,TH);
   // rilievo: macchie casuali per dare grana
   for(let i=0;i<9000;i++){g.fillStyle=`rgba(${Math.random()<.5?"40,50,30":"255,245,220"},${Math.random()*.08})`;const r=Math.random()*14+2;g.fillRect(Math.random()*TW,Math.random()*TH,r,r*.7)}
@@ -5011,7 +5011,7 @@ function beacons(K){const g=CX,Y=FL.Y,dpr=CV.width/CV.getBoundingClientRect().wi
   g.fillStyle=`rgba(${col},${al})`;g.beginPath();g.arc(a[0],a[1],(e.lv===1?5:3.5)*dpr,0,7);g.fill();
   lab.push({e,x:b[0],y:b[1],z:a[2],al})}
  lab.sort((p,q)=>p.z-q.z).slice(0,7).forEach(l=>{g.font=`700 ${13*dpr}px Inter,system-ui,sans-serif`;g.fillStyle=`rgba(255,255,255,${Math.min(1,l.al+.2)})`;g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=6*dpr;g.fillText(`${yTxt(l.e.y)} · ${l.e.n}`,l.x+6*dpr,l.y);g.shadowBlur=0});
- if(FL.miss){const p=vec(FL.miss.e.la,FL.miss.e.lo);if(visible(K,p)){const a=proj(K,p);if(a){g.strokeStyle="#f2c14e";g.lineWidth=3*dpr;const r=(14+4*Math.sin(performance.now()/200))*dpr;g.beginPath();g.arc(a[0],a[1],r,0,7);g.stroke()}}}}
+ if(FL.miss){const p=vec(FL.miss.e.la,FL.miss.e.lo);if(visible(K,p)){const a=proj(K,p);if(a){g.strokeStyle="#d8b46a";g.lineWidth=3*dpr;const r=(14+4*Math.sin(performance.now()/200))*dpr;g.beginPath();g.arc(a[0],a[1],r,0,7);g.stroke()}}}}
 /* ---- volo ---- */
 function step(dt){const k=FL.keys,turn=(k.ArrowLeft||k.a||k.tl?1:0)-(k.ArrowRight||k.d||k.tr?1:0),clim=(k.ArrowUp||k.cu?1:0)-(k.ArrowDown||k.cd?1:0),thr=(k.w||k.su?1:0)-(k.s||k.sd?1:0);
  let tn=-turn*55*dt*D2R;if(FL.auto&&FL.miss){const tg=vec(FL.miss.e.la,FL.miss.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),s=dot(FL.P,cross(FL.F,t)),c=dot(FL.F,t);tn=Math.max(-1,Math.min(1,Math.atan2(s,c)*1.5))*55*dt*D2R;
@@ -5096,7 +5096,7 @@ const fmtC=(v,prec,pos,neg)=>{const a=Math.abs(v),dec=prec>=1?0:prec>=.1?1:prec>
 function instruments(){const cv=$("#flyins"),Y=FL.Y,I=eraI(Y);if(!cv)return;$("#fly").dataset.era=I.k;{const[la,lo]=toLL(FL.P);$("#flyinst").innerHTML=`<b>${esc(I.n)}</b> · ${esc(`${fmtC(la,I.lat,"N","S")} · ${I.lon?fmtC(lo,I.lon,"E","O"):"longitudine solo stimata"}`)}<br><span>${I.ins.map(esc).join(" · ")}</span>`}
  const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
- const pal={bronzo:["#2b1a0e","#b98a4e","#f0d9ae"],antica:["#2a1d10","#c9a66b","#f1dfb6"],medievale:["#231a12","#b8904f","#efdcb0"],esplorazione:["#0f1c2b","#c8a24a","#f3e2b0"],cronometro:["#16120c","#d2a845","#f6e6b8"],aviazione:["#0d0d0d","#e8e8e8","#ffffff"],radar:["#03140a","#38e07a","#a8ffcb"],gps:["#05121c","#38c6f0","#d8f6ff"]}[I.k];
+ const pal={bronzo:["#2b1a0e","#b98a4e","#f0d9ae"],antica:["#2a1d10","#c9a66b","#f1dfb6"],medievale:["#231a12","#b8904f","#efdcb0"],esplorazione:["#0f1c2b","#c8a24a","#f3e2b0"],cronometro:["#16120c","#d2a845","#f6e6b8"],aviazione:["#0d0d0d","#e8e8e8","#ffffff"],radar:["#03140a","#38e07a","#a8ffcb"],gps:["#05121c","#38c6f0","#ece6d8"]}[I.k];
  if(h<60||w<200)return;const hd=heading(),R=Math.max(24,Math.min(h/2-8,(w-44)/6,52)),serif=["bronzo","antica","medievale","esplorazione","cronometro"].includes(I.k)?"Georgia,serif":"\"Source Sans 3\",system-ui,sans-serif";
  const dial=(cx,cy,label,draw)=>{g.fillStyle=pal[0];g.strokeStyle=pal[1];g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.stroke();draw(cx,cy);g.fillStyle=pal[2];g.font=`700 10px ${serif}`;g.textAlign="center";g.fillText(label,cx,cy+R-8)};
  // 1. rotta: rosa dei venti o sole e stelle prima della bussola
@@ -5105,7 +5105,7 @@ function instruments(){const cv=$("#flyins"),Y=FL.Y,I=eraI(Y);if(!cv)return;$("#
   ["N","E","S","O"].forEach((t,i)=>{g.save();g.rotate(i*Math.PI/2);g.fillText(t,0,-R+12);g.restore()});
   for(let i=0;i<32;i++){g.save();g.rotate(i*Math.PI/16);g.strokeStyle=pal[1];g.lineWidth=i%4?1:2;g.beginPath();g.moveTo(0,-R+3);g.lineTo(0,-R+(i%4?7:10));g.stroke();g.restore()}
   g.restore();g.fillStyle=hasComp?"#e2553b":pal[2];g.beginPath();g.moveTo(cx,cy-R+18);g.lineTo(cx-5,cy);g.lineTo(cx+5,cy);g.closePath();g.fill();
-  if(!hasComp){g.fillStyle="#f2c14e";g.beginPath();g.arc(cx,cy,4,0,7);g.fill()}
+  if(!hasComp){g.fillStyle="#d8b46a";g.beginPath();g.arc(cx,cy,4,0,7);g.fill()}
   g.fillStyle=pal[2];g.font=`700 12px ${serif}`;g.textAlign="center";g.fillText(hasComp?`${Math.round(hd)}°`:"",cx,cy+18)});
  // 2. velocità
  const kmh=FL.v*111.2*(FL.keys.Shift?2.5:1);
@@ -5160,7 +5160,7 @@ async function underMe(ts){if(ts-CK.geoAt<6000)return;const[la,lo]=toLL(FL.P);if
   $("#flyunder").textContent=p?`Sotto di te: ${p.title} (${(p.dist/1000).toFixed(1)} km)`:""}catch(err){$("#flyunder").textContent=""}}
 
 /* ---- rigore: linea del tempo certificata dentro il volo, certezza visibile, giornale di bordo ---- */
-const CERTK={ver:["Verificato su documento","#f2c14e"],ok:["Fact-check superato","#4fc78f"],fix:["Corretto dopo il fact-check","#5b9bf0"],dis:["Fonti discordanti","#f08a3c"],no:["Non ancora controllato","#8a9aa0"]};
+const CERTK={ver:["Verificato su documento","#d8b46a"],ok:["Fact-check superato","#4fc78f"],fix:["Corretto dopo il fact-check","#5b9bf0"],dis:["Fonti discordanti","#f08a3c"],no:["Non ancora controllato","#8a9aa0"]};
 function certOf(e){const n=e.id<NB0?ORIG[e.id].n:null;if(n&&VER()[n])return"ver";const f=fcOf(e);if(f)return f.v;if(e.fonti&&e.fonti.length>=2)return"ok";return"no"}
 const RANGE={};
 /* intervalli di datazione dichiarati dai dossier (questioni aperte o di definizione) */
@@ -5179,9 +5179,9 @@ function tlDraw0(){const cv=$("#flytl");if(!cv||cv.hidden)return;const d=Math.mi
  const Y=FL.Y,win=tlWin(),y0=Y-win,y1=Y+win,X=y=>(y-y0)/(y1-y0)*w;FL.tlMap=[];
  g.fillStyle="rgba(5,12,24,.78)";g.fillRect(0,0,w,h);
  // ere
- ERA.forEach(er=>{const a=Math.max(0,X(er[0])),b=Math.min(w,X(er[1]));if(b<=a)return;g.fillStyle=er[3]+"22";g.fillRect(a,0,b-a,6);g.fillStyle="#cfe0e6";g.font="600 10px 'Source Sans 3',sans-serif";if(b-a>90){g.textAlign="left";g.fillText(er[2],a+4,17)}});
+ ERA.forEach(er=>{const a=Math.max(0,X(er[0])),b=Math.min(w,X(er[1]));if(b<=a)return;g.fillStyle=er[3]+"22";g.fillRect(a,0,b-a,6);g.fillStyle="#ece6d8";g.font="600 10px 'Source Sans 3',sans-serif";if(b-a>90){g.textAlign="left";g.fillText(er[2],a+4,17)}});
  // scala
- const step=win>=300?100:win>=100?25:win>=40?10:5;g.strokeStyle="rgba(255,255,255,.25)";g.fillStyle="#9fb6bd";g.font="600 10px 'Source Sans 3',sans-serif";g.textAlign="center";
+ const step=win>=300?100:win>=100?25:win>=40?10:5;g.strokeStyle="rgba(255,255,255,.25)";g.fillStyle="#a9a294";g.font="600 10px 'Source Sans 3',sans-serif";g.textAlign="center";
  for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step){if(y<YMIN||y>2026)continue;const x=X(y);g.beginPath();g.moveTo(x,h-14);g.lineTo(x,h-8);g.stroke();g.fillText(y<1?`${-y} a.C.`:y,x,h-2)}
  // eventi: barre di incertezza + segni colorati per certificazione
  const evs=E.filter(e=>!e.hid&&inF(e)&&certPass(e)&&e.y>=y0-160&&e.y<=y1+160);
@@ -5190,8 +5190,8 @@ function tlDraw0(){const cv=$("#flytl");if(!cv||cv.hidden)return;const d=Math.mi
   if(k==="no"){g.arc(x,row,3.5,0,7);g.stroke()}else if(k==="dis"){g.moveTo(x,row-4.5);g.lineTo(x+4.5,row);g.lineTo(x,row+4.5);g.lineTo(x-4.5,row);g.closePath();g.fill()}else{g.arc(x,row,e.lv===1?4.5:3.5,0,7);g.fill();if(k==="ver"){g.strokeStyle="#fff";g.lineWidth=1;g.stroke()}}
   FL.tlMap.push([x,row,e.id])});
  // ago dell'anno
- const xn=X(Y);g.strokeStyle="#f2c14e";g.lineWidth=2;g.beginPath();g.moveTo(xn,0);g.lineTo(xn,h-14);g.stroke();
- g.fillStyle="#f2c14e";g.font="800 11px 'Source Sans 3',sans-serif";g.textAlign="center";g.fillText(yTxt(Math.round(Y)),xn,h-16+0)}
+ const xn=X(Y);g.strokeStyle="#d8b46a";g.lineWidth=2;g.beginPath();g.moveTo(xn,0);g.lineTo(xn,h-14);g.stroke();
+ g.fillStyle="#d8b46a";g.font="800 11px 'Source Sans 3',sans-serif";g.textAlign="center";g.fillText(yTxt(Math.round(Y)),xn,h-16+0)}
 function tlPick(ev){const cv=$("#flytl"),r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,bd=14;
  (FL.tlMap||[]).forEach(([tx,ty,id])=>{const dd=Math.hypot(tx-x,ty-y);if(dd<bd){bd=dd;best=id}});if(best!=null)preview(E[best])}
 function preview(e){const k=certOf(e),[a,b]=rangeOf(e),box=$("#flycard"),n=e.id<NB0?ORIG[e.id].n:null,c=n&&CERT[n],f=fcOf(e);
@@ -5364,7 +5364,7 @@ load(S.y);
 
 /* ===== Viaggi e campagne: percorsi a tappe con due fonti ===== */
 {
-const VG=[{"k":"polo","t":"Marco Polo verso la corte di Kubilai","a":[1271,1295],"col":"#e2502e","f":[["Treccani, Dizionario Biografico degli Italiani, Polo, Marco","https://www.treccani.it/enciclopedia/marco-polo_(Dizionario-Biografico)/"],["Britannica, Marco Polo","https://www.britannica.com/biography/Marco-Polo"]],"nota":"Treccani indica come partenza sia Venezia (novembre 1271) sia Laiazzo, il porto dove il viaggio per terra comincia; l'arrivo alla corte è datato 1274 o 1275. Le tappe sono quelle ricostruite dal Milione.","wp":[[45.44,12.33,1271,"Venezia","Marco parte a 17 anni con il padre Niccolò e lo zio Matteo."],[36.85,35.78,1271,"Laiazzo","Dal porto armeno comincia il viaggio per terra."],[27.1,56.45,1272,"Ormuz","Pensano di proseguire per mare, ma rinunciano: troppo rischioso."],[39.47,75.99,1273,"Kashgar","Le oasi della via della seta, oltre il Pamir."],[40.14,94.66,1274,"Dunhuang","Il deserto di Lop e del Gobi."],[42.36,116.18,1275,"Shangdu","Arrivo alla residenza estiva di Kubilai, la Ciandu del Milione."],[39.9,116.4,1276,"Khanbaliq (Pechino)","Per diciassette anni Marco è al servizio del khan."],[30.25,120.17,1280,"Hangzhou","La città che Marco chiama Quinsai, la più grande del mondo."],[24.9,118.58,1291,"Quanzhou","Si riparte per mare, scortando una principessa in Persia."],[5.3,96.0,1292,"Sumatra","Mesi di attesa dei monsoni."],[27.1,56.45,1293,"Ormuz","La principessa arriva in Persia."],[41.0,39.72,1295,"Trebisonda","Sul Mar Nero, verso casa."],[45.44,12.33,1295,"Venezia","Ritorno dopo 24 anni. In carcere a Genova detterà il Milione."]]},{"k":"battuta","t":"Ibn Battuta: trent'anni nel mondo islamico","a":[1325,1354],"col":"#2f9e6a","f":[["Treccani, Dizionario di Storia, Ibn Battuta","https://www.treccani.it/enciclopedia/ibn-battuta_(Dizionario-di-Storia)/"],["Britannica, Ibn Battuta","https://www.britannica.com/biography/Ibn-Battuta"]],"nota":"Il percorso segue la Rihla, il racconto dettato a Ibn Juzayy; alcuni tratti, come il viaggio in Cina, sono discussi dagli studiosi.","wp":[[35.77,-5.8,1325,"Tangeri","Parte a 21 anni per il pellegrinaggio alla Mecca."],[31.2,29.92,1326,"Alessandria","L'Egitto dei mamelucchi."],[33.51,36.29,1326,"Damasco",""],[21.42,39.83,1326,"La Mecca","Primo hajj."],[33.3,44.4,1327,"Baghdad",""],[-8.96,39.5,1331,"Kilwa","La costa swahili e le sue moschee."],[41.01,28.98,1332,"Costantinopoli","Ospite alla corte bizantina."],[28.61,77.2,1334,"Delhi","Per otto anni giudice del sultano."],[4.17,73.5,1343,"Maldive",""],[24.9,118.58,1345,"Quanzhou","Il porto cinese dei mercanti di tutto il mondo."],[34.03,-5.0,1349,"Fez","Ritorno in Marocco."],[37.18,-3.6,1350,"Granada",""],[16.77,-3.0,1353,"Timbuctù","Attraverso il Sahara, nell'impero del Mali."],[34.03,-5.0,1354,"Fez","Fine dei viaggi: detta la Rihla."]]},{"k":"zheng","t":"Zheng He: la settima spedizione","a":[1431,1433],"col":"#3b6fd8","f":[["Treccani, Dizionario di Storia, Zheng He","https://www.treccani.it/enciclopedia/zheng-he_(Dizionario-di-Storia)/"],["Britannica, Zheng He","https://www.britannica.com/biography/Zheng-He"]],"nota":"Tappe principali dell'ultima delle sette spedizioni (1431–1433); Zheng He muore durante il viaggio di ritorno.","wp":[[32.06,118.8,1431,"Nanchino","Parte la flotta dei tesori."],[13.77,109.2,1432,"Champa",""],[-7.25,112.75,1432,"Giava",""],[-2.98,104.75,1432,"Palembang",""],[2.19,102.25,1432,"Malacca","Base della flotta nello stretto."],[6.9,79.85,1432,"Ceylon",""],[11.25,75.78,1432,"Calicut","Il grande porto delle spezie."],[27.1,56.45,1433,"Ormuz","Il punto più lontano; altre navi arrivano in Africa orientale."],[11.25,75.78,1433,"Calicut",""],[32.06,118.8,1433,"Nanchino","Fine delle grandi spedizioni cinesi."]]},{"k":"colombo","t":"Colombo: il primo viaggio","a":[1492,1493],"col":"#b5532a","f":[["Treccani, Enciclopedia on line, Palos","https://www.treccani.it/enciclopedia/palos/"],["Library of Congress, Columbus and the Age of Discovery","https://www.loc.gov/collections/discovery-and-exploration/"]],"nota":"L'isola dello sbarco, Guanahani, è identificata «probabilmente» con San Salvador: la data è certa, il luogo esatto no.","wp":[[37.23,-6.9,1492,"Palos","3 agosto 1492: partono la Santa Maria, la Pinta e la Niña."],[28.1,-17.1,1492,"Canarie","Ultima sosta prima dell'oceano."],[24.05,-74.5,1492,"Guanahani","12 ottobre: lo sbarco."],[21.5,-77.8,1492,"Cuba",""],[19.8,-72.2,1492,"Hispaniola","La Santa Maria si incaglia: nasce il forte La Navidad."],[38.72,-9.14,1493,"Lisbona",""],[37.23,-6.9,1493,"Palos","Marzo 1493: il ritorno."]]},{"k":"magellano","t":"Magellano ed Elcano: il giro del mondo","a":[1519,1522],"col":"#8a5cc2","f":[["Treccani, Dizionario di Storia, Magellano, Ferdinando","https://www.treccani.it/enciclopedia/ferdinando-magellano_(Dizionario-di-Storia)/"],["Britannica, Ferdinand Magellan","https://www.britannica.com/biography/Ferdinand-Magellan"]],"nota":"Partono in 237 su cinque navi; nel settembre 1522 tornano a Sanlúcar 18 uomini sulla sola Victoria, guidata da Elcano.","wp":[[36.78,-6.35,1519,"Sanlúcar","Settembre 1519: partono cinque navi."],[-22.9,-43.2,1519,"Rio de Janeiro",""],[-35,-56,1520,"Río de la Plata",""],[-49.3,-67.7,1520,"San Julián","L'inverno australe e l'ammutinamento."],[-53.5,-70.9,1520,"Stretto di Magellano","21 ottobre – 27 novembre 1520: il passaggio verso il Pacifico."],[13.4,-215.3,1521,"Guam","Mesi di oceano, fame e scorbuto."],[10.3,-236.05,1521,"Mactan","27 aprile 1521: Magellano muore in battaglia."],[0.68,-232.6,1521,"Tidore (Molucche)","Le isole delle spezie."],[-9.5,-236.0,1522,"Timor",""],[-34.36,-341.53,1522,"Capo di Buona Speranza","Elcano doppia l'Africa."],[14.9,-383.5,1522,"Capo Verde",""],[36.78,-366.35,1522,"Sanlúcar","6 settembre 1522: il primo giro del mondo."]]},{"k":"lewis","t":"Lewis e Clark attraverso il Nord America","a":[1804,1806],"col":"#6b8e23","f":[["Treccani, Enciclopedia Italiana, Lewis, Meriwether","https://www.treccani.it/enciclopedia/meriwether-lewis_(Enciclopedia-Italiana)/"],["Library of Congress, Lewis and Clark","https://www.loc.gov/collections/lewis-and-clark/"]],"nota":"La spedizione attraversa terre abitate da decine di popoli nativi; la guida e interprete shoshone Sacagawea ne rende possibile il passaggio.","wp":[[38.63,-90.2,1804,"St. Louis","Maggio 1804: si risale il Missouri."],[47.3,-101.0,1804,"Fort Mandan","Inverno presso i Mandan; si unisce Sacagawea."],[47.5,-111.3,1805,"Great Falls",""],[44.97,-113.44,1805,"Lemhi Pass","Le Montagne Rocciose."],[46.13,-123.88,1805,"Fort Clatsop","Novembre 1805: il Pacifico."],[47.3,-101.0,1806,"Fort Mandan",""],[38.63,-90.2,1806,"St. Louis","Settembre 1806: il ritorno."]]},{"k":"russia","t":"Napoleone in Russia","a":[1812,1812],"col":"#5a6b7d","f":[["Treccani, Dizionario di Storia, Napoleone I Bonaparte","https://www.treccani.it/enciclopedia/napoleone-i-bonaparte_(Dizionario-di-Storia)/"],["Britannica, Napoleon's invasion of Russia","https://www.britannica.com/event/Napoleons-invasion-of-Russia"]],"nota":"Treccani stima almeno 550.000 morti nella campagna. Le date delle tappe sono quelle riportate dalle due fonti.","wp":[[54.9,23.9,1812,"Niemen","24 giugno 1812: la Grande Armata entra in Russia."],[54.69,25.28,1812,"Vilnius",""],[54.78,32.05,1812,"Smolensk",""],[55.52,35.82,1812,"Borodino","7 settembre: la battaglia della Moscova."],[55.75,37.62,1812,"Mosca","14 settembre: la città brucia."],[55.0,36.47,1812,"Malojaroslavec","24 ottobre: comincia la ritirata."],[54.33,28.35,1812,"Beresina","26–28 novembre: il passaggio del fiume."],[54.69,25.28,1812,"Vilnius",""],[54.9,23.9,1812,"Niemen","Dicembre: pochi resti dell'armata escono dalla Russia."]]},{"k":"mille","t":"La spedizione dei Mille","a":[1860,1860],"col":"#c0392b","f":[["Treccani, Dizionario di Storia, Mille, spedizione dei","https://www.treccani.it/enciclopedia/spedizione-dei-mille_(Dizionario-di-Storia)/"],["Britannica, Expedition of the Thousand","https://www.britannica.com/event/Expedition-of-the-Thousand"]],"nota":"Treccani colloca la partenza da Quarto nella notte tra il 5 e il 6 maggio 1860 e lo sbarco a Marsala l'11 maggio.","wp":[[44.39,9.0,1860,"Quarto","Notte tra il 5 e il 6 maggio: partono i piroscafi Piemonte e Lombardo."],[42.55,11.13,1860,"Talamone","Scalo in Toscana per armi e viveri."],[37.8,12.43,1860,"Marsala","11 maggio: lo sbarco."],[37.91,12.86,1860,"Calatafimi","15 maggio: prima vittoria sui borbonici."],[38.12,13.36,1860,"Palermo","Fine maggio: la città insorge."],[38.22,15.24,1860,"Milazzo","Luglio."],[38.11,15.65,1860,"Reggio Calabria","Agosto: il passaggio dello Stretto."],[40.85,14.27,1860,"Napoli","7 settembre: Garibaldi entra in città."],[41.1,14.21,1860,"Volturno","Ottobre: l'ultima grande battaglia."],[41.25,14.07,1860,"Teano","26 ottobre: l'incontro con Vittorio Emanuele II."]]},{"k": "amundsen", "t": "Amundsen al Polo Sud", "a": [1911, 1912], "col": "#38c6f0", "f": [["Fram Museum (Oslo), The South Pole expedition 1910–12", "https://frammuseum.no/?p=51"], ["Library of Congress, Routes of Captain R. Amundsen's South Pole Expedition (1912)", "https://www.loc.gov/maps/"]], "nota": "Le fonti concordano sull'arrivo al Polo il 14 dicembre 1911; la partenza da Framheim è data al 19 o al 20 ottobre 1911. Il tracciato tra i depositi è ricostruito sui gradi di latitudine raggiunti, non su un rilievo GPS.", "wp": [[-78.5, -163.6, 1911, "Framheim, Baia delle Balene", "Il campo base sulla Barriera di Ross, dove la Fram arriva il 14 gennaio 1911."], [-80.0, -163.5, 1911, "Deposito a 80° S", "I viveri lasciati nell'autunno antartico per il viaggio verso sud."], [-82.0, -163.5, 1911, "Deposito a 82° S", "L'ultimo deposito: da qui slitte, sci e cani."], [-85.4, -164.0, 1911, "Ghiacciaio Axel Heiberg", "La salita verso l'altopiano polare, a quasi 3.000 metri."], [-87.5, -165.0, 1911, "Altopiano polare", "Tormente e crepacci, con il sestante per la latitudine."], [-90.0, -165.0, 1911, "Polo Sud", "14 dicembre 1911: Amundsen, Bjaaland, Hanssen, Hassel e Wisting piantano la tenda Polheim."], [-78.5, -163.6, 1912, "Ritorno a Framheim", "Gennaio 1912: tutti e cinque tornano al campo base."]]},{"k": "lindbergh", "t": "Lindbergh, New York–Parigi senza scalo", "a": [1927, 1927], "col": "#f2c14e", "f": [["Minnesota Historical Society, New York-to-Paris Flight", "https://www.mnhs.org/lindbergh/learn/aviation/famous-flight"], ["NASA Glenn Research Center, Spirit of St. Louis History", "https://www.grc.nasa.gov/www/k-12/aerosim/LessonHS97/SpiritofStLouis.html"]], "nota": "20–21 maggio 1927, 33 ore e 30 minuti di volo. La distanza varia tra le fonti (circa 5.790–5.810 km). Le tappe intermedie sono i punti sorvolati, non scali.", "wp": [[40.73, -73.61, 1927, "Roosevelt Field, Long Island", "20 maggio 1927, mattina: decolla lo Spirit of St. Louis, un monoplano Ryan con un solo motore."], [44.6, -63.6, 1927, "Nuova Scozia", "Lungo la costa: bussola, orologio e carta, senza radio."], [47.56, -52.71, 1927, "St. John's, Terranova", "L'ultima terra d'America prima dell'oceano."], [52.1, -10.3, 1927, "Costa irlandese", "Dopo la notte sull'Atlantico riconosce l'Irlanda."], [50.37, -4.14, 1927, "Inghilterra sud-occidentale", "Sorvola la Cornovaglia verso la Manica."], [49.64, -1.62, 1927, "Cherbourg", "Il primo tratto di costa francese."], [48.97, 2.44, 1927, "Le Bourget, Parigi", "21 maggio, sera: atterra davanti a una folla immensa."]]}];window.__VG=VG;
+const VG=[{"k":"polo","t":"Marco Polo verso la corte di Kubilai","a":[1271,1295],"col":"#e2502e","f":[["Treccani, Dizionario Biografico degli Italiani, Polo, Marco","https://www.treccani.it/enciclopedia/marco-polo_(Dizionario-Biografico)/"],["Britannica, Marco Polo","https://www.britannica.com/biography/Marco-Polo"]],"nota":"Treccani indica come partenza sia Venezia (novembre 1271) sia Laiazzo, il porto dove il viaggio per terra comincia; l'arrivo alla corte è datato 1274 o 1275. Le tappe sono quelle ricostruite dal Milione.","wp":[[45.44,12.33,1271,"Venezia","Marco parte a 17 anni con il padre Niccolò e lo zio Matteo."],[36.85,35.78,1271,"Laiazzo","Dal porto armeno comincia il viaggio per terra."],[27.1,56.45,1272,"Ormuz","Pensano di proseguire per mare, ma rinunciano: troppo rischioso."],[39.47,75.99,1273,"Kashgar","Le oasi della via della seta, oltre il Pamir."],[40.14,94.66,1274,"Dunhuang","Il deserto di Lop e del Gobi."],[42.36,116.18,1275,"Shangdu","Arrivo alla residenza estiva di Kubilai, la Ciandu del Milione."],[39.9,116.4,1276,"Khanbaliq (Pechino)","Per diciassette anni Marco è al servizio del khan."],[30.25,120.17,1280,"Hangzhou","La città che Marco chiama Quinsai, la più grande del mondo."],[24.9,118.58,1291,"Quanzhou","Si riparte per mare, scortando una principessa in Persia."],[5.3,96.0,1292,"Sumatra","Mesi di attesa dei monsoni."],[27.1,56.45,1293,"Ormuz","La principessa arriva in Persia."],[41.0,39.72,1295,"Trebisonda","Sul Mar Nero, verso casa."],[45.44,12.33,1295,"Venezia","Ritorno dopo 24 anni. In carcere a Genova detterà il Milione."]]},{"k":"battuta","t":"Ibn Battuta: trent'anni nel mondo islamico","a":[1325,1354],"col":"#2f9e6a","f":[["Treccani, Dizionario di Storia, Ibn Battuta","https://www.treccani.it/enciclopedia/ibn-battuta_(Dizionario-di-Storia)/"],["Britannica, Ibn Battuta","https://www.britannica.com/biography/Ibn-Battuta"]],"nota":"Il percorso segue la Rihla, il racconto dettato a Ibn Juzayy; alcuni tratti, come il viaggio in Cina, sono discussi dagli studiosi.","wp":[[35.77,-5.8,1325,"Tangeri","Parte a 21 anni per il pellegrinaggio alla Mecca."],[31.2,29.92,1326,"Alessandria","L'Egitto dei mamelucchi."],[33.51,36.29,1326,"Damasco",""],[21.42,39.83,1326,"La Mecca","Primo hajj."],[33.3,44.4,1327,"Baghdad",""],[-8.96,39.5,1331,"Kilwa","La costa swahili e le sue moschee."],[41.01,28.98,1332,"Costantinopoli","Ospite alla corte bizantina."],[28.61,77.2,1334,"Delhi","Per otto anni giudice del sultano."],[4.17,73.5,1343,"Maldive",""],[24.9,118.58,1345,"Quanzhou","Il porto cinese dei mercanti di tutto il mondo."],[34.03,-5.0,1349,"Fez","Ritorno in Marocco."],[37.18,-3.6,1350,"Granada",""],[16.77,-3.0,1353,"Timbuctù","Attraverso il Sahara, nell'impero del Mali."],[34.03,-5.0,1354,"Fez","Fine dei viaggi: detta la Rihla."]]},{"k":"zheng","t":"Zheng He: la settima spedizione","a":[1431,1433],"col":"#3b6fd8","f":[["Treccani, Dizionario di Storia, Zheng He","https://www.treccani.it/enciclopedia/zheng-he_(Dizionario-di-Storia)/"],["Britannica, Zheng He","https://www.britannica.com/biography/Zheng-He"]],"nota":"Tappe principali dell'ultima delle sette spedizioni (1431–1433); Zheng He muore durante il viaggio di ritorno.","wp":[[32.06,118.8,1431,"Nanchino","Parte la flotta dei tesori."],[13.77,109.2,1432,"Champa",""],[-7.25,112.75,1432,"Giava",""],[-2.98,104.75,1432,"Palembang",""],[2.19,102.25,1432,"Malacca","Base della flotta nello stretto."],[6.9,79.85,1432,"Ceylon",""],[11.25,75.78,1432,"Calicut","Il grande porto delle spezie."],[27.1,56.45,1433,"Ormuz","Il punto più lontano; altre navi arrivano in Africa orientale."],[11.25,75.78,1433,"Calicut",""],[32.06,118.8,1433,"Nanchino","Fine delle grandi spedizioni cinesi."]]},{"k":"colombo","t":"Colombo: il primo viaggio","a":[1492,1493],"col":"#b5532a","f":[["Treccani, Enciclopedia on line, Palos","https://www.treccani.it/enciclopedia/palos/"],["Library of Congress, Columbus and the Age of Discovery","https://www.loc.gov/collections/discovery-and-exploration/"]],"nota":"L'isola dello sbarco, Guanahani, è identificata «probabilmente» con San Salvador: la data è certa, il luogo esatto no.","wp":[[37.23,-6.9,1492,"Palos","3 agosto 1492: partono la Santa Maria, la Pinta e la Niña."],[28.1,-17.1,1492,"Canarie","Ultima sosta prima dell'oceano."],[24.05,-74.5,1492,"Guanahani","12 ottobre: lo sbarco."],[21.5,-77.8,1492,"Cuba",""],[19.8,-72.2,1492,"Hispaniola","La Santa Maria si incaglia: nasce il forte La Navidad."],[38.72,-9.14,1493,"Lisbona",""],[37.23,-6.9,1493,"Palos","Marzo 1493: il ritorno."]]},{"k":"magellano","t":"Magellano ed Elcano: il giro del mondo","a":[1519,1522],"col":"#8a5cc2","f":[["Treccani, Dizionario di Storia, Magellano, Ferdinando","https://www.treccani.it/enciclopedia/ferdinando-magellano_(Dizionario-di-Storia)/"],["Britannica, Ferdinand Magellan","https://www.britannica.com/biography/Ferdinand-Magellan"]],"nota":"Partono in 237 su cinque navi; nel settembre 1522 tornano a Sanlúcar 18 uomini sulla sola Victoria, guidata da Elcano.","wp":[[36.78,-6.35,1519,"Sanlúcar","Settembre 1519: partono cinque navi."],[-22.9,-43.2,1519,"Rio de Janeiro",""],[-35,-56,1520,"Río de la Plata",""],[-49.3,-67.7,1520,"San Julián","L'inverno australe e l'ammutinamento."],[-53.5,-70.9,1520,"Stretto di Magellano","21 ottobre – 27 novembre 1520: il passaggio verso il Pacifico."],[13.4,-215.3,1521,"Guam","Mesi di oceano, fame e scorbuto."],[10.3,-236.05,1521,"Mactan","27 aprile 1521: Magellano muore in battaglia."],[0.68,-232.6,1521,"Tidore (Molucche)","Le isole delle spezie."],[-9.5,-236.0,1522,"Timor",""],[-34.36,-341.53,1522,"Capo di Buona Speranza","Elcano doppia l'Africa."],[14.9,-383.5,1522,"Capo Verde",""],[36.78,-366.35,1522,"Sanlúcar","6 settembre 1522: il primo giro del mondo."]]},{"k":"lewis","t":"Lewis e Clark attraverso il Nord America","a":[1804,1806],"col":"#6b8e23","f":[["Treccani, Enciclopedia Italiana, Lewis, Meriwether","https://www.treccani.it/enciclopedia/meriwether-lewis_(Enciclopedia-Italiana)/"],["Library of Congress, Lewis and Clark","https://www.loc.gov/collections/lewis-and-clark/"]],"nota":"La spedizione attraversa terre abitate da decine di popoli nativi; la guida e interprete shoshone Sacagawea ne rende possibile il passaggio.","wp":[[38.63,-90.2,1804,"St. Louis","Maggio 1804: si risale il Missouri."],[47.3,-101.0,1804,"Fort Mandan","Inverno presso i Mandan; si unisce Sacagawea."],[47.5,-111.3,1805,"Great Falls",""],[44.97,-113.44,1805,"Lemhi Pass","Le Montagne Rocciose."],[46.13,-123.88,1805,"Fort Clatsop","Novembre 1805: il Pacifico."],[47.3,-101.0,1806,"Fort Mandan",""],[38.63,-90.2,1806,"St. Louis","Settembre 1806: il ritorno."]]},{"k":"russia","t":"Napoleone in Russia","a":[1812,1812],"col":"#5a6b7d","f":[["Treccani, Dizionario di Storia, Napoleone I Bonaparte","https://www.treccani.it/enciclopedia/napoleone-i-bonaparte_(Dizionario-di-Storia)/"],["Britannica, Napoleon's invasion of Russia","https://www.britannica.com/event/Napoleons-invasion-of-Russia"]],"nota":"Treccani stima almeno 550.000 morti nella campagna. Le date delle tappe sono quelle riportate dalle due fonti.","wp":[[54.9,23.9,1812,"Niemen","24 giugno 1812: la Grande Armata entra in Russia."],[54.69,25.28,1812,"Vilnius",""],[54.78,32.05,1812,"Smolensk",""],[55.52,35.82,1812,"Borodino","7 settembre: la battaglia della Moscova."],[55.75,37.62,1812,"Mosca","14 settembre: la città brucia."],[55.0,36.47,1812,"Malojaroslavec","24 ottobre: comincia la ritirata."],[54.33,28.35,1812,"Beresina","26–28 novembre: il passaggio del fiume."],[54.69,25.28,1812,"Vilnius",""],[54.9,23.9,1812,"Niemen","Dicembre: pochi resti dell'armata escono dalla Russia."]]},{"k":"mille","t":"La spedizione dei Mille","a":[1860,1860],"col":"#c0392b","f":[["Treccani, Dizionario di Storia, Mille, spedizione dei","https://www.treccani.it/enciclopedia/spedizione-dei-mille_(Dizionario-di-Storia)/"],["Britannica, Expedition of the Thousand","https://www.britannica.com/event/Expedition-of-the-Thousand"]],"nota":"Treccani colloca la partenza da Quarto nella notte tra il 5 e il 6 maggio 1860 e lo sbarco a Marsala l'11 maggio.","wp":[[44.39,9.0,1860,"Quarto","Notte tra il 5 e il 6 maggio: partono i piroscafi Piemonte e Lombardo."],[42.55,11.13,1860,"Talamone","Scalo in Toscana per armi e viveri."],[37.8,12.43,1860,"Marsala","11 maggio: lo sbarco."],[37.91,12.86,1860,"Calatafimi","15 maggio: prima vittoria sui borbonici."],[38.12,13.36,1860,"Palermo","Fine maggio: la città insorge."],[38.22,15.24,1860,"Milazzo","Luglio."],[38.11,15.65,1860,"Reggio Calabria","Agosto: il passaggio dello Stretto."],[40.85,14.27,1860,"Napoli","7 settembre: Garibaldi entra in città."],[41.1,14.21,1860,"Volturno","Ottobre: l'ultima grande battaglia."],[41.25,14.07,1860,"Teano","26 ottobre: l'incontro con Vittorio Emanuele II."]]},{"k": "amundsen", "t": "Amundsen al Polo Sud", "a": [1911, 1912], "col": "#38c6f0", "f": [["Fram Museum (Oslo), The South Pole expedition 1910–12", "https://frammuseum.no/?p=51"], ["Library of Congress, Routes of Captain R. Amundsen's South Pole Expedition (1912)", "https://www.loc.gov/maps/"]], "nota": "Le fonti concordano sull'arrivo al Polo il 14 dicembre 1911; la partenza da Framheim è data al 19 o al 20 ottobre 1911. Il tracciato tra i depositi è ricostruito sui gradi di latitudine raggiunti, non su un rilievo GPS.", "wp": [[-78.5, -163.6, 1911, "Framheim, Baia delle Balene", "Il campo base sulla Barriera di Ross, dove la Fram arriva il 14 gennaio 1911."], [-80.0, -163.5, 1911, "Deposito a 80° S", "I viveri lasciati nell'autunno antartico per il viaggio verso sud."], [-82.0, -163.5, 1911, "Deposito a 82° S", "L'ultimo deposito: da qui slitte, sci e cani."], [-85.4, -164.0, 1911, "Ghiacciaio Axel Heiberg", "La salita verso l'altopiano polare, a quasi 3.000 metri."], [-87.5, -165.0, 1911, "Altopiano polare", "Tormente e crepacci, con il sestante per la latitudine."], [-90.0, -165.0, 1911, "Polo Sud", "14 dicembre 1911: Amundsen, Bjaaland, Hanssen, Hassel e Wisting piantano la tenda Polheim."], [-78.5, -163.6, 1912, "Ritorno a Framheim", "Gennaio 1912: tutti e cinque tornano al campo base."]]},{"k": "lindbergh", "t": "Lindbergh, New York–Parigi senza scalo", "a": [1927, 1927], "col": "#d8b46a", "f": [["Minnesota Historical Society, New York-to-Paris Flight", "https://www.mnhs.org/lindbergh/learn/aviation/famous-flight"], ["NASA Glenn Research Center, Spirit of St. Louis History", "https://www.grc.nasa.gov/www/k-12/aerosim/LessonHS97/SpiritofStLouis.html"]], "nota": "20–21 maggio 1927, 33 ore e 30 minuti di volo. La distanza varia tra le fonti (circa 5.790–5.810 km). Le tappe intermedie sono i punti sorvolati, non scali.", "wp": [[40.73, -73.61, 1927, "Roosevelt Field, Long Island", "20 maggio 1927, mattina: decolla lo Spirit of St. Louis, un monoplano Ryan con un solo motore."], [44.6, -63.6, 1927, "Nuova Scozia", "Lungo la costa: bussola, orologio e carta, senza radio."], [47.56, -52.71, 1927, "St. John's, Terranova", "L'ultima terra d'America prima dell'oceano."], [52.1, -10.3, 1927, "Costa irlandese", "Dopo la notte sull'Atlantico riconosce l'Irlanda."], [50.37, -4.14, 1927, "Inghilterra sud-occidentale", "Sorvola la Cornovaglia verso la Manica."], [49.64, -1.62, 1927, "Cherbourg", "Il primo tratto di costa francese."], [48.97, 2.44, 1927, "Le Bourget, Parigi", "21 maggio, sera: atterra davanti a una folla immensa."]]}];window.__VG=VG;
 let cur=VG[0],t=0,play=false,raf=0,lastY=null;
 const L=$("#vgl"),M=$("#vgmap");if(L&&M){
 L.innerHTML=VG.map(v=>`<button role="tab" data-vg="${v.k}" aria-selected="${v===cur}">${esc(v.t)}<small> · ${v.a[0]}${v.a[1]!==v.a[0]?"–"+v.a[1]:""}</small></button>`).join("");
@@ -5375,7 +5375,7 @@ function draw(){const P=pos(t),w=cur.wp,n=w.length-1,f=t*n,yr=P.y;
  const all=w.map(p=>X(p[1]).toFixed(1)+","+Y(p[0]).toFixed(1)).join(" "),done=pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
  const copies=[0,360,720].map(dx=>`<g transform="translate(${dx},0)"><polyline points="${all}" fill="none" stroke="${cur.col}" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 1.5"/><polyline points="${done}" fill="none" stroke="${cur.col}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>${w.map((p,i)=>`<circle cx="${X(p[1])}" cy="${Y(p[0])}" r="${i===P.i?2.4:1.3}" fill="${i<=f+.01?cur.col:"#fff"}" stroke="${cur.col}" stroke-width=".5"><title>${esc(p[3])} · ${p[2]}</title></circle>`).join("")}<circle cx="${X(P.lo)}" cy="${Y(P.la)}" r="3.2" fill="#fff" stroke="${cur.col}" stroke-width="1.4"/></g>`).join("");
  const bd=window.BORD&&BORD.has(yr)?BORD.svg(yr):"";
- M.innerHTML=`<rect width="360" height="180" fill="#cfe6ee"/><path d="${landPath()}" class="land"/>${bd}${copies}`;
+ M.innerHTML=`<rect width="360" height="180" fill="#ece6d8"/><path d="${landPath()}" class="land"/>${bd}${copies}`;
  const s=w[P.i];$("#vgcap").innerHTML=`<b>${s[2]} · ${esc(s[3])}</b> <span class="mdmut">tappa ${P.i+1} di ${w.length}</span><br>${esc(s[4]||"")}`;
  $("#vgsrc").innerHTML=`${esc(cur.nota)}<br>Fonti: ${cur.f.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join(" · ")}${bd?"<br><small>Confini: Cliopatria (Seshat), CC BY 4.0.</small>":""}`;
  $("#vgr").value=Math.round(t*1000);lastY=yr}
@@ -5580,7 +5580,7 @@ window.__HM={setY,get map(){return map},get ready(){return ready}};})();
 </style>
 <style id="tema-notturno">
 /* TEMA MUSEO DI NOTTE: fondo nero, oro, vetrine illuminate */
-:root:not([data-game]){color-scheme:dark;--bg:#111214;--ink:#ece6d8;--mut:#a9a294;--line:#2f2d29;--pan:#1a1b1f;--acc:#d8b46a}
+:root:not([data-game]){color-scheme:dark;--sea:#0c0d0f;--bg:#111214;--ink:#ece6d8;--mut:#a9a294;--line:#2f2d29;--pan:#1a1b1f;--acc:#d8b46a}
 :root:not([data-game]) body{background:#111214}
 :root:not([data-game]) h1,:root:not([data-game]) h2,:root:not([data-game]) h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:0;font-variation-settings:normal}
 :root:not([data-game]) .band>.in>h2::before,:root:not([data-game]) section h2:first-of-type::before{width:28px;height:1px;background:var(--acc);margin-bottom:16px}
