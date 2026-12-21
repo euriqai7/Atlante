@@ -261,12 +261,13 @@ html.mdopen{overflow:hidden}
 @media(max-width:600px){.top .in{grid-template-columns:1fr}.big{text-align:left}}
 </style>
 <header class="top band">
+ <div id="hero3d" aria-hidden="true"></div><div id="hero3dtip" class="h3tip" hidden></div>
  <div class="in">
   <div>
    <h1>Atlante sincronico del mondo, 10.000 a.C.–2026</h1>
    <p>Cinque continenti sulla stessa scala del tempo: scegli un anno e guarda che cosa accadeva, nello stesso momento, dall'altra parte del pianeta.</p>
    <div class="legend" id="leg"></div>
-   <button id="heroimm" class="heroimm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Esperienza immersiva</button><button id="gamebtn" class="gamebtn" aria-pressed="false" title="Attiva o disattiva la grafica in stile videogioco"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 13H9l-1.6 1.8A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10.5v3M5.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg><span>Modalità gioco</span></button><button id="wdbtn" class="wdbtn" aria-pressed="false" title="Aggiunge gli eventi importati da Wikidata, segnati come da verificare">🌍 <span>+ eventi dal mondo (da verificare)</span></button><button id="heroflt" class="heroimm heroflt">Volo nel tempo 4D</button><button id="temabtn" class="temabtn" title="Cambia il tema grafico dell'Atlante">◑ Tema: Editoriale</button>
+   <button id="heroimm" class="heroimm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Esperienza immersiva</button><button id="gamebtn" class="gamebtn" aria-pressed="false" title="Attiva o disattiva la grafica in stile videogioco"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 13H9l-1.6 1.8A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10.5v3M5.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg><span>Modalità gioco</span></button><button id="wdbtn" class="wdbtn" aria-pressed="false" title="Aggiunge gli eventi importati da Wikidata, segnati come da verificare">🌍 <span>+ eventi dal mondo (da verificare)</span></button><button id="heroflt" class="heroimm heroflt">Volo nel tempo 4D</button>
   </div>
   <div class="big num"><small>Anno selezionato</small><span id="hy">1789</span></div>
  </div>
@@ -5578,28 +5579,113 @@ window.__HM={setY,get map(){return map},get ready(){return ready}};})();
 </style>
 <style id="tema-notturno">
 /* TEMA MUSEO DI NOTTE: fondo nero, oro, vetrine illuminate */
-:root[data-tema=notturno]:not([data-game]){color-scheme:dark;--bg:#111214;--ink:#ece6d8;--mut:#a9a294;--line:#2f2d29;--pan:#1a1b1f;--acc:#d8b46a}
-:root[data-tema=notturno]:not([data-game]) body{background:#111214}
-:root[data-tema=notturno]:not([data-game]) h1,:root[data-tema=notturno]:not([data-game]) h2,:root[data-tema=notturno]:not([data-game]) h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:0;font-variation-settings:normal}
-:root[data-tema=notturno]:not([data-game]) .band>.in>h2::before,:root[data-tema=notturno]:not([data-game]) section h2:first-of-type::before{width:28px;height:1px;background:var(--acc);margin-bottom:16px}
-:root[data-tema=notturno]:not([data-game]) .top{background:#0c0d0f;border-bottom:1px solid #3a352b}
-:root[data-tema=notturno]:not([data-game]) .top h1{font-weight:400;font-variation-settings:normal;letter-spacing:.005em}
-:root[data-tema=notturno]:not([data-game]) .big{color:var(--acc);font-family:"Playfair Display",serif;font-weight:400}
-:root[data-tema=notturno]:not([data-game]) nav.nv{background:#0c0d0f;border-bottom:1px solid #3a352b}
-:root[data-tema=notturno]:not([data-game]) nav.nv a{color:#cfc8b8}
-:root[data-tema=notturno]:not([data-game]) nav.nv a:hover{color:var(--acc);box-shadow:inset 0 -1px 0 var(--acc)}
-:root[data-tema=notturno]:not([data-game]) .card{background:#17181c;border:1px solid #2f2d29;border-top:1px solid var(--acc);box-shadow:0 18px 40px -24px rgba(216,180,106,.25)}
-:root[data-tema=notturno]:not([data-game]) .heroimm{background:var(--acc);color:#111214}
-:root[data-tema=notturno]:not([data-game]) .heroflt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-:root[data-tema=notturno]:not([data-game]) .gamebtn,:root[data-tema=notturno]:not([data-game]) .wdbtn{color:#ece6d8;border-color:#5a5246}
-:root[data-tema=notturno]:not([data-game]) button[aria-pressed=true]{background:var(--acc);color:#111214;border-color:var(--acc)}
-:root[data-tema=notturno]:not([data-game]) .lede{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+:root:not([data-game]){color-scheme:dark;--bg:#111214;--ink:#ece6d8;--mut:#a9a294;--line:#2f2d29;--pan:#1a1b1f;--acc:#d8b46a}
+:root:not([data-game]) body{background:#111214}
+:root:not([data-game]) h1,:root:not([data-game]) h2,:root:not([data-game]) h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:0;font-variation-settings:normal}
+:root:not([data-game]) .band>.in>h2::before,:root:not([data-game]) section h2:first-of-type::before{width:28px;height:1px;background:var(--acc);margin-bottom:16px}
+:root:not([data-game]) .top{background:#0c0d0f;border-bottom:1px solid #3a352b}
+:root:not([data-game]) .top h1{font-weight:400;font-variation-settings:normal;letter-spacing:.005em}
+:root:not([data-game]) .big{color:var(--acc);font-family:"Playfair Display",serif;font-weight:400}
+:root:not([data-game]) nav.nv{background:#0c0d0f;border-bottom:1px solid #3a352b}
+:root:not([data-game]) nav.nv a{color:#cfc8b8}
+:root:not([data-game]) nav.nv a:hover{color:var(--acc);box-shadow:inset 0 -1px 0 var(--acc)}
+:root:not([data-game]) .card{background:#17181c;border:1px solid #2f2d29;border-top:1px solid var(--acc);box-shadow:0 18px 40px -24px rgba(216,180,106,.25)}
+:root:not([data-game]) .heroimm{background:var(--acc);color:#111214}
+:root:not([data-game]) .heroflt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+:root:not([data-game]) .gamebtn,:root:not([data-game]) .wdbtn{color:#ece6d8;border-color:#5a5246}
+:root:not([data-game]) button[aria-pressed=true]{background:var(--acc);color:#111214;border-color:var(--acc)}
+:root:not([data-game]) .lede{font-family:"Playfair Display",Georgia,serif;font-style:italic}
 .temabtn{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0 8px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 </style>
+<style id="stile-3d">
+:root:not([data-game]) .top{position:relative;overflow:hidden;min-height:min(560px,78vh);display:flex;align-items:center}
+:root:not([data-game]) .top>.in{position:relative;z-index:1;width:100%;pointer-events:none}
+:root:not([data-game]) .top>.in button,:root:not([data-game]) .top>.in a,:root:not([data-game]) .top>.in .legend{pointer-events:auto}
+#hero3d{position:absolute;inset:0 0 0 38%;z-index:0;cursor:grab}
+#hero3d canvas{display:block;width:100%!important;height:100%!important}
+#hero3d:active{cursor:grabbing}
+.h3tip{position:absolute;z-index:3;pointer-events:none;background:rgba(17,18,20,.92);border:1px solid var(--acc);color:var(--ink);padding:6px 10px;border-radius:4px;font:500 13px Inter,sans-serif;max-width:260px}
+.h3tip b{color:var(--acc);margin-right:6px}
+@media (max-width:800px){#hero3d{inset:0;opacity:.45}}
+:root:not([data-game]) .big{text-shadow:0 0 40px rgba(216,180,106,.35)}
+/* sfere al posto dei punti elenco */
+:root:not([data-game]) .ogl li{position:relative;padding:10px 12px 10px 34px;border-radius:6px;background:linear-gradient(145deg,#1d1e23,#141518);border:1px solid #2b2925;box-shadow:0 10px 24px -14px #000,inset 0 1px 0 rgba(255,255,255,.04);transform-style:preserve-3d;transition:transform .25s,box-shadow .25s}
+:root:not([data-game]) .ogl li::before{content:"";position:absolute;left:11px;top:14px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff6d8 0,#e8c477 28%,#9a7330 70%,#3d2c10 100%);box-shadow:0 3px 6px rgba(0,0,0,.6)}
+:root:not([data-game]) .ogl li:hover{transform:translateY(-3px) translateZ(12px);box-shadow:0 18px 30px -14px #000,0 0 0 1px rgba(216,180,106,.35)}
+:root:not([data-game]) .orrow ul{list-style:none;padding-left:0}
+:root:not([data-game]) .orrow ul li{position:relative;padding-left:22px}
+:root:not([data-game]) .orrow ul li::before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff6d8 0,#e8c477 28%,#9a7330 70%,#3d2c10 100%)}
+/* pannelli in rilievo con inclinazione 3D */
+:root:not([data-game]) .ogcol,:root:not([data-game]) .card,:root:not([data-game]) .gbox{transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.02) inset}
+.tilt-on{transition:transform .08s linear!important}
+/* cubo 3D accanto ai titoli di sezione */
+.cubo{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:-2px;perspective:220px}
+.cubo i{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;animation:cuboRot 9s linear infinite}
+.cubo b{position:absolute;inset:0;border:1px solid var(--acc);background:rgba(216,180,106,.09)}
+.cubo b:nth-child(1){transform:translateZ(11px)}.cubo b:nth-child(2){transform:rotateY(180deg) translateZ(11px)}.cubo b:nth-child(3){transform:rotateY(90deg) translateZ(11px)}.cubo b:nth-child(4){transform:rotateY(-90deg) translateZ(11px)}.cubo b:nth-child(5){transform:rotateX(90deg) translateZ(11px)}.cubo b:nth-child(6){transform:rotateX(-90deg) translateZ(11px)}
+@keyframes cuboRot{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+:root:not([data-game]) .band>.in>h2::before,:root:not([data-game]) section h2:first-of-type::before{display:none}
+:root:not([data-game]) button,:root:not([data-game]) .chip,:root:not([data-game]) .tw{box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+:root:not([data-game]) button:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){.cubo i{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
+</style>
 <script>
-(()=>{const R=document.documentElement,K="atl-tema";let s="";try{s=new URLSearchParams(location.search).get("tema")||localStorage.getItem(K)||""}catch(e){}
-const set=v=>{if(v==="notturno")R.setAttribute("data-tema","notturno");else R.removeAttribute("data-tema");try{localStorage.setItem(K,v||"")}catch(e){};const b=document.getElementById("temabtn");if(b)b.textContent=v==="notturno"?"◐ Tema: Museo di notte":"◑ Tema: Editoriale"};
-set(s);const b=document.getElementById("temabtn");if(b)b.addEventListener("click",()=>set(R.getAttribute("data-tema")==="notturno"?"":"notturno"))})();
+/* cubi accanto ai titoli e inclinazione 3D dei pannelli */
+(()=>{document.querySelectorAll("section.band h2").forEach(h=>{if(h.querySelector(".cubo"))return;const c=document.createElement("span");c.className="cubo";c.setAttribute("aria-hidden","true");c.innerHTML="<i>"+"<b></b>".repeat(6)+"</i>";h.prepend(c)});
+if(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+document.addEventListener("pointermove",ev=>{const el=ev.target.closest&&ev.target.closest(".ogcol,.card,.gbox");document.querySelectorAll(".tilt-on").forEach(o=>{if(o!==el){o.classList.remove("tilt-on");o.style.transform=""}});if(!el||document.documentElement.hasAttribute("data-game"))return;const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.classList.add("tilt-on");el.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateZ(6px)`},{passive:true})})();
+</script>
+<script>
+/* GLOBO 3D NELL'INTESTAZIONE: la Terra di notte (NASA, pubblico dominio), un punto-sfera per ogni evento vicino all'anno scelto, cubi-continente in orbita */
+(()=>{const host=document.getElementById("hero3d");if(!host||!window.THREE)return;const tip=document.getElementById("hero3dtip");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;host.appendChild(R.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.25,5.2);
+sc.add(new THREE.AmbientLight(0xffffff,.35));const sun=new THREE.DirectionalLight(0xfff1d6,1.1);sun.position.set(-4,2,5);sc.add(sun);
+const G=new THREE.Group();sc.add(G);G.rotation.z=.18;
+const TL=new THREE.TextureLoader();TL.setCrossOrigin("anonymous");
+const day=TL.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg");day.encoding=THREE.sRGBEncoding;day.anisotropy=4;
+const bump=TL.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-topology.png");
+const earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshStandardMaterial({map:day,bumpMap:bump,bumpScale:.025,roughness:.85,metalness:0,emissive:0xffd9a0,emissiveMap:day,emissiveIntensity:.9}));G.add(earth);
+/* alone dorato */
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.16,64,48),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(0xd8b46a)}},vertexShader:"varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 c;varying vec3 vN;void main(){float i=pow(.72-dot(vN,vec3(0,0,1.)),3.);gl_FragColor=vec4(c,1.)*i;}"}));sc.add(atm);
+/* griglia di meridiani sottile */
+const grid=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(1.004,24,12)),new THREE.LineBasicMaterial({color:0xd8b46a,transparent:true,opacity:.07}));G.add(grid);
+const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
+const COL={};(typeof CO!=="undefined"?CO:[]).forEach(c=>COL[c.k]=new THREE.Color(c.hx));
+/* sfere-evento */
+const pinG=new THREE.SphereGeometry(1,16,12),pins=new THREE.Group();G.add(pins);const pinMat={};
+const mat=k=>pinMat[k]||(pinMat[k]=new THREE.MeshStandardMaterial({color:COL[k]||0xd8b46a,emissive:COL[k]||0xd8b46a,emissiveIntensity:.55,roughness:.35,metalness:.2}));
+const selM=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xd8b46a,emissiveIntensity:1.2,roughness:.2,metalness:.6}));G.add(selM);
+const ring=new THREE.Mesh(new THREE.RingGeometry(1,1.12,48),new THREE.MeshBasicMaterial({color:0xd8b46a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));G.add(ring);
+/* cubi-continente in orbita: la grandezza dice quanti eventi ha ogni continente vicino all'anno */
+const cubes=(typeof CO!=="undefined"?CO:[]).map((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial?new THREE.MeshPhysicalMaterial({color:c.hx,metalness:.3,roughness:.15,clearcoat:1,transparent:true,opacity:.92,emissive:c.hx,emissiveIntensity:.18}):new THREE.MeshStandardMaterial({color:c.hx}));m.userData={k:c.k,n:c.n,a:i/5*Math.PI*2,r:1.55+.08*(i%2),tilt:.35+.12*i,s:.08};sc.add(m);return m});
+let lastY=null,lastSel=null,target=null,drag=null,vel=0;
+function rebuild(){if(typeof S==="undefined"||typeof E==="undefined")return;const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
+ while(pins.children.length)pins.remove(pins.children[0]);const cnt={};
+ const ev=E.filter(e=>e.la!=null&&e.lo!=null&&Math.abs(e.y-y)<=w&&(!S.cont||S.cont.has(e.c))).slice(0,500);
+ ev.forEach(e=>{const m=new THREE.Mesh(pinG,mat(e.c));const k=1-Math.abs(e.y-y)/(w+1);m.scale.setScalar(.012+.016*k);m.position.copy(v3(e.la,e.lo,1.012));m.userData.e=e;pins.add(m);cnt[e.c]=(cnt[e.c]||0)+1});
+ cubes.forEach(c=>{c.userData.s=.06+Math.min(.12,Math.sqrt(cnt[c.userData.k]||0)*.018)});
+ const se=E[S.sel];if(se&&se.la!=null){selM.visible=ring.visible=true;const p=v3(se.la,se.lo,1.02);selM.position.copy(p);selM.scale.setScalar(.034);ring.position.copy(v3(se.la,se.lo,1.015));ring.lookAt(p.clone().multiplyScalar(2));ring.scale.setScalar(.05);target=-(Math.PI/2)-se.lo*Math.PI/180}else{selM.visible=ring.visible=false}}
+function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w/h<1?6.6:5.2}
+new ResizeObserver(size).observe(host);size();
+const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
+function pick(ev){const r=host.getBoundingClientRect();mp.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam);const h=rc.intersectObjects(pins.children)[0];return h&&h.object.userData.e}
+host.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,t:performance.now(),moved:0};host.setPointerCapture(ev.pointerId)});
+host.addEventListener("pointermove",ev=>{if(drag){const dx=ev.clientX-drag.x;drag.moved+=Math.abs(dx);G.rotation.y+=dx*.006;vel=dx*.006;drag.x=ev.clientX;target=null;tip.hidden=true;return}
+ const e=pick(ev);if(e){const r=host.parentElement.getBoundingClientRect();tip.hidden=false;tip.innerHTML="";const b=document.createElement("b");b.textContent=e.y<0?(-e.y)+" a.C.":e.y;tip.append(b,document.createTextNode(e.n));tip.style.left=(ev.clientX-r.left+14)+"px";tip.style.top=(ev.clientY-r.top+14)+"px";host.style.cursor="pointer"}else{tip.hidden=true;host.style.cursor=""}});
+host.addEventListener("pointerup",ev=>{const d=drag;drag=null;if(d&&d.moved<5){const e=pick(ev);if(e&&typeof select==="function"){select(e.id,true);const c=document.querySelector(".card");}}});
+host.addEventListener("pointerleave",()=>{tip.hidden=true});
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
+const clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
+ if(typeof S!=="undefined"&&(S.y!==lastY||S.sel!==lastSel)){lastY=S.y;lastSel=S.sel;rebuild()}
+ if(!drag){if(target!=null){let d=target-G.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));G.rotation.y+=d*Math.min(1,dt*2.5);if(Math.abs(d)<.002)target=null}else{vel*=.95;G.rotation.y+=vel+(RM?0:dt*.04)}}
+ ring.material.opacity=.75-.5*((t*.8)%1);ring.scale.setScalar(.04+.05*((t*.8)%1));
+ cubes.forEach((c,i)=>{const u=c.userData;const a=u.a+(RM?0:t*(.18+.03*i));c.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*Math.sin(u.tilt)*.6+Math.sin(t*.7+i)*.05,Math.sin(a)*u.r*Math.cos(u.tilt));c.rotation.x+=RM?0:dt*.6;c.rotation.y+=RM?0:dt*.9;const s=c.scale.x+(u.s-c.scale.x)*Math.min(1,dt*3);c.scale.setScalar(s)});
+ R.render(sc,cam)})();
+})();
 </script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
