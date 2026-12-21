@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Viaggio temporale · Roma 80 d.C. · Atlante sincronico del mondo</title>
+<meta name="description" content="Entra nella Roma dell'80 d.C. in terza persona: il Foro, i templi, una taberna, l'Anfiteatro appena inaugurato e personaggi con cui parlare. Ogni frase dichiara se è documentata, ricostruita o inventata.">
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="config.js"></script>
+<style>
+:root{--ink:#f6f1e7;--mut:#cdbfa6;--bg:rgba(18,14,10,.86);--line:rgba(246,241,231,.22);--acc:#f0b24a;--g:#3fbf7f;--y:#e9c04b;--r:#e0566a;--m:#b48cf0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0c1418;color:var(--ink);font:16px/1.45 "Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif}
+canvas{display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.ui{position:fixed;z-index:5}
+#top{top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:linear-gradient(#000a,#0000);pointer-events:none}
+#top>*{pointer-events:auto}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.chip b{color:var(--acc)}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:none}
+.sp{flex:1}
+#mode{font-weight:700}
+#banner{top:58px;left:50%;transform:translateX(-50%);max-width:min(760px,94vw);background:rgba(233,192,75,.14);border:1px solid rgba(233,192,75,.55);border-radius:12px;padding:6px 12px;font-size:13px;color:#f6e7c0;text-align:center}
+#prompt{left:50%;bottom:150px;transform:translateX(-50%);display:none}
+#prompt button{background:var(--acc);color:#1b1208;border:0;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 6px 20px #0008}
+#dlg{left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,96vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:none;box-shadow:0 10px 40px #000a}
+#dlg h3{margin:0 0 2px;font-size:19px}
+#dlg .who{color:var(--mut);font-size:13px;margin-bottom:8px}
+.line{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.bd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:1px}
+.bd.g{background:rgba(63,191,127,.2);color:#9ff0c6}.bd.y{background:rgba(233,192,75,.2);color:#f8e29b}.bd.r{background:rgba(224,86,106,.22);color:#ffb3bf}.bd.m{background:rgba(180,140,240,.22);color:#dcc8ff}.bd.a{background:rgba(120,180,255,.2);color:#bcd8ff}
+.src{font-size:13px;color:var(--mut);margin-top:4px}.src a{color:#ffd58a}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opts button{text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.opts button:hover,.opts button:focus-visible{border-color:var(--acc);outline:none}
+.ask{display:flex;gap:6px;margin-top:10px}.ask input{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);padding:0 12px;font:inherit}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:22px;color:var(--mut)}
+#quest{top:64px;right:12px;width:min(300px,46vw);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;display:none}
+#quest h4{margin:0 0 6px;font-size:14px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+#quest li{margin:3px 0}#quest li.ok{color:#9ff0c6;text-decoration:line-through}
+#quest ol{margin:0;padding-left:18px}
+#overlay{inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(40,28,14,.82),rgba(6,8,10,.96));z-index:20;overflow:auto;padding:20px}
+.card{max-width:860px;width:100%;background:rgba(20,15,10,.9);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h1{margin:0;font:700 clamp(26px,4vw,40px)/1.1 Georgia,"Times New Roman",serif;color:#ffe6b8}
+.card .sub{color:var(--mut);margin:6px 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.mcard{text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mcard.on{border-color:var(--acc);background:rgba(240,178,74,.12)}
+.mcard b{display:block;font-size:17px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row label{display:flex;gap:6px;align-items:center}
+.row select,.row input{font:inherit;color:var(--ink);background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.go{background:var(--acc);color:#1b1208;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.era{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;background:rgba(255,255,255,.04);text-align:left}
+.era.on{border-color:var(--acc)}.era small{display:block;color:var(--mut)}
+#joy{left:18px;bottom:18px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);display:none;touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(240,178,74,.75)}
+#tbtn{right:18px;bottom:22px;display:none;flex-direction:column;gap:8px}
+#tbtn button{width:64px;height:64px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:800}
+#help{left:12px;bottom:12px;font-size:12.5px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+#drawer{top:0;right:0;bottom:0;width:min(420px,96vw);background:rgba(16,12,8,.97);border-left:1px solid var(--line);padding:16px;overflow:auto;display:none;z-index:15}
+#drawer h2{margin:0 0 8px;font:700 22px Georgia,serif;color:#ffe6b8}
+#drawer li{margin:6px 0}#drawer a{color:#ffd58a}
+#toast{left:50%;top:110px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--acc);border-radius:12px;padding:8px 14px;display:none;font-weight:700}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mut);z-index:30;background:#0c1418}
+</style>
+</head>
+<body>
+<div id="load">Carico il Foro di Roma…</div>
+<div id="top" class="ui">
+ <span class="chip">📍 <b>Roma</b>, Foro Romano</span><span class="chip">🕰️ <b>80 d.C.</b></span><span class="chip" id="mode">🌍 Esplorazione</span>
+ <span class="sp"></span>
+ <button class="btn" id="bsnd" aria-pressed="true">🔊</button>
+ <button class="btn" id="bsrc">📜 Prove</button>
+ <button class="btn" id="bmenu">⏳ Viaggio nel tempo</button>
+ <a class="btn" href="./#mappa-storica" style="text-decoration:none;color:var(--ink)">↩ Atlante</a>
+</div>
+<div id="banner" class="ui">🟡 <b>Ricostruzione</b>: edifici e folla sono un'ipotesi semplificata basata sulle rovine e sugli studi, non una riproduzione esatta; distanze e proporzioni sono ridotte. I dialoghi dichiarano sempre se una frase è documentata, ricostruita o inventata.</div>
+<div id="quest" class="ui"></div>
+<div id="prompt" class="ui"><button id="bparla">💬 PARLA <span id="pname"></span> <small>(E)</small></button></div>
+<div id="dlg" class="ui" role="dialog" aria-live="polite"></div>
+<div id="toast" class="ui"></div><div id="gl" class="ui chip" style="left:50%;top:96px;transform:translateX(-50%);display:none;top:auto;bottom:70px"></div>
+<div id="help" class="ui">WASD o frecce per muoverti · Maiusc per correre · mouse o trascinamento per girare la visuale · E per parlare</div>
+<div id="joy" class="ui"><div id="knob"></div></div>
+<div id="tbtn" class="ui"><button id="trun">CORRI</button></div>
+<aside id="drawer" class="ui" aria-label="Le prove"></aside>
+<div id="overlay" class="ui"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(!window.THREE){$("#load").textContent="Non riesco a caricare il motore 3D: controlla la connessione e ricarica la pagina.";return}
+
+/* ============ FONTI ============ */
+const S={
+ suet:["Svetonio, Vite dei Cesari, Tito 7-8 (trad. inglese J. C. Rolfe, Loeb 1914, pubblico dominio, su LacusCurtius)","https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Titus*.html"],
+ dio:["Cassio Dione, Storia romana, libro 66, capitoli 24-25 (testo Loeb, pubblico dominio, su LacusCurtius)","https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/66*.html"],
+ colos:["Wikipedia, Colosseum (Anfiteatro Flavio)","https://en.wikipedia.org/wiki/Colosseum"],
+ forum:["Wikipedia, Roman Forum","https://en.wikipedia.org/wiki/Roman_Forum"],
+ curia:["Wikipedia, Curia Julia","https://en.wikipedia.org/wiki/Curia_Julia"],
+ vesta:["Wikipedia, Temple of Vesta (Roma)","https://en.wikipedia.org/wiki/Temple_of_Vesta"],
+ vestals:["Wikipedia, Vestal Virgin","https://en.wikipedia.org/wiki/Vestal_Virgin"],
+ saturn:["Wikipedia, Temple of Saturn","https://en.wikipedia.org/wiki/Temple_of_Saturn"],
+ rostra:["Wikipedia, Rostra","https://en.wikipedia.org/wiki/Rostra"],
+ vigiles:["Wikipedia, Vigiles (i vigili di Roma, istituiti da Augusto)","https://en.wikipedia.org/wiki/Vigiles"],
+ martial:["Wikipedia, Martial (Marco Valerio Marziale)","https://en.wikipedia.org/wiki/Martial"],
+ spect:["Wikipedia, Liber Spectaculorum di Marziale","https://en.wikipedia.org/wiki/Liber_Spectaculorum"],
+ vesuv:["Wikipedia, Eruption of Mount Vesuvius in 79 AD","https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"],
+ thermo:["Wikipedia, Thermopolium (i banchi di cibo caldo, noti soprattutto da Pompei ed Ercolano)","https://en.wikipedia.org/wiki/Thermopolium"],
+ insula:["Wikipedia, Insula (building)","https://en.wikipedia.org/wiki/Insula_(building)"],
+ jupiter:["Wikipedia, Temple of Jupiter Optimus Maximus","https://en.wikipedia.org/wiki/Temple_of_Jupiter_Optimus_Maximus"]
+};
+const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"],m:["m","🎭 INVENTATO"],a:["a","🤖 ASSISTENTE AI"]};
+
+/* ============ PERSONAGGI E DIALOGHI ============ */
+const NPC=[
+ {id:"guida",sex:"f",hair:"buns",style:3,n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[2,4],col:0x2f6f8f,hat:"none",start:"g0",
+  T:{g0:{L:[["m","Benvenuto a Roma, nell'anno 80 dopo Cristo. Sono la guida inventata del museo: ti oriento, i fatti li trovi nelle fonti."],["g","È l'anno in cui l'imperatore Tito inaugura il grande anfiteatro che oggi chiamiamo Colosseo, con giochi durati cento giorni.",["dio","suet"]],["y","Sei nel Foro, la piazza dove si fanno politica, processi, affari e culti. Davanti a te vedi i templi e la Curia, dove si riunisce il Senato."]],
+   O:[["Che cosa significano i colori?","g1"],["Che cosa vedo qui intorno?","g2"],["Ciao","end"]]},
+   g1:{L:[["g","Verde: la frase è sostenuta da una fonte antica o da uno studio citato."],["y","Giallo: è una ricostruzione plausibile."],["r","Rosso: è una tradizione senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me."]],O:[["Torna indietro","g0"]]},
+   g2:{L:[["g","A ovest, il Tempio di Saturno, che custodiva anche il tesoro dello Stato.",["saturn"]],["g","A nord, la Curia Iulia, sede del Senato, voluta da Cesare e completata da Augusto.",["curia"]],["g","A est, il piccolo tempio rotondo di Vesta, dove le Vestali custodivano il fuoco sacro.",["vesta","vestals"]],["y","Più in là, verso est, si alza l'anfiteatro nuovo. In questa ricostruzione è molto più vicino di quanto fosse davvero."]],O:[["Grazie","end"]]}}},
+ {id:"oste",style:1,n:"Il gestore della taberna",k:"Personaggio ricostruito: non è una persona reale",kind:"y",pos:[10,-41],col:0x8a6a3a,hat:"none",start:"o0",inside:true,
+  T:{o0:{L:[["y","Salve! Vino caldo, lenticchie, pane. Mangi qui al banco o porti via?"]],O:[["Che cos'è questo bancone?","o1"],["Dove abitate voi romani?","o2"],["Arrivederci","end"]]},
+   o1:{L:[["g","Banconi come questo, con grandi giare di terracotta incassate, si sono conservati soprattutto a Pompei ed Ercolano: vendevano cibo e bevande pronti.",["thermo"]],["y","Molti romani non avevano una vera cucina in casa e mangiavano fuori: è una spiegazione diffusa, ma non vale per tutti."]],O:[["Grazie","end"]]},
+   o2:{L:[["g","La maggior parte dei romani viveva in insulae: palazzi d'affitto a più piani, con botteghe al pianterreno.",["insula"]],["y","Più sali, più l'alloggio è piccolo e povero, e più è difficile scappare in caso d'incendio."]],O:[["Grazie","end"]]}}},
+ {id:"vigile",style:1,n:"Un vigile notturno",k:"Personaggio ricostruito",kind:"y",pos:[-12,-12],col:0x7a2f2f,hat:"none",start:"v0",
+  T:{v0:{L:[["y","Occhio alle lucerne, cittadino. Il fuoco è il nostro nemico."]],O:[["Chi siete voi vigili?","v1"],["È vero che c'è stato un grande incendio?","v2"],["Arrivederci","end"]]},
+   v1:{L:[["g","I vigiles erano il corpo di pompieri e guardie notturne di Roma, organizzato da Augusto.",["vigiles"]]],O:[["Altro","v0"]]},
+   v2:{L:[["g","Sì: mentre Tito era in Campania scoppiò a Roma un incendio che distrusse fra gli altri il tempio di Giove Capitolino, il Pantheon, le Terme di Agrippa e il teatro di Balbo.",["dio"]],["g","Svetonio dice che il fuoco durò tre giorni e tre notti.",["suet"]],["y","Guarda verso il Campidoglio, a ovest: qui il grande tempio è rappresentato in ricostruzione, con le impalcature."]],O:[["Altro","v0"]]}}},
+ {id:"vestale",sex:"f",hair:"buns",style:4,n:"Una Vestale",k:"Personaggio ricostruito: le Vestali erano reali, questa non ha un nome documentato",kind:"y",pos:[33,6],col:0xf2efe6,hat:"none",start:"e0",
+  T:{e0:{L:[["y","Non avvicinarti troppo al fuoco sacro, straniero."]],O:[["Chi sono le Vestali?","e1"],["Che cosa custodite qui?","e2"],["Mi scusi","end"]]},
+   e1:{L:[["g","Le Vestali erano sacerdotesse di Vesta, scelte da bambine, che servivano per trent'anni e dovevano restare caste.",["vestals"]],["g","Godevano di privilegi rari per una donna romana, ma la violazione del voto era punita con la morte.",["vestals"]]],O:[["Altro","e0"]]},
+   e2:{L:[["g","Nel tempio rotondo ardeva il fuoco sacro di Vesta, che non doveva mai spegnersi.",["vesta","vestals"]],["r","Si diceva che nel tempio fossero custoditi oggetti sacri portati da Troia, come il Palladio: è una tradizione antica, non verificabile."]],O:[["Altro","e0"]]}}},
+ {id:"senatore",style:2,n:"Un senatore",k:"Personaggio ricostruito: la toga con la striscia di porpora identifica il rango",kind:"y",pos:[-20,-12],col:0xf1ece0,hat:"none",start:"s0",
+  T:{s0:{L:[["y","Non ho tempo, il Senato mi attende. Ma parla pure."]],O:[["Che notizie dalla Campania?","s1"],["Che cos'è quella tribuna?","s2"],["Arrivederci","end"]]},
+   s1:{L:[["g","L'anno scorso il Vesuvio ha sepolto Pompei ed Ercolano. Tra le vittime c'è Plinio il Vecchio, comandante della flotta di Miseno.",["vesuv"]],["g","Tito ha mandato due ex consoli, scelti a sorte, a organizzare gli aiuti in Campania.",["suet"]]],O:[["Altro","s0"]]},
+   s2:{L:[["g","Sono i Rostra, la tribuna degli oratori: prendono il nome dai rostri, le prue di bronzo delle navi nemiche fissate sulla facciata.",["rostra"]]],O:[["Altro","s0"]]}}},
+ {id:"marziale",style:1,hair:"parted",n:"Marco Valerio Marziale",k:"Persona reale: dice solo ciò che le fonti gli attribuiscono",kind:"g",pos:[52,2],col:0x5a6a3a,hat:"none",start:"p0",
+  T:{p0:{L:[["y","(Parole ricostruite) Un poeta senza denaro saluta un viaggiatore senza denaro. Che cosa vuoi?"]],O:[["Chi sei?","p1"],["Che cosa scrivi sui giochi?","p2"],["Arrivederci","end"]]},
+   p1:{L:[["g","Marziale era nato a Bilbilis, in Hispania, ed era arrivato a Roma verso il 64: viveva di poesia e di protettori.",["martial"]]],O:[["Altro","p0"]]},
+   p2:{L:[["g","Per l'inaugurazione dell'anfiteatro scrisse un libretto di epigrammi, il Liber spectaculorum, che celebra i giochi dell'80.",["spect","martial"]],["g","Secondo Cassio Dione, nei cento giorni di spettacoli furono uccisi circa novemila animali e si combatterono anche battaglie navali.",["dio"]],["y","Le sue lodi all'imperatore vanno lette come propaganda di corte, non come cronaca."]],O:[["Altro","p0"]]}}},
+ {id:"lucio",onlyMode:"nar",style:1,hair:"parted",n:"Lucio, un ragazzo del quartiere",k:"🎭 Personaggio inventato per l'avventura",kind:"m",pos:[6,-30],col:0x9a7a3a,hat:"none",start:"l0",
+  T:{l0:{L:[["m","Ehi! Al teatro nuovo l'imperatore fa lanciare palline di legno con scritto un premio: chi le prende vince cibo, vestiti, perfino un cavallo!"],["g","Questo è vero: Cassio Dione racconta che Tito gettava sul pubblico palline con inciso un premio, da ritirare poi.",["dio"]]],O:[["E allora?","l1"],["Ciao","end"]]},
+   l1:{L:[["m","Tre sono rotolate fuori dall'anfiteatro! Una è vicino alla taberna, una sui gradini del tempio di Vesta, una sotto i Rostra. Trovale e dividiamo il premio."]],O:[["Accetto","quest"],["Più tardi","end"]]}}}
+];
+
+/* ============ STATO ============ */
+const store={get(k,d){try{const v=localStorage.getItem("roma-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("roma-"+k,JSON.stringify(v))}catch(e){}}};
+const P=Object.assign({name:"Viaggiatore",shirt:"#b89a6a",hat:"none",skin:"#c68e64",mode:"exp"},store.get("player",{}));
+const QD=[{id:"foro",t:"Entra nel Foro e ascolta la guida"},{id:"senatore",t:"Chiedi notizie al senatore"},{id:"vestale",t:"Incontra una Vestale"},{id:"vigile",t:"Fatti raccontare l'incendio dal vigile"},{id:"marziale",t:"Ascolta Marziale davanti all'anfiteatro"}];
+const QN=[{id:"p1",t:"Pallina vicino alla taberna"},{id:"p2",t:"Pallina sui gradini del tempio di Vesta"},{id:"p3",t:"Pallina sotto i Rostra"}];
+let done=new Set(store.get("done",[])),narOn=store.get("narOn",false);
+
+/* ============ SCENA ============ */
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d4ea);scene.fog=new THREE.Fog(0xc6dfe9,120,420);
+const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);
+const hemi=new THREE.HemisphereLight(0xfff4dc,0x6a7a5a,.35);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff0d2,2.4);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-90;sc.right=90;sc.top=90;sc.bottom=-90;sc.far=300;scene.add(sun);scene.add(sun.target);
+const LIN=c=>new THREE.Color(c).convertSRGBToLinear();const M=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.85,metalness:0});
+const mats={sand:M(0xe6d3a3),grass:M(0x7fa456),wood:M(0x7a5232),dark:M(0x4b321e),plank:M(0x9a6b40),stone:M(0xb8ad97),roof:M(0x8a6a3a),thatch:M(0xb59a5a),white:M(0xf1e9d6),sail:M(0xf3ead2),rope:M(0x6b5a3e),leaf:M(0x3f7d3a),trunk:M(0x8a6a44),barrel:M(0x6a4526),cloth1:M(0xa3412f),cloth2:M(0x2f5a7a),cloth3:M(0x7a6a2f),fire:new THREE.MeshBasicMaterial({color:0xffb347})};
+/* superfici fotografiche da Poly Haven (CC0) */
+const TL=new THREE.TextureLoader();TL.setCrossOrigin("anonymous");const PHT="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/";
+const ptex=(id,kind,rx,ry)=>{const tx=TL.load(`${PHT}${id}/${id}_${kind}_1k.jpg`);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(rx,ry);tx.anisotropy=4;if(kind==="diff")tx.encoding=THREE.sRGBEncoding;return tx};
+const PBR=(id,rx=1,ry=1,o={})=>new THREE.MeshStandardMaterial(Object.assign({map:ptex(id,"diff",rx,ry),normalMap:ptex(id,"nor_gl",rx,ry),roughnessMap:ptex(id,"rough",rx,ry),roughness:1,metalness:0},o));
+Object.assign(mats,{plank:PBR("weathered_planks",1.5,1.5),wood:PBR("weathered_planks",3,1,{color:0x8a6e55}),stone:PBR("old_stone_wall",2,1),thatch:PBR("thatch_roof_angled",2,2),white:PBR("white_plaster_rough_01",1.5,1.5),roof:PBR("weathered_planks",2,2,{color:0x8a7a6a}),deck:PBR("weathered_planks",1,4,{color:0xb09a80})});
+mats.sail=new THREE.MeshStandardMaterial({color:0xefe4c8,roughness:.95,side:THREE.DoubleSide});
+const add=(g,m,x,y,z,o={})=>{const me=new THREE.Mesh(g,m);me.position.set(x,y,z);if(o.ry)me.rotation.y=o.ry;if(o.rx)me.rotation.x=o.rx;if(o.rz)me.rotation.z=o.rz;me.castShadow=o.cs!==false;me.receiveShadow=true;(o.p||scene).add(me);return me};
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+
+/* ===== ROMA, 80 d.C.: il Foro (est-ovest lungo x), il Campidoglio a ovest, il Palatino a sud, l'anfiteatro a est ===== */
+const SEA=-99;
+function hAt(x,z){let h=0;
+ h+=Math.max(0,-(x+62))*.45;                    // Campidoglio
+ h+=Math.max(0,(z-34))*.35;                     // Palatino
+ h+=Math.max(0,-(z+70))*.15;                    // Esquilino/Viminale in lontananza
+ if(x>-48&&x<48&&z>-16&&z<26)h=0;               // piazza del Foro
+ return h+Math.sin(x*.07)*.12*Math.min(1,Math.abs(z)/40)}
+const TER=new THREE.PlaneGeometry(520,420,200,160);TER.rotateX(-Math.PI/2);
+{const p=TER.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);const h=hAt(x,z);p.setY(i,h);const col=new THREE.Color(h<.4?0xd9cbb0:h<4?0xb8a98a:0x8ea060);c.push(col.r,col.g,col.b)}TER.setAttribute("color",new THREE.Float32BufferAttribute(c,3));TER.computeVertexNormals();}
+const ter=new THREE.Mesh(TER,new THREE.MeshStandardMaterial({vertexColors:true,map:ptex("brown_mud_dry","diff",90,72),normalMap:ptex("brown_mud_dry","nor_gl",90,72),roughness:1}));ter.receiveShadow=true;scene.add(ter);
+let water=null;const SG=null;
+/* lastricato del Foro */
+add(new THREE.PlaneGeometry(96,42),PBR("large_sandstone_blocks",10,4.5,{color:0xe8e0d0}),0,.03,5,{rx:-Math.PI/2,cs:false});
+/* strada verso il quartiere a nord (Argileto), in basolato */
+add(new THREE.PlaneGeometry(10,60),PBR("cobblestone_large_01",2,12,{color:0x9a9488}),8,.04,-46,{rx:-Math.PI/2,cs:false});
+const COL=[],PLAT=[];const solid=(x,z,w,d)=>COL.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});
+const DOCK={y:0};/* nessun molo a Roma: serve solo come quota di riferimento delle collisioni */
+const marble=PBR("white_sandstone_blocks_02",1,2,{color:0xf3efe6}),marbleC=PBR("white_sandstone_bricks",1,3,{color:0xf6f2ea}),brick=PBR("red_bricks_02",2,2),tiles=PBR("clay_roof_tiles",3,3),plasterY=PBR("yellow_plaster",2,2),plasterR=PBR("red_plaster_weathered",2,2),travert=PBR("white_sandstone_bricks",4,2,{color:0xe4dccb});
+Object.assign(mats,{stone:marble});
+/* colonna: fusto rastremato, base e capitello */
+const colGeo=(h,r)=>{const pts=[];for(let i=0;i<=10;i++){const y=i/10*h;pts.push(new THREE.Vector2(r*(1-.12*i/10),y))}return new THREE.LatheGeometry(pts,18)};
+function column(x,z,y,h,r,m=marbleC){add(colGeo(h,r),m,x,y,z);add(box(r*2.6,r*.5,r*2.6),m,x,y+r*.25,z);add(box(r*2.9,r*.6,r*2.9),m,x,y+h+r*.3,z)}
+function pediment(g,w,h,d,m,y){const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.lineTo(-w/2,0);const ge=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false});ge.translate(0,0,-d/2);const me=add(ge,m,0,y,0,{p:g});return me}
+/* tempio rettangolare: podio, colonne in facciata e sui lati, trabeazione, frontone */
+function temple(x,z,w,d,ph,ch,ncol,ry,o={}){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+ add(box(w,ph,d),o.pod||travert,0,ph/2,0,{p:g});
+ for(let i=0;i<4;i++)add(box(w*.6,ph/4*(4-i),1.1),travert,0,ph/8*(4-i),d/2+.55+i*1.1,{p:g});
+ const r=Math.min(.75,w/ncol*.22);const col=(cx,cz)=>{const c=new THREE.Group();g.add(c);c.position.set(cx,0,cz);add(colGeo(ch,r),marbleC,0,ph,0,{p:c});add(box(r*2.6,r*.5,r*2.6),marbleC,0,ph+r*.25,0,{p:c});add(box(r*2.9,r*.6,r*2.9),marbleC,0,ph+ch+r*.3,0,{p:c})};
+ for(let i=0;i<ncol;i++)col(-w/2+r*2+(w-r*4)*i/(ncol-1),d/2-r*2);
+ if(o.sides!==false){const n=Math.floor(d*.45/(r*6));for(let k=1;k<=n;k++)for(const sx of [-w/2+r*2,w/2-r*2])col(sx,d/2-r*2-k*r*6)}
+ add(box(w*.78,ch,d*.6),o.cella||marble,0,ph+ch/2,-d*.18,{p:g});
+ add(box(w,ch*.18,d),marble,0,ph+ch+r*.6+ch*.09,0,{p:g});
+ pediment(g,w,ch*.32,.6,marble,ph+ch+r*.6+ch*.18).position.z=d/2-.3;
+ pediment(g,w*1.02,ch*.32,d,tiles,ph+ch+r*.6+ch*.18);
+ const c=Math.abs(Math.cos(ry))>.7;solid(x,z,c?w:d,c?d:w);return g}
+/* Tempio di Saturno (ovest) */
+temple(-40,-2,13,22,4,11,6,Math.PI/2);
+/* Tabularium e Campidoglio alle spalle, con il tempio di Giove in ricostruzione dopo l'incendio */
+add(box(16,14,60),travert,-66,hAt(-66,0)-2+7,0,{});solid(-66,0,16,60);
+{const y=hAt(-92,-6);const g=temple(-92,-6,24,36,y+5,16,6,Math.PI/2,{sides:false});
+ const sc=new THREE.Group();scene.add(sc);for(let i=0;i<9;i++)for(let k=0;k<5;k++){add(box(.18,y+26,.18),mats.wood,-104+k*.0+0,(y+26)/2,-22+i*4.2,{p:sc})}
+ for(let h=0;h<6;h++)add(box(.2,.2,38),mats.wood,-103.9,y+5+h*4,-5,{p:sc});
+ const soot=new THREE.MeshStandardMaterial({color:0x2a2420,roughness:1,transparent:true,opacity:.55});add(box(24.4,6,36.4),soot,-92,y+5+14,-6);}
+/* Curia Iulia (nord) */
+{const g=new THREE.Group();g.position.set(-22,0,-24);scene.add(g);add(box(18,21,26),brick,0,10.5,0,{p:g});add(box(18.4,1.2,26.4),plasterY,0,21.6,0,{p:g});pediment(g,18.4,5,26.4,tiles,22.2);
+ add(box(4,7,.4),M(0x5b4a2a),0,4.2,13.2,{p:g});for(let i=0;i<3;i++)add(box(10,.5,1.2),travert,0,.25+i*.5,13.6+ (2-i)*1.1,{p:g});solid(-22,-24,18,26)}
+/* Rostra (tribuna degli oratori) */
+{add(box(22,3.2,8),travert,-26,1.6,0);for(let i=0;i<6;i++){const p=add(new THREE.ConeGeometry(.6,2.2,4),M(0x6f5b2e),-34+i*3.2,2,4.3,{rx:Math.PI/2});p.material.metalness=.6;p.material.roughness=.4}solid(-26,0,22,8)}
+/* Basilica Iulia (sud): due ordini di arcate */
+{const g=new THREE.Group();g.position.set(-6,0,24);scene.add(g);add(box(52,.6,14),travert,0,.3,0,{p:g});PLAT.push({x0:-32,x1:20,z0:17,z1:31,y:.6});
+ for(let i=0;i<14;i++){const px=-25+i*50/13;add(box(1.4,7,1.4),travert,px,.6+3.5,-6.3,{p:g});add(box(1.4,6,1.4),travert,px,.6+7+1+3,-6.3,{p:g});COL.push({x0:-6+px-.7,x1:-6+px+.7,z0:24-6.3-.7,z1:24-6.3+.7})}
+ add(box(52,1,1.6),travert,0,.6+7.5,-6.3,{p:g});add(box(52,1,1.6),travert,0,.6+14.5,-6.3,{p:g});add(box(52,15,1),plasterR,0,7.5,6.6,{p:g});add(box(52,.5,14),tiles,0,16,0,{p:g});
+ for(const sx of [-26,26])add(box(1,15,14),travert,sx,7.5,0,{p:g});COL.push({x0:-33,x1:21,z0:30,z1:31.5},{x0:-33,x1:-31,z0:17,z1:31},{x0:19,x1:21,z0:17,z1:31})}
+/* Tempio dei Dioscuri (sud-est) */
+temple(24,24,12,24,6,12,8,Math.PI);
+/* Tempio di Vesta: rotondo */
+const VESTA={x:34,z:6};{const g=new THREE.Group();g.position.set(VESTA.x,0,VESTA.z);scene.add(g);add(new THREE.CylinderGeometry(7,7.4,2.6,32),travert,0,1.3,0,{p:g});
+ for(let i=0;i<20;i++){const a=i/20*Math.PI*2;const c=new THREE.Group();c.position.set(Math.cos(a)*6.2,0,Math.sin(a)*6.2);g.add(c);add(colGeo(7,.32),marbleC,0,2.6,0,{p:c});add(box(.9,.35,.9),marbleC,0,9.8,0,{p:c})}
+ add(new THREE.CylinderGeometry(4.6,4.6,7,24),marble,0,6.1,0,{p:g});add(new THREE.CylinderGeometry(7,7,1,32,1,true),marble,0,10.4,0,{p:g});add(new THREE.ConeGeometry(7.4,4,32),M(0x8a6f4a),0,12.9,0,{p:g});
+ for(let i=0;i<4;i++)add(box(4,.5,1),travert,0,.25+i*.6,-8.6+i*.9-2.8+3.4,{p:g});
+ const fl=new THREE.PointLight(0xff8a3d,1.4,18);fl.position.set(VESTA.x,4,VESTA.z-7.8);scene.add(fl);window.__fire=fl;
+ add(new THREE.ConeGeometry(.4,.9,8),mats.fire,VESTA.x,2.9,VESTA.z-7.6,{cs:false});
+ COL.push({x0:VESTA.x-7.2,x1:VESTA.x+7.2,z0:VESTA.z-6.4,z1:VESTA.z+7.2});}
+/* colonne onorarie e basi di statue nella piazza */
+for(const [x,z] of [[-14,8],[-4,8],[6,8],[16,8]]){add(box(2.2,2.4,2.2),travert,x,1.2,z);column(x,z,2.4,9,.45);solid(x,z,2.2,2.2)}
+/* Palatino: muri di sostruzione e palazzi in lontananza */
+for(let i=0;i<8;i++){const x=-50+i*16;add(box(14,10+Math.random()*8,10),brick,x,hAt(x,50)+5,52)}
+for(let i=0;i<5;i++){const x=-40+i*22;add(box(18,14,16),plasterY,x,hAt(x,70)+7,72);add(box(18.4,.6,16.4),tiles,x,hAt(x,70)+14.3,72)}
+/* ===== quartiere a nord: insula con botteghe e una taberna entrabile ===== */
+const TV={x:10,z:-42,w:10,d:8,h:3.6,y:.05};
+{const X=TV.x,Z=TV.z;const g=new THREE.Group();g.position.set(X,0,Z);scene.add(g);
+ const wall=(w,h,d,x,y,z,m=plasterR)=>add(box(w,h,d),m,x,y,z,{p:g});
+ wall(TV.w,TV.h,.3,0,TV.h/2,-TV.d/2);wall(.3,TV.h,TV.d,-TV.w/2,TV.h/2,0);wall(.3,TV.h,TV.d,TV.w/2,TV.h/2,0);
+ wall(TV.w/2-1.4,TV.h,.3,-(TV.w/4+.7),TV.h/2,TV.d/2);wall(TV.w/2-1.4,TV.h,.3,(TV.w/4+.7),TV.h/2,TV.d/2);wall(2.8,1,.3,0,TV.h-.5,TV.d/2);
+ add(box(TV.w,.1,TV.d),PBR("brick_floor",2,2),0,.05,0,{p:g});
+ /* banco a L con le giare (dolia) */
+ add(box(4.5,1.1,1),PBR("white_sandstone_bricks",2,1,{color:0xd8b48a}),-1.5,.55,1.5,{p:g});add(box(1,1.1,3),PBR("white_sandstone_bricks",1,1,{color:0xd8b48a}),-3.3,.55,0,{p:g});
+ for(const dx of [-2.8,-1.6,-.4])add(new THREE.CylinderGeometry(.32,.25,.15,14),M(0x6b3b22),dx,1.12,1.5,{p:g});
+ const lamp=new THREE.PointLight(0xffa64d,1.1,12);lamp.position.set(0,3,0);g.add(lamp);
+ /* insula sopra e accanto: quattro piani */
+ add(box(TV.w+12,12,TV.d+2),plasterY,6,TV.h+6,-1,{p:g});add(box(TV.w+12.4,.5,TV.d+2.4),tiles,6,TV.h+12.3,-1,{p:g});
+ for(let f=0;f<3;f++)for(let i=0;i<6;i++)add(box(.9,1.2,.1),M(0x2a2018),-4+i*3,TV.h+2+f*3.6,TV.d/2+.05,{p:g});
+ add(box(TV.w+12,.3,1.4),mats.wood,6,TV.h+.9,TV.d/2+.9,{p:g});
+ add(box(11,TV.h,TV.d),plasterY,TV.w/2+5.5,TV.h/2,0,{p:g});
+ COL.push({x0:X-TV.w/2,x1:X+TV.w/2,z0:Z-TV.d/2-.2,z1:Z-TV.d/2+.2},{x0:X-TV.w/2-.2,x1:X-TV.w/2+.2,z0:Z-TV.d/2,z1:Z+TV.d/2},{x0:X+TV.w/2-.2,x1:X+TV.w/2+.2+11,z0:Z-TV.d/2,z1:Z+TV.d/2},{x0:X-TV.w/2,x1:X-1.4,z0:Z+TV.d/2-.2,z1:Z+TV.d/2+.2},{x0:X+1.4,x1:X+TV.w/2,z0:Z+TV.d/2-.2,z1:Z+TV.d/2+.2},{x0:X-4,x1:X+.8,z0:Z+1,z1:Z+2},{x0:X-3.8,x1:X-2.8,z0:Z-1.5,z1:Z+1.5});}
+/* altre insulae lungo la strada */
+for(const [x,z,w,d,h,m] of [[-8,-48,12,14,15,plasterY],[-8,-66,12,16,18,plasterR],[26,-62,12,14,16,plasterR],[26,-80,12,14,14,plasterY],[-8,-84,12,14,16,plasterY]]){add(box(w,h,d),m,x,h/2,z);add(box(w+.4,.5,d+.4),tiles,x,h+.25,z);for(let f=1;f<Math.floor(h/3.6);f++)for(let i=0;i<3;i++)add(box(.9,1.2,.1),M(0x2a2018),x-w/2+2+i*3.6,f*3.6+.6,z+(x<8?d/2+.06:-d/2-.06));solid(x,z,w,d)}
+/* ===== l'Anfiteatro Flavio a est (molto più vicino del vero) ===== */
+const AMPH={x:150,z:4};{const g=new THREE.Group();g.position.set(AMPH.x,0,AMPH.z);scene.add(g);const A=48,Bz=40,N=64;
+ const pier=new THREE.InstancedMesh(box(3,9,4),travert,N*3);const ent=new THREE.InstancedMesh(box(5,1.6,4.4),travert,N*4);const m4=new THREE.Matrix4();let k=0,e=0;
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2;const x=Math.cos(a)*A,z=Math.sin(a)*Bz;const ry=-Math.atan2(z*A*A,x*Bz*Bz)+Math.PI/2;
+  for(let l=0;l<3;l++){m4.compose(new THREE.Vector3(x,4.5+l*10.6,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)),new THREE.Vector3(1,1,1));pier.setMatrixAt(k++,m4)}
+  for(let l=0;l<4;l++){m4.compose(new THREE.Vector3(x,9.8+l*10.6,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)),new THREE.Vector3(1,l===3?4:1,1));ent.setMatrixAt(e++,m4)}}
+ pier.castShadow=ent.castShadow=true;g.add(pier);g.add(ent);
+ const inner=new THREE.Mesh(new THREE.CylinderGeometry(1,1,36,64,1,true),PBR("white_sandstone_bricks",20,4,{color:0xcfc5b2,side:THREE.DoubleSide}));inner.scale.set(A-3,1,Bz-3);inner.position.y=18;g.add(inner);
+ const attic=new THREE.Mesh(new THREE.CylinderGeometry(1,1,6,64,1,true),PBR("white_sandstone_bricks",20,1,{color:0xe4dccb,side:THREE.DoubleSide}));attic.scale.set(A+.3,1,Bz+.3);attic.position.y=37;g.add(attic);
+ /* velario: tende sopra la cavea */
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const v=add(new THREE.PlaneGeometry(10,26),new THREE.MeshStandardMaterial({color:i%2?0xe9dcc0:0xc9763e,side:THREE.DoubleSide,roughness:.9}),Math.cos(a)*(A-14),39,Math.sin(a)*(Bz-12),{p:g,rx:-Math.PI/2+.2,ry:0});v.rotation.z=a}
+ COL.push({x0:AMPH.x-A-2,x1:AMPH.x+A+2,z0:AMPH.z-Bz-2,z1:AMPH.z+Bz+2});}
+/* strada verso l'anfiteatro (Via Sacra) */
+add(new THREE.PlaneGeometry(56,9),PBR("cobblestone_large_01",11,2,{color:0x9a9488}),74,.04,6,{rx:-Math.PI/2,cs:false});
+/* cipressi e pini sui colli */
+const cyp=M(0x2f4a2a),trunkR=M(0x5a4030);function cypress(x,z,s=1){const y=hAt(x,z);add(new THREE.CylinderGeometry(.18*s,.25*s,2*s,6),trunkR,x,y+1*s,z);const c=add(new THREE.SphereGeometry(1.2*s,10,10),cyp,x,y+5*s,z);c.scale.set(1,3.2,1);solid(x,z,.8,.8)}
+function pine(x,z,s=1){const y=hAt(x,z);add(new THREE.CylinderGeometry(.25*s,.4*s,9*s,7),trunkR,x,y+4.5*s,z,{rz:.08});const c=add(new THREE.SphereGeometry(3.6*s,12,8),M(0x3b5a30),x,y+9.5*s,z);c.scale.set(1,.42,1);solid(x,z,1,1)}
+for(let i=0;i<26;i++){const x=-120+Math.random()*240,z=40+Math.random()*60;(i%3?cypress:pine)(x,z,.9+Math.random()*.4)}
+for(let i=0;i<10;i++){const x=-120+Math.random()*50,z=-60+Math.random()*120;if(x>-75)continue;cypress(x,z,1)}
+/* bracieri e lucerne */
+const barrels=[];function barrel(){}function crate(){}
+const ships=[],sl=new THREE.Group();sl.userData={bob:0};
+/* pallina nascosta per l'avventura (missilia) */
+const ball=(x,y,z)=>{const b=add(new THREE.SphereGeometry(.16,12,10),M(0xb08a52),x,y+.16,z);return b};
+const B1=ball(TV.x+2.5,.05,TV.z+4.8),B2=ball(VESTA.x,2.6,VESTA.z-8.2),B3=ball(-26,0,4.8);[B1,B2,B3].forEach(b=>b.visible=false);
+/* ============ PERSONAGGI 3D ============ */
+const ROUGH=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.9});
+function figure(col,hat,o={}){const g=new THREE.Group();const skin=ROUGH(o.skin||0xc68e64),cloth=ROUGH(col),dark=ROUGH(0x2a2118),shirt=ROUGH(0xe8dcc0);
+ /* giacca a falde: profilo ruotato */
+ const pr=[[0,1.02],[.4,1.02],[.46,1.1],[.42,1.45],[.44,1.7],[.38,1.86],[.2,1.94],[0,1.95]].map(p=>new THREE.Vector2(p[0],p[1]));
+ add(new THREE.LatheGeometry(pr,16),cloth,0,0,0,{p:g});
+ add(new THREE.CylinderGeometry(.4,.47,.5,14,1,true),cloth,0,.92,0,{p:g});
+ add(new THREE.BoxGeometry(.2,.62,.06),shirt,0,1.6,.39,{p:g});
+ add(new THREE.CylinderGeometry(.43,.43,.08,14),dark,0,1.12,0,{p:g});
+ add(new THREE.CylinderGeometry(.11,.13,.16,10),skin,0,2.02,0,{p:g});
+ const legs=[-.15,.15].map(x=>{const L=new THREE.Group();L.position.set(x,1.02,0);g.add(L);add(new THREE.CylinderGeometry(.13,.12,.55,8),ROUGH(0x5a4a3a),0,-.27,0,{p:L});add(new THREE.CylinderGeometry(.11,.12,.48,8),ROUGH(0xd8cfb8),0,-.72,0,{p:L});add(new THREE.BoxGeometry(.2,.14,.34),dark,0,-.98,.06,{p:L});return L});
+ const arms=[-.5,.5].map(x=>{const A=new THREE.Group();A.position.set(x,1.82,0);g.add(A);add(new THREE.CylinderGeometry(.1,.09,.75,8),cloth,0,-.37,0,{p:A});add(new THREE.CylinderGeometry(.11,.11,.12,8),shirt,0,-.76,0,{p:A});add(new THREE.SphereGeometry(.09,10,8),skin,0,-.86,0,{p:A});return A});
+ const head=new THREE.Group();head.position.set(0,2.26,0);g.add(head);
+ const hd=add(new THREE.SphereGeometry(.24,20,16),skin,0,0,0,{p:head});hd.scale.set(.92,1.08,1);
+ add(new THREE.BoxGeometry(.06,.1,.1),skin,0,-.02,.23,{p:head});
+ for(const ex of [-.08,.08])add(new THREE.SphereGeometry(.028,8,6),ROUGH(0x1a1410),ex,.05,.21,{p:head,cs:false});
+ add(new THREE.SphereGeometry(.25,16,10,0,Math.PI*2,0,Math.PI/2.2),ROUGH(o.hair||0x2a1d14),0,.02,-.02,{p:head});
+ if(o.beard){const b=add(new THREE.ConeGeometry(.2,.5,10),ROUGH(0x0e0c0a),0,-.28,.12,{p:head,rx:Math.PI+.25});b.scale.z=.7}
+ if(hat==="tricorn"){const h=add(new THREE.CylinderGeometry(.42,.42,.1,3),ROUGH(0x1d1a16),0,.24,0,{p:head});h.rotation.y=Math.PI;add(new THREE.CylinderGeometry(.22,.26,.22,12),ROUGH(0x1d1a16),0,.34,0,{p:head})}
+ else if(hat==="scarf")add(new THREE.SphereGeometry(.27,14,8,0,Math.PI*2,0,Math.PI/2),ROUGH(0xa3412f),0,.04,0,{p:head});
+ else if(hat==="straw"){add(new THREE.CylinderGeometry(.48,.48,.04,16),ROUGH(0xd9c27a),0,.2,0,{p:head});add(new THREE.CylinderGeometry(.22,.25,.22,14),ROUGH(0xd9c27a),0,.3,0,{p:head})}
+ g.scale.setScalar(.95);g.userData={legs,arms,ph:Math.random()*6,look:{col,hat,beard:!!o.beard,skin:o.skin||0xc68e64,sex:o.sex||"m",hair:o.hair,coat:o.coat!==false,hairCol:o.hairCol,style:o.style||(o.sex==="f"?3:1)}};return g}
+/* ===== personaggi realistici: Quaternius, Universal Base Characters e Universal Animation Library (CC0) ===== */
+const HUM={ready:false};
+const JM={neck:1.50,waist:.97,knee:.54,ankle:.12,sh:.22,wr:.66},JF={neck:1.45,waist:.95,knee:.53,ankle:.10,sh:.16,wr:.60};
+function clothMat(src,L){const m=src.clone();const J=L.sex==="f"?JF:JM;const C=c=>LIN(c);
+ const U={uSkin:{value:C(L.skin)},uShirt:{value:C(0xe9e1cf)},uCoat:{value:C(L.col)},uBreech:{value:C(L.sex==="f"?L.col:[0x4a3b2a,0x2e3a46,0x5b4a33][Math.floor(Math.random()*3)])},uStock:{value:C(L.sex==="f"?L.col:0xd9d2bf)},uShoe:{value:C(0x231a12)},uJ:{value:new THREE.Vector4(J.neck,J.waist,J.knee,J.ankle)},uArm:{value:new THREE.Vector2(J.sh,J.wr)},uF:{value:L.sex==="f"?1:0},uCt:{value:L.coat?1:0},uSt:{value:L.style||1},uPal:{value:C(L.pal||[0x7a3b5a,0x3b5a7a,0x6a7a3b,0x9a5a2a][Math.floor(Math.random()*4)])}};
+ if(m.normalScale)m.normalScale.set(.45,.45);
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader="varying vec3 vBP;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvBP=position;");
+  sh.fragmentShader="varying vec3 vBP;uniform vec3 uSkin,uShirt,uCoat,uBreech,uStock,uShoe;uniform vec4 uJ;uniform vec2 uArm;uniform float uF,uCt,uSt;uniform vec3 uPal;\n"+sh.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>
+  {vec3 P=vBP;float ax=abs(P.x);float lum=dot(diffuseColor.rgb,vec3(.299,.587,.114));float k=.72+.5*lum;vec3 c;
+   vec3 sk=uSkin*(.55+.7*lum);
+   if(uSt>.5){ /* 1 tunica, 2 tunica e toga del senatore, 3 stola con palla, 4 abito della Vestale */
+    float longR=step(1.5,uSt);float sl=uArm.x+(uSt>2.5?.30:.12);
+    if(P.y>uJ.x+.02)c=sk;
+    else if(ax>uArm.x)c=ax<sl?uCoat*k:sk;
+    else if(P.y>uJ.w+(1.-longR)*(uJ.z-uJ.w)+.04){c=uCoat*k;
+      if(uSt<1.5&&abs(P.y-uJ.y-.06)<.025)c=vec3(.25,.16,.08)*k;
+      if(abs(uSt-2.)<.1){if(abs(ax-.09)<.022&&P.z>0.&&P.y>uJ.y)c=vec3(.42,.06,.18)*k;float dg=P.x*.9+(P.y-uJ.y)*.55;if(dg>.12&&dg<.42&&P.y>uJ.y-.3)c=vec3(.96,.95,.9)*k;}
+      if(abs(uSt-3.)<.1){float dg=-P.x*.8+(P.y-uJ.y)*.5;if(dg>.05&&dg<.34&&P.y>uJ.z)c=uPal*k;}
+      if(abs(uSt-4.)<.1&&P.y>uJ.x-.12)c=vec3(.97,.96,.93)*k;}
+    else if(P.y>uJ.w)c=sk;else c=vec3(.36,.24,.14)*k;
+    if(abs(uSt-4.)<.1&&P.y>uJ.x+.02&&P.z<.02)c=vec3(.97,.96,.93)*k;
+    diffuseColor.rgb=c;}
+   else{
+   if(P.y>uJ.x||ax>uArm.y)c=sk;
+   else if(ax>uArm.x){c=(uCt>.5?uCoat:uShirt)*k;if(ax>uArm.y-.07)c=uShirt*k;}
+   else if(P.y>uJ.y){c=(uCt>.5?uCoat:uShirt)*k;if(uCt>.5&&ax<.075&&P.z>0.)c=uShirt*k;if(P.y<uJ.y+.06)c=vec3(.12,.09,.06)*k;}
+   else if(uF>.5)c=(P.y>uJ.w?uCoat*k:uShoe*k);
+   else if(P.y>uJ.z){c=(uCt>.5&&P.y>uJ.y-.24)?uCoat*k:uBreech*k;}
+   else if(P.y>uJ.w)c=uStock*k;else c=uShoe*k;
+   diffuseColor.rgb=c;}}`)};
+ m.customProgramCacheKey=()=>"cloth";return m}
+function hat3D(kind){const g=new THREE.Group();const f=ROUGH(kind==="straw"?0xd9c27a:kind==="scarf"?0xa3412f:0x1d1a16);
+ if(kind==="tricorn"){const b=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.05,3),f);b.rotation.y=Math.PI;b.scale.set(1.15,1,1.15);g.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.125,.11,14),f);c.position.y=.07;g.add(c)}
+ else if(kind==="straw"){g.add(new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.02,18),f));const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.11,14),f);c.position.y=.06;g.add(c)}
+ else if(kind==="scarf"){const s=new THREE.Mesh(new THREE.SphereGeometry(.118,16,10,0,Math.PI*2,0,Math.PI/2),f);g.add(s)}
+ g.traverse(m=>{if(m.isMesh)m.castShadow=true});return g}
+function attachToHead(root,obj,head){root.updateMatrixWorld(true);const inv=head.matrixWorld.clone().invert();obj.updateMatrixWorld(true);obj.applyMatrix4(inv);head.add(obj)}
+function dress(g){const L=g.userData.look;if(!L||g.userData.dressed)return;const base=L.sex==="f"?HUM.f:HUM.m;const c=THREE.SkeletonUtils.clone(base);
+ c.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(/Superhero/.test(m.material.name))m.material=clothMat(m.material,L)}});
+ const head=c.getObjectByName("Head");
+ const hk=L.hair||(L.sex==="f"?"buns":"parted");if(HUM.hair[hk]){const h=THREE.SkeletonUtils.clone(HUM.hair[hk]);h.traverse(m=>{if(m.isMesh&&!L.hairCol){m.material=m.material.clone();m.material.color=LIN([0x3a2a1c,0x1c1410,0x5a4028,0x2a1f18][Math.floor(Math.random()*4)])}});if(L.hairCol)h.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(L.hairCol)}});attachToHead(c,h,head)}
+ const br=THREE.SkeletonUtils.clone(L.sex==="f"?HUM.hair.browF:HUM.hair.browM);attachToHead(c,br,head);
+ if(L.beard&&HUM.hair.beard){const b=THREE.SkeletonUtils.clone(HUM.hair.beard);b.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(0x0d0b09)}});attachToHead(c,b,head)}
+ if(L.hat&&L.hat!=="none"){const h=hat3D(L.hat);h.position.set(0,(L.sex==="f"?1.74:1.8),-.01);attachToHead(c,h,head)}
+ g.children.forEach(ch=>ch.visible=false);c.scale.setScalar(1/.95*.97);g.add(c);
+ const mix=new THREE.AnimationMixer(c),A={};for(const k in HUM.clips)A[k]=mix.clipAction(HUM.clips[k]);
+ g.userData.dressed=true;g.userData.mix=mix;g.userData.A=A;g.userData.cur=null;play(g,"Idle_Loop",0);mix.update(Math.random()*3)}
+function play(g,name,fade=.25){const u=g.userData;if(!u.A||u.cur===name||!u.A[name])return;const a=u.A[name];a.reset().setEffectiveWeight(1).fadeIn(fade).play();if(u.cur&&u.A[u.cur])u.A[u.cur].fadeOut(fade);u.cur=name}
+async function loadHumans(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const Lg=new THREE.GLTFLoader();const ld=u=>new Promise((ok,ko)=>Lg.load(u,ok,undefined,ko));
+ try{gT++;upd();const R2=await Promise.all(["chars/uomo.glb","chars/donna.glb","chars/animazioni.glb","chars/hair_simpleparted.glb","chars/hair_long.glb","chars/hair_beard.glb","chars/hair_buns.glb","chars/eyebrows_regular.glb","chars/eyebrows_female.glb"].map(u=>ld((/pages\.dev$|netlify\.app$|^localhost$/.test(location.hostname)?"":"https://atlante-sincronico.pages.dev/")+u)));
+  HUM.m=R2[0].scene;HUM.f=R2[1].scene;HUM.clips={};R2[2].animations.forEach(c=>HUM.clips[c.name]=c);
+  HUM.hair={parted:R2[3].scene,long:R2[4].scene,beard:R2[5].scene,buns:R2[6].scene,browM:R2[7].scene,browF:R2[8].scene};HUM.ready=true;gN++;upd();
+  [player,...talkers.map(t=>t.g),...crowd.map(c=>c.g)].forEach(dress);
+  crowd.forEach((c,i)=>{if(c.work)play(c.g,["Fixing_Kneeling","Push_Loop","PickUp_Table","Interact"][i%4])});
+ }catch(e){gN++;upd();console.warn("personaggi",e)}}
+/* giocatore */
+let player;function buildPlayer(){if(player)scene.remove(player);player=figure(new THREE.Color(P.shirt).getHex(),P.hat,{skin:new THREE.Color(P.skin).getHex(),sex:P.sex||"m",hair:P.sex==="f"?"buns":"parted",style:P.sex==="f"?3:1});scene.add(player);if(HUM.ready)dress(player);player.position.set(0,.05,2);player.rotation.y=Math.PI}
+buildPlayer();
+/* PNG parlanti */
+const talkers=NPC.map(n=>{const g=figure(n.col,n.hat,{beard:n.beard,sex:n.sex,skin:n.skin,hair:n.hair,hairCol:n.hairCol,style:n.style||1});let x=n.pos[0],z=n.pos[1],y=hAt(x,z);if(n.inside)y=TV.y;g.position.set(x,y,z);scene.add(g);
+ const ring=add(new THREE.RingGeometry(.7,.85,24),new THREE.MeshBasicMaterial({color:n.kind==="m"?0xb48cf0:n.kind==="g"?0x3fbf7f:0xe9c04b,side:THREE.DoubleSide,transparent:true,opacity:.85}),x,y+.06,z,{rx:-Math.PI/2,cs:false});
+ return{n,g,ring}});
+/* folla: cittadini, schiavi, commercianti, matrone */
+const crowd=[];const CC=[0xb89a6a,0x8a6a3a,0x7a3b2a,0xd8ccb0,0x5a6a7a,0x9a7a4a,0x6a4a6a];
+const paths=[[[-30,10],[20,10]],[[-36,-4],[30,-6]],[[8,-14],[8,-60]],[[0,16],[0,-10]],[[20,4],[100,6]],[[-20,18],[18,18]],[[40,-2],[120,10]],[[12,-30],[4,-70]]];
+for(let i=0;i<18;i++){const p=paths[i%paths.length];const f=i%5===2;const g=figure(CC[i%CC.length],"none",{sex:f?"f":"m",skin:[0xd9a87e,0xb47a52,0xc68e64,0x8d5a3b,0xe0b08a][i%5],hair:f?"buns":["parted","parted","long"][i%3],style:f?3:(i%7===0?2:1)});scene.add(g);crowd.push({g,p,t:Math.random(),sp:.02+Math.random()*.03,dir:1,work:i%6===0})}
+
+/* ============ AUDIO (generato, nessun file esterno) ============ */
+let AC=null,master=null,sndOn=store.get("snd",true);
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=sndOn?.5:0;master.connect(AC.destination);
+ const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const wave=()=>{const s=AC.createBufferSource();s.buffer=nb;s.loop=true;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=500;const g=AC.createGain();g.gain.value=.0;s.connect(f).connect(g).connect(master);s.start();const lfo=()=>{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(.35,t+2.2);g.gain.linearRampToValueAtTime(.08,t+5.5);setTimeout(lfo,5500)};lfo()};wave();
+ const s2=AC.createBufferSource();s2.buffer=nb;s2.loop=true;const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=700;bp.Q.value=.8;const g2=AC.createGain();g2.gain.value=.05;s2.connect(bp).connect(g2).connect(master);s2.start();window.__crowdG=g2;
+ const gull=()=>{if(!sndOn){setTimeout(gull,4000);return}const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="triangle";o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(900,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.linearRampToValueAtTime(0,t+.4);o.connect(g).connect(master);o.start(t);o.stop(t+.45);setTimeout(gull,5000+Math.random()*9000)};setTimeout(gull,3000);
+ }catch(e){AC=null}}
+$("#bsnd").onclick=()=>{sndOn=!sndOn;store.set("snd",sndOn);$("#bsnd").textContent=sndOn?"🔊":"🔇";$("#bsnd").setAttribute("aria-pressed",sndOn);audio();if(master)master.gain.value=sndOn?.5:0};
+$("#bsnd").textContent=sndOn?"🔊":"🔇";
+
+/* ============ CONTROLLI ============ */
+const keys={};let yaw=0,pitch=.3,dist=7.5,run=false,joy={x:0,y:0},dlgOpen=false,near=null;
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;keys[e.key.toLowerCase()]=true;if(e.key==="Shift")run=true;if((e.key==="e"||e.key==="E")&&near&&!dlgOpen)talk(near);if(e.key==="Escape")closeDlg()});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")run=false});
+let drag=null;R.domElement.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};audio()});
+addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.006;pitch=Math.max(.05,Math.min(1.1,pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
+addEventListener("pointerup",e=>{if(drag&&drag.id===e.pointerId)drag=null});
+R.domElement.addEventListener("wheel",e=>{dist=Math.max(3.5,Math.min(14,dist+e.deltaY*.01))},{passive:true});
+const touch=matchMedia("(pointer:coarse)").matches;if(touch){$("#joy").style.display="block";$("#tbtn").style.display="flex";$("#help").style.display="none"}
+{const J=$("#joy"),K=$("#knob");let jid=null;J.addEventListener("pointerdown",e=>{jid=e.pointerId;J.setPointerCapture(jid);audio();mv(e)});const mv=e=>{if(e.pointerId!==jid)return;const r=J.getBoundingClientRect();let dx=e.clientX-r.left-65,dy=e.clientY-r.top-65;const l=Math.hypot(dx,dy);if(l>50){dx*=50/l;dy*=50/l}K.style.left=(40+dx)+"px";K.style.top=(40+dy)+"px";joy={x:dx/50,y:dy/50}};J.addEventListener("pointermove",mv);J.addEventListener("pointerup",()=>{jid=null;joy={x:0,y:0};K.style.left="40px";K.style.top="40px"});
+ $("#trun").addEventListener("pointerdown",()=>run=!run)}
+function groundY(x,z,cur){let best=null;for(const p of PLAT)if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&p.y<=cur+1.3&&(best===null||p.y>best))best=p.y;const h=hAt(x,z);if(best!==null&&best>=h-.2)return best;if(x>TV.x-TV.w/2&&x<TV.x+TV.w/2&&z>TV.z-TV.d/2&&z<TV.z+TV.d/2)return TV.y;return h<0.1?null:h}
+function blocked(x,z,y){for(const c of COL)if(x>c.x0-.35&&x<c.x1+.35&&z>c.z0-.35&&z<c.z1+.35){if(y>DOCK.y+1.4)continue;return true}return false}
+
+/* ============ DIALOGHI ============ */
+const srcHTML=k=>(k||[]).map(s=>S[s]?`<a href="${esc(S[s][1])}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`:"").filter(Boolean).join(" · ");
+function lineHTML(l){const b=B[l[0]];return `<div class="line"><span class="bd ${b[0]}">${b[1]}</span>${esc(l[1])}${l[2]?`<div class="src">Fonte: ${srcHTML(l[2])}</div>`:""}</div>`}
+let cur=null;
+function talk(t,node){cur=t;dlgOpen=true;const n=t.n,k=node||n.start,N=n.T[k];if(!N){closeDlg();return}
+ if(QD.some(q=>q.id===n.id)&&P.mode==="did")mark(n.id);if(n.id==="guida"&&P.mode==="did")mark("foro");
+ const kb=B[n.kind];
+ $("#dlg").innerHTML=`<button class="x" aria-label="Chiudi" onclick="window.__closeDlg()">×</button><h3>${esc(n.n)}</h3><div class="who"><span class="bd ${kb[0]}">${kb[1].split(" ")[0]}</span>${esc(n.k)}</div>${N.L.map(lineHTML).join("")}
+ <div class="opts">${N.O.map(([t,go])=>`<button data-go="${go}">${esc(t)}</button>`).join("")}</div>
+ <form class="ask" id="askf"><input id="askq" placeholder="Fai una domanda libera su Roma nell'80 d.C.…" maxlength="300" aria-label="Domanda libera"><button class="btn">Chiedi</button></form><div id="askr"></div>`;
+ $("#dlg").style.display="block";$("#prompt").style.display="none";
+ $("#dlg").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="end")return closeDlg();if(g==="quest"){narOn=true;store.set("narOn",true);setMode("nar");toast("🎭 Avventura: trova le tre palline-premio rotolate fuori dall'anfiteatro");return closeDlg()}talk(t,g)});
+ $("#askf").onsubmit=e=>{e.preventDefault();ask($("#askq").value,n)}}
+function closeDlg(){dlgOpen=false;$("#dlg").style.display="none"}window.__closeDlg=closeDlg;
+async function ask(q,n){q=(q||"").trim();if(q.length<4)return;const out=$("#askr");const hook=(window.ATLANTE_CFG||{}).hook;
+ if(!hook){out.innerHTML=lineHTML(["a","La domanda libera funziona sul sito dell'Atlante (atlante-sincronico.pages.dev), dove è collegato l'assistente."]);return}
+ out.innerHTML=lineHTML(["a","Cerco nelle schede dell'Atlante…"]);
+ try{const r=await fetch(hook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({azione:"chiedi",domanda:`[Viaggio temporale, Roma 80 d.C., il visitatore parla con: ${n.n}] ${q}`.slice(0,600)})});const t=await r.text();
+  out.innerHTML=`<div class="line"><span class="bd a">🤖 ASSISTENTE AI</span>${esc(t||"Nessuna risposta.")}<div class="src">Risposta generata dall'assistente usando solo le schede verificate dell'Atlante; non è una battuta del personaggio. Se le schede non bastano, lo dice.</div></div>`}
+ catch(e){out.innerHTML=lineHTML(["a","L'assistente non risponde ora: riprova tra poco."])}}
+
+/* ============ MISSIONI ============ */
+function setMode(m){P.mode=m;store.set("player",P);$("#mode").textContent=m==="exp"?"🌍 Esplorazione":m==="did"?"📚 Viaggio didattico":"🎭 Avventura narrativa";
+ talkers.forEach(t=>{const vis=!t.n.onlyMode||t.n.onlyMode===m;t.g.visible=vis;t.ring.visible=vis});renderQuest()}
+function mark(id){if(done.has(id))return;done.add(id);store.set("done",[...done]);renderQuest();const all=(P.mode==="did"?QD:P.mode==="nar"?QN:[]);if(all.length&&all.every(q=>done.has(q.id)))setTimeout(()=>finish(P.mode),600)}
+function renderQuest(){const L=P.mode==="did"?QD:P.mode==="nar"?QN:null;const el=$("#quest");if(!L){el.style.display="none";return}
+ el.innerHTML=`<h4>${P.mode==="did"?"📚 Roma, anno 80: che cosa sappiamo e come":"🎭 Le palline-premio dei giochi (finzione)"}</h4><ol>${L.map(q=>`<li class="${done.has(q.id)?"ok":""}">${esc(q.t)}</li>`).join("")}</ol>`;el.style.display="block"}
+function finish(m){$("#dlg").innerHTML=m==="did"?`<button class="x" onclick="window.__closeDlg()">×</button><h3>🎓 Viaggio didattico completato</h3>${lineHTML(["g","Hai visto da dove vengono le cose che sappiamo dell'anno 80: Svetonio e Cassio Dione per l'incendio e i giochi, gli scavi e gli studi per il Foro, le case e le botteghe."])}${lineHTML(["y","E hai visto quanto è ricostruito: colori, folla, distanze e molti dettagli degli edifici."])}<div class="opts"><button onclick="window.__closeDlg()">Continua a esplorare</button></div>`
+ :`<button class="x" onclick="window.__closeDlg()">×</button><h3>🎉 Le tre palline sono tue!</h3>${lineHTML(["m","Lucio legge le incisioni: una pagnotta, un mantello e… un cavallo! L'avventura è inventata."])}${lineHTML(["g","Il lancio di palline-premio al pubblico durante i giochi dell'80 è invece raccontato da Cassio Dione.",["dio"]])}<div class="opts"><button onclick="window.__closeDlg()">Continua a esplorare</button></div>`;$("#dlg").style.display="block";dlgOpen=true}
+let tt=0;function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",3200)}
+
+/* ============ PROVE (cassetto) ============ */
+$("#bsrc").onclick=()=>{const d=$("#drawer");if(d.style.display==="block"){d.style.display="none";return}if(P.mode==="did")mark("src");
+ d.innerHTML=`<button class="x" onclick="this.parentNode.style.display='none'">×</button><h2>📜 Le prove dietro questa Roma</h2>
+ <p>Che cosa è documentato, che cosa è ricostruito e che cosa è inventato.</p>
+ <h3>🟢 Documenti e studi usati nei dialoghi</h3><ul>${Object.values(S).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul>
+ <h3>🟡 Che cosa è ricostruito</h3><ul><li>Gli edifici del Foro sono semplificati: posizione e funzione seguono gli studi, forme e misure no. Le distanze sono ridotte e l'anfiteatro è molto più vicino del vero.</li><li>Il tempio di Giove sul Campidoglio è mostrato in ricostruzione dopo l'incendio raccontato da Cassio Dione; l'aspetto delle impalcature è inventato.</li><li>La taberna e l'insula seguono i resti di Pompei, di Ercolano e di Ostia, non un edificio preciso di Roma.</li><li>Gli abiti (tunica, toga con striscia di porpora, stola, palla) sono resi in modo semplificato.</li><li>Folla, suoni e parole dei personaggi senza fonte sono atmosfera.</li></ul>
+ <h3>🎭 Che cosa è inventato</h3><ul><li>Lucia, la guida del museo.</li><li>Lucio e la caccia alle palline-premio (il lancio di premi è invece documentato).</li></ul>
+ <p class="src">Le risposte dell'assistente AI usano solo le schede verificate dell'Atlante e sono marcate 🤖.</p>`;d.style.display="block"};
+
+/* ============ MENU INIZIALE E VIAGGIO NEL TEMPO ============ */
+const ERAS=[["Nassau","1717","Età della pirateria",true,"nassau.html"],["Roma","80 d.C.","Impero romano",true,"roma.html"],["Tebe, Egitto","circa 1250 a.C.","Nuovo Regno"],["Firenze","1490","Rinascimento"],["Parigi","1789","Rivoluzione francese"],["Africa orientale","100.000 anni fa","Homo sapiens"]];
+function menu(first){const o=$("#overlay");o.style.display="flex";
+ o.innerHTML=`<div class="card"><h1>⏳ Viaggio temporale</h1><p class="sub" style="font-size:18px;color:#f6e7c0">In Viaggio Temporale esplorerai mondi storici ricostruiti, attraversando epoche e civiltà differenti. E avrai sempre la possibilità di distinguere la ricostruzione storica dall'avventura narrativa.</p><p class="sub">Scegli dove e quando entrare. Ogni epoca è un mondo distinto; sono giocabili Nassau 1717 e Roma 80 d.C., le altre sono in costruzione.</p>
+ <div class="eras">${ERAS.map(e=>`<button class="era ${e[4]==="roma.html"?"on":""}" ${e[3]?"":"disabled"} ${e[4]&&e[4]!=="roma.html"?`onclick="location.href='${e[4]}'"`:""}><b>📍 ${e[0]}</b><small>🕰️ ${e[1]} · ${e[2]}</small><small>${e[4]==="roma.html"?"● Sei qui":e[3]?"▶ Vai":"In costruzione"}</small></button>`).join("")}</div>
+ <h3 style="margin:16px 0 6px">Come vuoi vivere Roma nell'80 d.C.?</h3>
+ <div class="grid3">${[["exp","🌍 Esplorazione libera","Cammini, osservi, parli con chi vuoi."],["did","📚 Viaggio didattico","Una visita guidata dalle prove: cinque tappe, ogni frase con la sua fonte."],["nar","🎭 Avventura narrativa","Incontri anche personaggi inventati, come il ragazzo Lucio, sempre dichiarati come tali."]].map(m=>`<button class="mcard ${P.mode===m[0]?"on":""}" data-m="${m[0]}"><b>${m[1]}</b>${m[2]}</button>`).join("")}</div>
+ <h3 style="margin:16px 0 6px">Il tuo personaggio</h3>
+ <div class="row"><label>Nome <input id="pn" value="${esc(P.name)}" maxlength="20"></label><label>Camicia <input id="ps" type="color" value="${esc(P.shirt)}"></label><label>Pelle <select id="pk">${[["#f1c9a5","chiara"],["#c68e64","media"],["#8d5a3b","scura"],["#5a3826","molto scura"]].map(s=>`<option value="${s[0]}" ${P.skin===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label><label>Corpo <select id="psx"><option value="m" ${P.sex!=="f"?"selected":""}>uomo</option><option value="f" ${P.sex==="f"?"selected":""}>donna</option></select></label><label>Cappello <select id="ph">${[["none","nessuno"],["straw","paglia (petasus)"]].map(s=>`<option value="${s[0]}" ${P.hat===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label></div>
+ <div class="legend"><span class="bd g">🟢 DOCUMENTATO</span><span class="bd y">🟡 RICOSTRUITO</span><span class="bd r">🔴 NON DIMOSTRATO</span><span class="bd m">🎭 INVENTATO</span><span class="bd a">🤖 ASSISTENTE AI</span></div>
+ <div class="row" style="margin-top:16px"><button class="go" id="enter">${first?"Entra a Roma, 80 d.C.":"Torna a Roma"}</button>${first?"":`<button class="btn" id="reset">Ricomincia le missioni</button>`}</div></div>`;
+ o.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{o.querySelectorAll("[data-m]").forEach(x=>x.classList.remove("on"));b.classList.add("on");P.mode=b.dataset.m});
+ if($("#reset"))$("#reset").onclick=()=>{done=new Set();store.set("done",[]);toast("Missioni azzerate")};
+ $("#enter").onclick=()=>{P.name=$("#pn").value.trim()||"Viaggiatore";P.shirt=$("#ps").value;P.skin=$("#pk").value;P.hat=$("#ph").value;P.sex=$("#psx").value;store.set("player",P);const pos=player.position.clone(),ry=player.rotation.y;buildPlayer();if(!first){player.position.copy(pos);player.rotation.y=ry}setMode(P.mode);o.style.display="none";audio();if(first)setTimeout(()=>talk(talkers[0]),700)}}
+$("#bmenu").onclick=()=>menu(false);
+
+/* ============ CICLO ============ */
+const clock=new THREE.Clock();const tmp=new THREE.Vector3();
+function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(window.__fire)window.__fire.intensity=1.2+Math.sin(t*13)*.25+Math.random()*.2;
+ /* giocatore */
+ let fx=0,fz=0;if(!dlgOpen&&$("#overlay").style.display==="none"){if(keys.w||keys.arrowup)fz-=1;if(keys.s||keys.arrowdown)fz+=1;if(keys.a||keys.arrowleft)fx-=1;if(keys.d||keys.arrowright)fx+=1;fx+=joy.x;fz+=joy.y}
+ const mvL=Math.hypot(fx,fz),sp=(run?7.5:3.6);const P0=player.position;
+ if(mvL>.1){const a=Math.atan2(fx,fz)+yaw;const dx=Math.sin(a)*sp*dt*Math.min(1,mvL),dz=Math.cos(a)*sp*dt*Math.min(1,mvL);
+  const tryMove=(nx,nz)=>{const gy=groundY(nx,nz,P0.y);if(gy===null||gy-P0.y>1.2||blocked(nx,nz,gy))return false;P0.x=nx;P0.z=nz;P0.y+= (gy-P0.y)*Math.min(1,dt*14);return true};
+  if(!tryMove(P0.x+dx,P0.z+dz)){tryMove(P0.x+dx,P0.z)||tryMove(P0.x,P0.z+dz)}
+  const target=Math.atan2(dx,dz);let d=target-player.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));player.rotation.y+=d*Math.min(1,dt*10)}
+ else{const gy=groundY(P0.x,P0.z,P0.y);if(gy!==null)P0.y+=(gy-P0.y)*Math.min(1,dt*14)}
+ if(HUM.ready){const pu=player.userData;if(pu.mix){play(player,mvL>.1?(run?"Sprint_Loop":"Walk_Loop"):"Idle_Loop");pu.mix.update(dt*(mvL>.1&&!run?Math.min(1.2,mvL*1.1):1))}}
+ const ws=mvL>.1?(run?12:8):0;const u=player.userData;u.ph+=dt*ws;const sw=Math.sin(u.ph)*.6*(mvL>.1?1:0);u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;u.arms[0].rotation.x=-sw*.8;u.arms[1].rotation.x=sw*.8;
+ /* telecamera alle spalle */
+ const inside=P0.x>TV.x-TV.w/2&&P0.x<TV.x+TV.w/2&&P0.z>TV.z-TV.d/2&&P0.z<TV.z+TV.d/2;const dd=inside?Math.min(dist,3.8):dist;
+ tmp.set(P0.x+Math.sin(yaw)*Math.cos(pitch)*dd,P0.y+1.6+Math.sin(pitch)*dd,P0.z+Math.cos(yaw)*Math.cos(pitch)*dd);if(inside)tmp.y=Math.min(tmp.y,TV.y+3.6);
+ cam.position.lerp(tmp,Math.min(1,dt*6));cam.lookAt(P0.x,P0.y+1.6,P0.z);
+ sun.position.set(P0.x+60,90,P0.z+40);sun.target.position.copy(P0);
+ /* folla */
+ crowd.forEach(c=>{const cu=c.g.userData;if(cu.mix){if(!c.work)play(c.g,"Walk_Loop");cu.mix.update(dt*(c.work?1:.85))}const [a,b]=c.p;if(c.work){c.g.position.set(a[0]+(b[0]-a[0])*.5,hAt(a[0],a[1])>0?Math.max(hAt(a[0],a[1]),.55):.55,a[1]);c.g.userData.arms[0].rotation.x=Math.sin(t*3+c.t*9)*1.1;return}
+  c.t+=c.sp*dt*c.dir;if(c.t>1||c.t<0){c.dir*=-1;c.t=Math.max(0,Math.min(1,c.t))}const x=a[0]+(b[0]-a[0])*c.t,z=a[1]+(b[1]-a[1])*c.t;const gy=groundY(x,z,5);c.g.position.set(x,gy===null?.55:gy,z);c.g.rotation.y=Math.atan2((b[0]-a[0])*c.dir,(b[1]-a[1])*c.dir);const uu=c.g.userData;uu.ph+=dt*7;const s=Math.sin(uu.ph)*.5;uu.legs[0].rotation.x=s;uu.legs[1].rotation.x=-s;uu.arms[0].rotation.x=-s;uu.arms[1].rotation.x=s});
+ /* PNG: guardano il giocatore, anello pulsante */
+ near=null;let nd=3.2;talkers.forEach(tk=>{const tu=tk.g.userData;if(tu.mix){play(tk.g,dlgOpen&&cur===tk?"Idle_Talking_Loop":"Idle_Loop");tu.mix.update(dt)}if(!tk.g.visible)return;const d=tk.g.position.distanceTo(P0);tk.ring.material.opacity=.5+Math.sin(t*3)*.3;if(d<8){tk.g.rotation.y=Math.atan2(P0.x-tk.g.position.x,P0.z-tk.g.position.z)}if(d<nd){nd=d;near=tk}});
+ if(near&&!dlgOpen){$("#prompt").style.display="block";$("#pname").textContent="con "+near.n.n}else $("#prompt").style.display="none";
+ /* luoghi della missione */
+ if(P.mode==="nar"&&narOn){[B1,B2,B3].forEach(b=>b.visible=true);const B_=[[B1,"p1","🏺 Prima pallina, vicino alla taberna!"],[B2,"p2","🏛️ Seconda pallina, sui gradini del tempio di Vesta!"],[B3,"p3","📣 Terza pallina, sotto i Rostra!"]];for(const [b,id,msg] of B_)if(!done.has(id)&&P0.distanceTo(b.position)<2.4){mark(id);b.visible=false;toast(msg)}}
+ if(window.__crowdG&&AC){const dc=Math.hypot(P0.x+5,P0.z-5);window.__crowdG.gain.value=Math.max(.01,.09-dc*.0012)}
+ R.render(scene,cam);requestAnimationFrame(step)}
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+$("#bparla").onclick=()=>near&&talk(near);
+setMode(P.mode);$("#load").remove();menu(true);step();
+/* ===== cielo fotografico e modelli 3D (Poly Haven, CC0), caricati in background ===== */
+if(THREE.RGBELoader){new THREE.RGBELoader().load("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr",tx=>{const pm=new THREE.PMREMGenerator(R);const env=pm.fromEquirectangular(tx).texture;scene.environment=env;scene.background=env;tx.dispose();pm.dispose()})}
+const GL=THREE.GLTFLoader?new THREE.GLTFLoader():null,GC={};let gN=0,gT=0;
+setTimeout(()=>loadHumans(),50);
+const PHM=id=>`https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/${id}/${id}_1k.gltf`;
+function gltf(id){if(!GL)return Promise.reject();if(!GC[id]){gT++;upd();GC[id]=fetch("https://api.polyhaven.com/files/"+id).then(r=>r.json()).then(f=>new Promise((ok,ko)=>{const G=f.gltf["1k"].gltf,inc=G.include||{};const mg=new THREE.LoadingManager();mg.setURLModifier(u=>{for(const k in inc)if(u.endsWith(k))return inc[k].url;return u});new THREE.GLTFLoader(mg).load(G.url,g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});gN++;upd();ok(g.scene)},undefined,e=>{gN++;upd();ko(e)})}))}return GC[id]}
+function upd(){const el=$("#gl");if(!el)return;el.textContent=gN<gT?`Carico i modelli 3D… ${gN}/${gT}`:"";el.style.display=gN<gT?"block":"none"}
+function fit(obj,len,axisLong=true){const b=new THREE.Box3().setFromObject(obj),s=new THREE.Vector3();b.getSize(s);const L=axisLong?Math.max(s.x,s.z):s.y;const k=len/L;obj.scale.multiplyScalar(k);const b2=new THREE.Box3().setFromObject(obj);return{b:b2,long:s.z>s.x?"z":"x"}}
+const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,axis);o.position.set(x,y-f.b.min.y,z);o.rotation.y=ry;scene.add(o);return o};
+/* oggetti antichi da Poly Haven (CC0) */
+gltf("marble_bust_01").then(src=>{for(const [x,z] of [[-14,8],[-4,8],[6,8],[16,8]])0;for(const [x,z,r] of [[-30,-16,0],[-14,-16,0],[2,-16,0],[18,-16,0]]){add(box(1.2,1.6,1.2),travert,x,.8,z);place(src,.9,x,1.6,z,r,false);solid(x,z,1.2,1.2)}}).catch(()=>{});
+gltf("antique_ceramic_vase_01").then(src=>{for(const [x,z] of [[TV.x-4.2,TV.z-3.2],[TV.x-3.6,TV.z-3.4],[TV.x+3.8,TV.z-3.2],[TV.x+3.2,TV.z+4.6]])place(src,.9,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
+gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+1.5,TV.z+2.6],[TV.x+.3,TV.z+2.8]])place(src,.55,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
+gltf("brass_goblets").then(src=>{place(src,.25,TV.x-1.2,TV.y+1.1,TV.z+1.5,0,false)}).catch(()=>{});
+gltf("wooden_bucket_02").then(src=>{for(const [x,z] of [[-12,-14],[-10.8,-14.4]])place(src,.5,x,0,z,Math.random()*6,false)}).catch(()=>{});
+window.__ROMA={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+})();
+</script>
+</body>
+</html>
