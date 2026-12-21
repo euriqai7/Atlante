@@ -5618,6 +5618,9 @@ window.__HM={setY,get map(){return map},get ready(){return ready}};})();
 /* pannelli in rilievo con inclinazione 3D */
 :root:not([data-game]) .ogcol,:root:not([data-game]) .card,:root:not([data-game]) .gbox{transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.02) inset}
 .tilt-on{transition:transform .08s linear!important}
+:root:not([data-game]) .dot{border:0;box-shadow:0 3px 6px rgba(0,0,0,.6);border-radius:50%!important}
+:root:not([data-game]) .dot::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9) 0,rgba(255,255,255,.25) 22%,rgba(255,255,255,0) 45%),radial-gradient(circle at 55% 65%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
+:root:not([data-game]) .dot.sel{box-shadow:0 0 0 2px var(--acc),0 0 18px var(--acc)}
 /* cubo 3D accanto ai titoli di sezione */
 .cubo{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:-2px;perspective:220px}
 .cubo i{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;animation:cuboRot 9s linear infinite}
