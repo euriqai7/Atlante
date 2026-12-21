@@ -1,4 +1,4 @@
-const V="atlante-v67";
+const V="atlante-v68";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./favicon.png",
 "https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js","https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js",
 "https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"];

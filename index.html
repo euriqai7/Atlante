@@ -5657,14 +5657,14 @@ const atm=new THREE.Mesh(new THREE.SphereGeometry(1.12,64,48),new THREE.ShaderMa
 /* griglia di meridiani sottile */
 const grid=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(1.004,24,12)),new THREE.LineBasicMaterial({color:0xd8b46a,transparent:true,opacity:.07}));G.add(grid);
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
-const COL={};((window.__ATL||{}).CO||[]).forEach(c=>COL[c.k]=new THREE.Color(c.hx));
+const COL={};((window.__ATL||{}).CO||[]).forEach(c=>COL[c.k]=new THREE.Color(c.hx).convertSRGBToLinear());
 /* sfere-evento */
 const pinG=new THREE.SphereGeometry(1,16,12),pins=new THREE.Group();G.add(pins);const pinMat={};
 const mat=k=>pinMat[k]||(pinMat[k]=new THREE.MeshStandardMaterial({color:COL[k]||0xd8b46a,emissive:COL[k]||0xd8b46a,emissiveIntensity:.55,roughness:.35,metalness:.2}));
 const selM=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xd8b46a,emissiveIntensity:1.2,roughness:.2,metalness:.6}));G.add(selM);
 const ring=new THREE.Mesh(new THREE.RingGeometry(1,1.12,48),new THREE.MeshBasicMaterial({color:0xd8b46a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));G.add(ring);
 /* cubi-continente in orbita: la grandezza dice quanti eventi ha ogni continente vicino all'anno */
-const cubes=((window.__ATL||{}).CO||[]).map((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial?new THREE.MeshPhysicalMaterial({color:c.hx,metalness:.3,roughness:.15,clearcoat:1,transparent:true,opacity:.92,emissive:c.hx,emissiveIntensity:.18}):new THREE.MeshStandardMaterial({color:c.hx}));m.userData={k:c.k,n:c.n,a:i/5*Math.PI*2,r:1.55+.08*(i%2),tilt:.35+.12*i,s:.08};sc.add(m);return m});
+const cubes=((window.__ATL||{}).CO||[]).map((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial?new THREE.MeshPhysicalMaterial({color:new THREE.Color(c.hx).convertSRGBToLinear(),metalness:.3,roughness:.15,clearcoat:1,transparent:true,opacity:.92,emissive:new THREE.Color(c.hx).convertSRGBToLinear(),emissiveIntensity:.18}):new THREE.MeshStandardMaterial({color:c.hx}));m.userData={k:c.k,n:c.n,a:i/5*Math.PI*2,r:1.55+.08*(i%2),tilt:.35+.12*i,s:.08};sc.add(m);return m});
 let lastY=null,lastSel=null,target=null,drag=null,vel=0;
 function rebuild(){const A=window.__ATL;if(!A||!A.S)return;const S=A.S,E=A.E;const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
  while(pins.children.length)pins.remove(pins.children[0]);const cnt={};
@@ -5704,6 +5704,9 @@ const clk=new THREE.Clock();
 #enet3dlab span{position:absolute;transform:translate(-50%,-50%);font:500 12px Inter,sans-serif;color:#e9e2d0;text-shadow:0 1px 3px #000;white-space:nowrap}
 #enet3dlab span.c{font:500 14px "Playfair Display",serif;color:#fff}
 .has3d #enet{visibility:hidden}
+:root:not([data-game]) .tl{background:linear-gradient(180deg,#151519,#111214);color:var(--ink)}
+:root:not([data-game]) .tl .lede{color:var(--mut)}
+:root:not([data-game]) .tl .pill{border-color:#3a352b;color:var(--ink)}
 </style>
 <script>
 /* EPOCHE IN 3D: continenti come sfere, reti come archi luminosi; spessore = peso della rete (sintesi qualitativa) */
@@ -5720,7 +5723,7 @@ const CO=()=>(window.__ATL||{}).CO||[];const sph={},col={};
 const gr=new THREE.GridHelper(16,16,0x3a352b,0x26241f);gr.position.y=-2.9;gr.material.transparent=true;gr.material.opacity=.5;W.add(gr);
 let links=new THREE.Group(),flows=[];W.add(links);
 function build(ep){const cs=CO();if(!cs.length)return;
- cs.forEach(c=>{col[c.k]=new THREE.Color(c.hx);if(!sph[c.k]){const m=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshPhysicalMaterial({color:c.hx,roughness:.18,metalness:.15,clearcoat:1,clearcoatRoughness:.1,emissive:c.hx,emissiveIntensity:.15}));m.position.copy(pos(c.k));W.add(m);sph[c.k]={m,n:c.n};
+ cs.forEach(c=>{col[c.k]=new THREE.Color(c.hx).convertSRGBToLinear();if(!sph[c.k]){const m=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshPhysicalMaterial({color:new THREE.Color(c.hx).convertSRGBToLinear(),roughness:.18,metalness:.15,clearcoat:1,clearcoatRoughness:.1,emissive:new THREE.Color(c.hx).convertSRGBToLinear(),emissiveIntensity:.15}));m.position.copy(pos(c.k));W.add(m);sph[c.k]={m,n:c.n};
   const sh=new THREE.Mesh(new THREE.CircleGeometry(.5,32),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35}));sh.rotation.x=-Math.PI/2;sh.position.set(m.position.x,-2.88,m.position.z);W.add(sh)}
   const act=ep.l.some(l=>l[0]===c.k||l[1]===c.k);sph[c.k].m.material.opacity=act?1:.35;sph[c.k].m.material.transparent=!act;sph[c.k].m.userData.ts=act?1:.75});
  W.remove(links);links.traverse(o=>{o.geometry&&o.geometry.dispose()});links=new THREE.Group();W.add(links);flows=[];
@@ -5752,17 +5755,17 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 (()=>{const host=document.getElementById("t3d");if(!host||!window.THREE)return;const tip=document.getElementById("t3tip"),yEl=document.getElementById("t3y");
 const A=()=>window.__ATL;const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.parentElement.hidden=true;return}
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;host.appendChild(R.domElement);
-const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b0b0d,18,95);const cam=new THREE.PerspectiveCamera(50,1,.1,200);cam.position.set(0,5.5,12);cam.lookAt(0,0,-14);
+const sc=new THREE.Scene();sc.fog=new THREE.Fog(new THREE.Color(0x0b0b0d).convertSRGBToLinear(),18,95);const cam=new THREE.PerspectiveCamera(50,1,.1,200);cam.position.set(0,5.5,12);cam.lookAt(0,0,-14);
 sc.add(new THREE.AmbientLight(0xffffff,.5));const dl=new THREE.DirectionalLight(0xfff1d6,1);dl.position.set(4,10,6);sc.add(dl);
 const LX={eu:-6,am:-3,as:0,af:3,oc:6};
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,400),new THREE.MeshStandardMaterial({color:0x121214,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.z=-150;sc.add(floor);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,400),new THREE.MeshStandardMaterial({color:new THREE.Color(0x141416).convertSRGBToLinear(),roughness:.85,metalness:.2}));floor.rotation.x=-Math.PI/2;floor.position.z=-150;sc.add(floor);
 const leg=document.getElementById("t3leg");
 let built=false;function lanes(){const cs=(A()||{}).CO||[];if(!cs.length||built)return;built=true;
- cs.forEach(c=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,400),new THREE.MeshBasicMaterial({color:c.hx,transparent:true,opacity:.07}));m.rotation.x=-Math.PI/2;m.position.set(LX[c.k],.01,-150);sc.add(m);
-  const e=new THREE.Mesh(new THREE.PlaneGeometry(.06,400),new THREE.MeshBasicMaterial({color:c.hx,transparent:true,opacity:.5}));e.rotation.x=-Math.PI/2;e.position.set(LX[c.k]-1.1,.02,-150);sc.add(e)});
+ cs.forEach(c=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,400),new THREE.MeshBasicMaterial({color:new THREE.Color(c.hx).convertSRGBToLinear(),transparent:true,opacity:.07}));m.rotation.x=-Math.PI/2;m.position.set(LX[c.k],.01,-150);sc.add(m);
+  const e=new THREE.Mesh(new THREE.PlaneGeometry(.06,400),new THREE.MeshBasicMaterial({color:new THREE.Color(c.hx).convertSRGBToLinear(),transparent:true,opacity:.5}));e.rotation.x=-Math.PI/2;e.position.set(LX[c.k]-1.1,.02,-150);sc.add(e)});
  leg.innerHTML=cs.map(c=>`<span><i style="background:${c.hx}"></i>${c.n}</span>`).join("")}
 const T=new THREE.Group();sc.add(T);const boxG=new THREE.BoxGeometry(1,1,1),mats={};
-const mat=c=>mats[c.k]||(mats[c.k]=new THREE.MeshPhysicalMaterial({color:c.hx,roughness:.25,metalness:.1,clearcoat:.8,emissive:c.hx,emissiveIntensity:.12}));
+const mat=c=>mats[c.k]||(mats[c.k]=new THREE.MeshPhysicalMaterial({color:new THREE.Color(c.hx).convertSRGBToLinear(),roughness:.25,metalness:.1,clearcoat:.8,emissive:new THREE.Color(c.hx).convertSRGBToLinear(),emissiveIntensity:.18}));
 const selMat=new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xd8b46a,emissiveIntensity:.9,roughness:.2,metalness:.6});
 function txt(s,sz){const c=document.createElement("canvas");c.width=256;c.height=64;const g=c.getContext("2d");g.font=`500 ${sz||38}px "Playfair Display",Georgia,serif`;g.fillStyle="#d8b46a";g.textAlign="center";g.textBaseline="middle";g.fillText(s,128,34);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sp.scale.set(4,1,1);return sp}
 const yt=y=>y<0?(-y).toLocaleString("it-IT")+" a.C.":String(y);
