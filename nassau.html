@@ -251,10 +251,10 @@ function ship(x,z,len,ry,o={}){const g=new THREE.Group();g.position.set(x,0,z);g
 const ships=[ship(-30,-70,22,.4,{masts:3}),ship(28,-78,26,-.3,{masts:3,flag:true}),ship(-70,-60,16,1.2),ship(60,-58,14,2.4),ship(-8,-100,30,.1,{masts:3})];
 /* sloop ormeggiato e visitabile (parallelo al molo) */
 const SLOOP={x:13,z:-38,len:18};const sl=ship(SLOOP.x,SLOOP.z,SLOOP.len,Math.PI/2,{masts:1,flag:true});sl.userData.dock=true;
-const DECKY=SLOOP.len*.18*.62+.1;PLAT.push({x0:SLOOP.x-2.4,x1:SLOOP.x+2.4,z0:SLOOP.z-9,z1:SLOOP.z+8,y:DECKY});
+let DECKY=SLOOP.len*.18*.62+.1;const deckPlat={x0:SLOOP.x-2.4,x1:SLOOP.x+2.4,z0:SLOOP.z-9,z1:SLOOP.z+8,y:DECKY};PLAT.push(deckPlat);
 /* passerella */
-add(box(4,.2,1.4),mats.plank,7,(DOCK.y+DECKY)/2,-34,{rz:-.08});PLAT.push({x0:4.8,x1:10.7,z0:-34.8,z1:-33.2,y:(DOCK.y+DECKY)/2});
-barrel(SLOOP.x+1,SLOOP.z+4,DECKY);crate(SLOOP.x-1,SLOOP.z-3,DECKY);
+const gangM=add(box(5.6,.2,1.4),mats.plank,7.8,(DOCK.y+DECKY)/2,-34,{rz:-.08});const gangP=[0,1,2].map(i=>{const q={x0:4.8+i*2,x1:6.8+i*2,z0:-34.8,z1:-33.2,y:DOCK.y+(DECKY-DOCK.y)*(i+1)/4};PLAT.push(q);return q});
+const deckItems=[];
 
 /* ----- TAVERNA (entrabile) ----- */
 const tavTables=[];
@@ -340,7 +340,7 @@ function attachToHead(root,obj,head){root.updateMatrixWorld(true);const inv=head
 function dress(g){const L=g.userData.look;if(!L||g.userData.dressed)return;const base=L.sex==="f"?HUM.f:HUM.m;const c=THREE.SkeletonUtils.clone(base);
  c.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(/Superhero/.test(m.material.name))m.material=clothMat(m.material,L)}});
  const head=c.getObjectByName("Head");
- const hk=L.hair||(L.sex==="f"?"buns":"parted");if(HUM.hair[hk]){const h=THREE.SkeletonUtils.clone(HUM.hair[hk]);if(L.hairCol)h.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(L.hairCol)}});attachToHead(c,h,head)}
+ const hk=L.hair||(L.sex==="f"?"buns":"parted");if(HUM.hair[hk]){const h=THREE.SkeletonUtils.clone(HUM.hair[hk]);h.traverse(m=>{if(m.isMesh&&!L.hairCol){m.material=m.material.clone();m.material.color=LIN([0x3a2a1c,0x1c1410,0x5a4028,0x2a1f18][Math.floor(Math.random()*4)])}});if(L.hairCol)h.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(L.hairCol)}});attachToHead(c,h,head)}
  const br=THREE.SkeletonUtils.clone(L.sex==="f"?HUM.hair.browF:HUM.hair.browM);attachToHead(c,br,head);
  if(L.beard&&HUM.hair.beard){const b=THREE.SkeletonUtils.clone(HUM.hair.beard);b.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(0x0d0b09)}});attachToHead(c,b,head)}
  if(L.hat&&L.hat!=="none"){const h=hat3D(L.hat);h.position.set(0,(L.sex==="f"?1.74:1.8),-.01);attachToHead(c,h,head)}
@@ -498,8 +498,12 @@ const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,
 const SPOS=[[-30,-70,30,.4,"dutch_ship_medium"],[28,-82,40,-.3,"dutch_ship_large_01"],[-72,-62,24,1.2,"dutch_ship_medium"],[62,-60,22,2.4,"dutch_ship_medium"],[-8,-108,44,.1,"dutch_ship_large_01"]];
 SPOS.forEach((s,i)=>gltf(s[4]).then(src=>{const o=src.clone(true);const f=fit(o,s[2]);const h=f.b.max.y-f.b.min.y;o.position.set(s[0],-f.b.min.y-h*.06,s[1]);o.rotation.y=s[3]+(f.long==="z"?Math.PI/2:0);scene.add(o);ships[i].visible=false;ships[i]=o;o.userData={bob:i*1.7,y0:o.position.y}}).catch(()=>{}));
 /* barili veri */
+gltf("dutch_ship_medium").then(src=>{const o=src.clone(true);const f=fit(o,21);const h=f.b.max.y-f.b.min.y;o.rotation.y=(f.long==="z"?0:Math.PI/2);o.position.set(SLOOP.x+1.2,-f.b.min.y-h*.06,SLOOP.z);scene.add(o);o.updateMatrixWorld(true);
+ const rc=new THREE.Raycaster(),ys=[];for(let dz=-6;dz<=6;dz+=1.5)for(const dx of [-.8,.8]){rc.set(new THREE.Vector3(SLOOP.x+1.2+dx,60,SLOOP.z+dz),new THREE.Vector3(0,-1,0));for(const hit of rc.intersectObject(o,true)){const n=hit.face&&hit.face.normal.clone().transformDirection(hit.object.matrixWorld);if(n&&n.y>.75&&hit.point.y<o.position.y+h*.4&&hit.point.y>.5){ys.push(hit.point.y);break}}}
+ if(ys.length>4){ys.sort((a,b)=>a-b);const d=ys[Math.floor(ys.length/2)];DECKY=d;deckPlat.y=d;deckPlat.x0=SLOOP.x-1.4;deckPlat.x1=SLOOP.x+3.6;gangP.forEach((q,i)=>q.y=DOCK.y+(d-DOCK.y)*(i+1)/4);gangM.position.y=(DOCK.y+d)/2;gangM.rotation.z=-Math.atan2(d-DOCK.y,5.6);
+  const tk=talkers.find(x=>x.n.id==="teach");if(tk){tk.g.position.y=d;tk.ring.position.y=d+.06}sl.visible=false;deckItems.forEach(m=>m.position.y+=d-(SLOOP.len*.18*.62+.1))}else{scene.remove(o)}}).catch(()=>{});
 gltf("wooden_barrels_01").then(src=>barrels.forEach(b=>{place(src,1.1,b.position.x,b.position.y-.55,b.position.z,Math.random()*6,false);b.visible=false})).catch(()=>{});
-gltf("wooden_crate_02").then(src=>{for(const [x,z,y] of [[-1.8,-31,DOCK.y],[3.8,-37,DOCK.y],[-8,-15.5,.55],[6,-15.5,.55],[SLOOP.x-1,SLOOP.z-3,DECKY]])place(src,1,x,y,z,Math.random(),false)}).catch(()=>{});
+gltf("wooden_crate_02").then(src=>{for(const [x,z,y] of [[-1.8,-31,DOCK.y],[3.8,-37,DOCK.y],[-8,-15.5,.55],[6,-15.5,.55]])place(src,1,x,y,z,Math.random(),false)}).catch(()=>{});
 /* cannoni sul forte */
 gltf("cannon_01").then(src=>{for(let i=0;i<4;i++)place(src,2.6,FORT.x-8+i*5,3.2,FORT.z-13.2,Math.PI,true);scene.traverse(m=>{if(m.isMesh&&m.geometry&&m.geometry.type==="CylinderGeometry"&&m.material&&m.material.color&&m.material.color.getHex()===0x2b2b2b)m.visible=false})}).catch(()=>{});
 /* arredi della taverna */
