@@ -5601,7 +5601,7 @@ window.__HM={setY,get map(){return map},get ready(){return ready}};})();
 :root:not([data-game]) .top{position:relative;overflow:hidden;min-height:min(560px,78vh);display:flex;align-items:center}
 :root:not([data-game]) .top>.in{position:relative;z-index:1;width:100%;pointer-events:none}
 :root:not([data-game]) .top>.in button,:root:not([data-game]) .top>.in a,:root:not([data-game]) .top>.in .legend{pointer-events:auto}
-#hero3d{position:absolute;inset:0 0 0 38%;z-index:0;cursor:grab}
+#hero3d{position:absolute;inset:0 0 0 48%;z-index:0;cursor:grab}
 #hero3d canvas{display:block;width:100%!important;height:100%!important}
 #hero3d:active{cursor:grabbing}
 .h3tip{position:absolute;z-index:3;pointer-events:none;background:rgba(17,18,20,.92);border:1px solid var(--acc);color:var(--ink);padding:6px 10px;border-radius:4px;font:500 13px Inter,sans-serif;max-width:260px}
@@ -5641,7 +5641,7 @@ document.addEventListener("pointermove",ev=>{const el=ev.target.closest&&ev.targ
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;host.appendChild(R.domElement);
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.25,5.2);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.2,5.8);
 sc.add(new THREE.AmbientLight(0xffffff,.35));const sun=new THREE.DirectionalLight(0xfff1d6,1.1);sun.position.set(-4,2,5);sc.add(sun);
 const G=new THREE.Group();sc.add(G);G.rotation.z=.18;
 const TL=new THREE.TextureLoader();TL.setCrossOrigin("anonymous");
@@ -5649,7 +5649,7 @@ const day=TL.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/e
 const bump=TL.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-topology.png");
 const earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshStandardMaterial({map:day,bumpMap:bump,bumpScale:.025,roughness:.85,metalness:0,emissive:0xffd9a0,emissiveMap:day,emissiveIntensity:.9}));G.add(earth);
 /* alone dorato */
-const atm=new THREE.Mesh(new THREE.SphereGeometry(1.16,64,48),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(0xd8b46a)}},vertexShader:"varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 c;varying vec3 vN;void main(){float i=pow(.72-dot(vN,vec3(0,0,1.)),3.);gl_FragColor=vec4(c,1.)*i;}"}));sc.add(atm);
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.12,64,48),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(0xd8b46a)}},vertexShader:"varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 c;varying vec3 vN;void main(){float i=pow(max(0.,.62-dot(vN,vec3(0,0,1.))),3.)*.55;gl_FragColor=vec4(c*i,i);}"}));sc.add(atm);
 /* griglia di meridiani sottile */
 const grid=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(1.004,24,12)),new THREE.LineBasicMaterial({color:0xd8b46a,transparent:true,opacity:.07}));G.add(grid);
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
@@ -5665,10 +5665,10 @@ let lastY=null,lastSel=null,target=null,drag=null,vel=0;
 function rebuild(){if(typeof S==="undefined"||typeof E==="undefined")return;const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
  while(pins.children.length)pins.remove(pins.children[0]);const cnt={};
  const ev=E.filter(e=>e.la!=null&&e.lo!=null&&Math.abs(e.y-y)<=w&&(!S.cont||S.cont.has(e.c))).slice(0,500);
- ev.forEach(e=>{const m=new THREE.Mesh(pinG,mat(e.c));const k=1-Math.abs(e.y-y)/(w+1);m.scale.setScalar(.012+.016*k);m.position.copy(v3(e.la,e.lo,1.012));m.userData.e=e;pins.add(m);cnt[e.c]=(cnt[e.c]||0)+1});
+ ev.forEach(e=>{const m=new THREE.Mesh(pinG,mat(e.c));const k=1-Math.abs(e.y-y)/(w+1);m.scale.setScalar(.016+.022*k);m.position.copy(v3(e.la,e.lo,1.012));m.userData.e=e;pins.add(m);cnt[e.c]=(cnt[e.c]||0)+1});
  cubes.forEach(c=>{c.userData.s=.06+Math.min(.12,Math.sqrt(cnt[c.userData.k]||0)*.018)});
  const se=E[S.sel];if(se&&se.la!=null){selM.visible=ring.visible=true;const p=v3(se.la,se.lo,1.02);selM.position.copy(p);selM.scale.setScalar(.034);ring.position.copy(v3(se.la,se.lo,1.015));ring.lookAt(p.clone().multiplyScalar(2));ring.scale.setScalar(.05);target=-(Math.PI/2)-se.lo*Math.PI/180}else{selM.visible=ring.visible=false}}
-function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w/h<1?6.6:5.2}
+function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w/h<1?7.2:5.8}
 new ResizeObserver(size).observe(host);size();
 const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
 function pick(ev){const r=host.getBoundingClientRect();mp.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam);const h=rc.intersectObjects(pins.children)[0];return h&&h.object.userData.e}
