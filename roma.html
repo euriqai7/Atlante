@@ -357,6 +357,12 @@ function dress(g){const L=g.userData.look;if(!L||g.userData.dressed)return;const
  const br=THREE.SkeletonUtils.clone(L.sex==="f"?HUM.hair.browF:HUM.hair.browM);attachToHead(c,br,head);
  if(L.beard&&HUM.hair.beard){const b=THREE.SkeletonUtils.clone(HUM.hair.beard);b.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(0x0d0b09)}});attachToHead(c,b,head)}
  if(L.hat&&L.hat!=="none"){const h=hat3D(L.hat);h.position.set(0,(L.sex==="f"?1.74:1.8),-.01);attachToHead(c,h,head)}
+ /* volume della veste: gonna a cono legata al bacino (tunica al ginocchio, toga, stola e abito della Vestale fino alle caviglie) */
+ {const st=L.style||1,pel=c.getObjectByName("pelvis");if(pel){const J=L.sex==="f"?JF:JM;const longR=st>=2;const top=J.waist+.04,bot=longR?J.ankle+.03:J.knee+.02,h=top-bot;
+  const col=st===4?0xf6f3ec:st===2?0xf3efe4:L.col;const sk=new THREE.Mesh(new THREE.CylinderGeometry(longR?.2:.19,longR?(L.sex==="f"?.36:.34):.27,h,20,3,true),new THREE.MeshStandardMaterial({color:LIN(col),roughness:.95,side:THREE.DoubleSide}));
+  sk.position.set(0,bot+h/2,.0);sk.castShadow=true;attachToHead(c,sk,pel);
+  if(st===2||st===3||st===4){const pal=new THREE.Mesh(new THREE.CylinderGeometry(.21,.25,.34,18,1,true,-.4,Math.PI*1.1),new THREE.MeshStandardMaterial({color:LIN(st===3?[0x7a3b5a,0x3b5a7a,0x6a7a3b,0x9a5a2a][Math.floor(Math.random()*4)]:0xf3efe4),roughness:.95,side:THREE.DoubleSide}));pal.position.set(0,J.waist+.36,0);pal.rotation.y=Math.PI*.15;const sp=c.getObjectByName("spine_03")||pel;attachToHead(c,pal,sp)}
+  if(st===4){const vl=new THREE.Mesh(new THREE.SphereGeometry(.15,14,10,0,Math.PI*2,0,Math.PI*.62),new THREE.MeshStandardMaterial({color:LIN(0xf6f3ec),roughness:.9,side:THREE.DoubleSide}));vl.position.set(0,1.56,-.02);attachToHead(c,vl,c.getObjectByName("Head"))}}}
  g.children.forEach(ch=>ch.visible=false);c.scale.setScalar(1/.95*.97);g.add(c);
  const mix=new THREE.AnimationMixer(c),A={};for(const k in HUM.clips)A[k]=mix.clipAction(HUM.clips[k]);
  g.userData.dressed=true;g.userData.mix=mix;g.userData.A=A;g.userData.cur=null;play(g,"Idle_Loop",0);mix.update(Math.random()*3)}
