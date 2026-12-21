@@ -171,13 +171,13 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d4ea);scene.f
 const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);
 const hemi=new THREE.HemisphereLight(0xfff4dc,0x6a7a5a,.35);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d2,2.4);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-90;sc.right=90;sc.top=90;sc.bottom=-90;sc.far=300;scene.add(sun);scene.add(sun.target);
-const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0});
+const LIN=c=>new THREE.Color(c).convertSRGBToLinear();const M=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.85,metalness:0});
 const mats={sand:M(0xe6d3a3),grass:M(0x7fa456),wood:M(0x7a5232),dark:M(0x4b321e),plank:M(0x9a6b40),stone:M(0xb8ad97),roof:M(0x8a6a3a),thatch:M(0xb59a5a),white:M(0xf1e9d6),sail:M(0xf3ead2),rope:M(0x6b5a3e),leaf:M(0x3f7d3a),trunk:M(0x8a6a44),barrel:M(0x6a4526),cloth1:M(0xa3412f),cloth2:M(0x2f5a7a),cloth3:M(0x7a6a2f),fire:new THREE.MeshBasicMaterial({color:0xffb347})};
 /* superfici fotografiche da Poly Haven (CC0) */
 const TL=new THREE.TextureLoader();TL.setCrossOrigin("anonymous");const PHT="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/";
 const ptex=(id,kind,rx,ry)=>{const tx=TL.load(`${PHT}${id}/${id}_${kind}_1k.jpg`);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(rx,ry);tx.anisotropy=4;if(kind==="diff")tx.encoding=THREE.sRGBEncoding;return tx};
 const PBR=(id,rx=1,ry=1,o={})=>new THREE.MeshStandardMaterial(Object.assign({map:ptex(id,"diff",rx,ry),normalMap:ptex(id,"nor_gl",rx,ry),roughnessMap:ptex(id,"rough",rx,ry),roughness:1,metalness:0},o));
-Object.assign(mats,{plank:PBR("weathered_planks",1.5,1.5),wood:PBR("weathered_planks",3,1,{color:0x8a6e55}),stone:PBR("old_stone_wall",2,1),thatch:PBR("thatch_roof_angled",2,2),white:PBR("white_plaster_rough_01",1.5,1.5),roof:PBR("weathered_planks",2,2,{color:0x8a7a6a}),deck:PBR("wood_floor_deck",1,4)});
+Object.assign(mats,{plank:PBR("weathered_planks",1.5,1.5),wood:PBR("weathered_planks",3,1,{color:0x8a6e55}),stone:PBR("old_stone_wall",2,1),thatch:PBR("thatch_roof_angled",2,2),white:PBR("white_plaster_rough_01",1.5,1.5),roof:PBR("weathered_planks",2,2,{color:0x8a7a6a}),deck:PBR("weathered_planks",1,4,{color:0xb09a80})});
 mats.sail=new THREE.MeshStandardMaterial({color:0xefe4c8,roughness:.95,side:THREE.DoubleSide});
 const add=(g,m,x,y,z,o={})=>{const me=new THREE.Mesh(g,m);me.position.set(x,y,z);if(o.ry)me.rotation.y=o.ry;if(o.rx)me.rotation.x=o.rx;if(o.rz)me.rotation.z=o.rz;me.castShadow=o.cs!==false;me.receiveShadow=true;(o.p||scene).add(me);return me};
 const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
@@ -290,7 +290,7 @@ for(let i=0;i<34;i++){const x=-120+Math.random()*240,z=-14+Math.random()*90;if(M
 {const x=-36,z=-10,y=hAt(x,z);add(new THREE.ConeGeometry(.7,1.2,6),mats.fire,x,y+.6,z,{cs:false});const fl=new THREE.PointLight(0xff8a3d,1.4,16);fl.position.set(x,y+1.4,z);scene.add(fl);window.__fire=fl}
 
 /* ============ PERSONAGGI 3D ============ */
-const ROUGH=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
+const ROUGH=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.9});
 function figure(col,hat,o={}){const g=new THREE.Group();const skin=ROUGH(o.skin||0xc68e64),cloth=ROUGH(col),dark=ROUGH(0x2a2118),shirt=ROUGH(0xe8dcc0);
  /* giacca a falde: profilo ruotato */
  const pr=[[0,1.02],[.4,1.02],[.46,1.1],[.42,1.45],[.44,1.7],[.38,1.86],[.2,1.94],[0,1.95]].map(p=>new THREE.Vector2(p[0],p[1]));
@@ -444,7 +444,7 @@ setMode(P.mode);$("#load").remove();menu(true);step();
 if(THREE.RGBELoader){new THREE.RGBELoader().load("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",tx=>{const pm=new THREE.PMREMGenerator(R);const env=pm.fromEquirectangular(tx).texture;scene.environment=env;scene.background=env;tx.dispose();pm.dispose()})}
 const GL=THREE.GLTFLoader?new THREE.GLTFLoader():null,GC={};let gN=0,gT=0;
 const PHM=id=>`https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/${id}/${id}_1k.gltf`;
-function gltf(id){if(!GL)return Promise.reject();if(!GC[id]){gT++;upd();GC[id]=new Promise((ok,ko)=>GL.load(PHM(id),g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});gN++;upd();ok(g.scene)},undefined,e=>{gN++;upd();ko(e)}))}return GC[id]}
+function gltf(id){if(!GL)return Promise.reject();if(!GC[id]){gT++;upd();GC[id]=fetch("https://api.polyhaven.com/files/"+id).then(r=>r.json()).then(f=>new Promise((ok,ko)=>{const G=f.gltf["1k"].gltf,inc=G.include||{};const mg=new THREE.LoadingManager();mg.setURLModifier(u=>{for(const k in inc)if(u.endsWith(k))return inc[k].url;return u});new THREE.GLTFLoader(mg).load(G.url,g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});gN++;upd();ok(g.scene)},undefined,e=>{gN++;upd();ko(e)})}))}return GC[id]}
 function upd(){const el=$("#gl");if(!el)return;el.textContent=gN<gT?`Carico i modelli 3D… ${gN}/${gT}`:"";el.style.display=gN<gT?"block":"none"}
 function fit(obj,len,axisLong=true){const b=new THREE.Box3().setFromObject(obj),s=new THREE.Vector3();b.getSize(s);const L=axisLong?Math.max(s.x,s.z):s.y;const k=len/L;obj.scale.multiplyScalar(k);const b2=new THREE.Box3().setFromObject(obj);return{b:b2,long:s.z>s.x?"z":"x"}}
 const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,axis);o.position.set(x,y-f.b.min.y,z);o.rotation.y=ry;scene.add(o);return o};
