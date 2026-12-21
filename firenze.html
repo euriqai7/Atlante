@@ -228,7 +228,7 @@ const DOCK={y:0};
 add(new THREE.PlaneGeometry(150,64),PBR("cobblestone_floor_01",30,13,{color:0xc9b89a}),10,.03,0,{rx:-Math.PI/2,cs:false});
 add(new THREE.PlaneGeometry(18,150),PBR("cobblestone_floor_01",4,30,{color:0xc9b89a}),-5,.03,-100,{rx:-Math.PI/2,cs:false});
 add(new THREE.PlaneGeometry(50,40),PBR("cobblestone_floor_01",10,8,{color:0xc9b89a}),0,.03,-128,{rx:-Math.PI/2,cs:false});
-const marbleW=PBR("white_plaster_rough_01",2,3,{color:0xf2ede2,roughness:.6}),marbleG=new THREE.MeshStandardMaterial({color:LIN(0x2f4a3a),roughness:.45}),marbleR=new THREE.MeshStandardMaterial({color:LIN(0xb0675a),roughness:.5}),
+const marbleW=new THREE.MeshStandardMaterial({color:LIN(0xf4f0e8),roughness:.5,normalMap:ptex("white_plaster_rough_01","nor_gl",2,3),normalScale:new THREE.Vector2(.3,.3)}),marbleG=new THREE.MeshStandardMaterial({color:LIN(0x26332b),roughness:.4}),marbleR=new THREE.MeshStandardMaterial({color:LIN(0xb0675a),roughness:.5}),
  cotto=PBR("grey_roof_tiles",4,4,{color:0xd07a4a}),pietra=PBR("old_stone_wall",3,3,{color:0xc2b08a}),intonaco=PBR("white_plaster_rough_01",2,3,{color:0xe4d3b0}),intonacoG=PBR("white_plaster_rough_01",2,3,{color:0xd9c39a}),brick=PBR("brick_wall_001",3,3,{color:0xb0806a}),legno=PBR("weathered_planks",1,2,{color:0x6a5040}),oro=new THREE.MeshStandardMaterial({color:LIN(0xd8b46a),metalness:.9,roughness:.25});
 /* fasce di marmo verde su una faccia: righe orizzontali e lesene */
 function stripes(g,w,h,z,face,rows,cols){for(let r=1;r<rows;r++)add(box(w,.35,.08),marbleG,0,h*r/rows,z+face*.05,{p:g,cs:false});for(let c=0;c<=cols;c++)add(box(.45,h,.1),marbleG,-w/2+w*c/cols,h/2,z+face*.06,{p:g,cs:false})}
