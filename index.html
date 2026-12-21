@@ -466,6 +466,7 @@ html.mdopen{overflow:hidden}
    <div class="tz"><button id="tzo" aria-label="Riduci lo zoom">−</button><button id="tzi" aria-label="Aumenta lo zoom">+</button><input type="range" id="tzr" min="0" max="100" step="0.1" aria-label="Zoom della linea temporale"><button id="tfit" class="tw">Tutto</button><button id="tsel" class="tw">Vai all'evento</button></div>
    <div class="fsum" id="fsumT"></div>
   </div>
+  <div class="t3wrap"><div id="t3d" aria-label="Passeggiata nel tempo: i blocchi sono eventi, ogni corsia un continente. Trascina per muoverti nel tempo, tocca un blocco per aprirlo."></div><div id="t3tip" class="h3tip" hidden></div><div class="t3ui"><button id="t3b" aria-label="Indietro nel tempo">◀</button><span id="t3y" class="num"></span><button id="t3f" aria-label="Avanti nel tempo">▶</button></div><div class="t3leg" id="t3leg"></div></div>
   <div class="tmrow"><div class="tmini" id="tmm" aria-label="Panoramica: trascina per spostarti"></div><span id="tscale" class="num"></span></div>
   <div class="tscroll" id="tsc" tabindex="0" aria-label="Linea temporale, scorri orizzontalmente"><div class="ttrack" id="ttr"></div></div>
   <div class="tdet" id="tdet" aria-live="polite"></div>
@@ -523,7 +524,7 @@ html.mdopen{overflow:hidden}
   <div class="tabs" id="etabs" role="tablist"></div>
   <div class="epg">
    <div id="etext"></div>
-   <div class="fig net"><svg id="enet" role="img" aria-label="Rete delle connessioni tra continenti"></svg></div>
+   <div class="fig net"><div id="enet3d" aria-hidden="true"></div><div id="enet3dlab" aria-hidden="true"></div><svg id="enet" role="img" aria-label="Rete delle connessioni tra continenti"></svg></div>
   </div>
  </div>
 </section>
@@ -2753,7 +2754,7 @@ function drawNet(){const W=esvg.clientWidth,H=esvg.clientHeight;if(!W)return;con
  let s="";for(const [a,b,w,lab] of ep.l){const [x1,y1]=P(a),[x2,y2]=P(b),mx=(x1+x2)/2,my=(y1+y2)/2-(sm?18:30);s+=`<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" fill="none" stroke="var(--${a})" stroke-opacity=".75" stroke-width="${w*3}" stroke-linecap="round"/>`}
  for(const [a,b,w,lab] of ep.l){if(sm&&w<2)continue;const [x1,y1]=P(a),[x2,y2]=P(b);s+=`<text x="${(x1+x2)/2}" y="${(y1+y2)/2-(sm?9:15)}" text-anchor="middle">${lab}</text>`}
  for(const c of CO){const [x,y]=P(c.k),act=ep.l.some(l=>l[0]===c.k||l[1]===c.k);s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="var(--${c.k})" opacity="${act?1:.35}"/><text class="nn" x="${x}" y="${y+5}" text-anchor="middle">${sm?c.n.slice(0,3):c.n.slice(0,6)}</text>`}
- esvg.innerHTML=s}
+ esvg.innerHTML=s;document.dispatchEvent(new CustomEvent("atl-epoca",{detail:ep}))}
 function renderEpoch(){const ep=EP[ei];$("#etabs").innerHTML=EP.map((p,i)=>`<button role="tab" aria-selected="${i===ei}" aria-pressed="${i===ei}" data-e="${i}">${p.y}</button>`).join("");
  $("#etext").innerHTML=`<h3>${ep.y}: ${ep.n}</h3><p>${ep.s}</p><ul class="epl">${CO.map(c=>`<li><b style="color:var(--${c.k})">${c.n}</b><span>${ep.c[c.k]}</span></li>`).join("")}</ul><button id="epgo">Porta griglia e globo al ${ep.y}</button>`;drawNet()}
 $("#etabs").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(b){ei=+b.dataset.e;renderEpoch()}});
@@ -5356,7 +5357,7 @@ function dm(map,y,on){try{if(!map||!map.svg||!window.d3)return;let g=map.svg.sel
  rs.forEach(r=>{let d="";for(const a of r.rs){let s="",ok=0;for(let i=0;i<a.length;i+=2){const q=pr([a[i],a[i+1]]);if(!q||!isFinite(q[0]))continue;s+=(ok?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1);ok++}if(ok>2)d+=s+"Z"}
   if(d)g.append("path").attr("d",d).attr("fill",`hsl(${r.h},60%,55%)`).attr("fill-opacity",.3).attr("stroke",`hsl(${r.h},60%,32%)`).attr("stroke-width",.6).append("title").text(nm(r))})}catch(e){}}
 const wurl=w=>w?"https://en.wikipedia.org/wiki/"+encodeURIComponent(w.replace(/ /g,"_")):null;
-window.BORD={load,has,draw,canvas,at,list,svg,wurl,act,nm,dm};window.__ATL={E,select,openModal,S,CO};
+window.BORD={load,has,draw,canvas,at,list,svg,wurl,act,nm,dm};window.__ATL={E,select,openModal,S,CO,setY,EP};
 addEventListener("atlante:confini",()=>{try{if(typeof mdId!=="undefined"&&mdId!=null&&document.querySelector("#md:not([hidden]),.md.on"))renderModal()}catch(e){}try{FL&&FL.on&&(FL.texY=null)}catch(e){}});
 load(S.y);
 }
@@ -5687,6 +5688,114 @@ const clk=new THREE.Clock();
  if(!drag){if(target!=null){let d=target-G.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));G.rotation.y+=d*Math.min(1,dt*2.5);if(Math.abs(d)<.002)target=null}else{vel*=.95;G.rotation.y+=vel+(RM?0:dt*.04)}}
  ring.material.opacity=.75-.5*((t*.8)%1);ring.scale.setScalar(.04+.05*((t*.8)%1));
  cubes.forEach((c,i)=>{const u=c.userData;const a=u.a+(RM?0:t*(.18+.03*i));c.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*Math.sin(u.tilt)*.6+Math.sin(t*.7+i)*.05,Math.sin(a)*u.r*Math.cos(u.tilt));c.rotation.x+=RM?0:dt*.6;c.rotation.y+=RM?0:dt*.9;const s=c.scale.x+(u.s-c.scale.x)*Math.min(1,dt*3);c.scale.setScalar(s)});
+ R.render(sc,cam)})();
+})();
+</script>
+<style id="stile-3d-2">
+.t3wrap{position:relative;height:min(440px,62vh);margin:8px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#1c1d22 0,#0b0b0d 70%)}
+#t3d{position:absolute;inset:0;cursor:grab;touch-action:pan-y}#t3d:active{cursor:grabbing}#t3d canvas{display:block;width:100%!important;height:100%!important}
+.t3ui{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(12,13,15,.8);border:1px solid #3a352b;border-radius:6px;padding:6px 10px}
+.t3ui span{font:400 26px "Playfair Display",serif;color:var(--acc);min-width:120px;text-align:center}
+.t3ui button{min-height:36px;padding:0 12px}
+.t3leg{position:absolute;left:12px;top:10px;display:flex;gap:12px;flex-wrap:wrap;font:500 12px Inter,sans-serif;color:var(--mut)}
+.t3leg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px;transform:rotate(45deg)}
+.fig.net{position:relative}#enet3d{position:absolute;inset:0}#enet3d canvas{display:block;width:100%!important;height:100%!important}
+#enet3dlab{position:absolute;inset:0;pointer-events:none}
+#enet3dlab span{position:absolute;transform:translate(-50%,-50%);font:500 12px Inter,sans-serif;color:#e9e2d0;text-shadow:0 1px 3px #000;white-space:nowrap}
+#enet3dlab span.c{font:500 14px "Playfair Display",serif;color:#fff}
+.has3d #enet{visibility:hidden}
+</style>
+<script>
+/* EPOCHE IN 3D: continenti come sfere, reti come archi luminosi; spessore = peso della rete (sintesi qualitativa) */
+(()=>{const host=document.getElementById("enet3d"),lab=document.getElementById("enet3dlab");if(!host||!window.THREE)return;
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+host.parentElement.classList.add("has3d");R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;host.appendChild(R.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,1.2,11);cam.lookAt(0,0,0);
+sc.add(new THREE.AmbientLight(0xffffff,.45));const dl=new THREE.DirectionalLight(0xfff1d6,1.2);dl.position.set(-3,5,6);sc.add(dl);const pl=new THREE.PointLight(0xd8b46a,.8,30);pl.position.set(0,-3,4);sc.add(pl);
+const W=new THREE.Group();sc.add(W);
+const NP={am:[.15,.42],eu:[.47,.2],af:[.5,.74],as:[.8,.32],oc:[.83,.8]},ZZ={am:.6,eu:-.8,af:.9,as:-.5,oc:1.2};
+const pos=k=>new THREE.Vector3((NP[k][0]-.5)*8,(.5-NP[k][1])*4.6,ZZ[k]);
+const CO=()=>(window.__ATL||{}).CO||[];const sph={},col={};
+/* piano a griglia sotto la rete */
+const gr=new THREE.GridHelper(16,16,0x3a352b,0x26241f);gr.position.y=-2.9;gr.material.transparent=true;gr.material.opacity=.5;W.add(gr);
+let links=new THREE.Group(),flows=[];W.add(links);
+function build(ep){const cs=CO();if(!cs.length)return;
+ cs.forEach(c=>{col[c.k]=new THREE.Color(c.hx);if(!sph[c.k]){const m=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshPhysicalMaterial({color:c.hx,roughness:.18,metalness:.15,clearcoat:1,clearcoatRoughness:.1,emissive:c.hx,emissiveIntensity:.15}));m.position.copy(pos(c.k));W.add(m);sph[c.k]={m,n:c.n};
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(.5,32),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35}));sh.rotation.x=-Math.PI/2;sh.position.set(m.position.x,-2.88,m.position.z);W.add(sh)}
+  const act=ep.l.some(l=>l[0]===c.k||l[1]===c.k);sph[c.k].m.material.opacity=act?1:.35;sph[c.k].m.material.transparent=!act;sph[c.k].m.userData.ts=act?1:.75});
+ W.remove(links);links.traverse(o=>{o.geometry&&o.geometry.dispose()});links=new THREE.Group();W.add(links);flows=[];
+ ep.l.forEach(([a,b,w,lb])=>{const p1=pos(a),p2=pos(b),mid=p1.clone().add(p2).multiplyScalar(.5);mid.z+=1.6+w*.35;mid.y+=.6;
+  const cv=new THREE.QuadraticBezierCurve3(p1,mid,p2);const tube=new THREE.Mesh(new THREE.TubeGeometry(cv,64,.035*w+.015,10,false),new THREE.MeshStandardMaterial({color:col[a],emissive:col[a],emissiveIntensity:.7,transparent:true,opacity:.8,roughness:.3}));links.add(tube);
+  for(let i=0;i<w*3;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.05+.02*w,12,10),new THREE.MeshBasicMaterial({color:0xfff2cf}));links.add(f);flows.push({f,cv,o:i/(w*3),sp:.12+.04*w})}
+  tube.userData={cv,lb,w}});
+ lab.innerHTML="";}
+function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.1?16:11;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+let cur=null;document.addEventListener("atl-epoca",e=>{cur=e.detail;build(cur)});
+const A=window.__ATL;if(A&&A.EP&&!cur){cur=A.EP[5]||A.EP[0];build(cur)}
+let drag=null,yaw=0,vy=0;host.addEventListener("pointerdown",e=>{drag=e.clientX;host.setPointerCapture(e.pointerId)});host.addEventListener("pointermove",e=>{if(drag!=null){vy=(e.clientX-drag)*.006;yaw+=vy;drag=e.clientX}});host.addEventListener("pointerup",()=>drag=null);
+let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(host);const v=new THREE.Vector3(),clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
+ if(drag==null){vy*=.94;yaw+=vy;if(!RM)yaw+=Math.sin(t*.25)*.0008}yaw=Math.max(-.9,Math.min(.9,yaw));W.rotation.y=yaw;W.rotation.x=.08;
+ for(const k in sph){const m=sph[k].m;const s=(m.userData.ts||1)*(1+(RM?0:Math.sin(t*1.3+m.position.x)*.03));m.scale.setScalar(s)}
+ flows.forEach(o=>{const u=((RM?o.o:o.o+t*o.sp)%1);o.cv.getPoint(u,o.f.position)});
+ R.render(sc,cam);
+ /* etichette HTML proiettate */
+ const w=host.clientWidth,h=host.clientHeight;let html="";
+ for(const k in sph){v.copy(sph[k].m.position).applyMatrix4(W.matrixWorld).project(cam);html+=`<span class="c" style="left:${(v.x+1)/2*w}px;top:${(1-v.y)/2*h}px">${sph[k].n}</span>`}
+ if(w>480)links.children.forEach(o=>{if(o.userData&&o.userData.lb&&o.userData.w>=2){o.userData.cv.getPoint(.5,v);v.applyMatrix4(W.matrixWorld).project(cam);html+=`<span style="left:${(v.x+1)/2*w}px;top:${(1-v.y)/2*h-14}px">${o.userData.lb.replace(/</g,"&lt;")}</span>`}});
+ if(lab._h!==html){lab.innerHTML=html;lab._h=html}})();
+})();
+</script>
+<script>
+/* PASSEGGIATA NEL TEMPO: corsie dei continenti, eventi come blocchi, porte dorate che segnano gli anni */
+(()=>{const host=document.getElementById("t3d");if(!host||!window.THREE)return;const tip=document.getElementById("t3tip"),yEl=document.getElementById("t3y");
+const A=()=>window.__ATL;const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.parentElement.hidden=true;return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;host.appendChild(R.domElement);
+const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b0b0d,18,95);const cam=new THREE.PerspectiveCamera(50,1,.1,200);cam.position.set(0,5.5,12);cam.lookAt(0,0,-14);
+sc.add(new THREE.AmbientLight(0xffffff,.5));const dl=new THREE.DirectionalLight(0xfff1d6,1);dl.position.set(4,10,6);sc.add(dl);
+const LX={eu:-6,am:-3,as:0,af:3,oc:6};
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,400),new THREE.MeshStandardMaterial({color:0x121214,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.z=-150;sc.add(floor);
+const leg=document.getElementById("t3leg");
+let built=false;function lanes(){const cs=(A()||{}).CO||[];if(!cs.length||built)return;built=true;
+ cs.forEach(c=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,400),new THREE.MeshBasicMaterial({color:c.hx,transparent:true,opacity:.07}));m.rotation.x=-Math.PI/2;m.position.set(LX[c.k],.01,-150);sc.add(m);
+  const e=new THREE.Mesh(new THREE.PlaneGeometry(.06,400),new THREE.MeshBasicMaterial({color:c.hx,transparent:true,opacity:.5}));e.rotation.x=-Math.PI/2;e.position.set(LX[c.k]-1.1,.02,-150);sc.add(e)});
+ leg.innerHTML=cs.map(c=>`<span><i style="background:${c.hx}"></i>${c.n}</span>`).join("")}
+const T=new THREE.Group();sc.add(T);const boxG=new THREE.BoxGeometry(1,1,1),mats={};
+const mat=c=>mats[c.k]||(mats[c.k]=new THREE.MeshPhysicalMaterial({color:c.hx,roughness:.25,metalness:.1,clearcoat:.8,emissive:c.hx,emissiveIntensity:.12}));
+const selMat=new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xd8b46a,emissiveIntensity:.9,roughness:.2,metalness:.6});
+function txt(s,sz){const c=document.createElement("canvas");c.width=256;c.height=64;const g=c.getContext("2d");g.font=`500 ${sz||38}px "Playfair Display",Georgia,serif`;g.fillStyle="#d8b46a";g.textAlign="center";g.textBaseline="middle";g.fillText(s,128,34);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sp.scale.set(4,1,1);return sp}
+const yt=y=>y<0?(-y).toLocaleString("it-IT")+" a.C.":String(y);
+let Wn=50,K=1,cur=null,goal=null,lastSel=null,lastGoal=null,base=0;
+const winFor=y=>y<-3000?800:y<0?250:y<1000?80:y<1700?40:y<1900?20:8;
+function rebuild(center){const a=A();if(!a)return;lanes();Wn=winFor(center);K=6/Wn*(Wn>=40?1:1);base=center;
+ while(T.children.length){const o=T.children.pop();if(o.material&&o.material.map)o.material.map.dispose()}
+ const S=a.S,cs={};(a.CO||[]).forEach(c=>cs[c.k]=c);
+ const lo=center-Wn*2,hi=center+Wn*16,stack={};
+ a.E.filter(e=>!e.hid&&e.y>=lo&&e.y<=hi&&LX[e.c]!=null).sort((p,q)=>p.y-q.y).forEach(e=>{const sel=e.id===S.sel;const m=new THREE.Mesh(boxG,sel?selMat:mat(cs[e.c]));const key=e.c+":"+Math.round(e.y/(Wn/6));const st=stack[key]=(stack[key]||0)+1;const s=sel?1.3:.85;m.scale.set(s,s,s);m.position.set(LX[e.c]+((st-1)%2?.45:-.45)*(st>1?1:0),s/2+Math.floor((st-1)/2)*1.0,-(e.y-center)*K);m.userData.e=e;T.add(m)});
+ /* porte degli anni */
+ const steps=[1,2,5,10,20,25,50,100,200,250,500,1000,2000];const step=steps.find(s=>s*K>=8)||2000;
+ for(let y=Math.ceil(lo/step)*step;y<=hi;y+=step){const z=-(y-center)*K;const gm=new THREE.MeshStandardMaterial({color:0xd8b46a,metalness:.8,roughness:.3,emissive:0x3a2a08});
+  for(const x of [-8,8]){const p=new THREE.Mesh(new THREE.BoxGeometry(.18,4,.18),gm);p.position.set(x,2,z);T.add(p)}const bm=new THREE.Mesh(new THREE.BoxGeometry(16.2,.14,.14),gm);bm.position.set(0,4,z);T.add(bm);const l=txt(yt(y));l.position.set(0,4.7,z);T.add(l)}
+ T.position.z=0}
+function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,w/h<1?7.5:5.5,w/h<1?17:12);cam.lookAt(0,0,-14);cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+/* movimento: l'anno corrente scorre verso l'anno scelto */
+function go(y){const a=A();if(!a)return;goal=Math.max(-10000,Math.min(2026,Math.round(y)))}
+let drag=null;host.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,m:0,y0:cur};host.setPointerCapture(e.pointerId)});
+host.addEventListener("pointermove",e=>{if(drag){const d=e.clientY-drag.y+(e.clientX-drag.x)*.4;drag.m=Math.max(drag.m,Math.abs(e.clientY-drag.y)+Math.abs(e.clientX-drag.x));if(drag.m>4){cur=drag.y0+d/40*Wn*.6;goal=cur;tip.hidden=true}return}const h=pick(e);if(h){const r=host.parentElement.getBoundingClientRect();tip.hidden=false;tip.innerHTML="";const b=document.createElement("b");b.textContent=yt(h.y);tip.append(b,document.createTextNode(h.n));tip.style.left=Math.min(r.width-200,e.clientX-r.left+12)+"px";tip.style.top=(e.clientY-r.top+12)+"px";host.style.cursor="pointer"}else{tip.hidden=true;host.style.cursor=""}});
+host.addEventListener("pointerup",e=>{const d=drag;drag=null;if(!d)return;if(d.m<5){const h=pick(e);if(h)A().select(h.id,false)}else{A().setY(cur)}});
+host.addEventListener("pointerleave",()=>tip.hidden=true);
+document.getElementById("t3b").onclick=()=>{const y=(goal??cur)-Wn;go(y);A().setY(y)};document.getElementById("t3f").onclick=()=>{const y=(goal??cur)+Wn;go(y);A().setY(y)};
+const rc=new THREE.Raycaster(),mp=new THREE.Vector2();function pick(e){const r=host.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam);const h=rc.intersectObjects(T.children.filter(o=>o.userData.e))[0];return h&&h.object.userData.e}
+let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(host);const clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;const a=A();if(!a)return;const S=a.S;
+ if(cur==null){cur=S.y;goal=S.y;rebuild(cur)}
+ if(!drag&&S.y!==lastGoal){lastGoal=S.y;goal=S.y}
+ if(!drag&&goal!=null){cur+=(goal-cur)*Math.min(1,RM?1:dt*3)}
+ if(Math.abs(cur-base)>Wn*3||S.sel!==lastSel||winFor(cur)!==Wn){lastSel=S.sel;rebuild(cur)}
+ T.position.z=(cur-base)*K;yEl.textContent=yt(Math.round(cur));
+ T.children.forEach(o=>{if(o.userData.e&&o.material===selMat&&!RM){o.rotation.y=t*.8}});
  R.render(sc,cam)})();
 })();
 </script>
