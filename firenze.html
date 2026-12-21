@@ -228,7 +228,7 @@ const DOCK={y:0};
 add(new THREE.PlaneGeometry(150,64),PBR("cobblestone_floor_01",30,13,{color:0xc9b89a}),10,.03,0,{rx:-Math.PI/2,cs:false});
 add(new THREE.PlaneGeometry(18,150),PBR("cobblestone_floor_01",4,30,{color:0xc9b89a}),-5,.03,-100,{rx:-Math.PI/2,cs:false});
 add(new THREE.PlaneGeometry(50,40),PBR("cobblestone_floor_01",10,8,{color:0xc9b89a}),0,.03,-128,{rx:-Math.PI/2,cs:false});
-const marbleW=new THREE.MeshStandardMaterial({color:LIN(0xf4f0e8),roughness:.5,normalMap:ptex("white_plaster_rough_01","nor_gl",2,3),normalScale:new THREE.Vector2(.3,.3)}),marbleG=new THREE.MeshStandardMaterial({color:LIN(0x26332b),roughness:.4}),marbleR=new THREE.MeshStandardMaterial({color:LIN(0xb0675a),roughness:.5}),
+const marbleW=new THREE.MeshStandardMaterial({color:LIN(0xe2ddd2),roughness:.62,normalMap:ptex("white_plaster_rough_01","nor_gl",2,3),normalScale:new THREE.Vector2(.3,.3)}),marbleG=new THREE.MeshStandardMaterial({color:LIN(0x26332b),roughness:.4}),marbleR=new THREE.MeshStandardMaterial({color:LIN(0xb0675a),roughness:.5}),
  cotto=PBR("grey_roof_tiles",4,4,{color:0xd07a4a}),pietra=PBR("old_stone_wall",3,3,{color:0xc2b08a}),intonaco=PBR("white_plaster_rough_01",2,3,{color:0xe4d3b0}),intonacoG=PBR("white_plaster_rough_01",2,3,{color:0xd9c39a}),brick=PBR("brick_wall_001",3,3,{color:0xb0806a}),legno=PBR("weathered_planks",1,2,{color:0x6a5040}),oro=new THREE.MeshStandardMaterial({color:LIN(0xd8b46a),metalness:.9,roughness:.25});
 /* fasce di marmo verde su una faccia: righe orizzontali e lesene */
 function stripes(g,w,h,z,face,rows,cols){for(let r=1;r<rows;r++)add(box(w,.35,.08),marbleG,0,h*r/rows,z+face*.05,{p:g,cs:false});for(let c=0;c<=cols;c++)add(box(.45,h,.1),marbleG,-w/2+w*c/cols,h/2,z+face*.06,{p:g,cs:false})}
@@ -239,7 +239,7 @@ const BAT={x:-44,z:0,r:9.5,h:15};
  const side=2*BAT.r*Math.sin(Math.PI/8);
  for(let k=0;k<8;k++){const a=k/8*Math.PI*2;const f=new THREE.Group();f.position.set(Math.sin(a)*BAT.r*.924,0,Math.cos(a)*BAT.r*.924);f.rotation.y=a;g.add(f);
   for(const y of [5,10,BAT.h-.2])add(box(side,.35,.12),marbleG,0,y,.06,{p:f,cs:false});for(const x of [-side/2+.3,side/2-.3])add(box(.5,BAT.h,.14),marbleG,x,BAT.h/2,.07,{p:f,cs:false});
-  add(box(side*.5,2.6,.1),marbleG,0,7.5,.08,{p:f,cs:false});add(new THREE.CylinderGeometry(.9,.9,.12,16,1,false,0,Math.PI),marbleG,0,8.8,.1,{p:f,rx:Math.PI/2,rz:Math.PI/2,cs:false});
+  add(box(side*.5,2.6,.1),marbleG,0,7.5,.08,{p:f,cs:false});add(new THREE.CircleGeometry(.9,16,0,Math.PI),marbleG,0,8.8,.1,{p:f,cs:false});
   for(const x of [-side/4,side/4])add(box(.9,1.9,.1),M(0x1e1a16),x,11.8,.1,{p:f,cs:false})}
  add(new THREE.CylinderGeometry(.01,BAT.r*1.04,5.5,8,1),PBR("old_stone_wall",4,2,{color:0xd8d2c4}),0,BAT.h+2.75,0,{p:g,ry:Math.PI/8});
  add(new THREE.CylinderGeometry(1.4,1.4,3,8),marbleW,0,BAT.h+5.6,0,{p:g});add(new THREE.ConeGeometry(1.6,1.6,8),marbleW,0,BAT.h+7.9,0,{p:g});add(new THREE.SphereGeometry(.4,16,12),oro,0,BAT.h+8.9,0,{p:g});
@@ -256,7 +256,7 @@ const DU={x0:-18,x1:34,w:24,h:22};
  /* facciata: parte bassa decorata, parte alta grezza */
  const fa=new THREE.Group();fa.position.set(DU.x0-.1,0,0);fa.rotation.y=-Math.PI/2;g.add(fa);
  add(box(DU.w,9,.4),marbleW,0,4.5,0,{p:fa});stripes(fa,DU.w,9,.2,1,3,8);
- for(const x of [-7,0,7]){add(box(x?2.4:3.6,x?4.6:6,.2),M(0x1e1a16),x,x?2.3:3,.25,{p:fa,cs:false});add(new THREE.CylinderGeometry(x?1.2:1.8,x?1.2:1.8,.2,18,1,false,0,Math.PI),marbleR,x,x?4.6:6,.28,{p:fa,rx:Math.PI/2,rz:Math.PI/2,cs:false})}
+ for(const x of [-7,0,7]){add(box(x?2.4:3.6,x?4.6:6,.2),M(0x1e1a16),x,x?2.3:3,.25,{p:fa,cs:false});add(new THREE.CircleGeometry(x?1.2:1.8,18,0,Math.PI),marbleR,x,x?4.6:6,.28,{p:fa,cs:false})}
  add(box(DU.w,DU.h-9+3,.4),brick,0,9+(DU.h-9+3)/2,-.05,{p:fa});add(new THREE.CylinderGeometry(2.4,2.4,.3,24),M(0x1e2228),0,17,.2,{p:fa,rx:Math.PI/2,cs:false});
  /* tamburo ottagonale, tribune e cupola a spicchi */
  const DC={x:DU.x1+12,r:15};const dg=new THREE.Group();dg.position.set(DC.x,0,0);g.add(dg);
@@ -276,7 +276,7 @@ const DU={x0:-18,x1:34,w:24,h:22};
 /* case fiorentine intorno alla piazza e lungo via Larga: pietra in basso, intonaco, sporti e tetti di cotto */
 function casa(x,z,w,d,h,m,face,ax){const g=new THREE.Group();g.position.set(x,0,z);if(ax)g.rotation.y=ax;scene.add(g);add(box(w,h,d),m,0,h/2,0,{p:g});add(box(w+.05,3.4,d+.05),pietra,0,1.7,0,{p:g});
  const rf=add(new THREE.CylinderGeometry(.01,d*.75,2.6,4,1),cotto,0,h+1.3,0,{p:g,ry:Math.PI/4});rf.scale.set(w/d*1.1,1,1.15);
- const fz=face*(d/2+.05),nw=Math.max(2,Math.floor(w/3));for(let f=1;f<Math.floor(h/3.6);f++)for(let i=0;i<nw;i++){const wx=-w/2+w*(i+.5)/nw;add(box(1,1.7,.1),M(0x221c18),wx,f*3.6+1,fz,{p:g,cs:false});add(new THREE.CylinderGeometry(.5,.5,.1,12,1,false,0,Math.PI),pietra,wx,f*3.6+1.85,fz,{p:g,rx:Math.PI/2,rz:Math.PI/2,cs:false})}
+ const fz=face*(d/2+.05),nw=Math.max(2,Math.floor(w/3));for(let f=1;f<Math.floor(h/3.6);f++)for(let i=0;i<nw;i++){const wx=-w/2+w*(i+.5)/nw;add(box(1,1.7,.1),M(0x221c18),wx,f*3.6+1,fz,{p:g,cs:false});add(new THREE.CircleGeometry(.5,12,0,Math.PI),pietra,wx,f*3.6+1.85,fz,{p:g,cs:false})}
  for(let i=0;i<nw;i++)add(box(1.8,2.6,.12),M(0x2a2018),-w/2+w*(i+.5)/nw,1.3,fz+face*.02,{p:g,cs:false});
  add(box(w,.25,1.4),legno,0,h-.3,face*(d/2+.6),{p:g,cs:false})}
 const MS=[intonaco,intonacoG,intonaco,intonacoG];
@@ -290,8 +290,8 @@ const PM={x:12,z:-60};
 {const g=new THREE.Group();g.position.set(PM.x+6,0,PM.z);scene.add(g);const w=12,d=26,H=22;
  add(box(w,8,d),PBR("old_stone_wall",3,5,{color:0xa89272}),0,4,0,{p:g});add(box(w,7,d),PBR("old_stone_wall",4,7,{color:0xbca684}),0,11.5,0,{p:g});add(box(w,7,d),PBR("white_plaster_rough_01",3,6,{color:0xc9b48e}),0,18.5,0,{p:g});
  add(box(w+2.4,1.2,d+2.4),pietra,0,H+.6,0,{p:g});add(box(w+1.6,.4,d+1.6),pietra,0,H-.4,0,{p:g});
- const fz=-w/2-.05;for(let i=0;i<5;i++){const zz=-d/2+d*(i+.5)/5;for(const y of [10.5,17.5]){const f=new THREE.Group();f.position.set(fz,y,zz);f.rotation.y=-Math.PI/2;g.add(f);add(box(1.6,2.4,.1),M(0x1e1a16),0,0,0,{p:f,cs:false});add(new THREE.CylinderGeometry(.8,.8,.1,16,1,false,0,Math.PI),M(0x1e1a16),0,1.2,0,{p:f,rx:Math.PI/2,rz:Math.PI/2,cs:false})}}
- const pf=new THREE.Group();pf.position.set(fz,0,0);pf.rotation.y=-Math.PI/2;g.add(pf);add(box(3.4,4.6,.12),M(0x15110e),0,2.3,0,{p:pf,cs:false});add(new THREE.CylinderGeometry(1.7,1.7,.12,18,1,false,0,Math.PI),M(0x15110e),0,4.6,0,{p:pf,rx:Math.PI/2,rz:Math.PI/2,cs:false});
+ const fz=-w/2-.05;for(let i=0;i<5;i++){const zz=-d/2+d*(i+.5)/5;for(const y of [10.5,17.5]){const f=new THREE.Group();f.position.set(fz,y,zz);f.rotation.y=-Math.PI/2;g.add(f);add(box(1.6,2.4,.1),M(0x1e1a16),0,0,0,{p:f,cs:false});add(new THREE.CircleGeometry(.8,16,0,Math.PI),M(0x1e1a16),0,1.2,0,{p:f,cs:false})}}
+ const pf=new THREE.Group();pf.position.set(fz,0,0);pf.rotation.y=-Math.PI/2;g.add(pf);add(box(3.4,4.6,.12),M(0x15110e),0,2.3,0,{p:pf,cs:false});add(new THREE.CircleGeometry(1.7,18,0,Math.PI),M(0x15110e),0,4.6,0,{p:pf,cs:false});
  add(new THREE.CylinderGeometry(.9,.9,.2,20),new THREE.MeshStandardMaterial({color:LIN(0xc9a24a),metalness:.6,roughness:.4}),0,8.6,-.1,{p:pf,rx:Math.PI/2,cs:false});
  COL.push({x0:PM.x,x1:PM.x+12,z0:PM.z-13,z1:PM.z+13})}
 /* GIARDINO DI SAN MARCO: muro basso, cipressi, statue antiche, un blocco di marmo */
@@ -553,7 +553,7 @@ gltf("antique_ceramic_vase_01").then(src=>{for(const [x,z] of [[GSM.x-10,GSM.z+6
 gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+2.5,TV.z+1],[TV.x-1,TV.z+1.5]])place(src,.55,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
 gltf("brass_goblets").then(src=>{place(src,.3,TV.x-2.5,TV.y+1,TV.z-3.2,0,false)}).catch(()=>{});
 gltf("wooden_bucket_02").then(src=>{for(const [x,z] of [[-7,-36],[-3,-41]])place(src,.6,x,0,z,0,false)}).catch(()=>{});
-window.__FIRENZE={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers,scene,cam,view:(a,b)=>{yaw=a;pitch=b}};
+window.__FIRENZE={view:(a,b)=>{yaw=a;pitch=b},talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
 })();
 </script>
 </body>
