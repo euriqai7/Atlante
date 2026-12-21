@@ -93,6 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script>
 (()=>{"use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -120,7 +121,7 @@ const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON 
 /* ============ PERSONAGGI E DIALOGHI ============
    ogni battuta: [badge, testo, [chiavi fonte]] */
 const NPC=[
- {id:"guida",n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[4,-6],col:0x2f6f8f,hat:"none",start:"g0",
+ {id:"guida",sex:"f",hair:"buns",n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[4,-6],col:0x2f6f8f,hat:"none",start:"g0",
   T:{g0:{L:[["m","Benvenuto nella Nassau del 1717. Io sono una guida inventata: le mie parole servono a orientarti, i fatti li trovi nelle fonti."],["g","In quegli anni Nassau, sull'isola di New Providence, era il rifugio di molte ciurme di pirati: i rapporti inviati a Londra lo descrivono già nel 1716.",["csp1716"]],["y","Sul molo, accanto allo sloop con la bandiera nera, troverai Edward Teach, Barbanera. Avvicinati e premi PARLA."]],
    O:[["Che cosa significano i colori?","g1"],["Dove trovo le prove?","g2"],["Ciao","end"]]},
    g1:{L:[["g","Verde: la frase è sostenuta da un documento o da uno studio citato."],["y","Giallo: è una ricostruzione plausibile, ma nessuna fonte la dice parola per parola."],["r","Rosso: è una tradizione o una leggenda senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o Captain Flint."]],O:[["Torna indietro","g0"]]},
@@ -130,7 +131,7 @@ const NPC=[
    m1:{L:[["y","Si vive tra il molo, le taverne e le capanne: poca legge, molto rum, navi da riparare sulla spiaggia."],["g","Già nel 1716 un capitano inglese, Thomas Walker, denunciava che i pirati usavano Providence come base; secondo la deposizione minacciarono di bruciargli la casa.",["csp1716"]],["g","Nel 1717 lo stesso Walker e altri coloni se n'erano andati «per la villania dei pirati», come riferisce il capitano Musson.",["csp1717"]]],O:[["E chi c'era, a Nassau?","m3"],["Grazie","end"]]},
    m2:{L:[["y","Contale tu, sono tante. Alcune sono prede, altre aspettano un equipaggio."],["g","Pochi anni dopo i funzionari inglesi contarono nel porto circa quaranta navi portate dai pirati, bruciate o affondate.",["csp1721"]]],O:[["Grazie","end"]]},
    m3:{L:[["g","Il nome che tutti fanno è Benjamin Hornigold: nel 1716 disse che tutti i pirati erano sotto la sua protezione, secondo un rapporto inviato a Londra.",["csp1716"]],["g","Nella primavera del 1717 il capitano Musson elencò cinque capitani pirati che usavano il porto come base.",["csp1717"]],["y","Lo trovi vicino al forte in rovina, di solito."]],O:[["Grazie","end"]]}}},
- {id:"mercante",n:"Una mercante al mercato",k:"Personaggio ricostruito",kind:"y",pos:[-14,6],col:0x6d5a2a,hat:"none",start:"c0",
+ {id:"mercante",sex:"f",hair:"buns",skin:0x8d5a3b,n:"Una mercante al mercato",k:"Personaggio ricostruito",kind:"y",pos:[-14,6],col:0x6d5a2a,hat:"none",start:"c0",
   T:{c0:{L:[["y","Stoffe, sale, zucchero, polvere da sparo: chi ha monete compra, chi ha bottino baratta."]],O:[["Da dove arrivano le merci?","c1"],["Quante persone vivono qui?","c2"],["Arrivederci","end"]]},
    c1:{L:[["y","Molte sono merci prese alle navi in mare. Il resto arriva con chi commercia senza fare troppe domande."],["r","Che i mercanti di altre colonie comprassero apertamente il bottino a Nassau si racconta spesso, ma qui non abbiamo un documento che lo dica per il 1717."]],O:[["Grazie","end"]]},
    c2:{L:[["g","Una stima riportata nelle carte di Woodes Rogers parla di circa mille pirati contro circa duecento famiglie di coloni.",["rogersletter"]],["y","Sono stime: nessuno fece un censimento dei pirati."]],O:[["Grazie","end"]]}}},
@@ -139,12 +140,12 @@ const NPC=[
    o1:{L:[["g","Il 5 settembre 1717 re Giorgio I firmò una proclamazione: perdono per i pirati che si fossero arresi a un governatore entro un anno.",["procl","qar"]],["g","Il perdono valeva per i crimini commessi prima del 5 gennaio 1718; poi la scadenza fu prorogata.",["procl"]],["y","Quando e come la notizia arrivò in questa taverna è una ricostruzione: qui la sentiamo come una voce che gira."]],O:[["E dopo che cosa succederà?","o3"],["Grazie","end"]]},
    o2:{L:[["m","Nell'angolo c'è un vecchio che dice di chiamarsi Flint. Racconta storie di mappe e tesori… io non ci credo."]],O:[["Grazie","end"]]},
    o3:{L:[["g","Nel luglio 1718 arriverà a New Providence il nuovo governatore Woodes Rogers, mandato a chiudere il covo dei pirati.",["rogers"]],["m","Ma questo, oste, tu non puoi ancora saperlo: te lo dice il museo."]],O:[["Grazie","end"]]}}},
- {id:"hornigold",n:"Benjamin Hornigold",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[-58,-10],col:0x23324a,hat:"tricorn",start:"h0",
+ {id:"hornigold",hair:"parted",hairCol:0x8a8178,n:"Benjamin Hornigold",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[-58,-10],col:0x23324a,hat:"tricorn",start:"h0",
   T:{h0:{L:[["y","(Parole ricostruite) Chi sei? Qui comandiamo noi."]],O:[["È vero che proteggi i pirati?","h1"],["Che cosa farai con il perdono del re?","h2"],["Chi è Edward Teach?","h3"],["Me ne vado","end"]]},
    h1:{L:[["g","Secondo un rapporto del 1716, quando un capitano tentò di arrestare un pirata a Providence, Hornigold lo fece liberare e disse che tutti i pirati erano sotto la sua protezione.",["csp1716"]]],O:[["Altro","h0"]]},
    h2:{L:[["y","(Ricostruito) Sono un corsaro, non un ladro di poveri: vedremo."],["g","Nella realtà Hornigold accettò il perdono e diventò poi un cacciatore di pirati al servizio del governatore Rogers.",["rep","rogers"]]],O:[["Altro","h0"]]},
    h3:{L:[["g","Teach, il futuro Barbanera, navigò con Hornigold, che fu il suo maestro nella pirateria.",["rep","johnson"]],["y","Lo trovi sul molo, vicino allo sloop."]],O:[["Altro","h0"]]}}},
- {id:"teach",n:"Edward Teach, «Barbanera»",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[13,-43],col:0x1a1a1a,hat:"tricorn",beard:true,start:"t0",deck:true,
+ {id:"teach",hair:"long",hairCol:0x0d0b09,n:"Edward Teach, «Barbanera»",k:"Persona reale: dice solo ciò che i documenti gli attribuiscono",kind:"g",pos:[13,-43],col:0x1a1a1a,hat:"tricorn",beard:true,start:"t0",deck:true,
   T:{t0:{L:[["y","(Parole ricostruite) Non ho tempo, si salpa con la marea."]],O:[["Come ti chiami davvero?","t4"],["Sei davvero il capo di Nassau?","t1"],["Perché ti chiamano Barbanera?","t2"],["Qual è la tua nave?","t5"],["Che fine farai?","t3"],["Buon viaggio","end"]]},
    t4:{L:[["g","Nei documenti il suo cognome compare in più forme, come Teach e Thatch; il nome di battesimo e il luogo di nascita non sono certi.",["bb"]]],O:[["Altro","t0"]]},
    t5:{L:[["g","Nel novembre 1717 Teach catturò la nave francese La Concorde, che trasportava africani ridotti in schiavitù, e la trasformò nella sua ammiraglia, la Queen Anne's Revenge.",["qarw","bb"]],["y","Qui, nel 1717, lo vedi ancora su uno sloop: la scena è collocata prima di quella cattura."]],O:[["Altro","t0"]]},
@@ -311,18 +312,60 @@ function figure(col,hat,o={}){const g=new THREE.Group();const skin=ROUGH(o.skin|
  if(hat==="tricorn"){const h=add(new THREE.CylinderGeometry(.42,.42,.1,3),ROUGH(0x1d1a16),0,.24,0,{p:head});h.rotation.y=Math.PI;add(new THREE.CylinderGeometry(.22,.26,.22,12),ROUGH(0x1d1a16),0,.34,0,{p:head})}
  else if(hat==="scarf")add(new THREE.SphereGeometry(.27,14,8,0,Math.PI*2,0,Math.PI/2),ROUGH(0xa3412f),0,.04,0,{p:head});
  else if(hat==="straw"){add(new THREE.CylinderGeometry(.48,.48,.04,16),ROUGH(0xd9c27a),0,.2,0,{p:head});add(new THREE.CylinderGeometry(.22,.25,.22,14),ROUGH(0xd9c27a),0,.3,0,{p:head})}
- g.scale.setScalar(.95);g.userData={legs,arms,ph:Math.random()*6};return g}
+ g.scale.setScalar(.95);g.userData={legs,arms,ph:Math.random()*6,look:{col,hat,beard:!!o.beard,skin:o.skin||0xc68e64,sex:o.sex||"m",hair:o.hair,coat:o.coat!==false,hairCol:o.hairCol}};return g}
+/* ===== personaggi realistici: Quaternius, Universal Base Characters e Universal Animation Library (CC0) ===== */
+const HUM={ready:false};
+const JM={neck:1.50,waist:.97,knee:.54,ankle:.12,sh:.22,wr:.66},JF={neck:1.45,waist:.95,knee:.53,ankle:.10,sh:.16,wr:.60};
+function clothMat(src,L){const m=src.clone();const J=L.sex==="f"?JF:JM;const C=c=>LIN(c);
+ const U={uSkin:{value:C(L.skin)},uShirt:{value:C(0xe9e1cf)},uCoat:{value:C(L.col)},uBreech:{value:C(L.sex==="f"?L.col:[0x4a3b2a,0x2e3a46,0x5b4a33][Math.floor(Math.random()*3)])},uStock:{value:C(L.sex==="f"?L.col:0xd9d2bf)},uShoe:{value:C(0x231a12)},uJ:{value:new THREE.Vector4(J.neck,J.waist,J.knee,J.ankle)},uArm:{value:new THREE.Vector2(J.sh,J.wr)},uF:{value:L.sex==="f"?1:0},uCt:{value:L.coat?1:0}};
+ if(m.normalScale)m.normalScale.set(.45,.45);
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader="varying vec3 vBP;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvBP=position;");
+  sh.fragmentShader="varying vec3 vBP;uniform vec3 uSkin,uShirt,uCoat,uBreech,uStock,uShoe;uniform vec4 uJ;uniform vec2 uArm;uniform float uF,uCt;\n"+sh.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>
+  {vec3 P=vBP;float ax=abs(P.x);float lum=dot(diffuseColor.rgb,vec3(.299,.587,.114));float k=.72+.5*lum;vec3 c;
+   if(P.y>uJ.x||ax>uArm.y)c=uSkin*(.55+.7*lum);
+   else if(ax>uArm.x){c=(uCt>.5?uCoat:uShirt)*k;if(ax>uArm.y-.07)c=uShirt*k;}
+   else if(P.y>uJ.y){c=(uCt>.5?uCoat:uShirt)*k;if(uCt>.5&&ax<.075&&P.z>0.)c=uShirt*k;if(P.y<uJ.y+.06)c=vec3(.12,.09,.06)*k;}
+   else if(uF>.5)c=(P.y>uJ.w?uCoat*k:uShoe*k);
+   else if(P.y>uJ.z){c=(uCt>.5&&P.y>uJ.y-.24)?uCoat*k:uBreech*k;}
+   else if(P.y>uJ.w)c=uStock*k;else c=uShoe*k;
+   diffuseColor.rgb=c;}`)};
+ m.customProgramCacheKey=()=>"cloth";return m}
+function hat3D(kind){const g=new THREE.Group();const f=ROUGH(kind==="straw"?0xd9c27a:kind==="scarf"?0xa3412f:0x1d1a16);
+ if(kind==="tricorn"){const b=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.05,3),f);b.rotation.y=Math.PI;b.scale.set(1.15,1,1.15);g.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.125,.11,14),f);c.position.y=.07;g.add(c)}
+ else if(kind==="straw"){g.add(new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.02,18),f));const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.11,14),f);c.position.y=.06;g.add(c)}
+ else if(kind==="scarf"){const s=new THREE.Mesh(new THREE.SphereGeometry(.118,16,10,0,Math.PI*2,0,Math.PI/2),f);g.add(s)}
+ g.traverse(m=>{if(m.isMesh)m.castShadow=true});return g}
+function attachToHead(root,obj,head){root.updateMatrixWorld(true);const inv=head.matrixWorld.clone().invert();obj.updateMatrixWorld(true);obj.applyMatrix4(inv);head.add(obj)}
+function dress(g){const L=g.userData.look;if(!L||g.userData.dressed)return;const base=L.sex==="f"?HUM.f:HUM.m;const c=THREE.SkeletonUtils.clone(base);
+ c.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(/Superhero/.test(m.material.name))m.material=clothMat(m.material,L)}});
+ const head=c.getObjectByName("Head");
+ const hk=L.hair||(L.sex==="f"?"buns":"parted");if(HUM.hair[hk]){const h=THREE.SkeletonUtils.clone(HUM.hair[hk]);if(L.hairCol)h.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(L.hairCol)}});attachToHead(c,h,head)}
+ const br=THREE.SkeletonUtils.clone(L.sex==="f"?HUM.hair.browF:HUM.hair.browM);attachToHead(c,br,head);
+ if(L.beard&&HUM.hair.beard){const b=THREE.SkeletonUtils.clone(HUM.hair.beard);b.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(0x0d0b09)}});attachToHead(c,b,head)}
+ if(L.hat&&L.hat!=="none"){const h=hat3D(L.hat);h.position.set(0,(L.sex==="f"?1.74:1.8),-.01);attachToHead(c,h,head)}
+ g.children.forEach(ch=>ch.visible=false);c.scale.setScalar(1/.95*.97);g.add(c);
+ const mix=new THREE.AnimationMixer(c),A={};for(const k in HUM.clips)A[k]=mix.clipAction(HUM.clips[k]);
+ g.userData.dressed=true;g.userData.mix=mix;g.userData.A=A;g.userData.cur=null;play(g,"Idle_Loop",0);mix.update(Math.random()*3)}
+function play(g,name,fade=.25){const u=g.userData;if(!u.A||u.cur===name||!u.A[name])return;const a=u.A[name];a.reset().setEffectiveWeight(1).fadeIn(fade).play();if(u.cur&&u.A[u.cur])u.A[u.cur].fadeOut(fade);u.cur=name}
+async function loadHumans(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const Lg=new THREE.GLTFLoader();const ld=u=>new Promise((ok,ko)=>Lg.load(u,ok,undefined,ko));
+ try{gT++;upd();const R2=await Promise.all(["chars/uomo.glb","chars/donna.glb","chars/animazioni.glb","chars/hair_simpleparted.glb","chars/hair_long.glb","chars/hair_beard.glb","chars/hair_buns.glb","chars/eyebrows_regular.glb","chars/eyebrows_female.glb"].map(ld));
+  HUM.m=R2[0].scene;HUM.f=R2[1].scene;HUM.clips={};R2[2].animations.forEach(c=>HUM.clips[c.name]=c);
+  HUM.hair={parted:R2[3].scene,long:R2[4].scene,beard:R2[5].scene,buns:R2[6].scene,browM:R2[7].scene,browF:R2[8].scene};HUM.ready=true;gN++;upd();
+  [player,...talkers.map(t=>t.g),...crowd.map(c=>c.g)].forEach(dress);
+  crowd.forEach((c,i)=>{if(c.work)play(c.g,["Fixing_Kneeling","Push_Loop","PickUp_Table","Interact"][i%4])});
+ }catch(e){gN++;upd();console.warn("personaggi",e)}}
 /* giocatore */
-let player;function buildPlayer(){if(player)scene.remove(player);player=figure(new THREE.Color(P.shirt).getHex(),P.hat,{skin:new THREE.Color(P.skin).getHex()});scene.add(player);player.position.set(1,DOCK.y,-22);player.rotation.y=Math.PI}
+let player;function buildPlayer(){if(player)scene.remove(player);player=figure(new THREE.Color(P.shirt).getHex(),P.hat,{skin:new THREE.Color(P.skin).getHex(),sex:P.sex||"m",hair:P.sex==="f"?"buns":"long"});scene.add(player);if(HUM.ready)dress(player);player.position.set(1,DOCK.y,-22);player.rotation.y=Math.PI}
 buildPlayer();
 /* PNG parlanti */
-const talkers=NPC.map(n=>{const g=figure(n.col,n.hat,{beard:n.beard});let x=n.pos[0],z=n.pos[1],y=hAt(x,z);if(n.inside)y=TV.y;if(n.deck)y=DECKY;if(n.id==="marinaio")y=DOCK.y;if(n.id==="guida")y=Math.max(hAt(x,z),.55);g.position.set(x,y,z);scene.add(g);
+const talkers=NPC.map(n=>{const g=figure(n.col,n.hat,{beard:n.beard,sex:n.sex,skin:n.skin,hair:n.hair,hairCol:n.hairCol});let x=n.pos[0],z=n.pos[1],y=hAt(x,z);if(n.inside)y=TV.y;if(n.deck)y=DECKY;if(n.id==="marinaio")y=DOCK.y;if(n.id==="guida")y=Math.max(hAt(x,z),.55);g.position.set(x,y,z);scene.add(g);
  const ring=add(new THREE.RingGeometry(.7,.85,24),new THREE.MeshBasicMaterial({color:n.kind==="m"?0xb48cf0:n.kind==="g"?0x3fbf7f:0xe9c04b,side:THREE.DoubleSide,transparent:true,opacity:.85}),x,y+.06,z,{rx:-Math.PI/2,cs:false});
  return{n,g,ring}});
 /* folla: marinai che lavorano e passanti */
 const crowd=[];const CC=[0x8a3b2a,0x2f5a7a,0x6d5a2a,0x5a4a3a,0x7a2f4a,0x3e5a2f,0xb59a5a];
 const paths=[[[-30,-12],[20,-12]],[[-2,-18],[3,-44]],[[-20,6],[25,8]],[[-40,15],[-10,20]],[[5,12],[30,26]],[[-14,-6],[-14,12]],[[10,-12],[10,10]],[[-55,-4],[-30,-8]]];
-for(let i=0;i<16;i++){const p=paths[i%paths.length];const g=figure(CC[i%CC.length],["none","scarf","straw","tricorn"][i%4]);scene.add(g);crowd.push({g,p,t:Math.random(),sp:.02+Math.random()*.03,dir:1,work:i%5===0})}
+for(let i=0;i<16;i++){const p=paths[i%paths.length];const g=figure(CC[i%CC.length],["none","scarf","straw","tricorn"][i%4],{sex:i%6===3?"f":"m",skin:[0xc68e64,0x8d5a3b,0xe0b08a,0x5a3826,0xb47a52][i%5],hair:i%6===3?"buns":["parted","long","parted"][i%3],coat:i%2===0});scene.add(g);crowd.push({g,p,t:Math.random(),sp:.02+Math.random()*.03,dir:1,work:i%5===0})}
 
 /* ============ AUDIO (generato, nessun file esterno) ============ */
 let AC=null,master=null,sndOn=store.get("snd",true);
@@ -397,12 +440,12 @@ function menu(first){const o=$("#overlay");o.style.display="flex";
  <h3 style="margin:16px 0 6px">Come vuoi vivere Nassau 1717?</h3>
  <div class="grid3">${[["exp","🌍 Esplorazione libera","Cammini, osservi, parli con chi vuoi."],["did","📚 Viaggio didattico","Una visita guidata dalle prove: cinque tappe, ogni frase con la sua fonte."],["nar","🎭 Avventura narrativa","Incontri anche personaggi immaginari, come Captain Flint, sempre dichiarati come tali."]].map(m=>`<button class="mcard ${P.mode===m[0]?"on":""}" data-m="${m[0]}"><b>${m[1]}</b>${m[2]}</button>`).join("")}</div>
  <h3 style="margin:16px 0 6px">Il tuo personaggio</h3>
- <div class="row"><label>Nome <input id="pn" value="${esc(P.name)}" maxlength="20"></label><label>Camicia <input id="ps" type="color" value="${esc(P.shirt)}"></label><label>Pelle <select id="pk">${[["#f1c9a5","chiara"],["#c68e64","media"],["#8d5a3b","scura"],["#5a3826","molto scura"]].map(s=>`<option value="${s[0]}" ${P.skin===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label><label>Cappello <select id="ph">${[["tricorn","tricorno"],["scarf","fazzoletto"],["straw","paglia"],["none","nessuno"]].map(s=>`<option value="${s[0]}" ${P.hat===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label></div>
+ <div class="row"><label>Nome <input id="pn" value="${esc(P.name)}" maxlength="20"></label><label>Camicia <input id="ps" type="color" value="${esc(P.shirt)}"></label><label>Pelle <select id="pk">${[["#f1c9a5","chiara"],["#c68e64","media"],["#8d5a3b","scura"],["#5a3826","molto scura"]].map(s=>`<option value="${s[0]}" ${P.skin===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label><label>Corpo <select id="psx"><option value="m" ${P.sex!=="f"?"selected":""}>uomo</option><option value="f" ${P.sex==="f"?"selected":""}>donna</option></select></label><label>Cappello <select id="ph">${[["tricorn","tricorno"],["scarf","fazzoletto"],["straw","paglia"],["none","nessuno"]].map(s=>`<option value="${s[0]}" ${P.hat===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label></div>
  <div class="legend"><span class="bd g">🟢 DOCUMENTATO</span><span class="bd y">🟡 RICOSTRUITO</span><span class="bd r">🔴 NON DIMOSTRATO</span><span class="bd m">🎭 INVENTATO</span><span class="bd a">🤖 ASSISTENTE AI</span></div>
  <div class="row" style="margin-top:16px"><button class="go" id="enter">${first?"Entra a Nassau, 1717":"Torna a Nassau"}</button>${first?"":`<button class="btn" id="reset">Ricomincia le missioni</button>`}</div></div>`;
  o.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{o.querySelectorAll("[data-m]").forEach(x=>x.classList.remove("on"));b.classList.add("on");P.mode=b.dataset.m});
  if($("#reset"))$("#reset").onclick=()=>{done=new Set();store.set("done",[]);toast("Missioni azzerate")};
- $("#enter").onclick=()=>{P.name=$("#pn").value.trim()||"Viaggiatore";P.shirt=$("#ps").value;P.skin=$("#pk").value;P.hat=$("#ph").value;store.set("player",P);const pos=player.position.clone(),ry=player.rotation.y;buildPlayer();if(!first){player.position.copy(pos);player.rotation.y=ry}setMode(P.mode);o.style.display="none";audio();if(first)setTimeout(()=>talk(talkers[0]),700)}}
+ $("#enter").onclick=()=>{P.name=$("#pn").value.trim()||"Viaggiatore";P.shirt=$("#ps").value;P.skin=$("#pk").value;P.hat=$("#ph").value;P.sex=$("#psx").value;store.set("player",P);const pos=player.position.clone(),ry=player.rotation.y;buildPlayer();if(!first){player.position.copy(pos);player.rotation.y=ry}setMode(P.mode);o.style.display="none";audio();if(first)setTimeout(()=>talk(talkers[0]),700)}}
 $("#bmenu").onclick=()=>menu(false);
 
 /* ============ CICLO ============ */
@@ -419,6 +462,7 @@ function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   if(!tryMove(P0.x+dx,P0.z+dz)){tryMove(P0.x+dx,P0.z)||tryMove(P0.x,P0.z+dz)}
   const target=Math.atan2(dx,dz);let d=target-player.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));player.rotation.y+=d*Math.min(1,dt*10)}
  else{const gy=groundY(P0.x,P0.z,P0.y);if(gy!==null)P0.y+=(gy-P0.y)*Math.min(1,dt*14)}
+ if(HUM.ready){const pu=player.userData;if(pu.mix){play(player,mvL>.1?(run?"Sprint_Loop":"Walk_Loop"):"Idle_Loop");pu.mix.update(dt*(mvL>.1&&!run?Math.min(1.2,mvL*1.1):1))}}
  const ws=mvL>.1?(run?12:8):0;const u=player.userData;u.ph+=dt*ws;const sw=Math.sin(u.ph)*.6*(mvL>.1?1:0);u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;u.arms[0].rotation.x=-sw*.8;u.arms[1].rotation.x=sw*.8;
  /* telecamera alle spalle */
  const inside=P0.x>TV.x-TV.w/2&&P0.x<TV.x+TV.w/2&&P0.z>TV.z-TV.d/2&&P0.z<TV.z+TV.d/2;const dd=inside?Math.min(dist,3.8):dist;
@@ -426,10 +470,10 @@ function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  cam.position.lerp(tmp,Math.min(1,dt*6));cam.lookAt(P0.x,P0.y+1.6,P0.z);
  sun.position.set(P0.x+60,90,P0.z+40);sun.target.position.copy(P0);
  /* folla */
- crowd.forEach(c=>{const [a,b]=c.p;if(c.work){c.g.position.set(a[0]+(b[0]-a[0])*.5,hAt(a[0],a[1])>0?Math.max(hAt(a[0],a[1]),.55):.55,a[1]);c.g.userData.arms[0].rotation.x=Math.sin(t*3+c.t*9)*1.1;return}
+ crowd.forEach(c=>{const cu=c.g.userData;if(cu.mix){if(!c.work)play(c.g,"Walk_Loop");cu.mix.update(dt*(c.work?1:.85))}const [a,b]=c.p;if(c.work){c.g.position.set(a[0]+(b[0]-a[0])*.5,hAt(a[0],a[1])>0?Math.max(hAt(a[0],a[1]),.55):.55,a[1]);c.g.userData.arms[0].rotation.x=Math.sin(t*3+c.t*9)*1.1;return}
   c.t+=c.sp*dt*c.dir;if(c.t>1||c.t<0){c.dir*=-1;c.t=Math.max(0,Math.min(1,c.t))}const x=a[0]+(b[0]-a[0])*c.t,z=a[1]+(b[1]-a[1])*c.t;const gy=groundY(x,z,5);c.g.position.set(x,gy===null?.55:gy,z);c.g.rotation.y=Math.atan2((b[0]-a[0])*c.dir,(b[1]-a[1])*c.dir);const uu=c.g.userData;uu.ph+=dt*7;const s=Math.sin(uu.ph)*.5;uu.legs[0].rotation.x=s;uu.legs[1].rotation.x=-s;uu.arms[0].rotation.x=-s;uu.arms[1].rotation.x=s});
  /* PNG: guardano il giocatore, anello pulsante */
- near=null;let nd=3.2;talkers.forEach(tk=>{if(!tk.g.visible)return;const d=tk.g.position.distanceTo(P0);tk.ring.material.opacity=.5+Math.sin(t*3)*.3;if(d<8){tk.g.rotation.y=Math.atan2(P0.x-tk.g.position.x,P0.z-tk.g.position.z)}if(d<nd){nd=d;near=tk}});
+ near=null;let nd=3.2;talkers.forEach(tk=>{const tu=tk.g.userData;if(tu.mix){play(tk.g,dlgOpen&&cur===tk?"Idle_Talking_Loop":"Idle_Loop");tu.mix.update(dt)}if(!tk.g.visible)return;const d=tk.g.position.distanceTo(P0);tk.ring.material.opacity=.5+Math.sin(t*3)*.3;if(d<8){tk.g.rotation.y=Math.atan2(P0.x-tk.g.position.x,P0.z-tk.g.position.z)}if(d<nd){nd=d;near=tk}});
  if(near&&!dlgOpen){$("#prompt").style.display="block";$("#pname").textContent="con "+near.n.n}else $("#prompt").style.display="none";
  /* luoghi della missione */
  if(P.mode==="did"&&!done.has("fort")&&Math.hypot(P0.x-FORT.x,P0.z-FORT.z)<14){mark("fort");toast("📍 Il forte di Nassau, fatto costruire nel 1695 e poi lasciato andare in rovina");setTimeout(()=>{$("#dlg").innerHTML=`<button class="x" onclick="window.__closeDlg()">×</button><h3>Il forte di Nassau</h3>${lineHTML(["g","Il governatore Nicholas Trott ricostruì la città e fece un forte nel 1695, chiamandolo «Nassau» in onore di Guglielmo III d'Orange-Nassau.",["fort"]])}${lineHTML(["y","Qui lo vedi in rovina: le fonti parlano di attacchi spagnoli e di abbandono, ma la forma di queste mura è un'ipotesi."])}<div class="opts"><button onclick="window.__closeDlg()">Continua</button></div>`;$("#dlg").style.display="block";dlgOpen=true},300)}
@@ -444,6 +488,7 @@ setMode(P.mode);$("#load").remove();menu(true);step();
 /* ===== cielo fotografico e modelli 3D (Poly Haven, CC0), caricati in background ===== */
 if(THREE.RGBELoader){new THREE.RGBELoader().load("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",tx=>{const pm=new THREE.PMREMGenerator(R);const env=pm.fromEquirectangular(tx).texture;scene.environment=env;scene.background=env;tx.dispose();pm.dispose()})}
 const GL=THREE.GLTFLoader?new THREE.GLTFLoader():null,GC={};let gN=0,gT=0;
+setTimeout(()=>loadHumans(),50);
 const PHM=id=>`https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/${id}/${id}_1k.gltf`;
 function gltf(id){if(!GL)return Promise.reject();if(!GC[id]){gT++;upd();GC[id]=fetch("https://api.polyhaven.com/files/"+id).then(r=>r.json()).then(f=>new Promise((ok,ko)=>{const G=f.gltf["1k"].gltf,inc=G.include||{};const mg=new THREE.LoadingManager();mg.setURLModifier(u=>{for(const k in inc)if(u.endsWith(k))return inc[k].url;return u});new THREE.GLTFLoader(mg).load(G.url,g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});gN++;upd();ok(g.scene)},undefined,e=>{gN++;upd();ko(e)})}))}return GC[id]}
 function upd(){const el=$("#gl");if(!el)return;el.textContent=gN<gT?`Carico i modelli 3D… ${gN}/${gT}`:"";el.style.display=gN<gT?"block":"none"}

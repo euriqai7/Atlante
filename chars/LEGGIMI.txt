@@ -1,0 +1,2 @@
+Personaggi e animazioni: Quaternius, "Universal Base Characters" e "Universal Animation Library" (quaternius.com), licenza CC0 (pubblico dominio).
+Convertiti in GLB con texture ridotte per il web; vestiti del Settecento colorati via shader nella pagina nassau.html.
