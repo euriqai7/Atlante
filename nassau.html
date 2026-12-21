@@ -349,7 +349,7 @@ function dress(g){const L=g.userData.look;if(!L||g.userData.dressed)return;const
  g.userData.dressed=true;g.userData.mix=mix;g.userData.A=A;g.userData.cur=null;play(g,"Idle_Loop",0);mix.update(Math.random()*3)}
 function play(g,name,fade=.25){const u=g.userData;if(!u.A||u.cur===name||!u.A[name])return;const a=u.A[name];a.reset().setEffectiveWeight(1).fadeIn(fade).play();if(u.cur&&u.A[u.cur])u.A[u.cur].fadeOut(fade);u.cur=name}
 async function loadHumans(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const Lg=new THREE.GLTFLoader();const ld=u=>new Promise((ok,ko)=>Lg.load(u,ok,undefined,ko));
- try{gT++;upd();const R2=await Promise.all(["chars/uomo.glb","chars/donna.glb","chars/animazioni.glb","chars/hair_simpleparted.glb","chars/hair_long.glb","chars/hair_beard.glb","chars/hair_buns.glb","chars/eyebrows_regular.glb","chars/eyebrows_female.glb"].map(ld));
+ try{gT++;upd();const R2=await Promise.all(["chars/uomo.glb","chars/donna.glb","chars/animazioni.glb","chars/hair_simpleparted.glb","chars/hair_long.glb","chars/hair_beard.glb","chars/hair_buns.glb","chars/eyebrows_regular.glb","chars/eyebrows_female.glb"].map(u=>ld((/pages\.dev$|netlify\.app$|^localhost$/.test(location.hostname)?"":"https://atlante-sincronico.pages.dev/")+u)));
   HUM.m=R2[0].scene;HUM.f=R2[1].scene;HUM.clips={};R2[2].animations.forEach(c=>HUM.clips[c.name]=c);
   HUM.hair={parted:R2[3].scene,long:R2[4].scene,beard:R2[5].scene,buns:R2[6].scene,browM:R2[7].scene,browF:R2[8].scene};HUM.ready=true;gN++;upd();
   [player,...talkers.map(t=>t.g),...crowd.map(c=>c.g)].forEach(dress);

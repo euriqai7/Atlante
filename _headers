@@ -11,3 +11,7 @@
 /pleiades.pmtiles
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
+
+/chars/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
