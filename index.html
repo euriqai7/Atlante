@@ -5356,7 +5356,7 @@ function dm(map,y,on){try{if(!map||!map.svg||!window.d3)return;let g=map.svg.sel
  rs.forEach(r=>{let d="";for(const a of r.rs){let s="",ok=0;for(let i=0;i<a.length;i+=2){const q=pr([a[i],a[i+1]]);if(!q||!isFinite(q[0]))continue;s+=(ok?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1);ok++}if(ok>2)d+=s+"Z"}
   if(d)g.append("path").attr("d",d).attr("fill",`hsl(${r.h},60%,55%)`).attr("fill-opacity",.3).attr("stroke",`hsl(${r.h},60%,32%)`).attr("stroke-width",.6).append("title").text(nm(r))})}catch(e){}}
 const wurl=w=>w?"https://en.wikipedia.org/wiki/"+encodeURIComponent(w.replace(/ /g,"_")):null;
-window.BORD={load,has,draw,canvas,at,list,svg,wurl,act,nm,dm};window.__ATL={E,select,openModal};
+window.BORD={load,has,draw,canvas,at,list,svg,wurl,act,nm,dm};window.__ATL={E,select,openModal,S,CO};
 addEventListener("atlante:confini",()=>{try{if(typeof mdId!=="undefined"&&mdId!=null&&document.querySelector("#md:not([hidden]),.md.on"))renderModal()}catch(e){}try{FL&&FL.on&&(FL.texY=null)}catch(e){}});
 load(S.y);
 }
@@ -5653,16 +5653,16 @@ const atm=new THREE.Mesh(new THREE.SphereGeometry(1.12,64,48),new THREE.ShaderMa
 /* griglia di meridiani sottile */
 const grid=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(1.004,24,12)),new THREE.LineBasicMaterial({color:0xd8b46a,transparent:true,opacity:.07}));G.add(grid);
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
-const COL={};(typeof CO!=="undefined"?CO:[]).forEach(c=>COL[c.k]=new THREE.Color(c.hx));
+const COL={};((window.__ATL||{}).CO||[]).forEach(c=>COL[c.k]=new THREE.Color(c.hx));
 /* sfere-evento */
 const pinG=new THREE.SphereGeometry(1,16,12),pins=new THREE.Group();G.add(pins);const pinMat={};
 const mat=k=>pinMat[k]||(pinMat[k]=new THREE.MeshStandardMaterial({color:COL[k]||0xd8b46a,emissive:COL[k]||0xd8b46a,emissiveIntensity:.55,roughness:.35,metalness:.2}));
 const selM=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),new THREE.MeshStandardMaterial({color:0xffe2a0,emissive:0xd8b46a,emissiveIntensity:1.2,roughness:.2,metalness:.6}));G.add(selM);
 const ring=new THREE.Mesh(new THREE.RingGeometry(1,1.12,48),new THREE.MeshBasicMaterial({color:0xd8b46a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));G.add(ring);
 /* cubi-continente in orbita: la grandezza dice quanti eventi ha ogni continente vicino all'anno */
-const cubes=(typeof CO!=="undefined"?CO:[]).map((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial?new THREE.MeshPhysicalMaterial({color:c.hx,metalness:.3,roughness:.15,clearcoat:1,transparent:true,opacity:.92,emissive:c.hx,emissiveIntensity:.18}):new THREE.MeshStandardMaterial({color:c.hx}));m.userData={k:c.k,n:c.n,a:i/5*Math.PI*2,r:1.55+.08*(i%2),tilt:.35+.12*i,s:.08};sc.add(m);return m});
+const cubes=((window.__ATL||{}).CO||[]).map((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial?new THREE.MeshPhysicalMaterial({color:c.hx,metalness:.3,roughness:.15,clearcoat:1,transparent:true,opacity:.92,emissive:c.hx,emissiveIntensity:.18}):new THREE.MeshStandardMaterial({color:c.hx}));m.userData={k:c.k,n:c.n,a:i/5*Math.PI*2,r:1.55+.08*(i%2),tilt:.35+.12*i,s:.08};sc.add(m);return m});
 let lastY=null,lastSel=null,target=null,drag=null,vel=0;
-function rebuild(){if(typeof S==="undefined"||typeof E==="undefined")return;const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
+function rebuild(){const A=window.__ATL;if(!A||!A.S)return;const S=A.S,E=A.E;const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
  while(pins.children.length)pins.remove(pins.children[0]);const cnt={};
  const ev=E.filter(e=>e.la!=null&&e.lo!=null&&Math.abs(e.y-y)<=w&&(!S.cont||S.cont.has(e.c))).slice(0,500);
  ev.forEach(e=>{const m=new THREE.Mesh(pinG,mat(e.c));const k=1-Math.abs(e.y-y)/(w+1);m.scale.setScalar(.016+.022*k);m.position.copy(v3(e.la,e.lo,1.012));m.userData.e=e;pins.add(m);cnt[e.c]=(cnt[e.c]||0)+1});
@@ -5675,12 +5675,12 @@ function pick(ev){const r=host.getBoundingClientRect();mp.set((ev.clientX-r.left
 host.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,t:performance.now(),moved:0};host.setPointerCapture(ev.pointerId)});
 host.addEventListener("pointermove",ev=>{if(drag){const dx=ev.clientX-drag.x;drag.moved+=Math.abs(dx);G.rotation.y+=dx*.006;vel=dx*.006;drag.x=ev.clientX;target=null;tip.hidden=true;return}
  const e=pick(ev);if(e){const r=host.parentElement.getBoundingClientRect();tip.hidden=false;tip.innerHTML="";const b=document.createElement("b");b.textContent=e.y<0?(-e.y)+" a.C.":e.y;tip.append(b,document.createTextNode(e.n));tip.style.left=(ev.clientX-r.left+14)+"px";tip.style.top=(ev.clientY-r.top+14)+"px";host.style.cursor="pointer"}else{tip.hidden=true;host.style.cursor=""}});
-host.addEventListener("pointerup",ev=>{const d=drag;drag=null;if(d&&d.moved<5){const e=pick(ev);if(e&&typeof select==="function"){select(e.id,true);const c=document.querySelector(".card");}}});
+host.addEventListener("pointerup",ev=>{const d=drag;drag=null;if(d&&d.moved<5){const e=pick(ev);if(e&&window.__ATL)window.__ATL.select(e.id,true)}});
 host.addEventListener("pointerleave",()=>{tip.hidden=true});
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
 const clk=new THREE.Clock();
 (function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
- if(typeof S!=="undefined"&&(S.y!==lastY||S.sel!==lastSel)){lastY=S.y;lastSel=S.sel;rebuild()}
+ const AS=window.__ATL&&window.__ATL.S;if(AS&&(AS.y!==lastY||AS.sel!==lastSel)){lastY=AS.y;lastSel=AS.sel;rebuild()}
  if(!drag){if(target!=null){let d=target-G.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));G.rotation.y+=d*Math.min(1,dt*2.5);if(Math.abs(d)<.002)target=null}else{vel*=.95;G.rotation.y+=vel+(RM?0:dt*.04)}}
  ring.material.opacity=.75-.5*((t*.8)%1);ring.scale.setScalar(.04+.05*((t*.8)%1));
  cubes.forEach((c,i)=>{const u=c.userData;const a=u.a+(RM?0:t*(.18+.03*i));c.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*Math.sin(u.tilt)*.6+Math.sin(t*.7+i)*.05,Math.sin(a)*u.r*Math.cos(u.tilt));c.rotation.x+=RM?0:dt*.6;c.rotation.y+=RM?0:dt*.9;const s=c.scale.x+(u.s-c.scale.x)*Math.min(1,dt*3);c.scale.setScalar(s)});
