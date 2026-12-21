@@ -5717,7 +5717,7 @@ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.posi
 sc.add(new THREE.AmbientLight(0xffffff,.45));const dl=new THREE.DirectionalLight(0xfff1d6,1.2);dl.position.set(-3,5,6);sc.add(dl);const pl=new THREE.PointLight(0xd8b46a,.8,30);pl.position.set(0,-3,4);sc.add(pl);
 const W=new THREE.Group();sc.add(W);
 const NP={am:[.15,.42],eu:[.47,.2],af:[.5,.74],as:[.8,.32],oc:[.83,.8]},ZZ={am:.6,eu:-.8,af:.9,as:-.5,oc:1.2};
-const pos=k=>new THREE.Vector3((NP[k][0]-.5)*8,(.5-NP[k][1])*4.6,ZZ[k]);
+const pos=k=>new THREE.Vector3((NP[k][0]-.5)*9,(.5-NP[k][1])*5.2,ZZ[k]);
 const CO=()=>(window.__ATL||{}).CO||[];const sph={},col={};
 /* piano a griglia sotto la rete */
 const gr=new THREE.GridHelper(16,16,0x3a352b,0x26241f);gr.position.y=-2.9;gr.material.transparent=true;gr.material.opacity=.5;W.add(gr);
@@ -5732,7 +5732,7 @@ function build(ep){const cs=CO();if(!cs.length)return;
   for(let i=0;i<w*3;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.05+.02*w,12,10),new THREE.MeshBasicMaterial({color:0xfff2cf}));links.add(f);flows.push({f,cv,o:i/(w*3),sp:.12+.04*w})}
   tube.userData={cv,lb,w}});
  lab.innerHTML="";}
-function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.1?16:11;cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth||1,h=host.clientHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.1?13:8.6;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let cur=null;document.addEventListener("atl-epoca",e=>{cur=e.detail;build(cur)});
 const A=window.__ATL;if(A&&A.EP&&!cur){cur=A.EP[5]||A.EP[0];build(cur)}
@@ -5745,7 +5745,7 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
  R.render(sc,cam);
  /* etichette HTML proiettate */
  const w=host.clientWidth,h=host.clientHeight;let html="";
- for(const k in sph){v.copy(sph[k].m.position).applyMatrix4(W.matrixWorld).project(cam);html+=`<span class="c" style="left:${(v.x+1)/2*w}px;top:${(1-v.y)/2*h}px">${sph[k].n}</span>`}
+ for(const k in sph){v.copy(sph[k].m.position).applyMatrix4(W.matrixWorld).project(cam);html+=`<span class="c" style="left:${(v.x+1)/2*w}px;top:${(1-v.y)/2*h+38}px">${sph[k].n}</span>`}
  if(w>480)links.children.forEach(o=>{if(o.userData&&o.userData.lb&&o.userData.w>=2){o.userData.cv.getPoint(.5,v);v.applyMatrix4(W.matrixWorld).project(cam);html+=`<span style="left:${(v.x+1)/2*w}px;top:${(1-v.y)/2*h-14}px">${o.userData.lb.replace(/</g,"&lt;")}</span>`}});
  if(lab._h!==html){lab.innerHTML=html;lab._h=html}})();
 })();
