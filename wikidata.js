@@ -44,7 +44,7 @@ const CAT={
 
 function query(cat,a,b,lim){
  if(CAT[cat].sl&&!lim){ /* personaggi: tante piccole richieste, per non far scadere Wikidata */
-  const step=a>=1500?5:a>=500?20:100,parts=[];for(let x=a;x<b;x+=step)parts.push([x,Math.min(b,x+step)]);
+  const step=Math.max(a>=1500?5:a>=500?20:100,Math.ceil((b-a)/20)),parts=[];for(let x=a;x<b;x+=step)parts.push([x,Math.min(b,x+step)]);
   const out=[];let k=0;
   const worker=()=>k>=parts.length?Promise.resolve():query1(cat,parts[k][0],parts[k++][1],60).then(r=>{out.push(...r)},()=>{}).then(worker);
   return Promise.all([worker(),worker(),worker()]).then(()=>{if(!out.length)throw new Error("nessuna risposta");return out.sort((x,y)=>y.s-x.s).slice(0,150)});
