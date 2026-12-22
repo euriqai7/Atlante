@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Atlante">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<script src="config.js"></script>
+<script>performance.mark("s0")</script><script src="config.js"></script>
 <meta name="claude:search" content="Atlante storico interattivo dei cinque continenti dal 10.000 a.C. al 2026. Si scorre il tempo con un nastro a scorrimento libero sempre visibile, su una griglia a corsie e su una linea temporale con fasce d'epoca e schede illustrate, si confrontano due anni, si esplorano sei epoche chiave, un globo 3D e una mappa del mondo con confini reali, imperi, rotte commerciali, energia e popolazione, e scenari controfattuali. Include un gioco, la macchina del tempo, con modalità classica, a tempo, esperto, sfida del giorno e prima o dopo, e un passaporto con progressi e traguardi. Ogni evento si apre in una scheda di dettaglio a comparsa, espandibile. Sembra una carta cronologica illustrata in stile atlante, con bibliografia ragionata.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1360,7 +1360,7 @@ body[data-v="origini"] #dock{display:none}
 .pvit p{margin:0;font-family:Fraunces,Georgia,serif;font-size:17px}.pvit footer{font-size:12.5px;color:var(--mut);margin-top:4px}
 .pvtx{margin:0;padding-left:18px;font-size:14px}.pvtx a{color:var(--ink)}
 </style>
-<script>{
+<script>performance.mark("s1")</script><script>{
 const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"]};
 const WK=t=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(t.replace(/ /g,"_"));
 const DOI=d=>"https://doi.org/"+d;
@@ -1854,11 +1854,11 @@ pick("sap");O.cur=2e6;setCur(O.cur);
 </section>
 <footer><div class="in">Atlante sincronico del mondo · Eventi, date e coordinate selezionati a scopo divulgativo; gli scenari controfattuali sono ipotesi ragionate, non ricostruzioni storiche. · <a href="crediti.html">Crediti e licenze</a> · <a href="privacy.html">Privacy</a></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+<script>performance.mark("s2")</script><script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
+<script>performance.mark("s3")</script><script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js"></script>
+<script>performance.mark("s4")</script><script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"></script>
+<script>performance.mark("s5")</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>performance.mark("s6")</script><script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2830,7 +2830,8 @@ function drawEarth(cv,K=1){const W=2048*K,H=1024*K;cv.width=W;cv.height=H;const 
  if(!feats){x.fillStyle="#eaf1f2";x.fillRect(0,Y(-68),W,H-Y(-68));x.fillStyle="rgba(234,241,242,.75)";x.fillRect(0,0,W,Y(84))}}
 function realLand(){try{const t=window.Datamap&&Datamap.prototype.worldTopo;if(!t||!window.topojson||!window.d3)return null;return topojson.feature(t,t.objects.world).features}catch(err){return null}}
 
-const G=(()=>{const box=$("#gl");
+let G0=null;const G={update(){if(G0&&G0.update)G0.update()},focus(a,b){if(G0&&G0.focus)G0.focus(a,b)}};
+function initGlobe(){if(G0)return;G0=(()=>{const box=$("#gl");
  const fail=m=>{const p=document.createElement("p");p.className="gfail";p.textContent=m;box.appendChild(p);return null};
  if(!window.THREE)return fail("Il globo 3D non si è caricato: serve la libreria Three.js e un browser con WebGL. Le altre sezioni funzionano normalmente.");
  const T=THREE;let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(err){return fail("Questo browser non supporta WebGL: il globo non può essere mostrato.")}
@@ -2875,6 +2876,8 @@ const G=(()=>{const box=$("#gl");
  const gio=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)loop()});gio.observe(box);
  function loop(){if(!run)return;tk+=.08;if(myst&&!RM)myst.scale.setScalar(1+.35*Math.sin(tk));if(spin)rot.tlo+=.06;rot.la+=(rot.tla-rot.la)*.07;rot.lo+=(rot.tlo-rot.lo)*.07;cam.position.z+=(zoom-cam.position.z)*.1;grp.rotation.set(rot.la*D,-rot.lo*D,0);R.render(sc,cam);requestAnimationFrame(loop)}
  return {update,focus}})();
+if(G0&&G0.update)G0.update()}
+{const gb=$("#gl");if(gb&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();initGlobe()}},{rootMargin:"400px"});io.observe(gb)}else initGlobe()}
 
 const M=(()=>{const el=$("#gmap");let map=null,pw=0;
  function make(){if(map||!el.clientWidth)return;if(!window.Datamap){if(!el.querySelector(".gfail")){const p=document.createElement("p");p.className="gfail";p.textContent="La mappa non si è caricata: controlla la connessione. Le altre sezioni funzionano normalmente.";el.appendChild(p)}return}pw=el.clientWidth;
@@ -2917,7 +2920,7 @@ function renderGInfo(){const e=E[S.sel],tc=tt&&ti>=0?TOUR[ti]:null;
  parts.push(`<div class="gk">${CO.map(c=>`<span><i style="background:${c.hx}"></i>${c.n}</span>`).join("")}</div>`);
  $("#glay").innerHTML=parts.join("")}
 
-performance.mark("L1059");/* Profilo e traguardi */
+performance.mark("L1062");/* Profilo e traguardi */
 const PK="atlante-profilo";
 let P={name:"",games:0,jumps:0,pts:0,best:0,exact:0,seen:{},badges:{},daily:{d:"",s:0},streak:0};
 try{const o=JSON.parse(localStorage.getItem(PK)||"null");if(o&&typeof o==="object")P={...P,...o};const ob=+localStorage.getItem("atlante-best")||0;if(ob>P.best)P.best=ob}catch(err){}
@@ -2929,7 +2932,7 @@ function award(k){if(P.badges[k])return;P.badges[k]=today();saveP();const b=BADG
 function see(e){if(P.seen[e.n])return;P.seen[e.n]=1;saveP();const s=E.filter(x=>P.seen[x.n]);
  if(s.filter(x=>x.y<1492).length>=15)award("medieval");if(CO.every(c=>s.filter(x=>x.c===c.k).length>=10))award("world");if(s.length>=NVE()/2)award("coll");renderPass()}
 
-performance.mark("L1071");/* Gioco: la macchina del tempo */
+performance.mark("L1074");/* Gioco: la macchina del tempo */
 const ROUNDS=8,mask=t=>t.replace(/\b([1-9]\d\d|1\d\d\d|20[0-2]\d)\b/g,"····");
 const MODES={cla:["Classica","8 salti, indizi disponibili."],lam:["Lampo","20 secondi per salto, bonus per i secondi avanzati."],esp:["Esperto","Niente titolo, tema né indizi. Punti ×1,5."],day:["Sfida del giorno","Gli stessi 8 eventi per tutti, cambiano ogni giorno."],ord:["Prima o dopo","Quale dei due eventi è venuto prima? Serie senza fine."]};
 const ERAS=[["Tutte le epoche",YMIN,2026],["Antichità",YMIN,799],["Medioevo",800,1491],["Età moderna",1492,1799],["Contemporanea",1800,2026]];
@@ -3006,7 +3009,7 @@ gg.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)retur
 $("#mexp").onclick=()=>setMode(false);$("#mplay").onclick=()=>setMode(true);
 const hashGo=()=>{if(location.hash==="#gioca"&&!GM.on)setMode(true)};addEventListener("hashchange",hashGo);
 
-performance.mark("L1148");/* Passaporto */
+performance.mark("L1151");/* Passaporto */
 function bars(list){return list.map(([lab,col,tot,got])=>`<div class="pbar"><span>${lab}</span><span class="tr"><i style="width:${tot?got/tot*100:0}%;background:${col}"></i></span><span class="num nw">${got}/${tot}</span></div>`).join("")}
 function renderPass(){const s=E.filter(e=>!e.hid&&P.seen[e.n]);
  $("#pstats").innerHTML=[[s.length+"/"+NVE(),"Eventi scoperti"],[P.games,"Partite completate"],[P.jumps,"Salti nel tempo"],[P.best.toLocaleString("it-IT"),"Record di punti"],[P.exact,"Centri perfetti"],[P.streak,"Serie record in Prima o dopo"]].map(t=>`<div class="tile"><b class="num">${t[0]}</b><span>${t[1]}</span></div>`).join("");
@@ -3103,7 +3106,7 @@ out:"Vulcani, malattie e clima hanno cambiato più volte il corso della storia, 
 ["e","Intelligenza artificiale generativa","Programmi che scrivono e disegnano: un'altra tecnica che cambia chi produce e chi controlla il sapere."]],
 out:"Ogni nuovo mezzo ha allargato il numero di persone che possono leggere e scrivere, e ha messo in crisi chi controllava il sapere prima. Ogni volta, però, sono nati anche nuovi poteri."}];
 
-performance.mark("L1245");/* Ricerca istantanea, scuola (lezioni e quiz), contenuti degli utenti */
+performance.mark("L1248");/* Ricerca istantanea, scuola (lezioni e quiz), contenuti degli utenti */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const clean=(s,max)=>String(s==null?"":s).replace(/[\u0000-\u001f\u007f]/g," ").replace(/[<>"'&`]/g,c=>({"<":"‹",">":"›",'"':"”","'":"’","&":"＆","`":"’"})[c]).replace(/\s+/g," ").trim().slice(0,max);
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -3114,7 +3117,7 @@ P.les=P.les&&typeof P.les==="object"?P.les:{};P.quiz=P.quiz&&typeof P.quiz==="ob
 BADGES.push(["quiz","Primo della classe","Rispondi giusto a tutte le domande di un quiz da almeno 10 domande."],["lesson","Lezione imparata","Supera la verifica di una lezione guidata con almeno 4 risposte giuste su 5."]);
 Object.defineProperty(BIB,"ugc",{value:{g:"Contributi",a:"Voce aggiunta da un utente",t:"non verificata dalla redazione dell'atlante",e:"Controlla la fonte indicata nella scheda",u:"",q:"storia mondiale"},enumerable:false});
 
-performance.mark("L1256");/* ---------- Contenuti degli utenti ---------- */
+performance.mark("L1259");/* ---------- Contenuti degli utenti ---------- */
 const NB=E.length,NPB=PP.length;
 const ORIG=E.map(e=>({n:e.n,y:e.y,c:e.c,sc:e.sc,lv:e.lv,d:e.d,la:e.la,lo:e.lo}));
 const PORIG=PP.map(p=>({n:p.n,b:p.b,d:p.d,ap:p.ap,c:p.c,t:p.t,role:p.role,bio:p.bio,la:p.la,lo:p.lo}));
@@ -3195,7 +3198,7 @@ let lastIds="";function resolveNames(){if(!USR||!USR.profiles)return;const ids=O
  DB.doc("correzioni/archivio").onSnapshot(s=>{const v=s.exists?(s.data()||{}):{};SH={ov:sanOV(v.ov,ENAMES,sanE),pov:sanOV(v.pov,PNAMES,sanP),hid:[...new Set(arr(v.hid).filter(n=>ENAMES.has(n)))],phid:[...new Set(arr(v.phid).filter(n=>PNAMES.has(n)))],ver:sanVer(v.ver,ENAMES),appr:arr(v.appr).filter(x=>typeof x==="string"&&x.length<200).slice(0,20000),st:sanST(v.st)};refresh()},()=>{});
 }catch(err){}})();
 
-performance.mark("L1337");/* Etichette e pulsanti di modifica nelle schede */
+performance.mark("L1340");/* Etichette e pulsanti di modifica nelle schede */
 function edInject(){certInject();const tg=mdb.querySelector(".mdtags");const it=mdKind==="p"?PP[mdId]:mdKind==="e"?E[mdId]:null;if(!tg||!it)return;rstInject(it,tg);
  const lab=it.ug==="wd"?"":it.ug==="red"?"Redazione":it.ug?whoLab(it.ug):it.mod?"Modificato":"";if(lab)tg.insertAdjacentHTML("beforeend",`<span class="ugt">${lab}</span>`);
  const dd=mdb.querySelector(".mdd");if(dd&&it.src)dd.insertAdjacentHTML("afterend",`<p class="mdsrc"><b>Fonte indicata:</b> ${esc(it.src)}</p>`);
@@ -3216,7 +3219,7 @@ md.addEventListener("click",ev=>{const b=ev.target.closest("[data-ed]");if(!b)re
  else if(a==="reset"){const n=(k==="e"?ORIG:PORIG)[id].n;[SH,UG].forEach(L=>{if(L===SH&&!shared())return;delete (k==="e"?L.ov:L.pov)[n]});persistOv();refresh();reMd();toast("Voce originale ripristinata")}
  else if(a==="mod"){modRemove(it.ug,k,it.uu);closeModal()}});
 
-performance.mark("L1358");/* Modulo di inserimento e modifica */
+performance.mark("L1361");/* Modulo di inserimento e modifica */
 const DLL={eu:[48,10],as:[30,100],af:[5,20],am:[15,-80],oc:[-25,140]};let FM=null;
 const opt=(v,cur,lab)=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${lab}</option>`;
 function openForm(k,id){const it=id==null?null:(k==="p"?PP[id]:E[id]);const was=!md.hidden;mdKind="f";mdId=null;if(!was)mdBack=document.activeElement;md.hidden=false;md.classList.remove("mdbig");document.documentElement.classList.add("mdopen");md.dataset.prev="";md.dataset.next="";
@@ -3262,7 +3265,7 @@ function saveItem(k,x){const L=k==="e"?E:PP,it=FM.id==null?null:L[FM.id],list=k=
  refresh();const id=key?(k==="e"?UIX:PUIX)[key]:it.id;closeModal();
  if(k==="e"){select(id,true);openModal(id)}else openPerson(id);toast(it?"Modifiche salvate":"Aggiunto all'atlante")}
 
-performance.mark("L1404");/* Sezione «I tuoi contenuti» */
+performance.mark("L1407");/* Sezione «I tuoi contenuti» */
 function renderEd(){const el=$("#edmine");if(!el)return;const me=E.filter(e=>e.ug==="me"&&!e.hid).sort((a,b)=>a.y-b.y),mp=PP.filter(p=>p.ug==="me"&&!p.hid).sort((a,b)=>a.b-b.b);
  const b=$("#edmode");b.setAttribute("aria-pressed",ED.on);b.textContent=ED.on?"Modalità modifica: attiva":"Modalità modifica: spenta";document.documentElement.classList.toggle("edon",ED.on);
  $("#edsync").textContent=!DB?(SYNC==="local"?"I tuoi contenuti restano salvati in questo browser, su questo dispositivo. Usa Esporta per conservarli o passarli a qualcuno.":""):
@@ -3292,7 +3295,7 @@ $("#edimp").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.fi
   Object.assign(UG.ov,u.ov);Object.assign(UG.pov,u.pov);UG.hid=[...new Set([...UG.hid,...u.hid])];UG.phid=[...new Set([...UG.phid,...u.phid])];Object.assign(UG.ver,u.ver);
   n+=Object.keys(u.ov).length+Object.keys(u.pov).length;persistMine();refresh();toast(n?`Importati ${n} elementi`:"Nessun elemento valido nel file")});ev.target.value=""});
 
-performance.mark("L1434");/* ---------- Ricerca istantanea ---------- */
+performance.mark("L1437");/* ---------- Ricerca istantanea ---------- */
 const SECS=[["griglia","Griglia comparativa"],["linea","Linea del tempo"],["epoche","Epoche e connessioni"],["confronto","Confronto tra epoche"],["aree","Confronto tra aree geografiche"],["protagonisti","Protagonisti"],["scuola","Scuola: lezioni guidate e quiz"],["globo","Globo e mappa"],["controfattuali","Laboratorio dei controfattuali"],["editor","I tuoi contenuti"],["passaporto","Passaporto del tempo"],["fonti","Fonti e libri"]];
 const sp=$("#sp"),spq=$("#spq");let SR=[],SI=0;
 const rxe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -3335,7 +3338,7 @@ document.addEventListener("keydown",e=>{const typing=e.target.closest&&e.target.
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();sp.hidden?spOpen():spClose();return}
  if(e.key==="/"&&!typing&&sp.hidden&&md.hidden){e.preventDefault();spOpen()}});
 
-performance.mark("L1477");/* ---------- Lezioni guidate ---------- */
+performance.mark("L1480");/* ---------- Lezioni guidate ---------- */
 const LS={k:null,i:0};
 const lesItem=s=>s[0]==="e"?{k:"e",x:E[oIdx(s[1])]}:{k:"p",x:PP[pIdx(s[1])]};
 const lesYear=it=>it.k==="e"?it.x.y:Math.max(1,Math.round((Math.max(1,it.x.b)+pEnd(it.x))/2));
@@ -3360,7 +3363,7 @@ $("#sles").addEventListener("click",e=>{const t=e.target.closest("button");if(!t
  else if(a==="globe"){const L=LES.find(l=>l.k===LS.k),s=L.st[LS.i-1];if(s){const it=lesItem(s);$("#globo").scrollIntoView();if(G)G.focus(it.x.la,it.x.lo)}}
  else if(a==="verify"){QZ.les=LS.k;qStart();$("#scuola").scrollIntoView({behavior:"smooth"})}});
 
-performance.mark("L1502");/* ---------- Quiz ---------- */
+performance.mark("L1505");/* ---------- Quiz ---------- */
 const QZ={st:"set",n:10,lvl:"base",useF:false,les:null,qs:[],i:0,ok:0,pick:null,wrong:[]};
 const esp=()=>QZ.lvl==="esp";
 function gYear(e,c){const gap=esp()?6:30,far=esp()?160:2100,ys=[...new Set(c.ev.map(o=>o.y))].filter(y=>Math.abs(y-e.y)>=gap&&Math.abs(y-e.y)<=far),ch=[];
@@ -3418,13 +3421,13 @@ document.addEventListener("keydown",e=>{if(QZ.st!=="q"||!md.hidden||!sp.hidden||
  const r=$("#squiz").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  if(/^[1-4]$/.test(e.key)&&QZ.pick==null){const j=+e.key-1;if(QZ.qs[QZ.i].o[j]){e.preventDefault();qAnswer(j)}}else if(e.key==="Enter"&&QZ.pick!=null&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();qNext()}});
 
-performance.mark("L1560");/* Schede della sezione Scuola e modalità classe */
+performance.mark("L1563");/* Schede della sezione Scuola e modalità classe */
 function scTab(t){$$("[data-sct]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sct===t));$("#sles").hidden=t!=="les";$("#squiz").hidden=t!=="quiz";if(t==="quiz"&&QZ.st==="set")renderQuiz()}
 $("#sctabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.sct){scTab(b.dataset.sct);return}
  if(b.id==="classe"){const on=!document.documentElement.classList.contains("classe");document.documentElement.classList.toggle("classe",on);b.setAttribute("aria-pressed",on);toast(on?"Modalità classe: testo grande per la lavagna":"Modalità classe spenta")}});
 applyUG();renderEd();renderLes();renderQuiz();
 
-performance.mark("L1566");/* Certificato di attendibilità della fonte */
+performance.mark("L1569");/* Certificato di attendibilità della fonte */
 const CHK="14 dicembre 2026";
 const CERT={
 "Amundsen al Polo Sud":{d:"14 dicembre 1911",prim:"Diari di Roald Amundsen e il suo resoconto «Sydpolen» (1912)",chk:["Library of Congress","National Geographic","Scientific American (1912)"],map:"Routes of Captain R. Amundsen's South Pole Expedition 1911–1912, Royal Geographical Society, 1912 (copia alla Library of Congress)",mapl:"https://blogs.loc.gov/maps/2021/09/reaching-the-south-pole-during-the-heroic-age-of-exploration/",media:"National Geographic; Fram Museum, Oslo",arch:["fram","nb","npi","rgs"]},
@@ -3473,7 +3476,7 @@ function renderVstat(){const el=$("#vstat");if(!el)return;const V=VER(),k={doc:0
  <button id="fconly" aria-pressed="${FCONLY}">${FCONLY?"Mostra tutti gli eventi":"Mostra solo gli eventi controllati"}</button>`}
 document.addEventListener("click",ev=>{if(ev.target.id!=="fconly")return;FCONLY=!FCONLY;applyF();renderVstat();toast(FCONLY?"Atlante filtrato: solo eventi con fact-check":"Tutti gli eventi")});
 
-performance.mark("L1615");/* Fact-check della redazione */
+performance.mark("L1618");/* Fact-check della redazione */
 const W=t=>"https://en.wikipedia.org/wiki/"+t;
 const FC={
 "Inaugurazione dell'Anfiteatro Flavio":{v:"ok",d:"80 d.C.",s:[["Cassio Dione, Storia romana 66.25 (Loeb, pubblico dominio, su LacusCurtius)","https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/66*.html"],["Svetonio, Vita di Tito 7 (Loeb, pubblico dominio, su LacusCurtius)","https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Titus*.html"],["Wikipedia, Colosseum",W("Colosseum")]],n:"Le cifre degli animali e dei combattimenti variano tra le fonti antiche; i cento giorni di giochi sono in Cassio Dione."},
@@ -3757,11 +3760,11 @@ const FC={
 "Il naufragio del dirigibile Italia":{v:"dis",d:"25 maggio 1928",s:[["Rivista Springer, 2025","https://link.springer.com/article/10.1007/s00016-025-00338-9"],["Smithsonian National Air and Space Museum","https://airandspace.si.edu/stories/editorial/santas-balloons-and-arctic-airships"]],n:"Lo Smithsonian scrive che il dirigibile sorvolò il Polo il 23 maggio e precipitò il giorno dopo."},
 "Hillary e Tenzing sull'Everest":{v:"ok",d:"29 maggio 1953, alle 11.30",s:[["Royal Geographical Society","https://www.rgs.org/our-collections/buy-and-license-images/platinum-prints/everest-1953"],["NZHistory, Ministero della Cultura neozelandese","https://nzhistory.govt.nz/edmund-hillary-and-tensing-norgay-reach-summit-of-everest"]]}};
 
-performance.mark("L1899");/* Seconda fonte (regola: sempre Treccani o istituzione + Wikipedia) */
+performance.mark("L1902");/* Seconda fonte (regola: sempre Treccani o istituzione + Wikipedia) */
 const WADD={"Morte di Augusto":"Augustus","Eruzione del Vesuvio":"Eruption_of_Mount_Vesuvius_in_79_AD","Regno di Aksum":"Kingdom_of_Aksum","Ezana si converte":"Kingdom_of_Aksum","Teotihuacan":"Teotihuacan","Cultura moche":"Moche_culture","Fine della dinastia Han":"Han_dynasty","Età classica maya":"Maya_civilization","Editto di Milano":"Edict_of_Milan","Impero Gupta":"Gupta_Empire","Fondazione di Costantinopoli":"Constantinople","Sacco di Roma":"Sack_of_Rome_(410)","I Vandali in Africa":"Vandal_Kingdom","Aryabhatiya":"Aryabhatiya","Codice di Giustiniano":"Code_of_Justinian","Peste di Giustiniano":"Plague_of_Justinian","Tiwanaku":"Tiwanaku","Dinastia Tang":"Tang_dynasty","Conquista araba dell'Egitto":"Muslim_conquest_of_Egypt","Impero del Ghana e l'oro del Sahara":"Ghana_Empire","Trattato di Verdun":"Treaty_of_Verdun","Sutra del Diamante":"Diamond_Sutra","Crollo delle città maya classiche":"Maya_civilization","Dinastia Song":"Song_dynasty","Fondazione del Cairo":"History_of_Cairo","Formula della polvere da sparo":"Wujing_Zongyao","Scisma d'Oriente":"East%E2%80%93West_Schism","Battaglia di Hastings":"Battle_of_Hastings","Egira":"Hijrah","Volo dei fratelli Wright":"Wright_brothers","Smartphone":"IPhone_(1st_generation)","Nascita dell'ONU":"Charter_of_the_United_Nations","Pandemia di Covid-19":"COVID-19_pandemic","Argento di Potosí":"Cerro_Rico","Apollo 11":"Apollo_11"};
 for(const k in WADD)if(FC[k])FC[k].s.push(["Wikipedia, "+decodeURIComponent(WADD[k]).replace(/_/g," "),W(WADD[k])]);
 
-performance.mark("L1903");/* Seconda fonte aggiunta (dicembre 2026) */
+performance.mark("L1906");/* Seconda fonte aggiunta (dicembre 2026) */
 const TADD={"Massima estensione dell'Impero romano": ["Treccani, Enciclopedia on line, Romano, Impero", "https://www.treccani.it/enciclopedia/eol-romano-impero/", ""], "Carta di Cai Lun": ["Treccani, Enciclopedia dell'Arte Antica, Scrittura", "https://www.treccani.it/enciclopedia/scrittura_(Enciclopedia-dell'-Arte-Antica)/", ""], "Locomotiva a vapore": ["Treccani, Enciclopedia Italiana, Trevithick", "https://www.treccani.it/enciclopedia/richard-trevithick_(Enciclopedia-Italiana)/", "Una voce della Storia della civiltà europea Treccani anticipa la prima locomotiva al 1803."], "Telegrafo di Morse": ["Treccani, Enciclopedia Italiana, Morse", "https://www.treccani.it/enciclopedia/samuel-finley-breese-morse_(Enciclopedia-Italiana)/", ""], "Lampadina di Edison": ["Treccani, Enciclopedia dei ragazzi, Edison", "https://www.treccani.it/enciclopedia/thomas-alva-edison_(Enciclopedia-dei-ragazzi)/", "Una voce dell'Enciclopedia dei ragazzi Treccani (Le invenzioni) data per errore la lampadina al 1877."], "Cinema dei Lumière": ["Treccani, Enciclopedia del Cinema, Lumière", "https://www.treccani.it/enciclopedia/auguste-e-louis-lumiere_(Enciclopedia-del-Cinema)/", ""], "Sputnik": ["Treccani, Enciclopedia on line, Sputnik", "https://www.treccani.it/enciclopedia/sputnik/", ""], "Intelligenza artificiale generativa": ["Treccani, Enciclopedia on line, ChatGPT", "https://www.treccani.it/enciclopedia/eol-chatgpt/", ""], "Automobile Benz": ["Treccani, Enciclopedia on line, Benz", "https://www.treccani.it/enciclopedia/carl-friedrich-benz/", ""], "Bibbia di Gutenberg": ["Treccani, Enciclopedia dei ragazzi, Gutenberg", "https://www.treccani.it/enciclopedia/johann-gutenberg_(Enciclopedia-dei-ragazzi)/", "La voce Incunabolo dell'Enciclopedia on line Treccani indica il 1453–1455."], "Peste nera": ["Treccani, Storia della civiltà europea, La peste nera e la crisi del Trecento", "https://www.treccani.it/enciclopedia/la-peste-nera-e-la-crisi-del-trecento_(Storia-della-civilt%C3%A0-europea-a-cura-di-Umberto-Eco)/", ""], "I Vichinghi a Terranova": ["Treccani, Enciclopedia on line, Anse aux Meadows", "https://www.treccani.it/enciclopedia/anse-aux-meadows/", ""], "Casa della saggezza a Baghdad": ["Treccani, Dizionario di filosofia, Casa della sapienza", "https://www.treccani.it/enciclopedia/casa-della-sapienza_(Dizionario-di-filosofia)/", "Treccani conferma che origine e ruolo della Casa della sapienza sono molto discussi dagli studiosi."], "Viaggi di Zheng He": ["Treccani, Dizionario di Storia, Zheng He", "https://www.treccani.it/enciclopedia/zheng-he_(Dizionario-di-Storia)/", ""], "Pellegrinaggio di Mansa Musa": ["Treccani, Dizionario di Storia, Musa", "https://www.treccani.it/enciclopedia/musa_(Dizionario-di-Storia)/", ""], "Gengis Khan": ["Treccani, Enciclopedia on line, Mongoli", "https://www.treccani.it/enciclopedia/mongoli/", ""], "Principia di Newton": ["Treccani, Storia della Scienza, I Principia di Newton nel Settecento", "https://www.treccani.it/enciclopedia/l-eta-dei-lumi-matematica-i-principia-di-newton-nel-settecento_(Storia-della-Scienza)/", ""], "Rivoluzione francese": ["Treccani, Enciclopedia Italiana, Dichiarazioni dei diritti", "https://www.treccani.it/enciclopedia/dichiarazioni-dei-diritti_(Enciclopedia-Italiana)/", ""], "Primavera dei popoli": ["Treccani, Neologismi, Primavera dei popoli", "https://www.treccani.it/vocabolario/primavera-dei-popoli_(Neologismi)/", ""], "Prima guerra mondiale": ["Treccani, Enciclopedia Italiana, Sarajevo", "https://www.treccani.it/enciclopedia/sarajevo_(Enciclopedia-Italiana)/", ""], "Seconda guerra mondiale": ["Treccani, Enciclopedia on line, Seconda guerra mondiale", "https://www.treccani.it/enciclopedia/seconda-guerra-mondiale/", ""], "Caduta del Muro di Berlino": ["Treccani, Atlante Geopolitico, Vecchie e nuove guerre", "https://www.treccani.it/enciclopedia/vecchie-e-nuove-guerre_(Atlante-Geopolitico)/", ""], "Colombo a Guanahani": ["Treccani, Enciclopedia Italiana, America (geografia)", "https://www.treccani.it/enciclopedia/america-geografia_(Enciclopedia-Italiana)/", "L'identificazione dell'isola di Guanahani resta incerta."], "Canale di Suez": ["Treccani, Enciclopedia Italiana, Suez, Canale di", "https://www.treccani.it/enciclopedia/canale-di-suez_(Enciclopedia-Italiana)/", ""], "Dinastia dei Tuʻi Tonga": ["Treccani, Enciclopedia on line, Tonga", "https://www.treccani.it/enciclopedia/tonga/", ""], "Cahokia": ["UNESCO, Cahokia Mounds State Historic Site", "https://whc.unesco.org/en/list/198/", "Secondo l'UNESCO la popolazione raggiunge il massimo tra il 1050 e il 1150."], "Polinesiani alle Hawaii": ["Treccani, Enciclopedia on line, Tahiti", "https://www.treccani.it/enciclopedia/tahiti/", "La voce Treccani conferma che le Hawaii furono popolate partendo dalle Isole della Società, ma non indica una data."], "I moai di Rapa Nui": ["UNESCO, Rapa Nui National Park", "https://whc.unesco.org/en/list/715/", "L'UNESCO indica un arco più ampio, dal X al XVI secolo."], "Nan Madol": ["UNESCO, Nan Madol", "https://whc.unesco.org/en/list/1503/", "L'UNESCO data le costruzioni tra il 1200 e il 1500."], "Arrivo dei Polinesiani in Aotearoa": ["Te Ara, Encyclopedia of New Zealand, History", "https://teara.govt.nz/en/history/page-1", ""]};
 for(const k in TADD)if(FC[k]){FC[k].s.unshift([TADD[k][0],TADD[k][1]]);if(TADD[k][2])FC[k].n=(FC[k].n?FC[k].n.replace(/ ?Serve una seconda fonte\.?/,"").replace(/Treccani non ha una voce[^.]*\. ?/,"")+" ":"")+TADD[k][2];else if(FC[k].n)FC[k].n=FC[k].n.replace(/ ?Serve una seconda fonte\.?/,"");}
 const WADD2={"Amundsen al Polo Sud": "Amundsen%27s_South_Pole_expedition", "Scott al Polo Sud": "Terra_Nova_Expedition", "Stanley incontra Livingstone a Ujiji": "Henry_Morton_Stanley", "Nansen e Johansen a 86°14′ nord": "Nansen%27s_Fram_expedition", "La Stella Polare: record di Cagni": "Umberto_Cagni", "Il Norge sorvola il Polo Nord": "Norge_(airship)", "Il naufragio del dirigibile Italia": "Airship_Italia", "Hillary e Tenzing sull'Everest": "1953_British_Mount_Everest_expedition"};
@@ -3788,7 +3791,7 @@ function fcHTML(e){const f=fcOf(e);if(!f)return e.id<NB0&&E[e.id].mod?`<p class=
 var FCONLY=false;
 const FCV=e=>!!(fcOf(e)||(e.id<NB0&&VER()[ORIG[e.id].n]));
 
-performance.mark("L1930");/* Schede speciali: dossier sulle date contese (dicembre 2026) */
+performance.mark("L1933");/* Schede speciali: dossier sulle date contese (dicembre 2026) */
 const DOSE={ris:["Risolta","dsr"],pro:["Soluzione probabile","dsp"],ape:["Questione aperta","dsa"]};
 const DOS={
 "Eruzione del Vesuvio":{q:"Il Vesuvio esplose il 24 agosto del 79 o in autunno?",
@@ -3983,7 +3986,7 @@ function renderDosList(){const el=$("#doslist");if(!el)return;const it=[];for(le
  <div class="dosg">${it.map(([e,d])=>`<button class="dosc" data-dos="${e.id}" style="--cc:var(--${e.c})"><span class="num">${yTxt(e.y)}</span><b>${e.n}</b><i>${d.q}</i><span class="dsb ${DOSE[d.es[0]][1]}">${DOSE[d.es[0]][0]}</span></button>`).join("")}</div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-dos]");if(b){openModal(+b.dataset.dos);return}if(ev.target.closest(".fcd")&&ev.target.closest("#vstat")){const l=$("#doslist");if(l)l.scrollIntoView({behavior:"smooth",block:"start"})}});
 
-performance.mark("L2125");/* Esito dei dossier: le date contese risolte passano a fact-check superato */
+performance.mark("L2128");/* Esito dei dossier: le date contese risolte passano a fact-check superato */
 const RISOLTE={
 "Ceuta portoghese":["21 agosto 1415","L'Enciclopedia Italiana indicava il 14 agosto. Il dossier ha accertato il 21 agosto, data della cronaca di Zurara accolta da tutta la storiografia."],
 "Fine dell'impero inca":["Atahualpa giustiziato il 26 luglio 1533; Cuzco occupata a novembre 1533","L'Enciclopedia Italiana indicava il 29 agosto. Il dossier ha accertato il 26 luglio, data della Real Academia de la Historia e di John Hemming."],
@@ -3996,7 +3999,7 @@ if(CERT["Scott al Polo Sud"])CERT["Scott al Polo Sud"].dn="Arrivo la sera del 17
 if(CERT["Il naufragio del dirigibile Italia"])CERT["Il naufragio del dirigibile Italia"].dn="Il dirigibile raggiunge il Polo alle 00:24 del 24 maggio e precipita la mattina del 25 durante il ritorno.";
 renderDosList();
 
-performance.mark("L2138");/* ---------- Connettività multidimensionale ---------- */
+performance.mark("L2141");/* ---------- Connettività multidimensionale ---------- */
 const LT={cau:["Causa ed effetto","#e8613c",0xe8613c],per:["Persone e protagonisti","#b45cd6",0xc77df0],rot:["Luoghi, rotte e scambi","#d99a1e",0xffc94d],ide:["Idee e tecnologie","#1fa5b3",0x3fd6e6]};
 const LF={cau:true,per:true,rot:true,ide:true};
 var ADJ=null,LNK=[];
@@ -4012,7 +4015,7 @@ function conHTML(e){const ls=lnkOf(e.id);if(!ls.length)return "";
  <div class="cng">${grp.map(([h,a])=>`<div><h4><i class="cnd" style="background:${LT[a[0].t][1]}"></i>${h}</h4><ul class="cnl">${a.sort((x,y)=>E[x.o].y-E[y.o].y).map(it).join("")}</ul></div>`).join("")}</div>
  <div class="mdacts"><button data-cn="globe" data-cid="${e.id}">Vedi i legami sul globo</button><button data-cn="net" data-cid="${e.id}">Apri nella rete</button></div></details>`}
 
-performance.mark("L2154");/* Rete navigabile */
+performance.mark("L2157");/* Rete navigabile */
 const RT={lay:"time",sel:null,view:"net",pk:null,pi:0};
 function rtFilters(){const el=$("#rtf");if(!el)return;const c={cau:0,per:0,rot:0,ide:0};LNK.forEach(l=>c[l.t]++);
  el.innerHTML=Object.entries(LT).map(([k,v])=>`<button data-lt="${k}" aria-pressed="${LF[k]}" style="--lc:${v[1]}"><i class="cnd" style="background:${v[1]}"></i>${v[0]} <span class="ct">${c[k]}</span></button>`).join("")}
@@ -4058,7 +4061,7 @@ function rtSel(id){RT.sel=id;const svg=$("#rsvg");if(!svg)return;const nb=new Se
  sd.innerHTML=`<div class="num ly" style="color:${CN[e.c].hx}">${yTxt(e.y)}</div><h3>${e.n}</h3><p>${e.d}</p><ul class="cnl">${ls.sort((a,b)=>E[a.o].y-E[b.o].y).map(k=>`<li><button class="cnb" data-rgo="${k.o}" style="--lc:${LT[k.t][1]}"><span class="num">${yTxt(E[k.o].y)}</span> <b>${E[k.o].n}</b></button><span class="cnn">${k.t==="cau"?(k.dir>0?"Conseguenza: ":"Causa: "):""}${k.n}</span></li>`).join("")}</ul>
  <div class="mdacts"><button data-id="${id}">Apri la scheda</button><button data-cn="globe" data-cid="${id}">Vedi sul globo</button><button data-rgo="">Deseleziona</button></div>`}
 
-performance.mark("L2200");/* Percorsi guidati */
+performance.mark("L2203");/* Percorsi guidati */
 const PERC=[
 {k:"stampa",t:"Dalla carta allo smartphone",q:"Come ha viaggiato la parola scritta, dalla Cina degli Han alla rete globale?",d:"ide",
  st:[["Carta di Cai Lun","Tutto comincia con un materiale leggero ed economico, inventato o perfezionato alla corte Han."],
@@ -4169,7 +4172,7 @@ document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev
 {let rw=0;const ro=new ResizeObserver(()=>{const s=$("#rsvg");if(s&&s.clientWidth&&s.clientWidth!==rw&&RT.view==="net"){rw=s.clientWidth;rtDraw()}});const s=$("#rsvg");if(s)ro.observe(s)}
 rtFilters();rtSel(null);
 
-performance.mark("L2311");/* ---------- Vista doppia: linea del tempo e mappa dinamica ---------- */
+performance.mark("L2314");/* ---------- Vista doppia: linea del tempo e mappa dinamica ---------- */
 const SX={y:1,cur:null,sel:null,w:50,vb:[0,0,360,180],play:null,lnk:true,lock:false};
 const sxX=lo=>lo+180,sxY=la=>90-la;
 function sxList(){return E.filter(e=>!e.hid&&inF(e)).sort((a,b)=>a.y-b.y||a.id-b.id)}
@@ -4211,7 +4214,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("[data-sx],[dat
  if(t.id==="sxfull"){const s=$("#doppia"),on=!s.classList.contains("sxfull");s.classList.toggle("sxfull",on);document.documentElement.classList.toggle("mdopen",on);t.textContent=on?"Esci dallo schermo intero":"Schermo intero";sxSync(true)}});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){const s=$("#doppia");if(s&&s.classList.contains("sxfull"))$("#sxfull").click()}
  if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.sxp){ev.preventDefault();ev.target.click()}});
-performance.mark("L2353");/* zoom e spostamento della mappa */
+performance.mark("L2356");/* zoom e spostamento della mappa */
 {const sv=$("#sxsvg");if(sv){const P=new Map();let st=null,mv=0;
  const toW=(cx,cy)=>{const r=sv.getBoundingClientRect();return [SX.vb[0]+(cx-r.left)/r.width*SX.vb[2],SX.vb[1]+(cy-r.top)/r.height*SX.vb[3]]};
  const zoom=(cx,cy,f)=>{const [wx,wy]=toW(cx,cy),w=Math.max(24,Math.min(360,SX.vb[2]/f)),h=w/2,r=sv.getBoundingClientRect(),fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height;SX.vb=[Math.max(-20,Math.min(380-w,wx-fx*w)),Math.max(-10,Math.min(190-h,wy-fy*h)),w,h];sxVB()};
@@ -4222,14 +4225,14 @@ performance.mark("L2353");/* zoom e spostamento della mappa */
   else if(P.size===2&&st.d){const[a,b]=[...P.values()];mv=99;zoom((a.x+b.x)/2,(a.y+b.y)/2,SX.vb[2]/(st.w*st.d/Math.hypot(a.x-b.x,a.y-b.y)))}});
  const up=e=>{P.delete(e.pointerId);if(!P.size)st=null};sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up);
  sv.addEventListener("click",e=>{if(mv>4){e.stopPropagation();e.preventDefault();mv=0}},true)}}
-performance.mark("L2364");/* divisore trascinabile */
+performance.mark("L2367");/* divisore trascinabile */
 {const sp=$("#sxsp"),gr=$("#sxg");if(sp&&gr){const set=p=>{p=Math.max(22,Math.min(70,p));gr.style.setProperty("--sxl",p+"%");sp.setAttribute("aria-valuenow",Math.round(p));sxSync(true)};let drag=false;
  sp.addEventListener("pointerdown",e=>{drag=true;sp.setPointerCapture(e.pointerId)});sp.addEventListener("pointermove",e=>{if(!drag)return;const r=gr.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)});
  sp.addEventListener("pointerup",()=>drag=false);sp.addEventListener("keydown",e=>{const v=+sp.getAttribute("aria-valuenow");if(e.key==="ArrowLeft"){e.preventDefault();set(v-4)}else if(e.key==="ArrowRight"){e.preventDefault();set(v+4)}})}}
 {const s=$("#sxsvg");if(s)s.innerHTML=`<rect x="-40" y="-20" width="440" height="220" class="sea"/><path d="${landPath()}" class="land"/><g id="sxdyn"></g>`}
 sxRenderList();
 
-performance.mark("L2371");/* ---------- Storia dal basso: la vita del popolo ---------- */
+performance.mark("L2374");/* ---------- Storia dal basso: la vita del popolo ---------- */
 const VD=[["cibo","Alimentazione"],["fam","Famiglia e vita di coppia"],["soc","Organizzazione sociale"],["cos","Usi, costumi e feste"],["lav","Lavoro"],["casa","Casa, corpo e salute"]];
 const VITA=[
 {cibo:"In Mesopotamia e in Egitto la base sono orzo e frumento: pane e birra, con cipolle, legumi, datteri e pesce. In Cina si coltiva miglio al nord e riso al sud; nelle Americhe il mais si diffonde lentamente, insieme a fagioli e zucca.",
@@ -4406,7 +4409,7 @@ function sndCtx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioCo
   SND.nb={white:noiseBuf(c,"white"),pink:noiseBuf(c,"pink"),brown:noiseBuf(c,"brown")};SND.ks={}}
  if(SND.ctx.state==="suspended")SND.ctx.resume().catch(()=>{});return SND.ctx}
 
-performance.mark("L2548");/* ---- mattoni sonori ---- */
+performance.mark("L2551");/* ---- mattoni sonori ---- */
 function nsrc(type){const c=SND.ctx,s=c.createBufferSource();s.buffer=SND.nb[type];s.loop=true;s.loopStart=rnd(0,1);s.start(0,rnd(0,2.5));return s}
 function layerGain(bus,v){const g=SND.ctx.createGain();g.gain.value=0;g.connect(bus);g.gain.setTargetAtTime(v,SND.ctx.currentTime,1.2);return g}
 function sendRev(node,amt){const g=SND.ctx.createGain();g.gain.value=amt;node.connect(g);g.connect(SND.rev)}
@@ -4414,7 +4417,7 @@ function every(L,fn,a,b){const loop=()=>{if(L.dead)return;try{fn()}catch(err){}L
 function env(g,t,a,peak,dec){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
 function tone(dest,f,type,t,a,peak,dec,detune){const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(detune)o.detune.value=detune;o.connect(g);g.connect(dest);env(g,t,a,peak,dec);o.start(t);o.stop(t+a+dec+.1);return o}
 function burst(dest,type,t,dur,f,q,peak,ftype){const c=SND.ctx,s=c.createBufferSource();s.buffer=SND.nb[type||"white"];const bf=c.createBiquadFilter();bf.type=ftype||"bandpass";bf.frequency.value=f;bf.Q.value=q||1;const g=c.createGain();s.connect(bf);bf.connect(g);g.connect(dest);env(g,t,.004,peak,dur);s.start(t,rnd(0,2));s.stop(t+dur+.1);return bf}
-performance.mark("L2556");/* corda pizzicata (Karplus-Strong calcolato una volta e messo in memoria) */
+performance.mark("L2559");/* corda pizzicata (Karplus-Strong calcolato una volta e messo in memoria) */
 function ksBuf(f,bright,len){const c=SND.ctx,k=Math.round(f)+":"+bright+":"+len;if(SND.ks[k])return SND.ks[k];const sr=c.sampleRate,n=Math.floor(sr*len),N=Math.max(2,Math.round(sr/f)),b=c.createBuffer(1,n,sr),d=b.getChannelData(0),buf=new Float32Array(N);
  for(let i=0;i<N;i++)buf[i]=Math.random()*2-1;let p=0;const damp=.4955+bright*.004;
  for(let i=0;i<n;i++){const nx=(p+1)%N,v=damp*(buf[p]+buf[nx]);d[i]=buf[p];buf[p]=v;p=nx}SND.ks[k]=b;return b}
@@ -4422,14 +4425,14 @@ function pluck(dest,f,t,v,bright,len,buzz){const c=SND.ctx,s=c.createBufferSourc
  if(buzz){const ws=c.createWaveShaper(),cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(x*3)}ws.curve=cv;s.connect(ws);n=ws}
  n.connect(g);g.connect(dest);s.start(t);return s}
 function bell(dest,f,t,v,dec,metal){const R=metal?[1,2.76,5.4,8.93]:[.5,1,1.19,1.5,2,2.51,2.66,3.01];R.forEach((r,i)=>tone(dest,f*r,"sine",t,.003,v/(1+i*.7),dec*(1-i*.06)))}
-performance.mark("L2564");/* nota di fiato o di voce, con filtri di formante */
+performance.mark("L2567");/* nota di fiato o di voce, con filtri di formante */
 function voiceNote(dest,f,t,dur,v,vowel){const c=SND.ctx,o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;const vib=c.createOscillator(),vg=c.createGain();vib.frequency.value=5.2;vg.gain.value=f*.012;vib.connect(vg);vg.connect(o.frequency);
  const F=vowel==="o"?[450,800,2830]:vowel==="u"?[325,700,2530]:[730,1090,2440],g=c.createGain();g.gain.value=0;
  F.forEach((ff,i)=>{const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=ff;bp.Q.value=9;const gg=c.createGain();gg.gain.value=[1,.5,.25][i];o.connect(bp);bp.connect(gg);gg.connect(g)});
  g.connect(dest);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.25);g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);o.start(t);vib.start(t);o.stop(t+dur+.05);vib.stop(t+dur+.05)}
 function flute(dest,f,t,dur,v){const c=SND.ctx;tone(dest,f,"sine",t,.08,v,dur);const b=burst(dest,"white",t,dur*.6,f*2,6,v*.25);sendRev(b,.2)}
 
-performance.mark("L2571");/* ---- strati d'ambiente: ognuno restituisce un oggetto che si può spegnere ---- */
+performance.mark("L2574");/* ---- strati d'ambiente: ognuno restituisce un oggetto che si può spegnere ---- */
 const AMB={
  vento(L,v){const c=SND.ctx,s=nsrc("brown"),lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.07;lg.gain.value=320;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
   const g=layerGain(L.bus,v*.5);s.connect(lp);lp.connect(g);L.n.push(s,lfo)},
@@ -4465,7 +4468,7 @@ const AMB={
  coro(L,v,root){const c=SND.ctx,r=root||110;every(L,()=>{const t=c.currentTime,d=c.createGain();d.connect(L.bus);sendRev(d,.7);voiceNote(d,r,t,7,v*.07,"o");voiceNote(d,r*1.5,t+.4,6.6,v*.05,"a")},6.5,7.5)}
 };
 
-performance.mark("L2607");/* ---- musica evocativa per area culturale ed epoca ---- */
+performance.mark("L2610");/* ---- musica evocativa per area culturale ed epoca ---- */
 const MUS={
  antico:{sc:[0,1,3,5,7,8,10],root:164.8,tempo:.7,play:(L,v,f,t)=>{pluck(L.bus,f,t,v*.5,1,2);if(Math.random()<.25)flute(L.bus,f*1.5,t,1.2,v*.08)}},
  lutto:{sc:[0,3,7,10],root:98,tempo:1.6,pad:true,play:()=>{}},
@@ -4506,7 +4509,7 @@ function musicLayer(L,key,v){const M=MUS[key];if(!M)return;const c=SND.ctx,r=M.r
   L.t.push(setTimeout(sched,q*seqLen*1000-60))};
  L.t.push(setTimeout(sched,400))}
 
-performance.mark("L2648");/* ---- dalla storia al suono ---- */
+performance.mark("L2651");/* ---- dalla storia al suono ---- */
 function musKey(c,rg,y,lo,la){if(rg==="Artico"||rg==="Antartide")return"polare";
  if((rg==="Asia orientale"||rg==="Medio Oriente e Asia centrale")&&la>=40&&lo>=55&&lo<=125&&y<1800)return"steppa";
  if(y<500&&(c==="eu"||rg==="Nord Africa"||(rg==="Medio Oriente e Asia centrale"&&lo<55)))return"antico";
@@ -4563,7 +4566,7 @@ function sndSet(on){const c=sndCtx();if(!c){toast("Il browser non supporta l'aud
  $("#sndb").setAttribute("aria-pressed",on);$("#sndb").classList.toggle("on",on);$("#sndp").hidden=!on;document.body.classList.toggle("sndon",on);
  if(on){SND.key="";SND.cand="";sndTick();clearInterval(SND.tm);SND.tm=setInterval(sndTick,400)}else{clearInterval(SND.tm);setTimeout(()=>{if(!SND.on&&!IMM.open)stopLive(.5)},900)}}
 
-performance.mark("L2705");/* ---- lettura ad alta voce ---- */
+performance.mark("L2708");/* ---- lettura ad alta voce ---- */
 const TTS={ok:"speechSynthesis" in window,v:null,cur:null};
 function ttsVoice(){if(!TTS.ok)return null;if(TTS.v)return TTS.v;const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));TTS.v=vs.find(v=>/google|alice|federica|elsa|luca|natural/i.test(v.name))||vs[0]||null;return TTS.v}
 if(TTS.ok)try{speechSynthesis.onvoiceschanged=()=>{TTS.v=null;ttsVoice()}}catch(err){}
@@ -4575,7 +4578,7 @@ function say(text,btn,onend){if(!TTS.ok){toast("Il browser non legge ad alta voc
  if(btn){btn.setAttribute("aria-pressed","true");btn.textContent="Ferma";TTS.cur=btn}speechSynthesis.speak(u)}catch(err){toast("Lettura non disponibile qui")}}
 const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
 
-performance.mark("L2717");/* ---- modalità Immergiti ---- */
+performance.mark("L2720");/* ---- modalità Immergiti ---- */
 const IMM={open:false,id:null,raf:0,parts:[],step:0,auto:false,narr:false,tmr:null,t0:0,prevSnd:false};
 const SKY={alba:["#f3a76b","#7a6aa8","#2b3159"],giorno:["#bfe2f0","#6fb2d8","#3a7fb8"],tramonto:["#f7b267","#e06a4e","#5b2f55"],notte:["#0b1026","#141b3d","#25305e"]};
 function immScene(e){const sc=sceneOf(e.y,e),s=e.sc,pol=e.rg==="Artico"||e.rg==="Antartide",tod=pol?"giorno":["gu","co","vi"].includes(s)?"tramonto":s==="ep"||s==="re"?"notte":["es","ro"].includes(s)?"alba":pick(["alba","giorno","tramonto","giorno"]);
@@ -4642,7 +4645,7 @@ async function svOpen(id){const e=E[id];if(!e)return;closeModal();try{TTS.ok&&sp
   if(d>150)$("#svbadge").textContent+=` · a ${d<1000?Math.round(d)+" m":(d/1000).toFixed(1).replace(".",",")+" km"} dal punto dell'evento`;
   if(r.data.imageDate)$("#svdate").textContent=`Fotografia Google del ${r.data.imageDate.split("-").reverse().join("/")}`}
  catch(err){box.innerHTML=`<div class="g3dno"><p><b>Street View non si è caricato in questo momento.</b> Riprova tra poco: i documenti d'epoca qui intorno restano consultabili, e puoi aprire il punto in Google Maps.</p></div>`}}
-performance.mark("L2784");/* --- Sala del tempo: finestre di documenti sospese intorno a chi guarda --- */
+performance.mark("L2787");/* --- Sala del tempo: finestre di documenti sospese intorno a chi guarda --- */
 const stKey=e=>ORIG[e.id]?ORIG[e.id].n:e.n;
 function stBuild(e){const k=stKey(e),list=(STD[k]||STD[e.n]||[]).concat(STE[k]||STE[e.n]||[],STC[k]||STC[e.n]||[]),doc=((PVE[e.n]||{}).ob||[])[0];
  if(doc)list.push({k:"doc",y:e.y+.001,d:"dalla scheda di provenienza dell'Atlante",t:doc[0],x:doc[6]||doc[3]||"",a:"",i:[doc[1],doc[2]].filter(Boolean).join(" · "),p:doc[4],l:"",lu:"",g:doc[5]==="y"?"R":"A"});
@@ -4710,7 +4713,7 @@ function immReveal(i){IMM.step=i;$$("#immtx .iml").forEach((p,j)=>p.classList.to
  $("#immmore").hidden=i>=IMM.lines.length-1;
  if(IMM.narr){const l=IMM.lines[i];say(plain(l.h),null,()=>{if(IMM.open&&IMM.narr&&IMM.step===i){if(i<IMM.lines.length-1)immReveal(i+1);else if(IMM.auto)IMM.tmr=setTimeout(()=>immNext(1),1500)}})}
  else if(IMM.auto){IMM.tmr=setTimeout(()=>{if(!IMM.open)return;if(i<IMM.lines.length-1)immReveal(i+1);else immNext(1)},Math.max(5000,plain(IMM.lines[i].h).length*55))}}
-performance.mark("L2852");/* scena disegnata: cielo, orizzonte, particelle */
+performance.mark("L2855");/* scena disegnata: cielo, orizzonte, particelle */
 let IC=null,ICX=null;
 function immDrawInit(){IC=$("#immc");ICX=IC.getContext("2d");const r=IC.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);IC.width=Math.max(1,r.width*d);IC.height=Math.max(1,r.height*d);ICX.setTransform(d,0,0,d,0,0);
  const W=r.width,H=r.height,S2=IMM.S,n=S2.fx==="pioggia"?260:S2.fx==="neve"?160:S2.fx==="stelle"?140:90;IMM.pt=[];
@@ -4750,7 +4753,7 @@ function immDraw(ts){if(!IMM.open)return;const r=IC.getBoundingClientRect(),W=r.
  IMM.raf=requestAnimationFrame(immDraw)}
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,gg=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(gg)},${f(b)})`}
 
-performance.mark("L2892");/* ---- comandi ---- */
+performance.mark("L2895");/* ---- comandi ---- */
 $("#sndb").onclick=()=>{if(SND.on&&$("#sndp").hidden){$("#sndp").hidden=false;return}sndSet(!SND.on)};$("#sndhide").onclick=()=>{$("#sndp").hidden=true;$("#sndb").focus()};
 $("#sndamb").value=Math.round(SND.amb*100);$("#sndmus").value=Math.round(SND.mus*100);
 $("#sndamb").oninput=ev=>{SND.amb=ev.target.value/100;if(SND.ctx)SND.ambBus.gain.setTargetAtTime(SND.amb,SND.ctx.currentTime,.1);sndSave()};
@@ -4766,7 +4769,7 @@ $("#immauto").onclick=()=>{IMM.auto=!IMM.auto;$("#immauto").setAttribute("aria-p
 if(!TTS.ok)$("#immnarr").hidden=true;
 document.addEventListener("keydown",ev=>{if(!IMM.open)return;if(ev.key==="Escape"){ev.preventDefault();immClose()}else if(ev.key==="ArrowRight")immNext(1);else if(ev.key==="ArrowLeft")immNext(-1);
  else if(ev.key==="Tab"){const f=[...$("#imm").querySelectorAll("button:not([hidden])")];const i=f.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&i===f.length-1){ev.preventDefault();f[0].focus()}}});
-performance.mark("L2908");/* pulsanti nella scheda e nelle voci */
+performance.mark("L2911");/* pulsanti nella scheda e nelle voci */
 document.addEventListener("click",ev=>{const b=ev.target.closest("#mdimm");if(b&&mdId!=null){immOpen(mdId);return}
  const a=ev.target.closest("[data-say]");if(!a)return;
  if(a.closest("#mdb")&&mdId!=null&&mdKind==="e"){const e=E[mdId];say(`${yTxt(e.y)}. ${e.n}. ${e.d}`,a);return}
@@ -4776,7 +4779,7 @@ if(TTS.ok)new MutationObserver(()=>{$$("#vvoci .vcard").forEach(c=>{if(c.querySe
 }
 
 
-performance.mark("L2918");/* ===================== RADICI E OGGI: connessione dal vivo ===================== */
+performance.mark("L2921");/* ===================== RADICI E OGGI: connessione dal vivo ===================== */
 {
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const LIVE={ok:null,cache:{}};
@@ -4786,12 +4789,12 @@ async function jget(url,ttl){const c=LIVE.cache[url];if(c&&Date.now()-c.t<(ttl||
  try{const r=await fetch(url,{signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw new Error(r.status);const v=await r.json();LIVE.ok=true;const o={t:Date.now(),v};LIVE.cache[url]=o;try{sessionStorage.setItem("lv:"+url,JSON.stringify(o))}catch(err){}return v}
  catch(err){clearTimeout(tm);if(LIVE.ok==null)LIVE.ok=false;throw err}}
 const NOLIVE=`<p class="ogmut">I dati dal vivo (meteo, letture di Wikipedia, ricorrenze del giorno) si vedono nella versione web dell'Atlante: <a href="https://atlante-sincronico.pages.dev/" target="_blank" rel="noopener">atlante-sincronico.pages.dev ↗</a></p>`;
-performance.mark("L2928");/* data del giorno dalle schede certificate */
+performance.mark("L2931");/* data del giorno dalle schede certificate */
 function dayOf(e){if(e&&e.dx){const m=e.dx.match(/\b(\d{1,2})(?:°|º)?\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{3,4}))?/i);if(m)return{d:+m[1],m:MESI.indexOf(m[2].toLowerCase()),y:m[3]?+m[3]:e.y}}if(!e||e.id>=NB0)return null;const n=ORIG[e.id].n,txt=[(CERT[n]||{}).d,(FC[n]||{}).d].filter(Boolean).join(" ");
  const m=txt.match(/\b(\d{1,2})(?:°|º)?\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{3,4}))?/i);return m?{d:+m[1],m:MESI.indexOf(m[2].toLowerCase()),y:m[3]?+m[3]:e.y}:null}
 let DAYS=E.map(e=>dayOf(e));
 function wikiTitle(e){if(!e||e.id>=NB0)return null;const f=FC[ORIG[e.id].n];if(!f||!f.s)return null;for(const[,u]of f.s){const m=String(u).match(/en\.wikipedia\.org\/wiki\/([^#?]+)/);if(m)return m[1]}return null}
-performance.mark("L2933");/* il filo: dalla radice in avanti fino al presente */
+performance.mark("L2936");/* il filo: dalla radice in avanti fino al presente */
 function threadOf(e){const out=[e],seen=new Set([e.id]);let cur=e;
  for(let k=0;k<7;k++){const fw=lnkOf(cur.id).map(l=>({l,o:E[l.o]})).filter(x=>x.o&&x.o.y>cur.y&&!seen.has(x.o.id));if(!fw.length)break;
   const pr={cau:0,ide:1,rot:2,per:3};fw.sort((a,b)=>(pr[a.l.t]??4)-(pr[b.l.t]??4)||a.o.y-b.o.y);const nx=fw[0];nx.o._why=nx.l.n;out.push(nx.o);seen.add(nx.o.id);cur=nx.o}
@@ -4806,7 +4809,7 @@ function spark(vals){const W=220,H=44,mx=Math.max(...vals,1),st=W/(vals.length-1
  return `<svg class="ogsp" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Letture giornaliere negli ultimi ${vals.length} giorni"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="${((vals.length-1)*st).toFixed(1)}" cy="${(H-3-(vals[vals.length-1]/mx)*(H-8)).toFixed(1)}" r="3.5" fill="currentColor"/></svg>`}
 const fmtN=n=>n.toLocaleString("it-IT");
 
-performance.mark("L2948");/* ---- nella scheda: Dalle radici a oggi ---- */
+performance.mark("L2951");/* ---- nella scheda: Dalle radici a oggi ---- */
 function oggiHTML(e){const th=threadOf(e),last=th[th.length-1],gap=2026-last.y;
  return `<details open class="ogbox" data-og="${e.id}"><summary>Dalle radici a oggi <span class="ct">dal vivo</span></summary>
  <ol class="ogth">${th.map((x,i)=>`<li${i===0?' class="root"':""}><span class="num">${yTxt(x.y)}</span>${i===0?`<b>${esc(x.n)}</b>`:`<button class="cnb" data-id="${x.id}"><b>${esc(x.n)}</b></button>`}${i&&x._why?`<span class="ogw">${esc(x._why)}</span>`:""}</li>`).join("")}
@@ -4826,7 +4829,7 @@ async function oggiFill(box,e){const w=box.querySelector("[data-ogw]"),p=box.que
  catch(err){p.innerHTML=LIVE.ok===false?`<h5>Quanto lo si legge oggi</h5>${NOLIVE}`:`<h5>Quanto lo si legge oggi</h5><p class="ogmut">Dati non disponibili in questo momento.</p>`}}
 new MutationObserver(()=>{if(mdKind!=="e"||mdId==null||$("#mdb .ogbox"))return;const e=E[mdId],sec=$("#mdb .mdsec");if(!e||!sec)return;sec.insertAdjacentHTML("afterbegin",oggiHTML(e));oggiFill($("#mdb .ogbox"),e)}).observe($("#mdb"),{childList:true});
 
-performance.mark("L2968");/* ---- sezione Radici e oggi ---- */
+performance.mark("L2971");/* ---- sezione Radici e oggi ---- */
 const CITY=[["Roma","Europe/Rome","eu"],["Il Cairo","Africa/Cairo","af"],["Nuova Delhi","Asia/Kolkata","as"],["Pechino","Asia/Shanghai","as"],["San Paolo","America/Sao_Paulo","am"],["New York","America/New_York","am"],["Sydney","Australia/Sydney","oc"]];
 function clocks(){const el=$("#ogclk");if(!el)return;const d=new Date();el.innerHTML=CITY.map(([n,tz,c])=>{let t="";try{t=d.toLocaleTimeString("it-IT",{timeZone:tz,hour:"2-digit",minute:"2-digit"})}catch(err){}return `<li style="--cc:var(--${c})"><span>${n}</span><b class="num">${t}</b></li>`}).join("")}
 function todayTxt(){const t=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)}
@@ -4855,7 +4858,7 @@ renderOggi();setInterval(clocks,20000);document.addEventListener("atlante:dati",
 const CFG=window.ATLANTE_CFG||{};
 const CMAP={Europa:"eu",Americhe:"am",Asia:"as",Africa:"af",Oceania:"oc"},SCMAP={};for(const k in SUBN)SCMAP[SUBN[k]]=k;
 const clean=v=>v==null?"":Array.isArray(v)?String(v[0]??""):typeof v==="object"?String(v.name??v.value??""):String(v);
-performance.mark("L2997");/* voci approvate in Airtable, pubblicate da Make nel file dati/aggiornamenti.json */
+performance.mark("L3000");/* voci approvate in Airtable, pubblicate da Make nel file dati/aggiornamenti.json */
 function redFrom(r){const n=clean(r.titolo).trim();if(!n)return null;const c=CMAP[clean(r.continente)]||"eu",sc=SCMAP[clean(r.sottocategoria)]||"st",lv=parseInt(clean(r.livello))||2;
  const f=[clean(r.fonte1),clean(r.fonte2)].filter(u=>/^https?:\/\//.test(u));
  return{u:clean(r.id)||n,n,y:Math.round(+r.anno)||0,c,sc,lv:Math.min(3,Math.max(1,lv)),d:clean(r.descrizione),la:+r.lat||0,lo:+r.lon||0,src:f[0]||"",fonti:f,dx:clean(r.data),en_n:clean(r.titolo_en),en_d:clean(r.descrizione_en),imm:clean(r.immersivo)}}
@@ -4867,7 +4870,7 @@ function renderRedInfo(){const el=$("#redinfo");if(!el)return;const nw=RED.filte
  el.innerHTML=RED.length?`Aggiornato dalla redazione${REDT?" il "+new Date(REDT).toLocaleString("it-IT",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):""}: ${nw} ${nw===1?"voce nuova":"voci nuove"}, ${ov} ${ov===1?"scheda arricchita":"schede arricchite"}.`:""}
 redLoad();
 
-performance.mark("L3009");/* ---- Google 3D: la Terra fotorealistica sul luogo dell'evento ---- */
+performance.mark("L3012");/* ---- Google 3D: la Terra fotorealistica sul luogo dell'evento ---- */
 const earthUrl=e=>`https://earth.google.com/web/@${e.la.toFixed(4)},${e.lo.toFixed(4)},0a,${e.lv===1?6000:3500}d,35y,0h,60t,0r`;
 const gmapUrl=e=>`https://www.google.com/maps/@?api=1&map_action=map&center=${e.la.toFixed(5)},${e.lo.toFixed(5)}&zoom=13&basemap=satellite`;
 let GM3=null;
@@ -4893,7 +4896,7 @@ $("#g3dorbit").onclick=()=>{if(GM3&&GM3.map&&GM3.cam)try{GM3.map.flyCameraAround
 $("#g3dimm").onclick=()=>{const id=GM3&&GM3.id;g3dClose();if(id!=null)setTimeout(()=>{const b=document.createElement("button");b.id="mdimm";mdId=id;document.body.append(b);b.click();b.remove()},280)};
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#g3d").hidden){ev.preventDefault();g3dClose()}});
 
-performance.mark("L3035");/* ---- nella scheda: Google 3D, Google Earth, inglese, fonti della redazione ---- */
+performance.mark("L3038");/* ---- nella scheda: Google 3D, Google Earth, inglese, fonti della redazione ---- */
 new MutationObserver(()=>{if(mdKind!=="e"||mdId==null)return;const e=E[mdId],acts=$("#mdb .mdacts");if(!e||!acts||$("#mdg3d"))return;
  acts.insertAdjacentHTML("beforeend",`<button id="mdsv">Sei lì · Street View</button><button id="mdg3d">Google 3D</button><a class="mdlk" href="${earthUrl(e)}" target="_blank" rel="noopener">Google Earth ↗</a>`);
  const main=$("#mdb .mdmain");if(!main)return;
@@ -4901,7 +4904,7 @@ new MutationObserver(()=>{if(mdKind!=="e"||mdId==null)return;const e=E[mdId],act
  if(e.en_n||e.en_d)main.insertAdjacentHTML("beforeend",`<details class="mden"><summary>In English</summary>${e.en_n?`<p><b>${esc(e.en_n)}</b></p>`:""}${e.en_d?`<p>${esc(e.en_d)}</p>`:""}${e.imm_en?`<p class="mdenimm"><i>Evocative scene · 🟡 reconstructed from documented facts:</i> ${esc(e.imm_en)}</p>`:""}</details>`)}).observe($("#mdb"),{childList:true});
 document.addEventListener("click",ev=>{const b=ev.target.closest("#mdg3d");if(b&&mdId!=null)g3dOpen(mdId)});
 
-performance.mark("L3043");/* ---- Chiedi all'Atlante (AI di Make) ---- */
+performance.mark("L3046");/* ---- Chiedi all'Atlante (AI di Make) ---- */
 const STOP=new Set("della delle degli dello dalla dalle dagli nella nelle negli sulla sulle sugli come cosa quale quali quando dove perché perche sono stato stata essere anche questo questa quello quella molto tutti tutte prima dopo durante mentre succedeva accadeva successo accaduto stava erano aveva avevano mondo storia"
  .split(" "));
 function askCtx(q){const t=q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!STOP.has(w));const yrs=(q.match(/\b\d{3,4}\b/g)||[]).map(Number);
@@ -4962,7 +4965,7 @@ setInterval(()=>{if(GM.on&&!document.hidden)gmUpdate()},600);
 }
 
 
-performance.mark("L3104");/* ===================== SIMULATORE DI VOLO NEL TEMPO (4D) ===================== */
+performance.mark("L3107");/* ===================== SIMULATORE DI VOLO NEL TEMPO (4D) ===================== */
 {
 const FL={on:false,raf:0,P:null,F:null,h:.035,v:1.4,Y:1789,rate:0,keys:{},tex:null,texY:null,texT:0,base:null,last:0,seenAt:{},miss:null,score:0,auto:false,arrived:null,syncT:0,fps:60,RW:0,RH:0};
 const TR=[-200,-50,-10,-2,0,2,10,50,200];
@@ -4993,7 +4996,7 @@ function buildTex(y){const c=FL.comp||(FL.comp=document.createElement("canvas"))
   for(let i=0;i<=48;i++){const t=i/48,s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om),p=[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2],[la,lo]=toLL(p),x=X(lo),yy=Yp(la);
    if(px!=null&&Math.abs(x-px)>TW/2)g.moveTo(x,yy);else if(i)g.lineTo(x,yy);else g.moveTo(x,yy);px=x}g.stroke()});
  g.setLineDash([]);FL.tex=g.getImageData(0,0,TW,TH).data;FL.texY=y}
-performance.mark("L3135");/* ---- rendering a raggi: ogni pixel colpisce la sfera e legge la texture ---- */
+performance.mark("L3138");/* ---- rendering a raggi: ogni pixel colpisce la sfera e legge la texture ---- */
 let CV,CX,LO,LX,IMG,PIX;
 function sizeUp(){const r=CV.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);CV.width=Math.max(1,r.width*d);CV.height=Math.max(1,r.height*d);
  const q=FL.fps<35?3.6:FL.fps<47?2.9:FL.fps<56?2.4:2;FL.RW=Math.max(160,Math.min(520,Math.round(r.width/q)));FL.RH=Math.max(100,Math.round(FL.RW*r.height/r.width));
@@ -5016,7 +5019,7 @@ function paint(K){const W=FL.RW,H=FL.RH,{cam,fw,rt,up,tf}=K,asp=W/H,tex=FL.tex,o
 function proj(K,p){const v=add(p,K.cam,-1),z=dot(v,K.fw);if(z<=1e-4)return null;const asp=CV.width/CV.height;
  return[(dot(v,K.rt)/z/(K.tf*asp)*.5+.5)*CV.width,(.5-dot(v,K.up)/z/K.tf*.5)*CV.height,z]}
 const visible=(K,p)=>dot(p,K.cam)>=1;
-performance.mark("L3158");/* ---- fari degli eventi: accesi solo quando sei vicino nel tempo ---- */
+performance.mark("L3161");/* ---- fari degli eventi: accesi solo quando sei vicino nel tempo ---- */
 function beacons(K){const g=CX,Y=FL.Y,dpr=CV.width/CV.getBoundingClientRect().width,lab=[];
  for(const e of E){if(e.hid||!inF(e)||!certPass(e))continue;const rg=rangeOf(e),dy=Math.max(0,rg[0]-Y,Y-rg[1]);if(dy>30)continue;const p=vec(e.la,e.lo);if(!visible(K,p))continue;const ck=certOf(e);
   const a=proj(K,p),b=proj(K,mul(p,1+.012+.01*(3-e.lv)));if(!a||!b)continue;let al=1-dy/30;if(ck==="dis")al*=.55+.45*Math.abs(Math.sin(performance.now()/260+e.id));if(ck==="no")al*=.6;const col=COLC[e.c];
@@ -5026,7 +5029,7 @@ function beacons(K){const g=CX,Y=FL.Y,dpr=CV.width/CV.getBoundingClientRect().wi
   lab.push({e,x:b[0],y:b[1],z:a[2],al})}
  lab.sort((p,q)=>p.z-q.z).slice(0,7).forEach(l=>{g.font=`700 ${13*dpr}px Inter,system-ui,sans-serif`;g.fillStyle=`rgba(255,255,255,${Math.min(1,l.al+.2)})`;g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=6*dpr;g.fillText(`${yTxt(l.e.y)} · ${l.e.n}`,l.x+6*dpr,l.y);g.shadowBlur=0});
  if(FL.miss){const p=vec(FL.miss.e.la,FL.miss.e.lo);if(visible(K,p)){const a=proj(K,p);if(a){g.strokeStyle="#d8b46a";g.lineWidth=3*dpr;const r=(14+4*Math.sin(performance.now()/200))*dpr;g.beginPath();g.arc(a[0],a[1],r,0,7);g.stroke()}}}}
-performance.mark("L3168");/* ---- volo ---- */
+performance.mark("L3171");/* ---- volo ---- */
 function step(dt){const k=FL.keys,turn=(k.ArrowLeft||k.a||k.tl?1:0)-(k.ArrowRight||k.d||k.tr?1:0),clim=(k.ArrowUp||k.cu?1:0)-(k.ArrowDown||k.cd?1:0),thr=(k.w||k.su?1:0)-(k.s||k.sd?1:0);
  let tn=-turn*55*dt*D2R;if(FL.auto&&FL.miss){const tg=vec(FL.miss.e.la,FL.miss.e.lo),t=nrm(add(tg,FL.P,-dot(FL.P,tg))),s=dot(FL.P,cross(FL.F,t)),c=dot(FL.F,t);tn=Math.max(-1,Math.min(1,Math.atan2(s,c)*1.5))*55*dt*D2R;
   const dist=arc(FL.P,tg);FL.v+=((dist>8?2.4:dist>2?1:.35)-FL.v)*dt;const dyr=FL.miss.e.y-FL.Y;FL.rate=Math.abs(dyr)<1?0:Math.sign(dyr)*Math.min(200,Math.max(2,Math.abs(dyr)*.6))}
@@ -5063,7 +5066,7 @@ function flyOpen(){const ov=$("#fly");CV=$("#flyc");CX=CV.getContext("2d");LO=LO
  sizeUp();buildTex(Math.round(FL.Y));newMission();hud();CK.id=null;CK.geoPos=null;CK.geoAt=-1e9;{const sm=innerWidth<900;$("#flyck").hidden=sm;$("#flyckb").setAttribute("aria-pressed",!sm)}FL.raf=requestAnimationFrame(loop);$("#flyx").focus()}
 function flyClose(){FL.on=false;cancelAnimationFrame(FL.raf);const ov=$("#fly");ov.classList.remove("on");setTimeout(()=>{ov.hidden=true},250);document.documentElement.classList.remove("mdopen");FL.keys={};
  try{setY(FL.Y);if(FL.arrived)select(FL.arrived.id,false)}catch(err){}}
-performance.mark("L3205");/* ---- comandi ---- */
+performance.mark("L3208");/* ---- comandi ---- */
 const KEYS=new Set(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","a","d","w","s","Shift"]);
 document.addEventListener("keydown",ev=>{if(!FL.on)return;const k=ev.key.length===1?ev.key.toLowerCase():ev.key;
  if(k==="Escape"){ev.preventDefault();flyClose();return}
@@ -5086,7 +5089,7 @@ addEventListener("resize",()=>{if(FL.on)sizeUp()});
 setInterval(()=>{if(FL.on&&(FL.fps<30||FL.fps>58)){const old=FL.RW;sizeUp();if(Math.abs(FL.RW-old)<8)return}},4000);
 $("#heroflt").onclick=flyOpen;$("#gflt").onclick=flyOpen;
 
-performance.mark("L3228");/* ---- cockpit: strumentazione d'epoca e cruscotto delle fonti verificate ---- */
+performance.mark("L3231");/* ---- cockpit: strumentazione d'epoca e cruscotto delle fonti verificate ---- */
 const ERAI=[
  {k:"bronzo",y0:-99999,y1:-300,n:"Sole, stelle e costa",ins:["sole e stelle per orientarsi","coste, fiumi e monti come riferimento","distanze contate in giornate di viaggio"],
   d:km=>`${Math.round(km/0.185).toLocaleString("it-IT")} stadi`,sp:kmh=>`${Math.round(kmh*24/0.185).toLocaleString("it-IT")} stadi al giorno`,alt:null,lat:2,lon:false,comp:false},
@@ -5185,7 +5188,7 @@ function rangeOf(e){if(RANGE[e.id])return RANGE[e.id];let r=[e.y,e.y];const n=e.
  return RANGE[e.id]=r}
 FL.certOnly=false;FL.log=[];
 const certPass=e=>!FL.certOnly||["ver","ok","fix","dis"].includes(certOf(e));
-performance.mark("L3327");/* striscia temporale certificata */
+performance.mark("L3330");/* striscia temporale certificata */
 function tlWin(){const r=Math.abs(FL.rate);if(FL.orb)return r>=50?400:120;return r>=50?400:r>=10?120:r>=2?50:25}
 function tlDraw(){tlDraw0();if(FL.orb)tlChips()}
 function tlDraw0(){const cv=$("#flytl");if(!cv||cv.hidden)return;const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
@@ -5215,7 +5218,7 @@ function preview(e){const k=certOf(e),[a,b]=rangeOf(e),box=$("#flycard"),n=e.id<
 function jumpCert(dir){const Y=FL.Y,list=E.filter(e=>!e.hid&&inF(e)&&["ver","ok","fix"].includes(certOf(e))).sort((a,b)=>a.y-b.y||a.id-b.id);
  const e=dir>0?list.find(x=>x.y>Math.round(Y)):[...list].reverse().find(x=>x.y<Math.round(Y));if(!e){toast(dir>0?"Nessun evento certificato più avanti":"Nessun evento certificato più indietro");return}
  FL.P=vec(e.la,e.lo-1.2);const east=nrm(cross([0,1,0],FL.P));FL.F=nrm(add(east,FL.P,-dot(east,FL.P)));FL.Y=e.y;FL.rate=0;FL.auto=false;$("#flyauto").setAttribute("aria-pressed","false");CK.id=null;preview(e)}
-performance.mark("L3357");/* giornale di bordo con fonti */
+performance.mark("L3360");/* giornale di bordo con fonti */
 function logAdd(e){if(FL.log.some(x=>x.id===e.id))return;FL.log.push({id:e.id,at:Math.round(FL.Y)});$("#flylogn").textContent=FL.log.length}
 function logShow(){const b=$("#flylog");b.hidden=!b.hidden;if(b.hidden)return;
  b.querySelector(".lgbody").innerHTML=FL.log.length?`<ol>${FL.log.map(x=>{const e=E[x.id],k=certOf(e),f=fcOf(e),src=f?f.s:(e.fonti||[]).map((u,i)=>["Fonte "+(i+1),u]);
@@ -5231,7 +5234,7 @@ new MutationObserver(()=>{if(mdKind!=="e"||mdId==null)return;const acts=$("#mdb 
 document.addEventListener("click",ev=>{if(ev.target.closest("#mdfly")&&mdId!=null)flyOpenAt(mdId)});
 
 
-performance.mark("L3373");/* ---- plancia di missione: orbita, rotte, nastri, archivio visivo ---- */
+performance.mark("L3376");/* ---- plancia di missione: orbita, rotte, nastri, archivio visivo ---- */
 FL.orb=false;FL.routes=true;FL.oc=null;FL.hPrev=.035;
 function orbCam(){const tgt=nrm(add(FL.P,[0,-.12,0]));FL.oc=FL.oc?nrm(add(mul(FL.oc,.93),tgt,.07)):tgt;
  const D=Math.max(1.6,Math.min(4.4,1.7+FL.h*4)),cam=mul(FL.oc,D),fw0=mul(FL.oc,-1),U=Math.abs(fw0[1])>.97?FL.F:[0,1,0],up0=nrm(add(U,fw0,-dot(U,fw0))),fw=nrm(add(fw0,up0,-.13)),rt=nrm(cross(U,fw)),up=cross(fw,rt);return{cam,fw,rt,up,tf:Math.tan(34*D2R)}}
@@ -5311,7 +5314,7 @@ $("#fly").addEventListener("click",ev=>{const g=ev.target.closest("[data-ckgo]")
 }
 
 
-performance.mark("L3453");/* ===== Guida al primo avvio: tre passi (anno, volo, fonte) ===== */
+performance.mark("L3456");/* ===== Guida al primo avvio: tre passi (anno, volo, fonte) ===== */
 {
 const K="atlante-guida-vista",pick=()=>{const i=E.findIndex(e=>e.n==="Caduta del Muro di Berlino");return i>=0?i:0};
 const ST=[
@@ -5376,7 +5379,7 @@ addEventListener("atlante:confini",()=>{try{if(typeof mdId!=="undefined"&&mdId!=
 load(S.y);
 }
 
-performance.mark("L3518");/* ===== Viaggi e campagne: percorsi a tappe con due fonti ===== */
+performance.mark("L3521");/* ===== Viaggi e campagne: percorsi a tappe con due fonti ===== */
 {
 const VG=[{"k":"polo","t":"Marco Polo verso la corte di Kubilai","a":[1271,1295],"col":"#e2502e","f":[["Treccani, Dizionario Biografico degli Italiani, Polo, Marco","https://www.treccani.it/enciclopedia/marco-polo_(Dizionario-Biografico)/"],["Britannica, Marco Polo","https://www.britannica.com/biography/Marco-Polo"]],"nota":"Treccani indica come partenza sia Venezia (novembre 1271) sia Laiazzo, il porto dove il viaggio per terra comincia; l'arrivo alla corte è datato 1274 o 1275. Le tappe sono quelle ricostruite dal Milione.","wp":[[45.44,12.33,1271,"Venezia","Marco parte a 17 anni con il padre Niccolò e lo zio Matteo."],[36.85,35.78,1271,"Laiazzo","Dal porto armeno comincia il viaggio per terra."],[27.1,56.45,1272,"Ormuz","Pensano di proseguire per mare, ma rinunciano: troppo rischioso."],[39.47,75.99,1273,"Kashgar","Le oasi della via della seta, oltre il Pamir."],[40.14,94.66,1274,"Dunhuang","Il deserto di Lop e del Gobi."],[42.36,116.18,1275,"Shangdu","Arrivo alla residenza estiva di Kubilai, la Ciandu del Milione."],[39.9,116.4,1276,"Khanbaliq (Pechino)","Per diciassette anni Marco è al servizio del khan."],[30.25,120.17,1280,"Hangzhou","La città che Marco chiama Quinsai, la più grande del mondo."],[24.9,118.58,1291,"Quanzhou","Si riparte per mare, scortando una principessa in Persia."],[5.3,96.0,1292,"Sumatra","Mesi di attesa dei monsoni."],[27.1,56.45,1293,"Ormuz","La principessa arriva in Persia."],[41.0,39.72,1295,"Trebisonda","Sul Mar Nero, verso casa."],[45.44,12.33,1295,"Venezia","Ritorno dopo 24 anni. In carcere a Genova detterà il Milione."]]},{"k":"battuta","t":"Ibn Battuta: trent'anni nel mondo islamico","a":[1325,1354],"col":"#2f9e6a","f":[["Treccani, Dizionario di Storia, Ibn Battuta","https://www.treccani.it/enciclopedia/ibn-battuta_(Dizionario-di-Storia)/"],["Britannica, Ibn Battuta","https://www.britannica.com/biography/Ibn-Battuta"]],"nota":"Il percorso segue la Rihla, il racconto dettato a Ibn Juzayy; alcuni tratti, come il viaggio in Cina, sono discussi dagli studiosi.","wp":[[35.77,-5.8,1325,"Tangeri","Parte a 21 anni per il pellegrinaggio alla Mecca."],[31.2,29.92,1326,"Alessandria","L'Egitto dei mamelucchi."],[33.51,36.29,1326,"Damasco",""],[21.42,39.83,1326,"La Mecca","Primo hajj."],[33.3,44.4,1327,"Baghdad",""],[-8.96,39.5,1331,"Kilwa","La costa swahili e le sue moschee."],[41.01,28.98,1332,"Costantinopoli","Ospite alla corte bizantina."],[28.61,77.2,1334,"Delhi","Per otto anni giudice del sultano."],[4.17,73.5,1343,"Maldive",""],[24.9,118.58,1345,"Quanzhou","Il porto cinese dei mercanti di tutto il mondo."],[34.03,-5.0,1349,"Fez","Ritorno in Marocco."],[37.18,-3.6,1350,"Granada",""],[16.77,-3.0,1353,"Timbuctù","Attraverso il Sahara, nell'impero del Mali."],[34.03,-5.0,1354,"Fez","Fine dei viaggi: detta la Rihla."]]},{"k":"zheng","t":"Zheng He: la settima spedizione","a":[1431,1433],"col":"#3b6fd8","f":[["Treccani, Dizionario di Storia, Zheng He","https://www.treccani.it/enciclopedia/zheng-he_(Dizionario-di-Storia)/"],["Britannica, Zheng He","https://www.britannica.com/biography/Zheng-He"]],"nota":"Tappe principali dell'ultima delle sette spedizioni (1431–1433); Zheng He muore durante il viaggio di ritorno.","wp":[[32.06,118.8,1431,"Nanchino","Parte la flotta dei tesori."],[13.77,109.2,1432,"Champa",""],[-7.25,112.75,1432,"Giava",""],[-2.98,104.75,1432,"Palembang",""],[2.19,102.25,1432,"Malacca","Base della flotta nello stretto."],[6.9,79.85,1432,"Ceylon",""],[11.25,75.78,1432,"Calicut","Il grande porto delle spezie."],[27.1,56.45,1433,"Ormuz","Il punto più lontano; altre navi arrivano in Africa orientale."],[11.25,75.78,1433,"Calicut",""],[32.06,118.8,1433,"Nanchino","Fine delle grandi spedizioni cinesi."]]},{"k":"colombo","t":"Colombo: il primo viaggio","a":[1492,1493],"col":"#b5532a","f":[["Treccani, Enciclopedia on line, Palos","https://www.treccani.it/enciclopedia/palos/"],["Library of Congress, Columbus and the Age of Discovery","https://www.loc.gov/collections/discovery-and-exploration/"]],"nota":"L'isola dello sbarco, Guanahani, è identificata «probabilmente» con San Salvador: la data è certa, il luogo esatto no.","wp":[[37.23,-6.9,1492,"Palos","3 agosto 1492: partono la Santa Maria, la Pinta e la Niña."],[28.1,-17.1,1492,"Canarie","Ultima sosta prima dell'oceano."],[24.05,-74.5,1492,"Guanahani","12 ottobre: lo sbarco."],[21.5,-77.8,1492,"Cuba",""],[19.8,-72.2,1492,"Hispaniola","La Santa Maria si incaglia: nasce il forte La Navidad."],[38.72,-9.14,1493,"Lisbona",""],[37.23,-6.9,1493,"Palos","Marzo 1493: il ritorno."]]},{"k":"magellano","t":"Magellano ed Elcano: il giro del mondo","a":[1519,1522],"col":"#8a5cc2","f":[["Treccani, Dizionario di Storia, Magellano, Ferdinando","https://www.treccani.it/enciclopedia/ferdinando-magellano_(Dizionario-di-Storia)/"],["Britannica, Ferdinand Magellan","https://www.britannica.com/biography/Ferdinand-Magellan"]],"nota":"Partono in 237 su cinque navi; nel settembre 1522 tornano a Sanlúcar 18 uomini sulla sola Victoria, guidata da Elcano.","wp":[[36.78,-6.35,1519,"Sanlúcar","Settembre 1519: partono cinque navi."],[-22.9,-43.2,1519,"Rio de Janeiro",""],[-35,-56,1520,"Río de la Plata",""],[-49.3,-67.7,1520,"San Julián","L'inverno australe e l'ammutinamento."],[-53.5,-70.9,1520,"Stretto di Magellano","21 ottobre – 27 novembre 1520: il passaggio verso il Pacifico."],[13.4,-215.3,1521,"Guam","Mesi di oceano, fame e scorbuto."],[10.3,-236.05,1521,"Mactan","27 aprile 1521: Magellano muore in battaglia."],[0.68,-232.6,1521,"Tidore (Molucche)","Le isole delle spezie."],[-9.5,-236.0,1522,"Timor",""],[-34.36,-341.53,1522,"Capo di Buona Speranza","Elcano doppia l'Africa."],[14.9,-383.5,1522,"Capo Verde",""],[36.78,-366.35,1522,"Sanlúcar","6 settembre 1522: il primo giro del mondo."]]},{"k":"lewis","t":"Lewis e Clark attraverso il Nord America","a":[1804,1806],"col":"#6b8e23","f":[["Treccani, Enciclopedia Italiana, Lewis, Meriwether","https://www.treccani.it/enciclopedia/meriwether-lewis_(Enciclopedia-Italiana)/"],["Library of Congress, Lewis and Clark","https://www.loc.gov/collections/lewis-and-clark/"]],"nota":"La spedizione attraversa terre abitate da decine di popoli nativi; la guida e interprete shoshone Sacagawea ne rende possibile il passaggio.","wp":[[38.63,-90.2,1804,"St. Louis","Maggio 1804: si risale il Missouri."],[47.3,-101.0,1804,"Fort Mandan","Inverno presso i Mandan; si unisce Sacagawea."],[47.5,-111.3,1805,"Great Falls",""],[44.97,-113.44,1805,"Lemhi Pass","Le Montagne Rocciose."],[46.13,-123.88,1805,"Fort Clatsop","Novembre 1805: il Pacifico."],[47.3,-101.0,1806,"Fort Mandan",""],[38.63,-90.2,1806,"St. Louis","Settembre 1806: il ritorno."]]},{"k":"russia","t":"Napoleone in Russia","a":[1812,1812],"col":"#5a6b7d","f":[["Treccani, Dizionario di Storia, Napoleone I Bonaparte","https://www.treccani.it/enciclopedia/napoleone-i-bonaparte_(Dizionario-di-Storia)/"],["Britannica, Napoleon's invasion of Russia","https://www.britannica.com/event/Napoleons-invasion-of-Russia"]],"nota":"Treccani stima almeno 550.000 morti nella campagna. Le date delle tappe sono quelle riportate dalle due fonti.","wp":[[54.9,23.9,1812,"Niemen","24 giugno 1812: la Grande Armata entra in Russia."],[54.69,25.28,1812,"Vilnius",""],[54.78,32.05,1812,"Smolensk",""],[55.52,35.82,1812,"Borodino","7 settembre: la battaglia della Moscova."],[55.75,37.62,1812,"Mosca","14 settembre: la città brucia."],[55.0,36.47,1812,"Malojaroslavec","24 ottobre: comincia la ritirata."],[54.33,28.35,1812,"Beresina","26–28 novembre: il passaggio del fiume."],[54.69,25.28,1812,"Vilnius",""],[54.9,23.9,1812,"Niemen","Dicembre: pochi resti dell'armata escono dalla Russia."]]},{"k":"mille","t":"La spedizione dei Mille","a":[1860,1860],"col":"#c0392b","f":[["Treccani, Dizionario di Storia, Mille, spedizione dei","https://www.treccani.it/enciclopedia/spedizione-dei-mille_(Dizionario-di-Storia)/"],["Britannica, Expedition of the Thousand","https://www.britannica.com/event/Expedition-of-the-Thousand"]],"nota":"Treccani colloca la partenza da Quarto nella notte tra il 5 e il 6 maggio 1860 e lo sbarco a Marsala l'11 maggio.","wp":[[44.39,9.0,1860,"Quarto","Notte tra il 5 e il 6 maggio: partono i piroscafi Piemonte e Lombardo."],[42.55,11.13,1860,"Talamone","Scalo in Toscana per armi e viveri."],[37.8,12.43,1860,"Marsala","11 maggio: lo sbarco."],[37.91,12.86,1860,"Calatafimi","15 maggio: prima vittoria sui borbonici."],[38.12,13.36,1860,"Palermo","Fine maggio: la città insorge."],[38.22,15.24,1860,"Milazzo","Luglio."],[38.11,15.65,1860,"Reggio Calabria","Agosto: il passaggio dello Stretto."],[40.85,14.27,1860,"Napoli","7 settembre: Garibaldi entra in città."],[41.1,14.21,1860,"Volturno","Ottobre: l'ultima grande battaglia."],[41.25,14.07,1860,"Teano","26 ottobre: l'incontro con Vittorio Emanuele II."]]},{"k": "amundsen", "t": "Amundsen al Polo Sud", "a": [1911, 1912], "col": "#38c6f0", "f": [["Fram Museum (Oslo), The South Pole expedition 1910–12", "https://frammuseum.no/?p=51"], ["Library of Congress, Routes of Captain R. Amundsen's South Pole Expedition (1912)", "https://www.loc.gov/maps/"]], "nota": "Le fonti concordano sull'arrivo al Polo il 14 dicembre 1911; la partenza da Framheim è data al 19 o al 20 ottobre 1911. Il tracciato tra i depositi è ricostruito sui gradi di latitudine raggiunti, non su un rilievo GPS.", "wp": [[-78.5, -163.6, 1911, "Framheim, Baia delle Balene", "Il campo base sulla Barriera di Ross, dove la Fram arriva il 14 gennaio 1911."], [-80.0, -163.5, 1911, "Deposito a 80° S", "I viveri lasciati nell'autunno antartico per il viaggio verso sud."], [-82.0, -163.5, 1911, "Deposito a 82° S", "L'ultimo deposito: da qui slitte, sci e cani."], [-85.4, -164.0, 1911, "Ghiacciaio Axel Heiberg", "La salita verso l'altopiano polare, a quasi 3.000 metri."], [-87.5, -165.0, 1911, "Altopiano polare", "Tormente e crepacci, con il sestante per la latitudine."], [-90.0, -165.0, 1911, "Polo Sud", "14 dicembre 1911: Amundsen, Bjaaland, Hanssen, Hassel e Wisting piantano la tenda Polheim."], [-78.5, -163.6, 1912, "Ritorno a Framheim", "Gennaio 1912: tutti e cinque tornano al campo base."]]},{"k": "lindbergh", "t": "Lindbergh, New York–Parigi senza scalo", "a": [1927, 1927], "col": "#d8b46a", "f": [["Minnesota Historical Society, New York-to-Paris Flight", "https://www.mnhs.org/lindbergh/learn/aviation/famous-flight"], ["NASA Glenn Research Center, Spirit of St. Louis History", "https://www.grc.nasa.gov/www/k-12/aerosim/LessonHS97/SpiritofStLouis.html"]], "nota": "20–21 maggio 1927, 33 ore e 30 minuti di volo. La distanza varia tra le fonti (circa 5.790–5.810 km). Le tappe intermedie sono i punti sorvolati, non scali.", "wp": [[40.73, -73.61, 1927, "Roosevelt Field, Long Island", "20 maggio 1927, mattina: decolla lo Spirit of St. Louis, un monoplano Ryan con un solo motore."], [44.6, -63.6, 1927, "Nuova Scozia", "Lungo la costa: bussola, orologio e carta, senza radio."], [47.56, -52.71, 1927, "St. John's, Terranova", "L'ultima terra d'America prima dell'oceano."], [52.1, -10.3, 1927, "Costa irlandese", "Dopo la notte sull'Atlantico riconosce l'Irlanda."], [50.37, -4.14, 1927, "Inghilterra sud-occidentale", "Sorvola la Cornovaglia verso la Manica."], [49.64, -1.62, 1927, "Cherbourg", "Il primo tratto di costa francese."], [48.97, 2.44, 1927, "Le Bourget, Parigi", "21 maggio, sera: atterra davanti a una folla immensa."]]}];window.__VG=VG;
 let cur=VG[0],t=0,play=false,raf=0,lastY=null;
@@ -5407,7 +5410,7 @@ window.VIAGGI=VG;
 }}
 }
 </script>
-<script>{
+<script>performance.mark("s7")</script><script>{
 const V=[["esplora","Esplora",["oggi","chiedi","griglia","linea","doppia","globo"]],["origini","Origini",["origini"]],["legami","Legami",["viaggi","rete","epoche","confronto","aree","protagonisti","controfattuali"]],["popolo","Popolo",["popolo"]],["scuola","Scuola",["scuola","passaporto","editor"]],["fonti","Fonti",["fonti"]]];
 const of={};V.forEach(([k,,ss])=>ss.forEach(id=>of[id]=k));
 const nav=document.querySelector("nav.nv"),bar=document.createElement("div");
@@ -5459,12 +5462,12 @@ addEventListener("hashchange",fromHash);fromHash();
  b.onclick=()=>{const o=el.classList.toggle("open");b.textContent=o?"Mostra meno":"Mostra tutto";if(!o)siv.call(el,{block:"start"});chk()};
  new MutationObserver(chk).observe(el,{childList:true,subtree:true});addEventListener("resize",chk);setTimeout(chk,300)});
 }</script>
-<script>
+<script>performance.mark("s8")</script><script>
 (function(){const b=document.getElementById("wdbtn"),T=window.__WDT;if(!b||!T)return;
 const lab=()=>{const on=T.on();b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?`Eventi dal mondo attivi: +${T.n.toLocaleString("it-IT")} da verificare`:`+ ${T.n.toLocaleString("it-IT")} eventi dal mondo (da verificare)`};lab();
 b.addEventListener("click",()=>{T.set(!T.on());lab()});})();
 </script>
-<script>
+<script>performance.mark("s9")</script><script>
 (function(){const R=document.documentElement,b=document.getElementById("gamebtn");if(!b)return;
 const M=["","hud","blocchi"],L={"":"Modalità gioco","hud":"Gioco: astronave","blocchi":"Gioco: mondo a blocchi"};
 const set=m=>{if(m)R.setAttribute("data-game",m);else R.removeAttribute("data-game");b.setAttribute("aria-pressed",m?"true":"false");b.querySelector("span").textContent=L[m];b.title=m?"Clic per cambiare stile o tornare all'aspetto normale":"Attiva la grafica in stile videogioco";try{localStorage.setItem("atl-game",m)}catch(e){}};
@@ -5479,7 +5482,7 @@ b.addEventListener("click",()=>{const c=R.getAttribute("data-game")||"";set(M[(M
 .muview{border:1px solid var(--line);border-radius:6px;padding:14px;min-height:300px}.mustage{position:relative;width:100%;height:min(62vh,560px);border-radius:6px;overflow:hidden;background:#11161c}.mustage iframe{width:100%;height:100%;border:0}.mustage img{width:100%;height:100%;object-fit:contain;filter:none!important}.mupg{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}.mupg button{min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .muprov{margin-top:12px;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px}.muprov dt{color:var(--mut)}.muprov dd{margin:0}.mubad{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;margin-right:6px}.mubad.g{background:#d3f2e8;color:#17523d}.mubad.y{background:#fff3c9;color:#634500}.mubad.r{background:#f9dfe8;color:#792c50}.munote{margin-top:10px;padding:9px 12px;border-left:4px solid #e3b54a;background:rgba(227,181,74,.12);border-radius:6px;font-size:14px}
 .musrch{display:flex;gap:8px;margin:0 0 10px}.musrch input{flex:1;min-height:40px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px;font:inherit}.musrch button{min-height:40px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;cursor:pointer}
-</style><script>
+</style><script>performance.mark("s10")</script><script>
 (()=>{const O3=[{"id": "d8c63e8a-4ebc-11ea-b77f-2e728ce88125", "t": "Modulo di comando dell'Apollo 11 «Columbia»", "d": "1969 (missione); oggetto: veicolo spaziale originale", "y": 1969, "inst": "National Air and Space Museum, Smithsonian", "num": "Inventario A19700102000", "rec": "http://n2t.net/ark:/65665/nv9ce74610f-62de-46b6-904f-58abfecb555c", "ev": "Apollo 11", "c": "documentato", "note": "Scansione 3D dell'oggetto originale conservato dal museo."}, {"id": "d8c62e5e-4ebc-11ea-b77f-2e728ce88125", "t": "Il Wright Flyer del 1903", "d": "1903", "y": 1903, "inst": "National Air and Space Museum, Smithsonian", "num": "Inventario A19610048000", "rec": "http://n2t.net/ark:/65665/nv9aa91e7c2-85b2-4904-aff0-d990694b6f1d", "ev": "Volo dei fratelli Wright", "c": "documentato", "note": "L'aereo originale dei fratelli Wright, datato dal museo al 1903."}, {"id": "9a096c5a-4062-4c5d-87af-32eb717c6c3a", "t": "Lo scrittoio portatile di Thomas Jefferson", "d": "1775–1776", "y": 1776, "inst": "National Museum of American History, Smithsonian", "num": "PL.031819", "rec": "https://n2t.net/ark:/65665/ng49ca746a3-cf33-704b-e053-15f76fa0b4fa", "ev": "Dichiarazione d'indipendenza", "c": "documentato", "note": "Il museo lo identifica come lo scrittoio su cui Jefferson redasse la Dichiarazione d'indipendenza."}, {"id": "ed99f44d-3c60-4111-b666-e2908e1b64ef", "t": "Il tasto telegrafico Morse-Vail", "d": "1844", "y": 1844, "inst": "National Museum of American History, Smithsonian", "num": "EM.181411", "rec": "https://n2t.net/ark:/65665/ng49ca746a9-46b1-704b-e053-15f76fa0b4fa", "ev": "Telegrafo di Morse", "c": "documentato", "note": "Datato dal museo al 1844."}, {"id": "d8c646aa-4ebc-11ea-b77f-2e728ce88125", "t": "Vaso rituale per il vino (gong) con maschere taotie", "d": "circa 1100–1050 a.C. (probabilmente tarda dinastia Shang)", "y": -1100, "inst": "National Museum of Asian Art, Smithsonian", "num": "F1961.33a-b", "rec": "https://asia.si.edu/object/F1961.33a-b/", "ev": "Dinastia Shang", "c": "ricostruito", "note": "La datazione è stilistica: il museo scrive «probabilmente» tarda Shang."}, {"id": "d8c62f94-4ebc-11ea-b77f-2e728ce88125", "t": "Contenitore rituale per il vino (fangyi) con maschere, serpenti e uccelli", "d": "circa 1100 a.C. (inizio dei Zhou occidentali)", "y": -1100, "inst": "National Museum of Asian Art, Smithsonian", "num": "F1930.54a-b", "rec": "https://asia.si.edu/object/F1930.54a-b/", "ev": "", "c": "ricostruito", "note": "Datazione stilistica del museo."}, {"id": "d8c62be8-4ebc-11ea-b77f-2e728ce88125", "t": "Il «Buddha cosmico» con i Regni del desiderio sulla veste", "d": "550–577 d.C. (dinastia Qi settentrionale)", "y": 560, "inst": "National Museum of Asian Art, Smithsonian", "num": "F1923.15", "rec": "https://asia.si.edu/object/F1923.15/", "ev": "", "c": "documentato", "note": "Le scene scolpite sulla veste rappresentano i Regni del desiderio, come dice il titolo del museo."}, {"id": "c02c239d-5ebf-4a7a-a368-e2288bbf4b31", "t": "Maschera dal vivo di Abraham Lincoln", "d": "1865 (calco tratto circa nel 1917)", "y": 1865, "inst": "National Portrait Gallery, Smithsonian", "num": "NPG.71.26", "rec": "https://npg.si.edu/object/npg_NPG.71.26", "ev": "", "c": "documentato", "note": "Attenzione: è un calco successivo (circa 1917) dello stampo preso dal vivo nel 1865, non l'originale."}, {"id": "6c69a6bb-55e6-4356-8725-120ff7f8d652", "t": "Bell X-1", "d": "1946", "y": 1947, "inst": "National Air and Space Museum, Smithsonian", "num": "Inventario A19510007000", "rec": "http://n2t.net/ark:/65665/nv99a205dd3-3969-43d2-971c-d3d3e6c6b1f2", "ev": "", "c": "documentato", "note": "Datato dal museo al 1946; la storia dei voli è nella scheda del museo."}, {"id": "341c96cd-f967-4540-8ed1-d3fc56d31f12", "t": "Mammut lanoso (Mammuthus primigenius)", "d": "Pleistocene; raccolto in Alaska nel 1952", "y": -10000, "inst": "National Museum of Natural History, Smithsonian", "num": "USNM V23792", "rec": "http://n2t.net/ark:/65665/3a0f8f423-9320-45fc-93c0-6f5cabd957bf", "ev": "", "c": "documentato", "note": "Fossile; la scheda del museo non dà un'età precisa dell'esemplare."}],MS=[{"t": "Vangelo di Tommaso, frammento greco (P.Oxy. IV 654)", "d": "100–299 d.C.", "y": 200, "inst": "British Library", "num": "Papyrus 1531", "lic": "Pubblico dominio (Public Domain Mark; la British Library avverte: «nella maggior parte dei paesi tranne il Regno Unito»)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100058108215.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100058108215_0x000001", "lang": "greco", "c": "documentato", "note": "Sul verso, i detti 1–7 del Vangelo di Tommaso in greco; sul recto, un registro di terreni. Ritrovato a Ossirinco, in Egitto."}, {"t": "Lettera privata in latino e arabo", "d": "600–899 d.C.", "y": 750, "inst": "British Library", "num": "Papyrus 3124", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100058108285.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100058108285_0x000001", "lang": "latino e arabo in alfabeto latino", "c": "documentato", "note": "Un certo Sati scrive a Iohanne chiedendo notizie della sua salute e di affari di merci: un documento di vita quotidiana tra due mondi."}, {"t": "I Vangeli di Thorney", "d": "inizio del X secolo", "y": 910, "inst": "British Library", "num": "Add MS 40000", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100055594403.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100055594403_0x000001", "lang": "latino, glosse in inglese antico", "c": "documentato", "note": "Prodotto in Francia, era all'abbazia di Thorney, in Inghilterra, entro la fine del X secolo, come mostrano le glosse in inglese antico."}, {"t": "Liber Scivias di Ildegarda di Bingen", "d": "fine del XII secolo – circa 1220", "y": 1180, "inst": "Biblioteca universitaria di Heidelberg", "num": "Cod. Sal. X,16", "lic": "CC BY-SA 3.0 DE", "mf": "https://digi.ub.uni-heidelberg.de/diglit/iiif/salX16/manifest.json", "src": "https://digi.ub.uni-heidelberg.de/diglit/salX16", "lang": "latino", "c": "documentato", "note": "Copia dell'opera visionaria di Ildegarda; la datazione della biblioteca è un intervallo."}, {"t": "Salterio quadruplo (ebraico-latino, greco-latino)", "d": "1170–1180", "y": 1175, "inst": "Biblioteche dell'Università di Leida", "num": "BPG 49 A", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:878785/manifest", "src": "http://hdl.handle.net/1887.1/item:878785", "lang": "latino, ebraico, greco", "c": "documentato", "note": "Secondo la biblioteca è il più antico dei rari salteri trilingui: tre alfabeti sulla stessa pagina."}, {"t": "Disegni cinesi di piante con i loro nomi", "d": "1660–1699", "y": 1680, "inst": "British Library", "num": "Add MS 5304", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100105148229.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100105148229_0x000001", "lang": "cinese", "c": "documentato", "note": "Sei volumi rilegati in ordine di lettura cinese, da destra a sinistra, con circa 600 disegni."}, {"t": "Versetti del Corano con traduzione in bugis", "d": "1750–1814", "y": 1780, "inst": "British Library", "num": "Add MS 12374", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100136246749.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100136246749_0x000001", "lang": "arabo e bugis (Sulawesi)", "c": "documentato", "note": "Il testo arabo con la traduzione nella lingua dei Bugis di Sulawesi: l'Islam del Sud-Est asiatico."}, {"t": "Corano dall'isola di Madura", "d": "XIX secolo", "y": 1850, "inst": "British Library", "num": "Or 15877", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100104446260.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100104446260_0x000001", "lang": "arabo, colophon in arabo e giavanese", "c": "ricostruito", "note": "La data del colophon è in calendario giavanese e la lettura è incerta: la biblioteca la colloca nel XIX secolo."}, {"t": "Corano dal Daghestan", "d": "colophon: 1821 (forse falso)", "y": 1821, "inst": "British Library", "num": "Or 16058", "lic": "Pubblico dominio (Public Domain Mark)", "mf": "https://bl.digirati.io/iiif/ark:/81055/vdc_100136248460.0x000001", "src": "https://www.europeana.eu/item/2059209/data_sounds_ark__81055_vdc_100136248460_0x000001", "lang": "arabo", "c": "dibattuto", "note": "Esempio di prova discussa: la biblioteca segnala che il colophon con la data 1821 e i nomi potrebbe essere falso."}],PH=[{"t": "Fridtjof Nansen e l'equipaggio del Fram", "d": "1° luglio 1910", "y": 1910, "cr": "Anders Beer Wilse", "inst": "Norsk Folkemuseum (DigitaltMuseum)", "num": "NF.WA01868", "lic": "Pubblico dominio (Public Domain Mark)", "src": "https://digitaltmuseum.org/0210111917833", "img": "https://pdms.dimu.org/image/019EBsko8f8Qf?dimension=1200x1200", "ev": "Amundsen al Polo Sud", "note": "Il Fram stava per ripartire con Amundsen: la spedizione che arriverà al Polo Sud nel 1911."}, {"t": "Il cantiere del Canale di Panama", "d": "1915 (data dello scatto secondo l'archivio)", "y": 1915, "cr": "Oswald Lübeck", "inst": "Deutsche Fotothek, SLUB Dresda", "num": "df_pos-2006-b_0001275", "lic": "Pubblico dominio (Public Domain Mark)", "src": "http://www.deutschefotothek.de/documents/obj/87718366", "img": "https://fotothek.slub-dresden.de/fotos/df_pos-2006-b_0001275.jpg", "ev": "Canale di Panama", "note": "Turisti, un marinaio della Hapag e operai sulla cassaforma di una chiusa."}, {"t": "Soldati serbi curati per l'influenza spagnola", "d": "5 febbraio 1919", "y": 1919, "cr": "non indicato", "inst": "Europeana 1914-1918 (contributo di un privato)", "num": "125069", "lic": "CC BY-SA 3.0", "src": "https://www.europeana.eu/item/2020601/https___1914_1918_europeana_eu_contributions_12247_attachments_125069", "img": "https://rhus-209.man.poznan.pl/fcgi-bin/iipsrv.fcgi?IIIF=11/5//2020601/https___1914_1918_europeana_eu_contributions_12247_attachments_125069/12247.125069.original.tif/full/full/0/default.jpg", "ev": "", "note": "Ospedale ausiliario per serbi e portoghesi a Rotterdam. Foto donata da una famiglia: la provenienza è dichiarata dal contributore."}, {"t": "Rotterdam dopo il bombardamento tedesco", "d": "giugno 1940", "y": 1940, "cr": "anonimo (album di un soldato della Luftwaffe)", "inst": "Rijksmuseum, Amsterdam", "num": "NG-2008-47-4-A", "lic": "Pubblico dominio (Public Domain Mark)", "src": "http://hdl.handle.net/10934/RM0001.COLLECT.464628", "img": "https://lh6.ggpht.com/tB0cl_4UqpqDwKfU1inb3Dg-IDOlcJaTfPPNQpMbDchh587c8es7dbMufctC9m1MOvDDnHUIJ7_db-LBI9s-gLC3rQlI=s1200", "ev": "Seconda guerra mondiale", "note": "Il punto di vista è quello dell'occupante: le foto vengono dall'album di un soldato tedesco."}, {"t": "Sukarno e Hatta in conferenza stampa", "d": "1945", "y": 1945, "cr": "INP", "inst": "Nationaal Archief, L'Aia", "num": "a88b505a-d0b4-102d-bcf8-003048976d84", "lic": "Pubblico dominio (Public Domain Mark)", "src": "http://hdl.handle.net/10648/a88b505a-d0b4-102d-bcf8-003048976d84", "img": "https://service.archief.nl/iip/4a/49/48/1a/43/4a/47/49/a0/b3/c5/18/c6/6f/c6/59/894149ae-6c9c-4e16-99b4-bb0eacf2ac06.jp2/full/1200,/0/default.jpg", "ev": "", "note": "I due leader che proclamarono l'indipendenza dell'Indonesia il 17 agosto 1945."}, {"t": "Sukarno all'aeroporto di Maguwo dopo l'arresto", "d": "22 dicembre 1948", "y": 1948, "cr": "W. Heldoorn (DLC)", "inst": "Istituto olandese di storia militare (NIMH)", "num": "2002-261-1", "lic": "CC0", "src": "http://nimh-beeldbank.defensie.nl/memorix/8e6bcf24-eb18-11df-a391-13966e870614", "img": "https://images.memorix.nl/nda/thumb/fullsize/44d3fa9e-de59-d3ae-00de-23491340897c.jpg", "ev": "", "note": "Scattata da un servizio fotografico dell'esercito olandese durante la seconda «azione di polizia»: anche qui conta chi teneva la macchina fotografica."}, {"t": "Martin Luther King all'aeroporto di Schiphol", "d": "15 agosto 1964", "y": 1964, "cr": "Hugo van Gelderen / Anefo", "inst": "Nationaal Archief, L'Aia", "num": "aa753a48-d0b4-102d-bcf8-003048976d84", "lic": "Pubblico dominio (Public Domain Mark)", "src": "http://hdl.handle.net/10648/aa753a48-d0b4-102d-bcf8-003048976d84", "img": "https://service.archief.nl/iip/14/33/02/b5/f5/df/4a/c0/bf/d2/90/7d/65/e2/0d/3d/4d907887-d03b-4abf-b1a3-49dbe9ec53d9.jp2/full/1200,/0/default.jpg", "ev": "", "note": "Pochi mesi prima del Nobel per la pace, ricevuto nel dicembre 1964."}];
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yT=y=>y<1?(-y)+" a.C.":String(y),BAD={documentato:["g","🟢 DOCUMENTATO"],ricostruito:["y","🟡 RICOSTRUITO"],dibattuto:["r","🔴 DIBATTUTO"]};
@@ -5513,7 +5516,7 @@ window.__MU={O3,MS,PH,show,search};})();
 .hm .hmbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.hm .hmy{display:flex;gap:10px;align-items:center;flex:1;min-width:260px;font-weight:700}.hm .hmy input{flex:1}.hm .hmy b{min-width:90px}.hm .hmn{width:100px;min-height:38px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 8px;font:inherit}.hm .tw{min-height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.hm .hmlay label{display:flex;gap:6px;align-items:center;font-size:15px}.hm select{font:inherit;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .hmap{position:relative;width:100%;height:min(72vh,640px);border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#cfe0e8}.hmload{padding:20px;color:#345}.hmcr{font-size:13px;margin-top:8px}
 .hmap .maplibregl-popup-content{font:14px/1.4 Inter,system-ui,sans-serif;color:#10293c;max-width:280px}.hmap .maplibregl-popup-content b{display:block;font-size:15px;margin-bottom:2px}.hmap .maplibregl-popup-content button{margin-top:6px;border:1px solid #9ab;border-radius:8px;background:#fff;padding:4px 8px;cursor:pointer}
-</style><script>
+</style><script>performance.mark("s11")</script><script>
 (()=>{const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yT=y=>y<1?(-y)+" a.C.":String(y);let Y=1500,map=null,ohmL=[],ready=false;
 const CDN="https://cdn.jsdelivr.net/npm/";
@@ -5647,13 +5650,13 @@ window.__HM={setY,get map(){return map},get ready(){return ready}};})();
 :root:not([data-game]) button:active{transform:translateY(1px)}
 @media (prefers-reduced-motion:reduce){.cubo i{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
 </style>
-<script>
+<script>performance.mark("s12")</script><script>
 /* cubi accanto ai titoli e inclinazione 3D dei pannelli */
 (()=>{document.querySelectorAll("section.band h2").forEach(h=>{if(h.querySelector(".cubo"))return;const c=document.createElement("span");c.className="cubo";c.setAttribute("aria-hidden","true");c.innerHTML="<i>"+"<b></b>".repeat(6)+"</i>";h.prepend(c)});
 if(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 document.addEventListener("pointermove",ev=>{const el=ev.target.closest&&ev.target.closest(".ogcol,.card,.gbox");document.querySelectorAll(".tilt-on").forEach(o=>{if(o!==el){o.classList.remove("tilt-on");o.style.transform=""}});if(!el||document.documentElement.hasAttribute("data-game"))return;const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.classList.add("tilt-on");el.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateZ(6px)`},{passive:true})})();
 </script>
-<script>
+<script>performance.mark("s13")</script><script>
 /* GLOBO 3D NELL'INTESTAZIONE: la Terra di notte (NASA, pubblico dominio), un punto-sfera per ogni evento vicino all'anno scelto, cubi-continente in orbita */
 (()=>{const host=document.getElementById("hero3d");if(!host||!window.THREE)return;const tip=document.getElementById("hero3dtip");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -5722,7 +5725,7 @@ const clk=new THREE.Clock();
 :root:not([data-game]) .tl .lede{color:var(--mut)}
 :root:not([data-game]) .tl .pill{border-color:#3a352b;color:var(--ink)}
 </style>
-<script>
+<script>performance.mark("s14")</script><script>
 /* EPOCHE IN 3D: continenti come sfere, reti come archi luminosi; spessore = peso della rete (sintesi qualitativa) */
 (()=>{const host=document.getElementById("enet3d"),lab=document.getElementById("enet3dlab");if(!host||!window.THREE)return;
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
@@ -5764,7 +5767,7 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
  if(lab._h!==html){lab.innerHTML=html;lab._h=html}})();
 })();
 </script>
-<script>
+<script>performance.mark("s15")</script><script>
 /* PASSEGGIATA NEL TEMPO: corsie dei continenti, eventi come blocchi, porte dorate che segnano gli anni */
 (()=>{const host=document.getElementById("t3d");if(!host||!window.THREE)return;const tip=document.getElementById("t3tip"),yEl=document.getElementById("t3y");
 const A=()=>window.__ATL;const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.parentElement.hidden=true;return}
@@ -5822,7 +5825,7 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 <button id="pwab" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ff6b42;color:#10162b;font-weight:700;font-size:16px">Installa</button>
 <button id="pwax" aria-label="Chiudi" style="min-height:44px;min-width:44px;border:0;background:none;color:#fff;font-size:22px">×</button>
 </div>
-<script>{
+<script>performance.mark("s16")</script><script>{
 const box=document.getElementById("pwa"),t=document.getElementById("pwat"),b=document.getElementById("pwab");let ev=null;
 const off=()=>{try{return localStorage.getItem("atlante-pwa-no")==="1"}catch(e){return false}};
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;

@@ -2830,7 +2830,8 @@ function drawEarth(cv,K=1){const W=2048*K,H=1024*K;cv.width=W;cv.height=H;const 
  if(!feats){x.fillStyle="#eaf1f2";x.fillRect(0,Y(-68),W,H-Y(-68));x.fillStyle="rgba(234,241,242,.75)";x.fillRect(0,0,W,Y(84))}}
 function realLand(){try{const t=window.Datamap&&Datamap.prototype.worldTopo;if(!t||!window.topojson||!window.d3)return null;return topojson.feature(t,t.objects.world).features}catch(err){return null}}
 
-const G=(()=>{const box=$("#gl");
+let G0=null;const G={update(){if(G0&&G0.update)G0.update()},focus(a,b){if(G0&&G0.focus)G0.focus(a,b)}};
+function initGlobe(){if(G0)return;G0=(()=>{const box=$("#gl");
  const fail=m=>{const p=document.createElement("p");p.className="gfail";p.textContent=m;box.appendChild(p);return null};
  if(!window.THREE)return fail("Il globo 3D non si è caricato: serve la libreria Three.js e un browser con WebGL. Le altre sezioni funzionano normalmente.");
  const T=THREE;let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(err){return fail("Questo browser non supporta WebGL: il globo non può essere mostrato.")}
@@ -2875,6 +2876,8 @@ const G=(()=>{const box=$("#gl");
  const gio=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)loop()});gio.observe(box);
  function loop(){if(!run)return;tk+=.08;if(myst&&!RM)myst.scale.setScalar(1+.35*Math.sin(tk));if(spin)rot.tlo+=.06;rot.la+=(rot.tla-rot.la)*.07;rot.lo+=(rot.tlo-rot.lo)*.07;cam.position.z+=(zoom-cam.position.z)*.1;grp.rotation.set(rot.la*D,-rot.lo*D,0);R.render(sc,cam);requestAnimationFrame(loop)}
  return {update,focus}})();
+if(G0&&G0.update)G0.update()}
+{const gb=$("#gl");if(gb&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();initGlobe()}},{rootMargin:"400px"});io.observe(gb)}else initGlobe()}
 
 const M=(()=>{const el=$("#gmap");let map=null,pw=0;
  function make(){if(map||!el.clientWidth)return;if(!window.Datamap){if(!el.querySelector(".gfail")){const p=document.createElement("p");p.className="gfail";p.textContent="La mappa non si è caricata: controlla la connessione. Le altre sezioni funzionano normalmente.";el.appendChild(p)}return}pw=el.clientWidth;
