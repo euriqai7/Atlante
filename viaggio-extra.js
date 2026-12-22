@@ -6,7 +6,7 @@
 const QL=new URLSearchParams(location.search).get("lang");try{if(QL)localStorage.setItem("vt-lang",QL)}catch(e){}
 const EN=(QL||(function(){try{return localStorage.getItem("vt-lang")}catch(e){return ""}})()||"").startsWith("en");
 const T=(it,en)=>EN&&en?en:it;
-if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-en.js?v=1";document.head.appendChild(e)}
+if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-en.js?v=2";document.head.appendChild(e)}
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
 wait();
 

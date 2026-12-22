@@ -135,6 +135,8 @@ if(!window.THREE){$("#load").textContent="Non riesco a caricare il motore 3D: co
 
 /* ============ FONTI ============ */
 const S={
+ whedes:["World History Encyclopedia, Camille Desmoulins", "https://www.worldhistory.org/Camille_Desmoulins"],
+ djo:["Dickens Journals Online, All the Year Round vol. 1, p. 412 (prima edizione del capitolo)", "https://djo.org.uk/all-the-year-round/volume-i/page-412.html"],
  storm:["Wikipedia, Storming of the Bastille","https://en.wikipedia.org/wiki/Storming_of_the_Bastille"],
  bastille:["Wikipedia, Bastille","https://en.wikipedia.org/wiki/Bastille"],
  whe:["World History Encyclopedia, Storming of the Bastille","https://www.worldhistory.org/Storming_of_the_Bastille/"],
@@ -153,27 +155,27 @@ const NPC=[
  {id:"guida",sex:"f",hair:"buns",style:0,n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[-30,3],col:0x2f6f8f,hat:"none",start:"g0",
   T:{g0:{L:[["m","Benvenuto a Parigi, martedì 14 luglio 1789. Sono la guida inventata del museo: ti oriento, i fatti li trovi nelle fonti."],["g","Quel giorno una folla di parigini, aiutata da soldati ammutinati delle Guardie francesi, assalta la Bastiglia, fortezza e prigione di Stato.",["storm","whe"]],["y","Sei nella rue Saint-Antoine: in fondo, a est, vedi le otto torri della fortezza."]],
    O:[["Che cosa significano i colori?","g1"],["Perché proprio la Bastiglia?","g2"],["Ciao","end"]]},
-   g1:{L:[["g","Verde: la frase è sostenuta da una fonte."],["y","Giallo: è una ricostruzione plausibile."],["r","Rosso: è una tradizione senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o Madame Defarge."]],O:[["Torna indietro","g0"]]},
-   g2:{L:[["g","Due giorni prima le autorità avevano trasferito nella Bastiglia 250 barili di polvere da sparo: gli insorti, che avevano già preso i fucili agli Invalides, cercavano la polvere.",["hist"]],["g","Dentro, quel giorno, c'erano soltanto sette prigionieri.",["bastille","whe"]]],O:[["Grazie","end"]]}}},
+   g1:{L:[["g","Verde: la frase è sostenuta da almeno due fonti."],["y","Giallo: è una ricostruzione plausibile."],["r","Rosso: è una tradizione senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o Madame Defarge."]],O:[["Torna indietro","g0"]]},
+   g2:{L:[["g","Due giorni prima le autorità avevano trasferito nella Bastiglia 250 barili di polvere da sparo: gli insorti, che avevano già preso i fucili agli Invalides, cercavano la polvere.",["hist","whe"]],["g","Dentro, quel giorno, c'erano soltanto sette prigionieri.",["bastille","whe"]]],O:[["Grazie","end"]]}}},
  {id:"artigiano",style:0,hair:"long",n:"Un artigiano del faubourg",k:"Personaggio ricostruito: non è una persona reale",kind:"y",pos:[-6,-4],col:0x5a4a3a,hat:"none",start:"a0",
   T:{a0:{L:[["y","Hai un fucile? No? Allora prendi almeno un bastone. Oggi si va alla Bastiglia."]],O:[["Da dove vengono le armi?","a1"],["Perché la gente è così arrabbiata?","a2"],["Arrivederci","end"]]},
-   a1:{L:[["g","Stamattina la folla ha preso circa 32.000 fucili e alcuni cannoni all'Hôtel des Invalides.",["hist"]],["y","Ma senza polvere da sparo i fucili servono a poco: per questo andiamo alla fortezza."]],O:[["Grazie","end"]]},
-   a2:{L:[["g","Il 12 luglio è arrivata a Parigi la notizia che il re aveva licenziato il ministro Necker, popolare tra il popolo.",["storm"]],["g","Intorno a Parigi erano state concentrate truppe reali, e molti temevano un attacco contro l'Assemblea e la città.",["storm","whe"]],["y","Il pane caro e la paura della fame pesano su tutti, nel quartiere."]],O:[["Grazie","end"]]}}},
+   a1:{L:[["g","Stamattina la folla ha preso circa 32.000 fucili e alcuni cannoni all'Hôtel des Invalides.",["hist","storm"]],["y","Ma senza polvere da sparo i fucili servono a poco: per questo andiamo alla fortezza."]],O:[["Grazie","end"]]},
+   a2:{L:[["g","Il 12 luglio è arrivata a Parigi la notizia che il re aveva licenziato il ministro Necker, popolare tra il popolo.",["storm","whe"]],["g","Intorno a Parigi erano state concentrate truppe reali, e molti temevano un attacco contro l'Assemblea e la città.",["storm","whe"]],["y","Il pane caro e la paura della fame pesano su tutti, nel quartiere."]],O:[["Grazie","end"]]}}},
  {id:"guardia",style:0,hair:"parted",n:"Un soldato delle Guardie francesi",k:"Personaggio ricostruito",kind:"y",pos:[22,4],col:0x1f3a6a,hat:"tricorn",start:"s0",
   T:{s0:{L:[["y","Siamo soldati del re, eppure oggi stiamo con il popolo."]],O:[["Perché siete qui?","s1"],["Chi comanda la fortezza?","s2"],["Arrivederci","end"]]},
-   s1:{L:[["g","Reparti ammutinati delle Guardie francesi si unirono agli insorti e portarono cannoni davanti alla fortezza.",["storm","gardes"]],["g","Pochi giorni prima, quando alcuni di loro erano stati incarcerati per indisciplina, i parigini li avevano liberati.",["storm"]]],O:[["Altro","s0"]]},
-   s2:{L:[["g","Il governatore è Bernard-René de Launay, nato proprio dentro la Bastiglia, dove suo padre era stato governatore.",["launay","whe"]],["g","Dopo la resa fu ucciso dalla folla.",["bastille"]]],O:[["Altro","s0"]]}}},
+   s1:{L:[["g","Reparti ammutinati delle Guardie francesi si unirono agli insorti e portarono cannoni davanti alla fortezza.",["storm","gardes"]],["g","Pochi giorni prima, quando alcuni di loro erano stati incarcerati per indisciplina, i parigini li avevano liberati.",["storm","whe"]]],O:[["Altro","s0"]]},
+   s2:{L:[["g","Il governatore è Bernard-René de Launay, nato proprio dentro la Bastiglia, dove suo padre era stato governatore.",["launay","whe"]],["g","Dopo la resa fu ucciso dalla folla.",["bastille","hist"]]],O:[["Altro","s0"]]}}},
  {id:"venditrice",sex:"f",hair:"buns",style:0,n:"Una venditrice di coccarde",k:"Personaggio ricostruito",kind:"y",pos:[-16,6],col:0x8a3b2a,hat:"none",start:"v0",
   T:{v0:{L:[["y","Coccarde! Mettiti i colori di Parigi, cittadino!"]],O:[["Di che colore sono?","v1"],["Arrivederci","end"]]},
    v1:{L:[["g","In questi giorni la coccarda è blu e rossa, i colori della città di Parigi.",["storm","cockade"]],["g","Il bianco, colore del re, sarà aggiunto da La Fayette il 27 luglio: nascerà così il tricolore.",["storm","cockade"]]],O:[["Grazie","end"]]}}},
  {id:"desmoulins",style:0,hair:"long",hairCol:0x2a1f18,n:"Camille Desmoulins",k:"Persona reale: dice solo ciò che le fonti gli attribuiscono",kind:"g",pos:[4,6],col:0x3a3a4a,hat:"none",start:"d0",
   T:{d0:{L:[["y","(Parole ricostruite) Cittadino! Hai sentito che cosa è successo al Palais-Royal?"]],O:[["Che cosa hai fatto il 12 luglio?","d1"],["Chi sei?","d2"],["Arrivederci","end"]]},
-   d1:{L:[["g","Il 12 luglio, saltato su un tavolo del Café de Foy, nei giardini del Palais-Royal, Desmoulins tenne un discorso che chiamava alle armi.",["whe","desm"]],["g","Secondo la ricostruzione dello storico Simon Schama, disse che avrebbe preferito morire piuttosto che sottomettersi alla servitù.",["whe"]]],O:[["Altro","d0"]]},
-   d2:{L:[["g","Era un giovane avvocato e giornalista; sarà poi deputato alla Convenzione e verrà ghigliottinato nel 1794.",["desm"]]],O:[["Altro","d0"]]}}},
+   d1:{L:[["g","Il 12 luglio, saltato su un tavolo del Café de Foy, nei giardini del Palais-Royal, Desmoulins tenne un discorso che chiamava alle armi.",["whe","desm"]],["y","Secondo la ricostruzione dello storico Simon Schama, disse che avrebbe preferito morire piuttosto che sottomettersi alla servitù.",["whe"]]],O:[["Altro","d0"]]},
+   d2:{L:[["g","Era un giovane avvocato e giornalista; sarà poi deputato alla Convenzione e verrà ghigliottinato nel 1794.",["desm","whedes"]]],O:[["Altro","d0"]]}}},
  {id:"defarge",onlyMode:"nar",sex:"f",hair:"buns",style:0,n:"Madame Defarge",k:"🎭 Personaggio immaginario di Charles Dickens (1859)",kind:"m",pos:[-30,-38],col:0x3b2a2a,hat:"none",start:"f0",inside:true,
   T:{f0:{L:[["m","Entra, entra. Io lavoro a maglia e ricordo tutto: ogni nome è nel mio registro."],["g","Madame Defarge è un personaggio inventato: la moglie del vinaio di Saint-Antoine in Racconto di due città di Dickens, romanzo del 1859.",["dickens","totc"]]],O:[["Che cosa devo fare?","f1"],["Sei una persona vera?","f2"],["Addio","end"]]},
    f1:{L:[["m","Mio marito cerca una cella: «Centocinque, Torre Nord». Prendi una coccarda alla porta, raggiungi il ponte levatoio e trova il biglietto ai piedi della torre nord."]],O:[["Accetto","quest"],["Più tardi","end"]]},
-   f2:{L:[["m","Vera quanto le pagine che mi hanno scritta."],["g","Nel romanzo, durante l'assalto, Defarge cerca proprio la cella «One Hundred and Five, North Tower».",["dickens"]]],O:[["Altro","f0"]]}}}
+   f2:{L:[["m","Vera quanto le pagine che mi hanno scritta."],["g","Nel romanzo, durante l'assalto, Defarge cerca proprio la cella «One Hundred and Five, North Tower».",["dickens","djo"]]],O:[["Altro","f0"]]}}}
 ];
 
 /* ============ STATO ============ */
@@ -496,5 +498,5 @@ gltf("wooden_lantern_01").then(src=>{place(src,.5,TV.x,TV.y+2.6,TV.z,0,false)}).
 window.__PARIGI={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-<script>window.__VTMETA={"id": "parigi", "mondo": "Parigi, 1789", "luogo": "Place de la Bastille, Parigi", "lat": 48.8532, "lon": 2.3691, "wiki": "https://en.wikipedia.org/wiki/Place_de_la_Bastille"}</script><script src="viaggio-extra.js?v=4"></script></body>
+<script>window.__VTMETA={"id": "parigi", "mondo": "Parigi, 1789", "luogo": "Place de la Bastille, Parigi", "lat": 48.8532, "lon": 2.3691, "wiki": "https://en.wikipedia.org/wiki/Place_de_la_Bastille"}</script><script src="viaggio-extra.js?v=5"></script></body>
 </html>
