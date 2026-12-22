@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Viaggio temporale · Africa orientale, 100.000 anni fa · Atlante sincronico del mondo</title>
+<meta name="description" content="Entra in un accampamento di Homo sapiens nella Rift Valley, 100.000 anni fa: il fuoco, gli strumenti di ossidiana, l'ocra rossa, il lago e la savana. Ogni frase dichiara se è documentata, ricostruita o inventata.">
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="config.js"></script>
+<style>
+:root{--ink:#f6f1e7;--mut:#cdbfa6;--bg:rgba(18,14,10,.86);--line:rgba(246,241,231,.22);--acc:#f0b24a;--g:#3fbf7f;--y:#e9c04b;--r:#e0566a;--m:#b48cf0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0c1418;color:var(--ink);font:16px/1.45 "Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif}
+canvas{display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.ui{position:fixed;z-index:5}
+#top{top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:linear-gradient(#000a,#0000);pointer-events:none}
+#top>*{pointer-events:auto}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.chip b{color:var(--acc)}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:none}
+.sp{flex:1}
+#mode{font-weight:700}
+#banner{top:58px;left:50%;transform:translateX(-50%);max-width:min(760px,94vw);background:rgba(233,192,75,.14);border:1px solid rgba(233,192,75,.55);border-radius:12px;padding:6px 12px;font-size:13px;color:#f6e7c0;text-align:center}
+#prompt{left:50%;bottom:150px;transform:translateX(-50%);display:none}
+#prompt button{background:var(--acc);color:#1b1208;border:0;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 6px 20px #0008}
+#dlg{left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,96vw);max-height:62vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:none;box-shadow:0 10px 40px #000a}
+#dlg h3{margin:0 0 2px;font-size:19px}
+#dlg .who{color:var(--mut);font-size:13px;margin-bottom:8px}
+.line{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.bd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:1px}
+.bd.g{background:rgba(63,191,127,.2);color:#9ff0c6}.bd.y{background:rgba(233,192,75,.2);color:#f8e29b}.bd.r{background:rgba(224,86,106,.22);color:#ffb3bf}.bd.m{background:rgba(180,140,240,.22);color:#dcc8ff}.bd.a{background:rgba(120,180,255,.2);color:#bcd8ff}
+.src{font-size:13px;color:var(--mut);margin-top:4px}.src a{color:#ffd58a}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opts button{text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.opts button:hover,.opts button:focus-visible{border-color:var(--acc);outline:none}
+.ask{display:flex;gap:6px;margin-top:10px}.ask input{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);padding:0 12px;font:inherit}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:22px;color:var(--mut)}
+#quest{top:64px;right:12px;width:min(300px,46vw);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;display:none}
+#quest h4{margin:0 0 6px;font-size:14px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+#quest li{margin:3px 0}#quest li.ok{color:#9ff0c6;text-decoration:line-through}
+#quest ol{margin:0;padding-left:18px}
+#overlay{inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(40,28,14,.82),rgba(6,8,10,.96));z-index:20;overflow:auto;padding:20px}
+.card{max-width:860px;width:100%;background:rgba(20,15,10,.9);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h1{margin:0;font:700 clamp(26px,4vw,40px)/1.1 Georgia,"Times New Roman",serif;color:#ffe6b8}
+.card .sub{color:var(--mut);margin:6px 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.mcard{text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mcard.on{border-color:var(--acc);background:rgba(240,178,74,.12)}
+.mcard b{display:block;font-size:17px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row label{display:flex;gap:6px;align-items:center}
+.row select,.row input{font:inherit;color:var(--ink);background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.go{background:var(--acc);color:#1b1208;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:17px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.era{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;background:rgba(255,255,255,.04);text-align:left}
+.era.on{border-color:var(--acc)}.era small{display:block;color:var(--mut)}
+#joy{left:18px;bottom:18px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);display:none;touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(240,178,74,.75)}
+#tbtn{right:18px;bottom:22px;display:none;flex-direction:column;gap:8px}
+#tbtn button{width:64px;height:64px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:800}
+#help{left:12px;bottom:12px;font-size:12.5px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+#drawer{top:0;right:0;bottom:0;width:min(420px,96vw);background:rgba(16,12,8,.97);border-left:1px solid var(--line);padding:16px;overflow:auto;display:none;z-index:15}
+#drawer h2{margin:0 0 8px;font:700 22px Georgia,serif;color:#ffe6b8}
+#drawer li{margin:6px 0}#drawer a{color:#ffd58a}
+#toast{left:50%;top:110px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--acc);border-radius:12px;padding:8px 14px;display:none;font-weight:700}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mut);z-index:30;background:#0c1418}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="tema-museo-notte">
+/* TEMA MUSEO DI NOTTE, uguale all'Atlante: nero, oro, profondità */
+:root{--ink:#ece6d8;--mut:#a9a294;--bg:rgba(17,18,20,.9);--line:rgba(216,180,106,.22);--acc:#d8b46a}
+html,body{font-family:Inter,system-ui,sans-serif;background:#0c0d0f}
+.chip,.btn{background:rgba(17,18,20,.88);border-color:rgba(216,180,106,.28);border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04)}
+.chip b{color:var(--acc)}
+#banner{background:rgba(17,18,20,.86);border-color:rgba(216,180,106,.45);border-radius:4px;color:#e9dfc6}
+#prompt button{background:var(--acc);color:#111214;border-radius:4px;font-weight:600}
+#dlg{background:linear-gradient(160deg,#17181c,#0f1012);border:1px solid rgba(216,180,106,.3);border-top:1px solid var(--acc);border-radius:6px;box-shadow:0 30px 60px -20px #000,0 0 0 1px rgba(255,255,255,.02) inset}
+#dlg h3,#quest h4{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:0;text-transform:none}
+#dlg h3{font-size:21px;color:#f3e7c8}
+.line{border-radius:4px;background:linear-gradient(145deg,#1b1c21,#141518);border:1px solid #26241f}
+.opts button{border-radius:4px;background:linear-gradient(145deg,#1d1e23,#141518);box-shadow:0 2px 0 rgba(0,0,0,.5);transition:transform .2s}
+.opts button:hover{transform:translateX(3px)}
+.ask input{border-radius:4px}
+#quest{background:linear-gradient(160deg,#17181c,#0f1012);border-color:rgba(216,180,106,.3);border-radius:6px}
+#quest h4{font-size:16px;color:var(--acc)}
+#overlay{background:radial-gradient(120% 80% at 50% 0,#1c1d22 0,#0b0b0d 70%)}
+.card{background:linear-gradient(160deg,#16171b,#0f1012);border:1px solid rgba(216,180,106,.25);border-top:1px solid var(--acc);border-radius:6px;box-shadow:0 40px 80px -30px #000}
+.card h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:#f3e7c8;letter-spacing:.005em}
+.card h1::before{content:"";display:inline-block;width:26px;height:26px;margin-right:14px;vertical-align:-3px;border:1px solid var(--acc);background:rgba(216,180,106,.1);transform:perspective(120px) rotateX(-20deg) rotateY(35deg);animation:cuboG 9s linear infinite}
+@keyframes cuboG{to{transform:perspective(120px) rotateX(-20deg) rotateY(395deg)}}
+.mcard,.era{border-radius:6px;background:linear-gradient(145deg,#1d1e23,#141518);border-color:#2b2925;box-shadow:0 14px 28px -16px #000,inset 0 1px 0 rgba(255,255,255,.04);transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.mcard:hover,.era:hover{border-color:rgba(216,180,106,.55);box-shadow:0 22px 40px -18px #000,0 0 0 1px rgba(216,180,106,.25)}
+.mcard.on,.era.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 30px -6px rgba(216,180,106,.45)}
+.bd{border-radius:4px;font-weight:600}
+.src a{color:#e8c98a}
+@media (prefers-reduced-motion:reduce){.card h1::before{animation:none}}
+</style>
+<script>
+/* inclinazione 3D delle schede del menu */
+addEventListener("pointermove",ev=>{if(matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const el=ev.target.closest&&ev.target.closest(".mcard,.era");document.querySelectorAll("[data-tilt]").forEach(o=>{if(o!==el){o.removeAttribute("data-tilt");o.style.transform=""}});if(!el)return;const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.setAttribute("data-tilt","");el.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(8px)`},{passive:true});
+</script>
+</head>
+<body>
+<div id="load">Carico la savana…</div>
+<div id="top" class="ui">
+ <span class="chip">📍 <b>Africa orientale</b>, Rift Valley</span><span class="chip">🕰️ <b>100.000 anni fa</b></span><span class="chip" id="mode">🌍 Esplorazione</span>
+ <span class="sp"></span>
+ <button class="btn" id="bsnd" aria-pressed="true">🔊</button>
+ <button class="btn" id="bsrc">📜 Prove</button>
+ <button class="btn" id="bmenu">⏳ Viaggio nel tempo</button>
+ <a class="btn" href="./#mappa-storica" style="text-decoration:none;color:var(--ink)">↩ Atlante</a>
+</div>
+<div id="banner" class="ui">🟡 <b>Ricostruzione</b>: l'accampamento è un'ipotesi: nessun sito preciso di 100.000 anni fa è ricostruito qui. Strumenti, fuoco e ocra seguono i ritrovamenti, ripari, abiti e persone sono immaginati. I dialoghi dichiarano sempre se una frase è documentata, ricostruita o inventata.</div>
+<div id="quest" class="ui"></div>
+<div id="prompt" class="ui"><button id="bparla">💬 PARLA <span id="pname"></span> <small>(E)</small></button></div>
+<div id="dlg" class="ui" role="dialog" aria-live="polite"></div>
+<div id="toast" class="ui"></div><div id="gl" class="ui chip" style="left:50%;top:96px;transform:translateX(-50%);display:none;top:auto;bottom:70px"></div>
+<div id="help" class="ui">WASD o frecce per muoverti · Maiusc per correre · mouse o trascinamento per girare la visuale · E per parlare</div>
+<div id="joy" class="ui"><div id="knob"></div></div>
+<div id="tbtn" class="ui"><button id="trun">CORRI</button></div>
+<aside id="drawer" class="ui" aria-label="Le prove"></aside>
+<div id="overlay" class="ui"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(!window.THREE){$("#load").textContent="Non riesco a caricare il motore 3D: controlla la connessione e ricarica la pagina.";return}
+
+/* ============ FONTI ============ */
+const S={
+ omo:["Smithsonian Magazine, East Africa's Oldest Modern Human Fossil Is Way Older Than Previously Thought (2022)","https://www.smithsonianmag.com/science-nature/east-africas-oldest-modern-human-fossil-is-way-older-than-previously-thought-180979384/"],
+ omoN:["Vidal e altri, Age of the oldest known Homo sapiens from eastern Africa, Nature 601 (2022)","https://ui.adsabs.harvard.edu/abs/2022Natur.601..579V/abstract"],
+ irhoud:["Natural History Museum di Londra, Oldest known Homo sapiens fossils discovered in Morocco (2017)","https://www.nhm.ac.uk/discover/news/2017/june/oldest-known-homo-sapiens-fossils-discovered-in-morocco.html"],
+ mpg:["Max Planck Gesellschaft, The first of our kind (Jebel Irhoud, 2017)","https://www.mpg.de/11322481/"],
+ olorg:["Smithsonian Research Online, Long-distance stone transport and pigment use in the earliest Middle Stone Age (Science, 2018)","https://profiles.si.edu/display/sro_146005"],
+ olorgS:["Brooks e altri, Science 360 (2018), scheda bibliografica","https://experts.illinois.edu/en/publications/long-distance-stone-transport-and-pigment-use-in-the-earliest-mid/"],
+ npr:["NPR, Stone Tools In Kenya Reveal Early Innovations And Culture Of Human Ancestors (2018)","https://www.npr.org/sections/goatsandsoda/2018/03/15/593591796"],
+ levant:["Hershkovitz e altri, The earliest modern humans outside Africa, Science 359 (2018), PubMed","https://pubmed.ncbi.nlm.nih.gov/29371468/"],
+ skhul:["Wikipedia, Skhul and Qafzeh hominins","https://en.wikipedia.org/wiki/Skhul_and_Qafzeh_hominins"],
+ msa:["Wikipedia, Middle Stone Age","https://en.wikipedia.org/wiki/Middle_Stone_Age"]
+};
+const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"],m:["m","🎭 INVENTATO"],a:["a","🤖 ASSISTENTE AI"]};
+
+/* ============ PERSONAGGI E DIALOGHI ============ */
+const NPC=[
+ {id:"guida",sex:"f",hair:"buns",style:3,n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[-4,12],col:0x2f6f8f,hat:"none",start:"g0",
+  T:{g0:{L:[["m","Benvenuto nell'Africa orientale di 100.000 anni fa. Sono la guida inventata del museo: qui non c'è scrittura, i fatti vengono dagli scavi."],["g","Homo sapiens esiste già da molto: i resti più antichi conosciuti, a Jebel Irhoud in Marocco, hanno circa 300.000 anni.",["irhoud","mpg"]],["g","In Africa orientale il fossile di Omo I, in Etiopia, ha almeno 233.000 anni.",["omo","omoN"]]],
+   O:[["Che cosa significano i colori?","g1"],["Chi sono queste persone?","g2"],["Ciao","end"]]},
+   g1:{L:[["g","Verde: la frase è sostenuta da uno studio."],["y","Giallo: è una ricostruzione plausibile."],["r","Rosso: è un'ipotesi senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o il ragazzo Kito."]],O:[["Torna indietro","g0"]]},
+   g2:{L:[["y","Un piccolo gruppo di cacciatori e raccoglitori, accampato vicino a un lago della Rift Valley. Nessuna persona qui è reale e nessun nome è vero."],["y","Ripari, abiti e lavori sono immaginati sulla base di quello che si trova negli scavi di questo periodo."]],O:[["Grazie","end"]]}}},
+ {id:"scheggiatore",style:1,hair:"long",n:"Uno scheggiatore di ossidiana",k:"Personaggio ricostruito",kind:"y",pos:[8,-4],col:0x6a4a2e,hat:"none",start:"s0",
+  T:{s0:{L:[["y","Guarda: preparo il blocco, poi un colpo solo e la punta si stacca, già pronta."]],O:[["Come si chiama questa tecnica?","s1"],["Da dove viene questa pietra nera?","s2"],["Arrivederci","end"]]},
+   s1:{L:[["g","È tipica della Media Età della Pietra africana: si prepara un nucleo di pietra e se ne staccano schegge e punte di forma già prevista.",["msa","olorg"]],["g","Molte punte erano fissate a un manico, come teste di lancia.",["olorg","msa"]]],O:[["Altro","s0"]]},
+   s2:{L:[["g","È ossidiana, la pietra più tagliente che esista.",["npr","olorg"]],["g","Già circa 300.000 anni fa, a Olorgesailie in Kenya, si usava ossidiana portata da 25-50 chilometri di distanza.",["olorg","olorgS"]],["r","Se arrivasse per scambio tra gruppi o con lunghi viaggi non lo sappiamo con certezza."]],O:[["Altro","s0"]]}}},
+ {id:"ocra",sex:"f",hair:"long",style:1,n:"Una donna che macina l'ocra",k:"Personaggio ricostruito",kind:"y",pos:[-10,-6],col:0x7a4a30,hat:"none",start:"o0",
+  T:{o0:{L:[["y","Questa pietra rossa, macinata, diventa colore."]],O:[["A che cosa serve il rosso?","o1"],["Arrivederci","end"]]},
+   o1:{L:[["g","A Olorgesailie, circa 300.000 anni fa, si estraeva già pigmento rosso da rocce ricche di ferro.",["olorg","npr"]],["y","Poteva servire per dipingere il corpo o gli oggetti, o per altri usi pratici: è una delle ipotesi più citate."],["r","Che avesse già un significato simbolico preciso è discusso: le prove dirette mancano."]],O:[["Grazie","end"]]}}},
+ {id:"anziano",style:1,hair:"long",hairCol:0xcfcac0,n:"Un anziano del gruppo",k:"Personaggio ricostruito",kind:"y",pos:[2,8],col:0x5a3e28,hat:"none",start:"a0",
+  T:{a0:{L:[["y","Alcuni dei nostri sono andati verso nord, oltre il deserto. Non sono più tornati."]],O:[["Fin dove sono arrivati?","a1"],["Arrivederci","end"]]},
+   a1:{L:[["g","Nel Levante, nelle grotte di Skhul e Qafzeh in Israele, ci sono resti di Homo sapiens di circa 90.000-120.000 anni fa.",["levant","skhul"]],["g","Un frammento di mascella dalla grotta di Misliya, sempre in Israele, potrebbe essere ancora più antico: 177.000-194.000 anni.",["levant"]],["r","Che quei primi gruppi si siano poi estinti, senza lasciare discendenti, è un'ipotesi discussa."]],O:[["Grazie","end"]]}}},
+ {id:"kito",onlyMode:"nar",style:1,hair:"parted",n:"Kito, un ragazzo del gruppo",k:"🎭 Personaggio inventato per l'avventura",kind:"m",pos:[14,10],col:0x6a4a2e,hat:"none",start:"f0",
+  T:{f0:{L:[["m","Domani vado a caccia per la prima volta! Ma la mia lancia non è pronta."],["m","Kito è inventato: nessun nome di questo periodo è arrivato fino a noi."]],O:[["Che cosa ti serve?","f1"],["Addio","end"]]},
+   f1:{L:[["m","Mi servono una scheggia di ossidiana dalla riva del lago, un pezzo di ocra rossa dalle rocce e un tendine per legare la punta, che trovi vicino alla rastrelliera delle pelli."]],O:[["Accetto","quest"],["Più tardi","end"]]}}}
+];
+
+/* ============ STATO ============ */
+const store={get(k,d){try{const v=localStorage.getItem("africa-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("africa-"+k,JSON.stringify(v))}catch(e){}}};
+const P=Object.assign({name:"Viaggiatore",shirt:"#6a4a2e",hat:"none",skin:"#c68e64",mode:"exp"},store.get("player",{}));
+const QD=[{id:"guida",t:"Ascolta la guida all'accampamento"},{id:"scheggiatore",t:"Guarda come si scheggia l'ossidiana"},{id:"ocra",t:"Scopri a che cosa serviva l'ocra"},{id:"anziano",t:"Chiedi all'anziano dei viaggi verso nord"}];
+const QN=[{id:"p1",t:"La scheggia di ossidiana, sulla riva del lago"},{id:"p2",t:"L'ocra rossa, sulle rocce"},{id:"p3",t:"Il tendine, alla rastrelliera delle pelli"}];
+let done=new Set(store.get("done",[])),narOn=store.get("narOn",false);
+
+/* ============ SCENA ============ */
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d4ea);scene.fog=new THREE.Fog(0xc6dfe9,120,420);
+const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,600);
+const hemi=new THREE.HemisphereLight(0xfff4dc,0x6a7a5a,.35);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff0d2,2.4);sun.position.set(60,90,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-90;sc.right=90;sc.top=90;sc.bottom=-90;sc.far=300;scene.add(sun);scene.add(sun.target);
+const LIN=c=>new THREE.Color(c).convertSRGBToLinear();const M=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.85,metalness:0});
+const mats={sand:M(0xe6d3a3),grass:M(0x7fa456),wood:M(0x7a5232),dark:M(0x4b321e),plank:M(0x9a6b40),stone:M(0xb8ad97),roof:M(0x8a6a3a),thatch:M(0xb59a5a),white:M(0xf1e9d6),sail:M(0xf3ead2),rope:M(0x6b5a3e),leaf:M(0x3f7d3a),trunk:M(0x8a6a44),barrel:M(0x6a4526),cloth1:M(0xa3412f),cloth2:M(0x2f5a7a),cloth3:M(0x7a6a2f),fire:new THREE.MeshBasicMaterial({color:0xffb347})};
+/* superfici fotografiche da Poly Haven (CC0) */
+const TL=new THREE.TextureLoader();TL.setCrossOrigin("anonymous");const PHT="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/";
+const ptex=(id,kind,rx,ry)=>{const tx=TL.load(`${PHT}${id}/${id}_${kind}_1k.jpg`);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(rx,ry);tx.anisotropy=4;if(kind==="diff")tx.encoding=THREE.sRGBEncoding;return tx};
+const PBR=(id,rx=1,ry=1,o={})=>new THREE.MeshStandardMaterial(Object.assign({map:ptex(id,"diff",rx,ry),normalMap:ptex(id,"nor_gl",rx,ry),roughnessMap:ptex(id,"rough",rx,ry),roughness:1,metalness:0},o));
+Object.assign(mats,{plank:PBR("weathered_planks",1.5,1.5),wood:PBR("weathered_planks",3,1,{color:0x8a6e55}),stone:PBR("old_stone_wall",2,1),thatch:PBR("thatch_roof_angled",2,2),white:PBR("white_plaster_rough_01",1.5,1.5),roof:PBR("weathered_planks",2,2,{color:0x8a7a6a}),deck:PBR("weathered_planks",1,4,{color:0xb09a80})});
+mats.sail=new THREE.MeshStandardMaterial({color:0xefe4c8,roughness:.95,side:THREE.DoubleSide});
+const add=(g,m,x,y,z,o={})=>{const me=new THREE.Mesh(g,m);me.position.set(x,y,z);if(o.ry)me.rotation.y=o.ry;if(o.rx)me.rotation.x=o.rx;if(o.rz)me.rotation.z=o.rz;me.castShadow=o.cs!==false;me.receiveShadow=true;(o.p||scene).add(me);return me};
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+
+/* ===== AFRICA ORIENTALE, 100.000 anni fa: accampamento vicino a un lago della Rift Valley ===== */
+const SEA=-99;
+function hAt(x,z){const d=Math.hypot(x+10,z+150);return d>120?Math.min(30,(d-120)*.25):0}
+const TER=new THREE.PlaneGeometry(500,500,100,100);TER.rotateX(-Math.PI/2);
+{const p=TER.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hAt(p.getX(i),p.getZ(i)-60));TER.computeVertexNormals();}
+const ter=new THREE.Mesh(TER,new THREE.MeshStandardMaterial({map:ptex("coast_sand_01","diff",90,90),normalMap:ptex("coast_sand_01","nor_gl",90,90),roughness:1,color:0xa89a62}));ter.position.z=60;ter.receiveShadow=true;scene.add(ter);
+let water=null;const SG=null;
+const COL=[],PLAT=[];const solid=(x,z,w,d)=>COL.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});
+const DOCK={y:0};
+const dip=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.9}),roccia=PBR("old_stone_wall",3,3,{color:0x8a7a68}),legno=PBR("weathered_planks",1,2,{color:0x6a5238});
+/* il lago a ovest */
+add(new THREE.CircleGeometry(60,48),new THREE.MeshStandardMaterial({color:LIN(0x3d6a6e),roughness:.12,metalness:.25}),-90,.05,-10,{rx:-Math.PI/2,cs:false});
+add(new THREE.RingGeometry(60,66,48),dip(0x6a6a3a),-90,.04,-10,{rx:-Math.PI/2,cs:false});
+COL.push({x0:-150,x1:-36,z0:-60,z1:40});
+/* vulcano lontano */
+add(new THREE.ConeGeometry(70,60,24),dip(0x5a4e46),120,24,-220);add(new THREE.ConeGeometry(14,6,24),dip(0x3a322e),120,55,-220);
+/* acacie a ombrello e cespugli */
+function acacia(x,z,h){const g=new THREE.Group();g.position.set(x,hAt(x,z),z);scene.add(g);add(new THREE.CylinderGeometry(.25,.4,h,7),dip(0x4a3a2a),0,h/2,0,{p:g});for(let k=0;k<3;k++){const b=add(new THREE.CylinderGeometry(.12,.18,2.6,6),dip(0x4a3a2a),Math.cos(k*2.1)*.8,h+.6,Math.sin(k*2.1)*.8,{p:g});b.rotation.set(Math.sin(k*2.1)*.6,0,-Math.cos(k*2.1)*.6)}
+ const c=add(new THREE.SphereGeometry(4.5,14,8,0,Math.PI*2,0,Math.PI/2),dip(0x5a6a2e),0,h+1.4,0,{p:g});c.scale.set(1,.28,1)}
+for(const [x,z,h] of [[24,-20,5],[-26,24,4.5],[40,30,5.5],[-16,-40,5],[60,-10,6],[10,50,4.8],[-40,60,5],[80,40,6],[30,-60,5.2]])acacia(x,z,h);
+for(let k=0;k<40;k++){const x=(Math.random()-.5)*200,z=(Math.random()-.5)*200;if(Math.hypot(x,z)<22||x<-30)continue;const b=add(new THREE.SphereGeometry(1+Math.random(),8,6),dip(0x6a6a34),x,hAt(x,z)+.3,z);b.scale.set(1,.5,1)}
+/* affioramento di rocce con l'ocra */
+for(const [x,z,s] of [[-22,-16,3],[-26,-12,2.2],[-20,-20,1.8]]){const r=add(new THREE.DodecahedronGeometry(s,0),roccia,x,s*.6,z);r.rotation.set(Math.random(),Math.random(),0);solid(x,z,s*1.6,s*1.6)}
+add(new THREE.DodecahedronGeometry(.6,0),dip(0x9a3a22),-24,.4,-13);
+/* ACCAMPAMENTO: fuoco, ripari di rami e pelli, rastrelliera, area di scheggiatura */
+{const g=new THREE.Group();scene.add(g);
+ for(let k=0;k<8;k++){const a=k/8*Math.PI*2;add(new THREE.DodecahedronGeometry(.35,0),roccia,Math.cos(a)*1.1,.2,Math.sin(a)*1.1,{p:g})}
+ for(let k=0;k<5;k++){const l=add(new THREE.CylinderGeometry(.08,.1,1.6,6),dip(0x3a2a1a),0,.35,0,{p:g});l.rotation.set(Math.PI/2.6,k/5*Math.PI*2,0)}
+ const fl=add(new THREE.ConeGeometry(.5,1.4,10),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,opacity:.85}),0,.9,0,{p:g,cs:false});
+ const fire=new THREE.PointLight(0xff8a3d,1.4,18);fire.position.set(0,1.6,0);g.add(fire);window.__fire=fire;solid(0,0,2.6,2.6);
+ /* ripari */
+ for(const [x,z,r] of [[-8,6,.6],[9,7,-.5],[0,-12,0],[14,-6,-1.2]]){const s=new THREE.Group();s.position.set(x,0,z);s.rotation.y=r;scene.add(s);
+  for(let k=0;k<7;k++){const a=-Math.PI*.55+k/6*Math.PI*1.1;const st=add(new THREE.CylinderGeometry(.05,.07,3.6,5),dip(0x5a4430),Math.sin(a)*1.8,1.4,Math.cos(a)*1.8,{p:s});st.rotation.set(Math.cos(a)*.55,0,-Math.sin(a)*.55)}
+  const hide=add(new THREE.SphereGeometry(2,14,8,-Math.PI*.55,Math.PI*1.1,0,Math.PI/2),new THREE.MeshStandardMaterial({color:LIN(0x8a6a48),roughness:1,side:THREE.DoubleSide}),0,0,0,{p:s});hide.scale.set(1,1.4,1);solid(x,z,3.6,3.6)}
+ /* rastrelliera delle pelli */
+ {const r=new THREE.Group();r.position.set(16,0,4);scene.add(r);for(const x of [-1.5,1.5])add(new THREE.CylinderGeometry(.07,.08,2.2,6),dip(0x4a3a2a),x,1.1,0,{p:r});add(new THREE.CylinderGeometry(.06,.06,3.4,6),dip(0x4a3a2a),0,2.1,0,{p:r,rz:Math.PI/2});add(box(2.4,1.6,.05),dip(0x9a7a52),0,1.25,0,{p:r,cs:false});solid(16,4,3.4,.6)}
+ /* area di scheggiatura: schegge nere */
+ for(let k=0;k<30;k++){const s=add(new THREE.TetrahedronGeometry(.08+Math.random()*.1,0),new THREE.MeshStandardMaterial({color:LIN(0x101014),roughness:.15,metalness:.3}),8+(Math.random()-.5)*2.4,.05,-4+(Math.random()-.5)*2.4,{cs:false});s.rotation.set(Math.random()*3,Math.random()*3,0)}
+ add(new THREE.DodecahedronGeometry(.4,0),roccia,8.6,.25,-3.6)}
+/* animali lontani: sagome di antilopi sulla piana */
+for(let k=0;k<10;k++){const g=new THREE.Group();const x=40+Math.random()*80,z=-60+Math.random()*120;g.position.set(x,hAt(x,z),z);g.rotation.y=Math.random()*6;scene.add(g);add(box(1.4,.6,.5),dip(0xa0784a),0,1.1,0,{p:g});add(box(.4,.4,.3),dip(0xa0784a),.8,1.5,0,{p:g});for(const [a,b] of [[-.5,-.15],[.5,-.15],[-.5,.15],[.5,.15]])add(box(.08,.8,.08),dip(0x7a5a3a),a,.4,b,{p:g})}
+const TV={x:0,z:-40,w:1,d:1,h:3,y:0};
+const barrels=[],ships=[],sl=new THREE.Group();sl.userData={bob:0};function crate(){}
+/* oggetti dell'avventura */
+const tok=(x,y,z,c)=>{const b=add(new THREE.CylinderGeometry(.22,.22,.06,16),M(c),x,y+.9,z,{rx:Math.PI/2});b.visible=false;return b};
+const B1=tok(-34,0,10,0x101014),B2=tok(-22,1.6,-13,0x9a3a22),B3=tok(16,0,5.4,0xe8dcc0);
+/* ============ PERSONAGGI 3D ============ */
+const ROUGH=c=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:.9});
+function figure(col,hat,o={}){const g=new THREE.Group();const skin=ROUGH(o.skin||0xc68e64),cloth=ROUGH(col),dark=ROUGH(0x2a2118),shirt=ROUGH(0xe8dcc0);
+ /* giacca a falde: profilo ruotato */
+ const pr=[[0,1.02],[.4,1.02],[.46,1.1],[.42,1.45],[.44,1.7],[.38,1.86],[.2,1.94],[0,1.95]].map(p=>new THREE.Vector2(p[0],p[1]));
+ add(new THREE.LatheGeometry(pr,16),cloth,0,0,0,{p:g});
+ add(new THREE.CylinderGeometry(.4,.47,.5,14,1,true),cloth,0,.92,0,{p:g});
+ add(new THREE.BoxGeometry(.2,.62,.06),shirt,0,1.6,.39,{p:g});
+ add(new THREE.CylinderGeometry(.43,.43,.08,14),dark,0,1.12,0,{p:g});
+ add(new THREE.CylinderGeometry(.11,.13,.16,10),skin,0,2.02,0,{p:g});
+ const legs=[-.15,.15].map(x=>{const L=new THREE.Group();L.position.set(x,1.02,0);g.add(L);add(new THREE.CylinderGeometry(.13,.12,.55,8),ROUGH(0x5a4a3a),0,-.27,0,{p:L});add(new THREE.CylinderGeometry(.11,.12,.48,8),ROUGH(0xd8cfb8),0,-.72,0,{p:L});add(new THREE.BoxGeometry(.2,.14,.34),dark,0,-.98,.06,{p:L});return L});
+ const arms=[-.5,.5].map(x=>{const A=new THREE.Group();A.position.set(x,1.82,0);g.add(A);add(new THREE.CylinderGeometry(.1,.09,.75,8),cloth,0,-.37,0,{p:A});add(new THREE.CylinderGeometry(.11,.11,.12,8),shirt,0,-.76,0,{p:A});add(new THREE.SphereGeometry(.09,10,8),skin,0,-.86,0,{p:A});return A});
+ const head=new THREE.Group();head.position.set(0,2.26,0);g.add(head);
+ const hd=add(new THREE.SphereGeometry(.24,20,16),skin,0,0,0,{p:head});hd.scale.set(.92,1.08,1);
+ add(new THREE.BoxGeometry(.06,.1,.1),skin,0,-.02,.23,{p:head});
+ for(const ex of [-.08,.08])add(new THREE.SphereGeometry(.028,8,6),ROUGH(0x1a1410),ex,.05,.21,{p:head,cs:false});
+ add(new THREE.SphereGeometry(.25,16,10,0,Math.PI*2,0,Math.PI/2.2),ROUGH(o.hair||0x2a1d14),0,.02,-.02,{p:head});
+ if(o.beard){const b=add(new THREE.ConeGeometry(.2,.5,10),ROUGH(0x0e0c0a),0,-.28,.12,{p:head,rx:Math.PI+.25});b.scale.z=.7}
+ if(hat==="tricorn"){const h=add(new THREE.CylinderGeometry(.42,.42,.1,3),ROUGH(0x1d1a16),0,.24,0,{p:head});h.rotation.y=Math.PI;add(new THREE.CylinderGeometry(.22,.26,.22,12),ROUGH(0x1d1a16),0,.34,0,{p:head})}
+ else if(hat==="scarf")add(new THREE.SphereGeometry(.27,14,8,0,Math.PI*2,0,Math.PI/2),ROUGH(0xa3412f),0,.04,0,{p:head});
+ else if(hat==="straw"){add(new THREE.CylinderGeometry(.48,.48,.04,16),ROUGH(0xd9c27a),0,.2,0,{p:head});add(new THREE.CylinderGeometry(.22,.25,.22,14),ROUGH(0xd9c27a),0,.3,0,{p:head})}
+ g.scale.setScalar(.95);g.userData={legs,arms,ph:Math.random()*6,look:{col,hat,beard:!!o.beard,skin:o.skin||0xc68e64,sex:o.sex||"m",hair:o.hair,coat:o.coat!==false,hairCol:o.hairCol,style:o.style||(o.sex==="f"?3:1)}};return g}
+/* ===== personaggi realistici: Quaternius, Universal Base Characters e Universal Animation Library (CC0) ===== */
+const HUM={ready:false};
+const JM={neck:1.50,waist:.97,knee:.54,ankle:.12,sh:.22,wr:.66},JF={neck:1.45,waist:.95,knee:.53,ankle:.10,sh:.16,wr:.60};
+function clothMat(src,L){const m=src.clone();const J=L.sex==="f"?JF:JM;const C=c=>LIN(c);
+ const U={uSkin:{value:C(L.skin)},uShirt:{value:C(0xe9e1cf)},uCoat:{value:C(L.col)},uBreech:{value:C(L.sex==="f"?L.col:[0x4a3b2a,0x2e3a46,0x5b4a33][Math.floor(Math.random()*3)])},uStock:{value:C(L.sex==="f"?L.col:0xd9d2bf)},uShoe:{value:C(0x231a12)},uJ:{value:new THREE.Vector4(J.neck,J.waist,J.knee,J.ankle)},uArm:{value:new THREE.Vector2(J.sh,J.wr)},uF:{value:L.sex==="f"?1:0},uCt:{value:L.coat?1:0},uSt:{value:L.style||1},uPal:{value:C(L.pal||[0x7a3b5a,0x3b5a7a,0x6a7a3b,0x9a5a2a][Math.floor(Math.random()*4)])}};
+ if(m.normalScale)m.normalScale.set(.45,.45);
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader="varying vec3 vBP;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvBP=position;");
+  sh.fragmentShader="varying vec3 vBP;uniform vec3 uSkin,uShirt,uCoat,uBreech,uStock,uShoe;uniform vec4 uJ;uniform vec2 uArm;uniform float uF,uCt,uSt;uniform vec3 uPal;\n"+sh.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>
+  {vec3 P=vBP;float ax=abs(P.x);float lum=dot(diffuseColor.rgb,vec3(.299,.587,.114));float k=.72+.5*lum;vec3 c;
+   vec3 sk=uSkin*(.55+.7*lum);
+   if(uSt>.5){ /* 1 tunica, 2 tunica e toga del senatore, 3 stola con palla, 4 abito della Vestale */
+    float longR=step(1.5,uSt);float sl=uArm.x+(uSt>2.5?.30:.12);
+    if(P.y>uJ.x+.02)c=sk;
+    else if(ax>uArm.x)c=ax<sl?uCoat*k:sk;
+    else if(P.y>uJ.w+(1.-longR)*(uJ.z-uJ.w)+.04){c=uCoat*k;
+      if(uSt<1.5&&abs(P.y-uJ.y-.06)<.025)c=vec3(.25,.16,.08)*k;
+      if(abs(uSt-2.)<.1){if(abs(ax-.09)<.022&&P.z>0.&&P.y>uJ.y)c=vec3(.42,.06,.18)*k;float dg=P.x*.9+(P.y-uJ.y)*.55;if(dg>.12&&dg<.42&&P.y>uJ.y-.3)c=vec3(.96,.95,.9)*k;}
+      if(abs(uSt-3.)<.1){float dg=-P.x*.8+(P.y-uJ.y)*.5;if(dg>.05&&dg<.34&&P.y>uJ.z)c=uPal*k;}
+      if(abs(uSt-4.)<.1&&P.y>uJ.x-.12)c=vec3(.97,.96,.93)*k;}
+    else if(P.y>uJ.w)c=sk;else c=vec3(.36,.24,.14)*k;
+    if(abs(uSt-4.)<.1&&P.y>uJ.x+.02&&P.z<.02)c=vec3(.97,.96,.93)*k;
+    diffuseColor.rgb=c;}
+   else{
+   if(P.y>uJ.x||ax>uArm.y)c=sk;
+   else if(ax>uArm.x){c=(uCt>.5?uCoat:uShirt)*k;if(ax>uArm.y-.07)c=uShirt*k;}
+   else if(P.y>uJ.y){c=(uCt>.5?uCoat:uShirt)*k;if(uCt>.5&&ax<.075&&P.z>0.)c=uShirt*k;if(P.y<uJ.y+.06)c=vec3(.12,.09,.06)*k;}
+   else if(uF>.5)c=(P.y>uJ.w?uCoat*k:uShoe*k);
+   else if(P.y>uJ.z){c=(uCt>.5&&P.y>uJ.y-.24)?uCoat*k:uBreech*k;}
+   else if(P.y>uJ.w)c=uStock*k;else c=uShoe*k;
+   diffuseColor.rgb=c;}}`)};
+ m.customProgramCacheKey=()=>"cloth";return m}
+function hat3D(kind){const g=new THREE.Group();const f=ROUGH(kind==="straw"?0xd9c27a:kind==="scarf"?0xa3412f:0x1d1a16);
+ if(kind==="tricorn"){const b=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.05,3),f);b.rotation.y=Math.PI;b.scale.set(1.15,1,1.15);g.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.125,.11,14),f);c.position.y=.07;g.add(c)}
+ else if(kind==="straw"){g.add(new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.02,18),f));const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.11,14),f);c.position.y=.06;g.add(c)}
+ else if(kind==="scarf"){const s=new THREE.Mesh(new THREE.SphereGeometry(.118,16,10,0,Math.PI*2,0,Math.PI/2),f);g.add(s)}
+ g.traverse(m=>{if(m.isMesh)m.castShadow=true});return g}
+function attachToHead(root,obj,head){root.updateMatrixWorld(true);const inv=head.matrixWorld.clone().invert();obj.updateMatrixWorld(true);obj.applyMatrix4(inv);head.add(obj)}
+function dress(g){const L=g.userData.look;if(!L||g.userData.dressed)return;const base=L.sex==="f"?HUM.f:HUM.m;const c=THREE.SkeletonUtils.clone(base);
+ c.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(/Superhero/.test(m.material.name))m.material=clothMat(m.material,L)}});
+ const head=c.getObjectByName("Head");
+ const hk=L.hair||(L.sex==="f"?"buns":"parted");if(HUM.hair[hk]){const h=THREE.SkeletonUtils.clone(HUM.hair[hk]);h.traverse(m=>{if(m.isMesh&&!L.hairCol){m.material=m.material.clone();m.material.color=LIN([0x3a2a1c,0x1c1410,0x5a4028,0x2a1f18][Math.floor(Math.random()*4)])}});if(L.hairCol)h.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(L.hairCol)}});attachToHead(c,h,head)}
+ const br=THREE.SkeletonUtils.clone(L.sex==="f"?HUM.hair.browF:HUM.hair.browM);attachToHead(c,br,head);
+ if(L.beard&&HUM.hair.beard){const b=THREE.SkeletonUtils.clone(HUM.hair.beard);b.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color=LIN(0x0d0b09)}});attachToHead(c,b,head)}
+ if(L.hat&&L.hat!=="none"){const h=hat3D(L.hat);h.position.set(0,(L.sex==="f"?1.74:1.8),-.01);attachToHead(c,h,head)}
+ /* volume della veste: gonna a cono legata al bacino (tunica al ginocchio, toga, stola e abito della Vestale fino alle caviglie) */
+ {const st=L.style||1,pel=c.getObjectByName("pelvis");if(pel){const J=L.sex==="f"?JF:JM;const longR=st>=2;const top=J.waist+.04,bot=longR?J.ankle+.03:J.knee+.02,h=top-bot;
+  const col=st===4?0xf6f3ec:st===2?0xf3efe4:L.col;const sk=new THREE.Mesh(new THREE.CylinderGeometry(longR?.2:.19,longR?(L.sex==="f"?.36:.34):.27,h,20,3,true),new THREE.MeshStandardMaterial({color:LIN(col),roughness:.95,side:THREE.DoubleSide}));
+  sk.position.set(0,bot+h/2,.0);sk.castShadow=true;attachToHead(c,sk,pel);
+  if(st===2||st===3||st===4){const pal=new THREE.Mesh(new THREE.CylinderGeometry(.21,.25,.34,18,1,true,-.4,Math.PI*1.1),new THREE.MeshStandardMaterial({color:LIN(st===3?[0x7a3b5a,0x3b5a7a,0x6a7a3b,0x9a5a2a][Math.floor(Math.random()*4)]:0xf3efe4),roughness:.95,side:THREE.DoubleSide}));pal.position.set(0,J.waist+.36,0);pal.rotation.y=Math.PI*.15;const sp=c.getObjectByName("spine_03")||pel;attachToHead(c,pal,sp)}
+  if(st===4){const vl=new THREE.Mesh(new THREE.SphereGeometry(.15,14,10,0,Math.PI*2,0,Math.PI*.62),new THREE.MeshStandardMaterial({color:LIN(0xf6f3ec),roughness:.9,side:THREE.DoubleSide}));vl.position.set(0,1.56,-.02);attachToHead(c,vl,c.getObjectByName("Head"))}}}
+ g.children.forEach(ch=>ch.visible=false);c.scale.setScalar(1/.95*.97);g.add(c);
+ const mix=new THREE.AnimationMixer(c),A={};for(const k in HUM.clips)A[k]=mix.clipAction(HUM.clips[k]);
+ g.userData.dressed=true;g.userData.mix=mix;g.userData.A=A;g.userData.cur=null;play(g,"Idle_Loop",0);mix.update(Math.random()*3)}
+function play(g,name,fade=.25){const u=g.userData;if(!u.A||u.cur===name||!u.A[name])return;const a=u.A[name];a.reset().setEffectiveWeight(1).fadeIn(fade).play();if(u.cur&&u.A[u.cur])u.A[u.cur].fadeOut(fade);u.cur=name}
+async function loadHumans(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const Lg=new THREE.GLTFLoader();const ld=u=>new Promise((ok,ko)=>Lg.load(u,ok,undefined,ko));
+ try{gT++;upd();const R2=await Promise.all(["chars/uomo.glb","chars/donna.glb","chars/animazioni.glb","chars/hair_simpleparted.glb","chars/hair_long.glb","chars/hair_beard.glb","chars/hair_buns.glb","chars/eyebrows_regular.glb","chars/eyebrows_female.glb"].map(u=>ld((/pages\.dev$|netlify\.app$|^localhost$/.test(location.hostname)?"":"https://atlante-sincronico.pages.dev/")+u)));
+  HUM.m=R2[0].scene;HUM.f=R2[1].scene;HUM.clips={};R2[2].animations.forEach(c=>HUM.clips[c.name]=c);
+  HUM.hair={parted:R2[3].scene,long:R2[4].scene,beard:R2[5].scene,buns:R2[6].scene,browM:R2[7].scene,browF:R2[8].scene};HUM.ready=true;gN++;upd();
+  [player,...talkers.map(t=>t.g),...crowd.map(c=>c.g)].forEach(dress);
+  crowd.forEach((c,i)=>{if(c.work)play(c.g,["Fixing_Kneeling","Push_Loop","PickUp_Table","Interact"][i%4])});
+ }catch(e){gN++;upd();console.warn("personaggi",e)}}
+/* giocatore */
+let player;function buildPlayer(){if(player)scene.remove(player);player=figure(new THREE.Color(P.shirt).getHex(),P.hat,{skin:new THREE.Color(P.skin).getHex(),sex:P.sex||"m",hair:"long",style:1});scene.add(player);if(HUM.ready)dress(player);player.position.set(-2,.05,18);player.rotation.y=Math.PI}
+buildPlayer();
+/* PNG parlanti */
+const talkers=NPC.map(n=>{const g=figure(n.col,n.hat,{beard:n.beard,sex:n.sex,skin:n.skin,hair:n.hair,hairCol:n.hairCol,style:n.style||1});let x=n.pos[0],z=n.pos[1],y=hAt(x,z);if(n.inside)y=TV.y;g.position.set(x,y,z);scene.add(g);
+ const ring=add(new THREE.RingGeometry(.7,.85,24),new THREE.MeshBasicMaterial({color:n.kind==="m"?0xb48cf0:n.kind==="g"?0x3fbf7f:0xe9c04b,side:THREE.DoubleSide,transparent:true,opacity:.85}),x,y+.06,z,{rx:-Math.PI/2,cs:false});
+ return{n,g,ring}});
+/* il gruppo: poche persone intorno all'accampamento */
+const crowd=[];const CC=[0x6a4a2e,0x7a5236,0x5a3e28,0x8a6040];
+const paths=[[[-6,-2],[6,-2]],[[-14,10],[-30,12]],[[10,14],[30,24]],[[-4,-20],[10,-30]],[[18,-2],[26,8]],[[-12,0],[-20,-10]]];
+for(let i=0;i<10;i++){const p=paths[i%paths.length];const f=i%3===1;const g=figure(CC[i%CC.length],"none",{sex:f?"f":"m",skin:[0x5a3a24,0x6a4228,0x4e3220][i%3],hair:"long",hairCol:0x1a1410,style:1});scene.add(g);crowd.push({g,p,t:Math.random(),sp:.015+Math.random()*.02,dir:1,work:i%4===0})}
+
+/* ============ AUDIO (generato, nessun file esterno) ============ */
+let AC=null,master=null,sndOn=store.get("snd",true);
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=sndOn?.5:0;master.connect(AC.destination);
+ const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const wave=()=>{const s=AC.createBufferSource();s.buffer=nb;s.loop=true;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=500;const g=AC.createGain();g.gain.value=.0;s.connect(f).connect(g).connect(master);s.start();const lfo=()=>{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(.35,t+2.2);g.gain.linearRampToValueAtTime(.08,t+5.5);setTimeout(lfo,5500)};lfo()};wave();
+ const s2=AC.createBufferSource();s2.buffer=nb;s2.loop=true;const bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=700;bp.Q.value=.8;const g2=AC.createGain();g2.gain.value=.05;s2.connect(bp).connect(g2).connect(master);s2.start();window.__crowdG=g2;
+ const gull=()=>{if(!sndOn){setTimeout(gull,4000);return}const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="triangle";o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(900,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.linearRampToValueAtTime(0,t+.4);o.connect(g).connect(master);o.start(t);o.stop(t+.45);setTimeout(gull,5000+Math.random()*9000)};setTimeout(gull,3000);
+ }catch(e){AC=null}}
+$("#bsnd").onclick=()=>{sndOn=!sndOn;store.set("snd",sndOn);$("#bsnd").textContent=sndOn?"🔊":"🔇";$("#bsnd").setAttribute("aria-pressed",sndOn);audio();if(master)master.gain.value=sndOn?.5:0};
+$("#bsnd").textContent=sndOn?"🔊":"🔇";
+
+/* ============ CONTROLLI ============ */
+const keys={};let yaw=0,pitch=.3,dist=7.5,run=false,joy={x:0,y:0},dlgOpen=false,near=null;
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;keys[e.key.toLowerCase()]=true;if(e.key==="Shift")run=true;if((e.key==="e"||e.key==="E")&&near&&!dlgOpen)talk(near);if(e.key==="Escape")closeDlg()});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")run=false});
+let drag=null;R.domElement.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};audio()});
+addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.006;pitch=Math.max(.05,Math.min(1.1,pitch+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY});
+addEventListener("pointerup",e=>{if(drag&&drag.id===e.pointerId)drag=null});
+R.domElement.addEventListener("wheel",e=>{dist=Math.max(3.5,Math.min(14,dist+e.deltaY*.01))},{passive:true});
+const touch=matchMedia("(pointer:coarse)").matches;if(touch){$("#joy").style.display="block";$("#tbtn").style.display="flex";$("#help").style.display="none"}
+{const J=$("#joy"),K=$("#knob");let jid=null;J.addEventListener("pointerdown",e=>{jid=e.pointerId;J.setPointerCapture(jid);audio();mv(e)});const mv=e=>{if(e.pointerId!==jid)return;const r=J.getBoundingClientRect();let dx=e.clientX-r.left-65,dy=e.clientY-r.top-65;const l=Math.hypot(dx,dy);if(l>50){dx*=50/l;dy*=50/l}K.style.left=(40+dx)+"px";K.style.top=(40+dy)+"px";joy={x:dx/50,y:dy/50}};J.addEventListener("pointermove",mv);J.addEventListener("pointerup",()=>{jid=null;joy={x:0,y:0};K.style.left="40px";K.style.top="40px"});
+ $("#trun").addEventListener("pointerdown",()=>run=!run)}
+function groundY(x,z,cur){let best=null;for(const p of PLAT)if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&p.y<=cur+1.3&&(best===null||p.y>best))best=p.y;const h=hAt(x,z);if(best!==null&&best>=h-.2)return best;if(x>TV.x-TV.w/2&&x<TV.x+TV.w/2&&z>TV.z-TV.d/2&&z<TV.z+TV.d/2)return TV.y;return h<0.1?null:h}
+function blocked(x,z,y){for(const c of COL)if(x>c.x0-.35&&x<c.x1+.35&&z>c.z0-.35&&z<c.z1+.35){if(y>DOCK.y+1.4)continue;return true}return false}
+
+/* ============ DIALOGHI ============ */
+const srcHTML=k=>(k||[]).map(s=>S[s]?`<a href="${esc(S[s][1])}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`:"").filter(Boolean).join(" · ");
+function lineHTML(l){const b=B[l[0]];return `<div class="line"><span class="bd ${b[0]}">${b[1]}</span>${esc(l[1])}${l[2]?`<div class="src">Fonte: ${srcHTML(l[2])}</div>`:""}</div>`}
+let cur=null;
+function talk(t,node){cur=t;dlgOpen=true;const n=t.n,k=node||n.start,N=n.T[k];if(!N){closeDlg();return}
+ if(QD.some(q=>q.id===n.id)&&P.mode==="did")mark(n.id);
+ const kb=B[n.kind];
+ $("#dlg").innerHTML=`<button class="x" aria-label="Chiudi" onclick="window.__closeDlg()">×</button><h3>${esc(n.n)}</h3><div class="who"><span class="bd ${kb[0]}">${kb[1].split(" ")[0]}</span>${esc(n.k)}</div>${N.L.map(lineHTML).join("")}
+ <div class="opts">${N.O.map(([t,go])=>`<button data-go="${go}">${esc(t)}</button>`).join("")}</div>
+ <form class="ask" id="askf"><input id="askq" placeholder="Fai una domanda libera sull'Africa di 100.000 anni fa…" maxlength="300" aria-label="Domanda libera"><button class="btn">Chiedi</button></form><div id="askr"></div>`;
+ $("#dlg").style.display="block";$("#prompt").style.display="none";
+ $("#dlg").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="end")return closeDlg();if(g==="quest"){narOn=true;store.set("narOn",true);setMode("nar");toast("🎭 Avventura: aiuta Kito a preparare la sua lancia");return closeDlg()}talk(t,g)});
+ $("#askf").onsubmit=e=>{e.preventDefault();ask($("#askq").value,n)}}
+function closeDlg(){dlgOpen=false;$("#dlg").style.display="none"}window.__closeDlg=closeDlg;
+async function ask(q,n){q=(q||"").trim();if(q.length<4)return;const out=$("#askr");const hook=(window.ATLANTE_CFG||{}).hook;
+ if(!hook){out.innerHTML=lineHTML(["a","La domanda libera funziona sul sito dell'Atlante (atlante-sincronico.pages.dev), dove è collegato l'assistente."]);return}
+ out.innerHTML=lineHTML(["a","Cerco nelle schede dell'Atlante…"]);
+ try{const r=await fetch(hook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({azione:"chiedi",domanda:`[Viaggio temporale, Africa orientale 100.000 anni fa, il visitatore parla con: ${n.n}] ${q}`.slice(0,600)})});const t=await r.text();
+  out.innerHTML=`<div class="line"><span class="bd a">🤖 ASSISTENTE AI</span>${esc(t||"Nessuna risposta.")}<div class="src">Risposta generata dall'assistente usando solo le schede verificate dell'Atlante; non è una battuta del personaggio. Se le schede non bastano, lo dice.</div></div>`}
+ catch(e){out.innerHTML=lineHTML(["a","L'assistente non risponde ora: riprova tra poco."])}}
+
+/* ============ MISSIONI ============ */
+function setMode(m){P.mode=m;store.set("player",P);$("#mode").textContent=m==="exp"?"🌍 Esplorazione":m==="did"?"📚 Viaggio didattico":"🎭 Avventura narrativa";
+ talkers.forEach(t=>{const vis=!t.n.onlyMode||t.n.onlyMode===m;t.g.visible=vis;t.ring.visible=vis});renderQuest()}
+function mark(id){if(done.has(id))return;done.add(id);store.set("done",[...done]);renderQuest();const all=(P.mode==="did"?QD:P.mode==="nar"?QN:[]);if(all.length&&all.every(q=>done.has(q.id)))setTimeout(()=>finish(P.mode),600)}
+function renderQuest(){const L=P.mode==="did"?QD:P.mode==="nar"?QN:null;const el=$("#quest");if(!L){el.style.display="none";return}
+ el.innerHTML=`<h4>${P.mode==="did"?"📚 100.000 anni fa: che cosa sappiamo e come":"🎭 La lancia di Kito (finzione)"}</h4><ol>${L.map(q=>`<li class="${done.has(q.id)?"ok":""}">${esc(q.t)}</li>`).join("")}</ol>`;el.style.display="block"}
+function finish(m){$("#dlg").innerHTML=m==="did"?`<button class="x" onclick="window.__closeDlg()">×</button><h3>🎓 Viaggio didattico completato</h3>${lineHTML(["g","Hai visto che cosa sappiamo dagli scavi: Homo sapiens esiste da almeno 300.000 anni, scheggia l'ossidiana con tecniche precise, usa l'ocra rossa e intorno a 100.000 anni fa è già arrivato nel Levante."])}${lineHTML(["y","E hai visto quanto è ricostruito: l'accampamento, i ripari, gli abiti e le persone."])}<div class="opts"><button onclick="window.__closeDlg()">Continua a esplorare</button></div>`
+ :`<button class="x" onclick="window.__closeDlg()">×</button><h3>🏹 La lancia di Kito è pronta</h3>${lineHTML(["m","Kito lega la punta al manico con il tendine e la tinge di rosso. L'avventura e il ragazzo sono inventati."])}${lineHTML(["g","Punte fissate a un manico sono tipiche della Media Età della Pietra africana.",["msa","olorg"]])}<div class="opts"><button onclick="window.__closeDlg()">Continua a esplorare</button></div>`;$("#dlg").style.display="block";dlgOpen=true}
+let tt=0;function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",3200)}
+
+/* ============ PROVE (cassetto) ============ */
+$("#bsrc").onclick=()=>{const d=$("#drawer");if(d.style.display==="block"){d.style.display="none";return}if(P.mode==="did")mark("src");
+ d.innerHTML=`<button class="x" onclick="this.parentNode.style.display='none'">×</button><h2>📜 Le prove dietro questa Africa di 100.000 anni fa</h2>
+ <p>Che cosa è documentato, che cosa è ricostruito e che cosa è inventato.</p>
+ <h3>🟢 Documenti e studi usati nei dialoghi</h3><ul>${Object.values(S).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul>
+ <h3>🟡 Che cosa è ricostruito</h3><ul><li>L'accampamento non riproduce un sito preciso: riunisce in un luogo solo cose trovate in siti diversi dell'Africa orientale e di altre epoche della Media Età della Pietra.</li><li>Ripari di rami e pelli, abiti e acconciature sono immaginati: materiali così non si conservano.</li><li>Il lago, il vulcano, le acacie e gli animali sono un paesaggio generico della Rift Valley.</li></ul>
+ <h3>🎭 Che cosa è inventato</h3><ul><li>Lucia, la guida del museo.</li><li>Kito e la sua lancia: nessun nome di questo periodo è arrivato fino a noi.</li></ul>
+ <p class="src">Le risposte dell'assistente AI usano solo le schede verificate dell'Atlante e sono marcate 🤖.</p>`;d.style.display="block"};
+
+/* ============ MENU INIZIALE E VIAGGIO NEL TEMPO ============ */
+const ERAS=[["Nassau","1717","Età della pirateria",true,"nassau.html"],["Roma","80 d.C.","Impero romano",true,"roma.html"],["Parigi","14 luglio 1789","Rivoluzione francese",true,"parigi.html"],["Firenze","1490","Rinascimento",true,"firenze.html"],["Tebe, Egitto","circa 1250 a.C.","Nuovo Regno",true,"tebe.html"],["Africa orientale","100.000 anni fa","Homo sapiens",true,"africa.html"]];
+function menu(first){const o=$("#overlay");o.style.display="flex";
+ o.innerHTML=`<div class="card"><h1>⏳ Viaggio temporale</h1><p class="sub" style="font-size:18px;color:#f6e7c0">In Viaggio Temporale esplorerai mondi storici ricostruiti, attraversando epoche e civiltà differenti. E avrai sempre la possibilità di distinguere la ricostruzione storica dall'avventura narrativa.</p><p class="sub">Scegli dove e quando entrare. Ogni epoca è un mondo distinto; sono giocabili tutte e sei.</p>
+ <div class="eras">${ERAS.map(e=>`<button class="era ${e[4]==="africa.html"?"on":""}" ${e[3]?"":"disabled"} ${e[4]&&e[4]!=="africa.html"?`onclick="location.href='${e[4]}'"`:""}><b>📍 ${e[0]}</b><small>🕰️ ${e[1]} · ${e[2]}</small><small>${e[4]==="africa.html"?"● Sei qui":e[3]?"▶ Vai":"In costruzione"}</small></button>`).join("")}</div>
+ <h3 style="margin:16px 0 6px">Come vuoi vivere l'Africa di 100.000 anni fa?</h3>
+ <div class="grid3">${[["exp","🌍 Esplorazione libera","Cammini, osservi, parli con chi vuoi."],["did","📚 Viaggio didattico","Una visita guidata dalle prove: cinque tappe, ogni frase con la sua fonte."],["nar","🎭 Avventura narrativa","Incontri anche personaggi inventati, come il ragazzo Kito, sempre dichiarati come tali."]].map(m=>`<button class="mcard ${P.mode===m[0]?"on":""}" data-m="${m[0]}"><b>${m[1]}</b>${m[2]}</button>`).join("")}</div>
+ <h3 style="margin:16px 0 6px">Il tuo personaggio</h3>
+ <div class="row"><label>Nome <input id="pn" value="${esc(P.name)}" maxlength="20"></label><label>Camicia <input id="ps" type="color" value="${esc(P.shirt)}"></label><label>Pelle <select id="pk">${[["#f1c9a5","chiara"],["#c68e64","media"],["#8d5a3b","scura"],["#5a3826","molto scura"]].map(s=>`<option value="${s[0]}" ${P.skin===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label><label>Corpo <select id="psx"><option value="m" ${P.sex!=="f"?"selected":""}>uomo</option><option value="f" ${P.sex==="f"?"selected":""}>donna</option></select></label><label>Cappello <select id="ph">${[["none","nessuno"]].map(s=>`<option value="${s[0]}" ${P.hat===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></label></div>
+ <div class="legend"><span class="bd g">🟢 DOCUMENTATO</span><span class="bd y">🟡 RICOSTRUITO</span><span class="bd r">🔴 NON DIMOSTRATO</span><span class="bd m">🎭 INVENTATO</span><span class="bd a">🤖 ASSISTENTE AI</span></div>
+ <div class="row" style="margin-top:16px"><button class="go" id="enter">${first?"Entra nell'Africa di 100.000 anni fa":"Torna all'accampamento"}</button>${first?"":`<button class="btn" id="reset">Ricomincia le missioni</button>`}</div></div>`;
+ o.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{o.querySelectorAll("[data-m]").forEach(x=>x.classList.remove("on"));b.classList.add("on");P.mode=b.dataset.m});
+ if($("#reset"))$("#reset").onclick=()=>{done=new Set();store.set("done",[]);toast("Missioni azzerate")};
+ $("#enter").onclick=()=>{P.name=$("#pn").value.trim()||"Viaggiatore";P.shirt=$("#ps").value;P.skin=$("#pk").value;P.hat=$("#ph").value;P.sex=$("#psx").value;store.set("player",P);const pos=player.position.clone(),ry=player.rotation.y;buildPlayer();if(!first){player.position.copy(pos);player.rotation.y=ry}setMode(P.mode);o.style.display="none";audio();if(first)setTimeout(()=>talk(talkers[0]),700)}}
+$("#bmenu").onclick=()=>menu(false);
+
+/* ============ CICLO ============ */
+const clock=new THREE.Clock();const tmp=new THREE.Vector3();
+function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(window.__fire)window.__fire.intensity=1.2+Math.sin(t*13)*.25+Math.random()*.2;
+ /* giocatore */
+ let fx=0,fz=0;if(!dlgOpen&&$("#overlay").style.display==="none"){if(keys.w||keys.arrowup)fz-=1;if(keys.s||keys.arrowdown)fz+=1;if(keys.a||keys.arrowleft)fx-=1;if(keys.d||keys.arrowright)fx+=1;fx+=joy.x;fz+=joy.y}
+ const mvL=Math.hypot(fx,fz),sp=(run?7.5:3.6);const P0=player.position;
+ if(mvL>.1){const a=Math.atan2(fx,fz)+yaw;const dx=Math.sin(a)*sp*dt*Math.min(1,mvL),dz=Math.cos(a)*sp*dt*Math.min(1,mvL);
+  const tryMove=(nx,nz)=>{const gy=groundY(nx,nz,P0.y);if(gy===null||gy-P0.y>1.2||blocked(nx,nz,gy))return false;P0.x=nx;P0.z=nz;P0.y+= (gy-P0.y)*Math.min(1,dt*14);return true};
+  if(!tryMove(P0.x+dx,P0.z+dz)){tryMove(P0.x+dx,P0.z)||tryMove(P0.x,P0.z+dz)}
+  const target=Math.atan2(dx,dz);let d=target-player.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));player.rotation.y+=d*Math.min(1,dt*10)}
+ else{const gy=groundY(P0.x,P0.z,P0.y);if(gy!==null)P0.y+=(gy-P0.y)*Math.min(1,dt*14)}
+ if(HUM.ready){const pu=player.userData;if(pu.mix){play(player,mvL>.1?(run?"Sprint_Loop":"Walk_Loop"):"Idle_Loop");pu.mix.update(dt*(mvL>.1&&!run?Math.min(1.2,mvL*1.1):1))}}
+ const ws=mvL>.1?(run?12:8):0;const u=player.userData;u.ph+=dt*ws;const sw=Math.sin(u.ph)*.6*(mvL>.1?1:0);u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;u.arms[0].rotation.x=-sw*.8;u.arms[1].rotation.x=sw*.8;
+ /* telecamera alle spalle */
+ const inside=P0.x>TV.x-TV.w/2&&P0.x<TV.x+TV.w/2&&P0.z>TV.z-TV.d/2&&P0.z<TV.z+TV.d/2;const dd=inside?Math.min(dist,3.8):dist;
+ tmp.set(P0.x+Math.sin(yaw)*Math.cos(pitch)*dd,P0.y+1.6+Math.sin(pitch)*dd,P0.z+Math.cos(yaw)*Math.cos(pitch)*dd);if(inside)tmp.y=Math.min(tmp.y,TV.y+3.6);
+ cam.position.lerp(tmp,Math.min(1,dt*6));cam.lookAt(P0.x,P0.y+1.6,P0.z);
+ sun.position.set(P0.x+60,90,P0.z+40);sun.target.position.copy(P0);
+ /* folla */
+ crowd.forEach(c=>{const cu=c.g.userData;if(cu.mix){if(!c.work)play(c.g,"Walk_Loop");cu.mix.update(dt*(c.work?1:.85))}const [a,b]=c.p;if(c.work){c.g.position.set(a[0]+(b[0]-a[0])*.5,hAt(a[0],a[1])>0?Math.max(hAt(a[0],a[1]),.55):.55,a[1]);c.g.userData.arms[0].rotation.x=Math.sin(t*3+c.t*9)*1.1;return}
+  c.t+=c.sp*dt*c.dir;if(c.t>1||c.t<0){c.dir*=-1;c.t=Math.max(0,Math.min(1,c.t))}const x=a[0]+(b[0]-a[0])*c.t,z=a[1]+(b[1]-a[1])*c.t;const gy=groundY(x,z,5);c.g.position.set(x,gy===null?.55:gy,z);c.g.rotation.y=Math.atan2((b[0]-a[0])*c.dir,(b[1]-a[1])*c.dir);const uu=c.g.userData;uu.ph+=dt*7;const s=Math.sin(uu.ph)*.5;uu.legs[0].rotation.x=s;uu.legs[1].rotation.x=-s;uu.arms[0].rotation.x=-s;uu.arms[1].rotation.x=s});
+ /* PNG: guardano il giocatore, anello pulsante */
+ near=null;let nd=3.2;talkers.forEach(tk=>{const tu=tk.g.userData;if(tu.mix){play(tk.g,dlgOpen&&cur===tk?"Idle_Talking_Loop":"Idle_Loop");tu.mix.update(dt)}if(!tk.g.visible)return;const d=tk.g.position.distanceTo(P0);tk.ring.material.opacity=.5+Math.sin(t*3)*.3;if(d<8){tk.g.rotation.y=Math.atan2(P0.x-tk.g.position.x,P0.z-tk.g.position.z)}if(d<nd){nd=d;near=tk}});
+ if(near&&!dlgOpen){$("#prompt").style.display="block";$("#pname").textContent="con "+near.n.n}else $("#prompt").style.display="none";
+ /* luoghi della missione */
+ if(P.mode==="nar"&&narOn){[B1,B2,B3].forEach(b=>b.visible=!done.has(b===B1?"p1":b===B2?"p2":"p3"));const B_=[[B1,"p1","🖤 La scheggia di ossidiana!"],[B2,"p2","🔴 Un pezzo di ocra rossa!"],[B3,"p3","🪢 Il tendine per legare la punta!"]];for(const [b,id,msg] of B_)if(!done.has(id)&&Math.hypot(P0.x-b.position.x,P0.z-b.position.z)<2.6){mark(id);b.visible=false;toast(msg)}}
+ if(window.__crowdG&&AC){const dc=Math.hypot(P0.x+5,P0.z-5);window.__crowdG.gain.value=Math.max(.01,.09-dc*.0012)}
+ R.render(scene,cam);requestAnimationFrame(step)}
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+$("#bparla").onclick=()=>near&&talk(near);
+setMode(P.mode);$("#load").remove();menu(true);step();
+/* ===== cielo fotografico e modelli 3D (Poly Haven, CC0), caricati in background ===== */
+if(THREE.RGBELoader){new THREE.RGBELoader().load("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",tx=>{const pm=new THREE.PMREMGenerator(R);const env=pm.fromEquirectangular(tx).texture;scene.environment=env;scene.background=env;tx.dispose();pm.dispose()})}
+const GL=THREE.GLTFLoader?new THREE.GLTFLoader():null,GC={};let gN=0,gT=0;
+setTimeout(()=>loadHumans(),50);
+const PHM=id=>`https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/${id}/${id}_1k.gltf`;
+function gltf(id){if(!GL)return Promise.reject();if(!GC[id]){gT++;upd();GC[id]=fetch("https://api.polyhaven.com/files/"+id).then(r=>r.json()).then(f=>new Promise((ok,ko)=>{const G=f.gltf["1k"].gltf,inc=G.include||{};const mg=new THREE.LoadingManager();mg.setURLModifier(u=>{for(const k in inc)if(u.endsWith(k))return inc[k].url;return u});new THREE.GLTFLoader(mg).load(G.url,g=>{g.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});gN++;upd();ok(g.scene)},undefined,e=>{gN++;upd();ko(e)})}))}return GC[id]}
+function upd(){const el=$("#gl");if(!el)return;el.textContent=gN<gT?`Carico i modelli 3D… ${gN}/${gT}`:"";el.style.display=gN<gT?"block":"none"}
+function fit(obj,len,axisLong=true){const b=new THREE.Box3().setFromObject(obj),s=new THREE.Vector3();b.getSize(s);const L=axisLong?Math.max(s.x,s.z):s.y;const k=len/L;obj.scale.multiplyScalar(k);const b2=new THREE.Box3().setFromObject(obj);return{b:b2,long:s.z>s.x?"z":"x"}}
+const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,axis);o.position.set(x,y-f.b.min.y,z);o.rotation.y=ry;scene.add(o);return o};
+window.__AFRICA={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+})();
+</script>
+</body>
+</html>
