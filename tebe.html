@@ -510,8 +510,8 @@ const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,
 /* oggetti d'epoca da Poly Haven (CC0) */
 gltf("antique_ceramic_vase_01").then(src=>{for(const [x,z] of [[22,13],[31,21],[35,7],[TV.x+3,TV.z+2]])place(src,1,x,0,z,Math.random()*6,true)}).catch(()=>{});
 gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+2,TV.z-1],[TV.x-1,TV.z+1]])place(src,.5,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
-window.__TEBE={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+window.__TEBE={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-</body>
+<script>window.__VTMETA={"id": "tebe", "mondo": "Tebe, circa 1250 a.C.", "luogo": "Tempio di Luxor, Egitto", "lat": 25.6995, "lon": 32.6391, "wiki": "https://en.wikipedia.org/wiki/Luxor_Temple"}</script><script src="viaggio-extra.js?v=1"></script></body>
 </html>

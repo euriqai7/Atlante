@@ -548,8 +548,8 @@ gltf("antique_ceramic_vase_01").then(src=>{for(const [x,z] of [[TV.x-4.2,TV.z-3.
 gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+1.5,TV.z+2.6],[TV.x+.3,TV.z+2.8]])place(src,.55,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
 gltf("brass_goblets").then(src=>{place(src,.25,TV.x-1.2,TV.y+1.1,TV.z+1.5,0,false)}).catch(()=>{});
 gltf("wooden_bucket_02").then(src=>{for(const [x,z] of [[-12,-14],[-10.8,-14.4]])place(src,.5,x,0,z,Math.random()*6,false)}).catch(()=>{});
-window.__ROMA={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+window.__ROMA={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-</body>
+<script>window.__VTMETA={"id": "roma", "mondo": "Roma, 80 d.C.", "luogo": "Foro Romano e Colosseo, Roma", "lat": 41.8915, "lon": 12.4886, "wiki": "https://en.wikipedia.org/wiki/Roman_Forum"}</script><script src="viaggio-extra.js?v=1"></script></body>
 </html>

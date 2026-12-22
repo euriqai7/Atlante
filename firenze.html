@@ -553,8 +553,8 @@ gltf("antique_ceramic_vase_01").then(src=>{for(const [x,z] of [[GSM.x-10,GSM.z+6
 gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+2.5,TV.z+1],[TV.x-1,TV.z+1.5]])place(src,.55,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
 gltf("brass_goblets").then(src=>{place(src,.3,TV.x-2.5,TV.y+1,TV.z-3.2,0,false)}).catch(()=>{});
 gltf("wooden_bucket_02").then(src=>{for(const [x,z] of [[-7,-36],[-3,-41]])place(src,.6,x,0,z,0,false)}).catch(()=>{});
-window.__FIRENZE={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+window.__FIRENZE={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-</body>
+<script>window.__VTMETA={"id": "firenze", "mondo": "Firenze, 1490", "luogo": "Centro storico di Firenze", "lat": 43.7731, "lon": 11.256, "wiki": "https://en.wikipedia.org/wiki/Historic_Centre_of_Florence"}</script><script src="viaggio-extra.js?v=1"></script></body>
 </html>

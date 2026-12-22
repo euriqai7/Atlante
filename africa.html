@@ -460,8 +460,8 @@ function gltf(id){if(!GL)return Promise.reject();if(!GC[id]){gT++;upd();GC[id]=f
 function upd(){const el=$("#gl");if(!el)return;el.textContent=gN<gT?`Carico i modelli 3D… ${gN}/${gT}`:"";el.style.display=gN<gT?"block":"none"}
 function fit(obj,len,axisLong=true){const b=new THREE.Box3().setFromObject(obj),s=new THREE.Vector3();b.getSize(s);const L=axisLong?Math.max(s.x,s.z):s.y;const k=len/L;obj.scale.multiplyScalar(k);const b2=new THREE.Box3().setFromObject(obj);return{b:b2,long:s.z>s.x?"z":"x"}}
 const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,axis);o.position.set(x,y-f.b.min.y,z);o.rotation.y=ry;scene.add(o);return o};
-window.__AFRICA={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+window.__AFRICA={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-</body>
+<script>window.__VTMETA={"id": "africa", "mondo": "Africa orientale, 100.000 anni fa", "luogo": "Olorgesailie, Kenya", "lat": -1.5667, "lon": 36.45, "wiki": "https://en.wikipedia.org/wiki/Olorgesailie", "nota": "L'accampamento del gioco non riproduce un sito preciso. Olorgesailie è uno dei siti della Rift Valley citati dai personaggi.", "notaEn": "The camp in the game does not reproduce a specific site. Olorgesailie is one of the Rift Valley sites the characters mention."}</script><script src="viaggio-extra.js?v=1"></script></body>
 </html>

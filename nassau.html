@@ -550,8 +550,8 @@ gltf("dutch_ship_large_02").then(src=>{const o=src.clone(true);const f=fit(o,34)
 gltf("ship_pinnace").then(src=>{const o=src.clone(true);const f=fit(o,7);o.position.set(-14,-f.b.min.y-(f.b.max.y-f.b.min.y)*.15,-21);o.rotation.y=.6;scene.add(o);o.userData={bob:2,y0:o.position.y};ships.push(o)}).catch(()=>{});
 gltf("wooden_lantern_01").then(src=>{place(src,.5,TV.x,TV.y+2.6,TV.z,0,false);place(src,.5,TV.x+1.6,TV.y+2.4,TV.z+TV.d/2+.5,0,false);place(src,.6,DOCK.x1-.4,DOCK.y,-44,0,false)}).catch(()=>{});
 /* casse di legno fatte qui: i modelli disponibili erano moderni */
-window.__NASSAU={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+window.__NASSAU={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-</body>
+<script>window.__VTMETA={"id": "nassau", "mondo": "Nassau, 1717", "luogo": "Il porto di Nassau, Bahamas", "lat": 25.079, "lon": -77.343, "wiki": "https://en.wikipedia.org/wiki/Nassau,_Bahamas"}</script><script src="viaggio-extra.js?v=1"></script></body>
 </html>

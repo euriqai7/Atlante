@@ -493,8 +493,8 @@ gltf("wooden_barrels_01").then(src=>barrels.forEach(b=>{place(src,1.1,b.position
 gltf("round_wooden_table_02").then(src=>{for(const [x,z] of [[TV.x+2.5,TV.z+1],[TV.x-1,TV.z+1.8]])place(src,1.5,x,TV.y,z,Math.random(),true)}).catch(()=>{});
 gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+3.6,TV.z+1],[TV.x+1.4,TV.z+1.2],[TV.x-2,TV.z+2.6]])place(src,.55,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
 gltf("wooden_lantern_01").then(src=>{place(src,.5,TV.x,TV.y+2.6,TV.z,0,false)}).catch(()=>{});
-window.__PARIGI={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};
+window.__PARIGI={talk:id=>talk(talkers.find(t=>t.n.id===id)),player:()=>player.position,setMode,talkers};window.__VT={NPC,S,B,talkers,get player(){return player},R,scene,cam,toast,talk:(t,k)=>talk(t,k)};
 })();
 </script>
-</body>
+<script>window.__VTMETA={"id": "parigi", "mondo": "Parigi, 1789", "luogo": "Place de la Bastille, Parigi", "lat": 48.8532, "lon": 2.3691, "wiki": "https://en.wikipedia.org/wiki/Place_de_la_Bastille"}</script><script src="viaggio-extra.js?v=1"></script></body>
 </html>
