@@ -28,7 +28,7 @@ const CAT={
   OPTIONAL{?i wdt:P625 ?c}`},
  per:{n:"Personaggi nati",ic:"👤",q:(a,b)=>`?i wdt:P569 ?d . hint:Prior hint:rangeSafe true .
   FILTER(?d>=${xd(a)} && ?d<${xd(b)})
-  ?i wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl . FILTER(?sl>=30)
+  ?i wikibase:sitelinks ?sl . FILTER(?sl>=30)
   OPTIONAL{?i wdt:P19/wdt:P625 ?c}`,sl:1},
  sov:{n:"Sovrani saliti al trono",ic:"👑",q:(a,b)=>`?st pq:P580 ?d . hint:Prior hint:rangeSafe true .
   FILTER(?d>=${xd(a)} && ?d<${xd(b)})
@@ -43,11 +43,20 @@ const CAT={
 };
 
 function query(cat,a,b,lim){
+ if(CAT[cat].sl&&!lim){ /* personaggi: tante piccole richieste, per non far scadere Wikidata */
+  const step=a>=1500?5:a>=500?20:100,parts=[];for(let x=a;x<b;x+=step)parts.push([x,Math.min(b,x+step)]);
+  const out=[];let k=0;
+  const worker=()=>k>=parts.length?Promise.resolve():query1(cat,parts[k][0],parts[k++][1],60).then(r=>{out.push(...r)},()=>{}).then(worker);
+  return Promise.all([worker(),worker(),worker()]).then(()=>{if(!out.length)throw new Error("nessuna risposta");return out.sort((x,y)=>y.s-x.s).slice(0,150)});
+ }
+ return query1(cat,a,b,lim);
+}
+function query1(cat,a,b,lim){
  const c=CAT[cat];
  const body=c.q(a,b);
  const sl=c.sl?"":"OPTIONAL{?i wikibase:sitelinks ?sl}";
  const L=LANG()==="en"?"en,it":"it,en";
- const q=`SELECT ?i ?iLabel ?iDescription (SAMPLE(?d) AS ?dt) (SAMPLE(?c) AS ?co) (MAX(?sl) AS ?s) WHERE {
+ const q=`SELECT ?i ?iLabel ?iDescription (MIN(?d) AS ?dt) (SAMPLE(?c) AS ?co) (MAX(?sl) AS ?s) WHERE {
  ${body}
  ${sl}
  SERVICE wikibase:label { bd:serviceParam wikibase:language "${L}". }
