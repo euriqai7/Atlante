@@ -3,7 +3,8 @@
    Usa solo i dati già certificati del mondo (NPC, fonti S, bollini B): non aggiunge fatti nuovi. */
 (function(){
 "use strict";
-const EN=(new URLSearchParams(location.search).get("lang")||localStorage.getItem("vt-lang")||"").startsWith("en");
+const QL=new URLSearchParams(location.search).get("lang");try{if(QL)localStorage.setItem("vt-lang",QL)}catch(e){}
+const EN=(QL||(function(){try{return localStorage.getItem("vt-lang")}catch(e){return ""}})()||"").startsWith("en");
 const T=(it,en)=>EN&&en?en:it;
 if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-en.js?v=1";document.head.appendChild(e)}
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
@@ -27,7 +28,7 @@ const isLegend=l=>/^(Verde|Giallo|Rosso|Viola)\s*:/.test(l[1]);
 /* ---------- stile ---------- */
 const st=document.createElement("style");
 st.textContent=`
-#top{flex-wrap:wrap}
+
 #vx-bar{position:fixed;left:8px;top:64px;display:flex;flex-direction:column;gap:6px;z-index:30}
 #vx-bar button{background:rgba(17,18,20,.88);color:#ece6d8;border:1px solid rgba(216,180,106,.35);border-radius:12px;padding:8px 10px;font:600 13px system-ui,sans-serif;cursor:pointer;text-align:left;min-height:38px}
 #vx-bar button:hover{border-color:#d8b46a}
@@ -47,9 +48,10 @@ st.textContent=`
 #vx .vx-p{height:4px;background:#2a2b2f;border-radius:4px;margin:6px 0 10px}#vx .vx-p i{display:block;height:4px;background:#d8b46a;border-radius:4px}
 #vx iframe{width:100%;height:240px;border:1px solid rgba(216,180,106,.3);border-radius:8px}
 #vx .vx-h{font:700 13px system-ui;color:#d8b46a;margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
-@media (max-width:700px){#vx-bar{top:auto;bottom:120px;left:6px}#vx-bar button{padding:6px 8px;font-size:12px;min-height:34px}#vx-bar button span{display:none}}
+@media (max-width:700px){#top{flex-wrap:nowrap!important;overflow-x:auto;pointer-events:auto;scrollbar-width:none;padding:6px 8px}#top::-webkit-scrollbar{display:none}#top .chip,#top .btn{white-space:nowrap;flex:0 0 auto;font-size:12px}#top .btn{padding:6px 9px;min-height:34px}#top .sp{display:none}#banner{top:52px!important;font-size:11.5px!important;max-width:92vw}#banner.vx-hide{display:none!important}#vx-bar{top:150px;left:auto;right:6px}#vx-bar button{padding:6px 8px;font-size:12px;min-height:36px}#vx-bar button span{display:none}#vx{max-height:64vh;bottom:6px}}
 `;
 document.head.appendChild(st);
+if(matchMedia("(max-width:700px)").matches){const bn=document.getElementById("banner");if(bn){setTimeout(()=>bn.classList.add("vx-hide"),9000);bn.addEventListener("click",()=>bn.classList.add("vx-hide"))}}
 
 /* ---------- pannello ---------- */
 const box=document.createElement("div");box.id="vx";document.body.appendChild(box);
