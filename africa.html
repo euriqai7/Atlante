@@ -223,11 +223,11 @@ add(new THREE.DodecahedronGeometry(.6,0),dip(0x9a3a22),-24,.4,-13);
 {const g=new THREE.Group();scene.add(g);
  for(let k=0;k<8;k++){const a=k/8*Math.PI*2;add(new THREE.DodecahedronGeometry(.35,0),roccia,Math.cos(a)*1.1,.2,Math.sin(a)*1.1,{p:g})}
  for(let k=0;k<5;k++){const l=add(new THREE.CylinderGeometry(.08,.1,1.6,6),dip(0x3a2a1a),0,.35,0,{p:g});l.rotation.set(Math.PI/2.6,k/5*Math.PI*2,0)}
- const fl=add(new THREE.ConeGeometry(.5,1.4,10),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,opacity:.85}),0,.9,0,{p:g,cs:false});
+ const fl=add(new THREE.ConeGeometry(.55,1.5,10),new THREE.MeshBasicMaterial({color:0xd8360a}),0,.85,0,{p:g,cs:false});const fl2=add(new THREE.ConeGeometry(.3,1,8),new THREE.MeshBasicMaterial({color:0xffc22e}),0,.7,.05,{p:g,cs:false});add(new THREE.CircleGeometry(.75,16),new THREE.MeshBasicMaterial({color:0x7a1a04}),0,.06,0,{p:g,rx:-Math.PI/2,cs:false});window.__flame=[fl,fl2];
  const fire=new THREE.PointLight(0xff8a3d,1.4,18);fire.position.set(0,1.6,0);g.add(fire);window.__fire=fire;solid(0,0,2.6,2.6);
  /* ripari */
  for(const [x,z,r] of [[-8,6,.6],[9,7,-.5],[0,-12,0],[14,-6,-1.2]]){const s=new THREE.Group();s.position.set(x,0,z);s.rotation.y=r;scene.add(s);
-  for(let k=0;k<7;k++){const a=-Math.PI*.55+k/6*Math.PI*1.1;const st=add(new THREE.CylinderGeometry(.05,.07,3.6,5),dip(0x5a4430),Math.sin(a)*1.8,1.4,Math.cos(a)*1.8,{p:s});st.rotation.set(Math.cos(a)*.55,0,-Math.sin(a)*.55)}
+  for(let k=0;k<7;k++){const a=-Math.PI*.55+k/6*Math.PI*1.1;const st=add(new THREE.CylinderGeometry(.05,.07,3.6,5),dip(0x5a4430),Math.sin(a)*1.8,1.4,Math.cos(a)*1.8,{p:s});st.rotation.set(-Math.cos(a)*.5,0,Math.sin(a)*.5)}
   const hide=add(new THREE.SphereGeometry(2,14,8,-Math.PI*.55,Math.PI*1.1,0,Math.PI/2),new THREE.MeshStandardMaterial({color:LIN(0x8a6a48),roughness:1,side:THREE.DoubleSide}),0,0,0,{p:s});hide.scale.set(1,1.4,1);solid(x,z,3.6,3.6)}
  /* rastrelliera delle pelli */
  {const r=new THREE.Group();r.position.set(16,0,4);scene.add(r);for(const x of [-1.5,1.5])add(new THREE.CylinderGeometry(.07,.08,2.2,6),dip(0x4a3a2a),x,1.1,0,{p:r});add(new THREE.CylinderGeometry(.06,.06,3.4,6),dip(0x4a3a2a),0,2.1,0,{p:r,rz:Math.PI/2});add(box(2.4,1.6,.05),dip(0x9a7a52),0,1.25,0,{p:r,cs:false});solid(16,4,3.4,.6)}
@@ -405,7 +405,7 @@ $("#bsrc").onclick=()=>{const d=$("#drawer");if(d.style.display==="block"){d.sty
 /* ============ MENU INIZIALE E VIAGGIO NEL TEMPO ============ */
 const ERAS=[["Nassau","1717","Età della pirateria",true,"nassau.html"],["Roma","80 d.C.","Impero romano",true,"roma.html"],["Parigi","14 luglio 1789","Rivoluzione francese",true,"parigi.html"],["Firenze","1490","Rinascimento",true,"firenze.html"],["Tebe, Egitto","circa 1250 a.C.","Nuovo Regno",true,"tebe.html"],["Africa orientale","100.000 anni fa","Homo sapiens",true,"africa.html"]];
 function menu(first){const o=$("#overlay");o.style.display="flex";
- o.innerHTML=`<div class="card"><h1>⏳ Viaggio temporale</h1><p class="sub" style="font-size:18px;color:#f6e7c0">In Viaggio Temporale esplorerai mondi storici ricostruiti, attraversando epoche e civiltà differenti. E avrai sempre la possibilità di distinguere la ricostruzione storica dall'avventura narrativa.</p><p class="sub">Scegli dove e quando entrare. Ogni epoca è un mondo distinto; sono giocabili tutte e sei.</p>
+ o.innerHTML=`<div class="card"><h1>⏳ Viaggio temporale</h1><p class="sub" style="font-size:18px;color:#f6e7c0">In Viaggio Temporale esplorerai mondi storici ricostruiti, attraversando epoche e civiltà differenti. E avrai sempre la possibilità di distinguere la ricostruzione storica dall'avventura narrativa.</p><p class="sub">Scegli dove e quando entrare. Ogni epoca è un mondo distinto; sono giocabili Nassau 1717, Roma 80 d.C., Parigi 1789, Firenze 1490, Tebe 1250 a.C. e l'Africa orientale di 100.000 anni fa.</p>
  <div class="eras">${ERAS.map(e=>`<button class="era ${e[4]==="africa.html"?"on":""}" ${e[3]?"":"disabled"} ${e[4]&&e[4]!=="africa.html"?`onclick="location.href='${e[4]}'"`:""}><b>📍 ${e[0]}</b><small>🕰️ ${e[1]} · ${e[2]}</small><small>${e[4]==="africa.html"?"● Sei qui":e[3]?"▶ Vai":"In costruzione"}</small></button>`).join("")}</div>
  <h3 style="margin:16px 0 6px">Come vuoi vivere l'Africa di 100.000 anni fa?</h3>
  <div class="grid3">${[["exp","🌍 Esplorazione libera","Cammini, osservi, parli con chi vuoi."],["did","📚 Viaggio didattico","Una visita guidata dalle prove: cinque tappe, ogni frase con la sua fonte."],["nar","🎭 Avventura narrativa","Incontri anche personaggi inventati, come il ragazzo Kito, sempre dichiarati come tali."]].map(m=>`<button class="mcard ${P.mode===m[0]?"on":""}" data-m="${m[0]}"><b>${m[1]}</b>${m[2]}</button>`).join("")}</div>
@@ -421,7 +421,7 @@ $("#bmenu").onclick=()=>menu(false);
 /* ============ CICLO ============ */
 const clock=new THREE.Clock();const tmp=new THREE.Vector3();
 function step(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
- if(window.__fire)window.__fire.intensity=1.2+Math.sin(t*13)*.25+Math.random()*.2;
+ if(window.__fire)window.__fire.intensity=1.2+Math.sin(t*13)*.25+Math.random()*.2;if(window.__flame)window.__flame.forEach((f,i)=>f.scale.y=.85+Math.sin(t*(11+i*4))*.15+Math.random()*.08);
  /* giocatore */
  let fx=0,fz=0;if(!dlgOpen&&$("#overlay").style.display==="none"){if(keys.w||keys.arrowup)fz-=1;if(keys.s||keys.arrowdown)fz+=1;if(keys.a||keys.arrowleft)fx-=1;if(keys.d||keys.arrowright)fx+=1;fx+=joy.x;fz+=joy.y}
  const mvL=Math.hypot(fx,fz),sp=(run?7.5:3.6);const P0=player.position;
