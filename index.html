@@ -2819,13 +2819,17 @@ const LAND=[
 [[23,-82],[22,-77],[20,-74],[20,-77],[22,-80]],[[20,-73],[19.5,-68.5],[18,-68.5],[18,-74]]];
 function drawEarth(cv,K=1){const W=2048*K,H=1024*K;cv.width=W;cv.height=H;const x=cv.getContext("2d"),X=lo=>(lo+180)/360*W,Y=la=>(90-la)/180*H;let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
  const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,"#16475b");og.addColorStop(.5,"#3a352b");og.addColorStop(1,"#16475b");x.fillStyle=og;x.fillRect(0,0,W,H);
- for(let i=0;i<5000*K*K;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.035})`;x.fillRect(rnd()*W,rnd()*H,2+rnd()*6,1+rnd()*2)}
+ for(let i=0;i<2000*K*K;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.035})`;x.fillRect(rnd()*W,rnd()*H,2+rnd()*6,1+rnd()*2)}
  x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=1.2*K;for(let l=-75;l<=75;l+=15){x.beginPath();x.moveTo(0,Y(l));x.lineTo(W,Y(l));x.stroke()}for(let l=-180;l<180;l+=15){x.beginPath();x.moveTo(X(l),0);x.lineTo(X(l),H);x.stroke()}
  const lg=x.createLinearGradient(0,0,0,H);[[0,"#eef3f1"],[.1,"#9fb489"],[.22,"#7f9f68"],[.33,"#d9bb7c"],[.4,"#c9a467"],[.5,"#5d9656"],[.6,"#7da35f"],[.68,"#c8a96c"],[.78,"#8fa877"],[.9,"#e9efee"]].forEach(s=>lg.addColorStop(s[0],s[1]));
  const feats=realLand();x.beginPath();
  if(feats){const path=d3.geo.path().projection(d3.geo.equirectangular().scale(W/(2*Math.PI)).translate([W/2,H/2]).precision(.3)).context(x);feats.forEach(f=>path(f))}
  else for(const p of LAND){p.forEach(([la,lo],i)=>i?x.lineTo(X(lo),Y(la)):x.moveTo(X(lo),Y(la)));x.closePath()}
- x.save();x.fillStyle=lg;x.fill();x.clip();for(let i=0;i<14000*K*K;i++){const d=rnd()<.5;x.fillStyle=d?`rgba(40,50,20,${rnd()*.12})`:`rgba(255,250,230,${rnd()*.1})`;x.beginPath();x.arc(rnd()*W,rnd()*H,(1.5+rnd()*9)*K,0,7);x.fill()}x.restore();
+ /* terre su un livello a parte: macchie solo dove c'è terra (source-atop), senza il ritaglio che rallentava tutto */
+ const lc=document.createElement("canvas");lc.width=W;lc.height=H;const lx=lc.getContext("2d");
+ if(feats){const p2=d3.geo.path().projection(d3.geo.equirectangular().scale(W/(2*Math.PI)).translate([W/2,H/2]).precision(.3)).context(lx);lx.beginPath();feats.forEach(f=>p2(f))}else{lx.beginPath();for(const p of LAND){p.forEach(([la,lo],i)=>i?lx.lineTo(X(lo),Y(la)):lx.moveTo(X(lo),Y(la)));lx.closePath()}}
+ lx.fillStyle=lg;lx.fill();lx.globalCompositeOperation="source-atop";for(let i=0;i<6000*K*K;i++){const d=rnd()<.5;lx.fillStyle=d?`rgba(40,50,20,${rnd()*.12})`:`rgba(255,250,230,${rnd()*.1})`;lx.fillRect(rnd()*W,rnd()*H,(2+rnd()*12)*K,(2+rnd()*10)*K)}
+ x.drawImage(lc,0,0);
  x.strokeStyle=feats?"rgba(20,40,40,.4)":"rgba(10,30,30,.45)";x.lineWidth=(feats?1:1.6)*K;x.stroke();
  if(!feats){x.fillStyle="#eaf1f2";x.fillRect(0,Y(-68),W,H-Y(-68));x.fillStyle="rgba(234,241,242,.75)";x.fillRect(0,0,W,Y(84))}}
 function realLand(){try{const t=window.Datamap&&Datamap.prototype.worldTopo;if(!t||!window.topojson||!window.d3)return null;return topojson.feature(t,t.objects.world).features}catch(err){return null}}
@@ -2838,7 +2842,7 @@ function initGlobe(){if(G0)return;G0=(()=>{const box=$("#gl");
  R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,50);cam.position.z=3.4;
  sc.add(new T.AmbientLight(0xffffff,.65));const dl=new T.DirectionalLight(0xffffff,.7);dl.position.set(-3,2.5,4);sc.add(dl);
- const grp=new T.Group();sc.add(grp);const cv=document.createElement("canvas");drawEarth(cv,(R.capabilities.maxTextureSize>=4096&&innerWidth>700)?2:1);
+ const grp=new T.Group();sc.add(grp);const cv=document.createElement("canvas");drawEarth(cv,1);
  const earth=new T.Mesh(new T.SphereGeometry(1,72,48),new T.MeshPhongMaterial({map:(()=>{const t=new T.CanvasTexture(cv);t.anisotropy=R.capabilities.getMaxAnisotropy();return t})(),shininess:12,specular:0x1a3340}));earth.rotation.y=-Math.PI/2;grp.add(earth);
  sc.add(new T.Mesh(new T.SphereGeometry(1.07,48,32),new T.MeshBasicMaterial({color:0x7fd0ea,transparent:true,opacity:.1,side:T.BackSide})));
  const dyn=new T.Group();grp.add(dyn);const D=Math.PI/180,UP=new T.Vector3(0,1,0);
