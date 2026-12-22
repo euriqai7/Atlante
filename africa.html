@@ -144,6 +144,7 @@ const S={
  npr:["NPR, Stone Tools In Kenya Reveal Early Innovations And Culture Of Human Ancestors (2018)","https://www.npr.org/sections/goatsandsoda/2018/03/15/593591796"],
  levant:["Hershkovitz e altri, The earliest modern humans outside Africa, Science 359 (2018), PubMed","https://pubmed.ncbi.nlm.nih.gov/29371468/"],
  skhul:["Wikipedia, Skhul and Qafzeh hominins","https://en.wikipedia.org/wiki/Skhul_and_Qafzeh_hominins"],
+ misl:["Natural History Museum di Londra, Humans left Africa 40,000 years earlier than we thought (2018)","https://www.nhm.ac.uk/discover/news/2018/january/humans-left-africa-40-000-years-earlier-than-we-thought.html"],
  msa:["Wikipedia, Middle Stone Age","https://en.wikipedia.org/wiki/Middle_Stone_Age"]
 };
 const B={g:["g","🟢 DOCUMENTATO"],y:["y","🟡 RICOSTRUITO"],r:["r","🔴 NON DIMOSTRATO"],m:["m","🎭 INVENTATO"],a:["a","🤖 ASSISTENTE AI"]};
@@ -153,7 +154,7 @@ const NPC=[
  {id:"guida",sex:"f",hair:"buns",style:3,n:"Lucia, la guida del museo",k:"Personaggio inventato che ti accompagna",kind:"m",pos:[-4,12],col:0x2f6f8f,hat:"none",start:"g0",
   T:{g0:{L:[["m","Benvenuto nell'Africa orientale di 100.000 anni fa. Sono la guida inventata del museo: qui non c'è scrittura, i fatti vengono dagli scavi."],["g","Homo sapiens esiste già da molto: i resti più antichi conosciuti, a Jebel Irhoud in Marocco, hanno circa 300.000 anni.",["irhoud","mpg"]],["g","In Africa orientale il fossile di Omo I, in Etiopia, ha almeno 233.000 anni.",["omo","omoN"]]],
    O:[["Che cosa significano i colori?","g1"],["Chi sono queste persone?","g2"],["Ciao","end"]]},
-   g1:{L:[["g","Verde: la frase è sostenuta da uno studio."],["y","Giallo: è una ricostruzione plausibile."],["r","Rosso: è un'ipotesi senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o il ragazzo Kito."]],O:[["Torna indietro","g0"]]},
+   g1:{L:[["g","Verde: la frase è sostenuta da almeno due fonti."],["y","Giallo: è una ricostruzione plausibile."],["r","Rosso: è un'ipotesi senza prove sufficienti."],["m","Viola: è inventato per l'esperienza, come me o il ragazzo Kito."]],O:[["Torna indietro","g0"]]},
    g2:{L:[["y","Un piccolo gruppo di cacciatori e raccoglitori, accampato vicino a un lago della Rift Valley. Nessuna persona qui è reale e nessun nome è vero."],["y","Ripari, abiti e lavori sono immaginati sulla base di quello che si trova negli scavi di questo periodo."]],O:[["Grazie","end"]]}}},
  {id:"scheggiatore",style:1,hair:"long",n:"Uno scheggiatore di ossidiana",k:"Personaggio ricostruito",kind:"y",pos:[8,-4],col:0x6a4a2e,hat:"none",start:"s0",
   T:{s0:{L:[["y","Guarda: preparo il blocco, poi un colpo solo e la punta si stacca, già pronta."]],O:[["Come si chiama questa tecnica?","s1"],["Da dove viene questa pietra nera?","s2"],["Arrivederci","end"]]},
@@ -164,7 +165,7 @@ const NPC=[
    o1:{L:[["g","A Olorgesailie, circa 300.000 anni fa, si estraeva già pigmento rosso da rocce ricche di ferro.",["olorg","npr"]],["y","Poteva servire per dipingere il corpo o gli oggetti, o per altri usi pratici: è una delle ipotesi più citate."],["r","Che avesse già un significato simbolico preciso è discusso: le prove dirette mancano."]],O:[["Grazie","end"]]}}},
  {id:"anziano",style:1,hair:"long",hairCol:0xcfcac0,n:"Un anziano del gruppo",k:"Personaggio ricostruito",kind:"y",pos:[2,8],col:0x5a3e28,hat:"none",start:"a0",
   T:{a0:{L:[["y","Alcuni dei nostri sono andati verso nord, oltre il deserto. Non sono più tornati."]],O:[["Fin dove sono arrivati?","a1"],["Arrivederci","end"]]},
-   a1:{L:[["g","Nel Levante, nelle grotte di Skhul e Qafzeh in Israele, ci sono resti di Homo sapiens di circa 90.000-120.000 anni fa.",["levant","skhul"]],["g","Un frammento di mascella dalla grotta di Misliya, sempre in Israele, potrebbe essere ancora più antico: 177.000-194.000 anni.",["levant"]],["r","Che quei primi gruppi si siano poi estinti, senza lasciare discendenti, è un'ipotesi discussa."]],O:[["Grazie","end"]]}}},
+   a1:{L:[["g","Nel Levante, nelle grotte di Skhul e Qafzeh in Israele, ci sono resti di Homo sapiens di circa 90.000-120.000 anni fa.",["levant","skhul"]],["g","Un frammento di mascella dalla grotta di Misliya, sempre in Israele, potrebbe essere ancora più antico: 177.000-194.000 anni.",["levant","misl"]],["r","Che quei primi gruppi si siano poi estinti, senza lasciare discendenti, è un'ipotesi discussa."]],O:[["Grazie","end"]]}}},
  {id:"kito",onlyMode:"nar",style:1,hair:"parted",n:"Kito, un ragazzo del gruppo",k:"🎭 Personaggio inventato per l'avventura",kind:"m",pos:[14,10],col:0x6a4a2e,hat:"none",start:"f0",
   T:{f0:{L:[["m","Domani vado a caccia per la prima volta! Ma la mia lancia non è pronta."],["m","Kito è inventato: nessun nome di questo periodo è arrivato fino a noi."]],O:[["Che cosa ti serve?","f1"],["Addio","end"]]},
    f1:{L:[["m","Mi servono una scheggia di ossidiana dalla riva del lago, un pezzo di ocra rossa dalle rocce e un tendine per legare la punta, che trovi vicino alla rastrelliera delle pelli."]],O:[["Accetto","quest"],["Più tardi","end"]]}}}
