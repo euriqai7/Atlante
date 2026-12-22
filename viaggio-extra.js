@@ -5,6 +5,7 @@
 "use strict";
 const EN=(new URLSearchParams(location.search).get("lang")||localStorage.getItem("vt-lang")||"").startsWith("en");
 const T=(it,en)=>EN&&en?en:it;
+if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-en.js?v=1";document.head.appendChild(e)}
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
 wait();
 
@@ -71,7 +72,7 @@ function say(list){try{speechSynthesis.cancel();if(!voiceOn||!window.speechSynth
 const stops=V.NPC.filter(n=>!n.onlyMode);
 let si=0;
 function goTo(n){try{const t=V.talkers.find(t=>t.n===n);const p=V.player.position;const tp=t&&t.g?t.g.position:{x:n.pos[0],y:p.y,z:n.pos[1]};
- const a=Math.atan2(p.x-tp.x,p.z-tp.z),d=3;p.x=tp.x+Math.sin(a)*d;p.z=tp.z+Math.cos(a)*d;p.y=tp.y;V.player.rotation.y=Math.atan2(tp.x-p.x,tp.z-p.z)}catch(e){}}
+ const a=Math.atan2(p.x-tp.x,p.z-tp.z),d=4.5;p.x=tp.x+Math.sin(a)*d;p.z=tp.z+Math.cos(a)*d;p.y=tp.y;V.player.rotation.y=Math.atan2(tp.x-p.x,tp.z-p.z)}catch(e){}}
 function tour(){si=0;tourOn=true;stop()}
 function stop(){const n=stops[si];if(!n){return}goTo(n);
  const ls=[];const N0=n.T[n.start];if(N0)ls.push(...N0.L);for(const k in n.T){if(k===n.start||k==="quest")continue;for(const l of n.T[k].L||[])if(!isLegend(l)&&!ls.includes(l))ls.push(l)}
@@ -124,8 +125,9 @@ function foto(){try{V.R.render(V.scene,V.cam);const src=V.R.domElement;const c=d
  const h=Math.max(28,Math.round(c.height*.05));x.fillStyle="rgba(0,0,0,.6)";x.fillRect(0,c.height-h,c.width,h);x.fillStyle="#f6f1e7";x.font=`600 ${Math.round(h*.45)}px system-ui,sans-serif`;x.textBaseline="middle";
  x.fillText(T("Ricostruzione 3D, non una fotografia","3D reconstruction, not a photograph")+" · "+M.mondo+" · Atlante sincronico del mondo",Math.round(h*.4),c.height-h/2);
  c.toBlob(async b=>{const f=new File([b],`viaggio-${M.id}.jpg`,{type:"image/jpeg"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:M.mondo});return}catch(e){}}
-  const u=URL.createObjectURL(b);show(`<h3>📸 ${T("Foto del viaggio","Travel photo")}</h3><div class="vx-k">${T("È una ricostruzione 3D, non una fotografia: la scritta in basso lo dichiara.","It is a 3D reconstruction, not a photograph: the caption at the bottom says so.")}</div><img src="${u}" style="width:100%;border-radius:8px"><div class="vx-o"><a href="${u}" download="viaggio-${M.id}.jpg"><button>⬇ ${T("Scarica","Download")}</button></a></div>`)},"image/jpeg",.9)}catch(e){V.toast&&V.toast(T("Foto non disponibile su questo dispositivo","Photo not available on this device"))}}
+  const canSh=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+  const u=URL.createObjectURL(b);show(`<h3>📸 ${T("Foto del viaggio","Travel photo")}</h3><div class="vx-k">${T("È una ricostruzione 3D, non una fotografia: la scritta in basso lo dichiara.","It is a 3D reconstruction, not a photograph: the caption at the bottom says so.")}</div><img src="${u}" style="width:100%;border-radius:8px"><div class="vx-o"><a href="${u}" download="viaggio-${M.id}.jpg"><button>⬇ ${T("Scarica","Download")}</button></a>${canSh?`<button data-a="share">↗ ${T("Condividi","Share")}</button>`:""}</div>`);
+  const sb=box.querySelector('[data-a="share"]');if(sb)sb.onclick=()=>navigator.share({files:[f],title:M.mondo}).catch(()=>{})},"image/jpeg",.9)}catch(e){V.toast&&V.toast(T("Foto non disponibile su questo dispositivo","Photo not available on this device"))}}
 
 /* ---------- proponi una correzione ---------- */
 function correggi(){show(`<h3>✍️ ${T("Proponi una correzione","Suggest a correction")}</h3><div class="vx-k">${T("Hai trovato un errore o hai una fonte migliore? Ogni proposta viene letta e verificata prima di entrare nel gioco. Non serve lasciare dati personali.","Found a mistake or have a better source? Every suggestion is read and checked before it goes into the game. No personal data needed.")}</div>
