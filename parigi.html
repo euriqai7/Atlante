@@ -490,7 +490,6 @@ const place=(src,len,x,y,z,ry,axis)=>{const o=src.clone(true);const f=fit(o,len,
 /* oggetti d'epoca da Poly Haven (CC0) */
 gltf("cannon_01").then(src=>{for(const [x,z,r] of [[52,-5,Math.PI/2+.1],[52,5,Math.PI/2-.1],[48,0,Math.PI/2]])place(src,2.6,x,0,z,r,true);for(let k=0;k<4;k++)place(src,2.4,BAS.x-BAS.w/2-1,BAS.h,-18+k*12,-Math.PI/2,true)}).catch(()=>{});
 gltf("wooden_barrels_01").then(src=>barrels.forEach(b=>{place(src,1.1,b.position.x,b.position.y-.55,b.position.z,Math.random()*6,false);b.visible=false})).catch(()=>{});
-gltf("wooden_crate_02").then(src=>{for(const [x,z] of [[41,-3],[45,-1],[37,6]])place(src,1,x,0,z,Math.random(),false)}).catch(()=>{});
 gltf("round_wooden_table_02").then(src=>{for(const [x,z] of [[TV.x+2.5,TV.z+1],[TV.x-1,TV.z+1.8]])place(src,1.5,x,TV.y,z,Math.random(),true)}).catch(()=>{});
 gltf("wooden_stool_02").then(src=>{for(const [x,z] of [[TV.x+3.6,TV.z+1],[TV.x+1.4,TV.z+1.2],[TV.x-2,TV.z+2.6]])place(src,.55,x,TV.y,z,Math.random()*6,false)}).catch(()=>{});
 gltf("wooden_lantern_01").then(src=>{place(src,.5,TV.x,TV.y+2.6,TV.z,0,false)}).catch(()=>{});
