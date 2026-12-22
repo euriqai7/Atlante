@@ -34,7 +34,7 @@ st.textContent=`
 #vx-bar button:hover{border-color:#d8b46a}
 #vx{position:fixed;inset:auto 0 0 0;margin:auto;bottom:12px;width:min(780px,96vw);max-height:72vh;overflow:auto;z-index:40;display:none;
  background:linear-gradient(160deg,#17181c,#0f1012);color:#ece6d8;border:1px solid rgba(216,180,106,.3);border-top:2px solid #d8b46a;border-radius:10px;padding:14px 16px;box-shadow:0 30px 60px -20px #000;font:15px/1.5 system-ui,sans-serif}
-#vx h3{margin:0 0 6px;font:700 18px Georgia,serif;color:#f6f1e7}
+#vx h3{margin:0 0 6px;padding-right:28px;font:700 18px Georgia,serif;color:#f6f1e7}
 #vx .vx-k{color:#a9a294;font-size:13px;margin-bottom:8px}
 #vx .vx-x{position:absolute;right:10px;top:8px;background:none;border:0;color:#ece6d8;font-size:22px;cursor:pointer}
 #vx .vx-l{margin:7px 0}
