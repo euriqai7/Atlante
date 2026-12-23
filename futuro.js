@@ -28,12 +28,12 @@ header.top.band h1{font-family:"Space Grotesk",system-ui,sans-serif!important;fo
 #heroimm:hover,#gamebtn:hover,#wdbtn:hover,#heroflt:hover,#wdx-btn:hover{transform:translateY(-2px);border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 26px rgba(77,232,255,.45)}
 #heroimm{background:linear-gradient(120deg,rgba(77,232,255,.28),rgba(167,123,255,.28))!important}
 #fx-orbs{position:absolute;inset:0;z-index:1;pointer-events:none}
-.fx-orb{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;cursor:pointer;border:1px solid rgba(77,232,255,.5);
+.fx-orb{position:absolute;width:62px;height:62px;border-radius:50%!important;min-width:0!important;pointer-events:auto;cursor:pointer;border:1px solid rgba(77,232,255,.5);
  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),rgba(77,232,255,.12) 38%,rgba(20,24,48,.55) 70%);
  box-shadow:0 0 18px rgba(77,232,255,.35),inset 0 0 14px rgba(167,123,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
  display:flex;align-items:center;justify-content:center;font-size:27px;line-height:1;color:#fff;padding:0;
  animation:fx-float var(--d,9s) ease-in-out var(--dl,0s) infinite alternate;transition:box-shadow .25s,border-color .25s;will-change:transform}
-.fx-orb::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(77,232,255,.28);animation:fx-spin calc(var(--d,9s)*2) linear infinite}
+.fx-orb::before{content:"";position:absolute;inset:-7px;border-radius:50%!important;border:1px dashed rgba(77,232,255,.28);animation:fx-spin calc(var(--d,9s)*2) linear infinite}
 .fx-orb:hover,.fx-orb:focus-visible{border-color:#fff;box-shadow:0 0 30px rgba(77,232,255,.8),inset 0 0 18px rgba(167,123,255,.6);outline:none}
 .fx-orb span.l{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#bff6ff;opacity:0;transition:opacity .2s;text-shadow:0 0 8px rgba(0,0,0,.9);pointer-events:none}
 .fx-orb:hover span.l,.fx-orb:focus-visible span.l{opacity:1}
@@ -104,8 +104,8 @@ function place(){
  if(g){const q=g.getBoundingClientRect();if(q.width>40){gx=q.left-r.left+q.width/2;gy=q.top-r.top+q.height/2;gr=Math.max(q.width,q.height)/2}}
  els.forEach((b,k)=>{let x,y;
   if(mob){x=w*(.08+.84*((k%6)/5));y=k<6?h*.06+((k%2)*22):h*.9-((k%2)*20)}
-  else{const n=els.length,a=-Math.PI*.95+k*(Math.PI*1.9/(n-1));const R=gr*(1.18+(k%2)*.22);x=gx+Math.cos(a)*R;y=gy+Math.sin(a)*R*.92;
-   x=Math.max(w*.52,Math.min(w-70,x));y=Math.max(18,Math.min(h-80,y))}
+  else{const n=els.length,a0=-Math.PI*.62,a1=Math.PI*.2,a=a0+k*((a1-a0)/(n-1));const R=gr*(1.15+(k%2)*.28);x=gx+Math.cos(a)*R;y=gy+Math.sin(a)*R;
+   x=Math.max(gx-gr*.15,Math.min(w-46,x));y=Math.max(46,Math.min(h-90,y))}
   b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"})}
 setTimeout(place,60);setTimeout(place,1200);
 /* parallasse col mouse */
