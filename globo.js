@@ -158,7 +158,7 @@ function open(){ov.hidden=false;document.documentElement.style.overflow="hidden"
 function close(){ov.hidden=true;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
 $("#gx-x").onclick=close;
 document.addEventListener("keydown",e=>{if(ov.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")setYear(Y+(e.shiftKey?100:10));if(e.key==="ArrowLeft")setYear(Y-(e.shiftKey?100:10))});
-window.__GX={open,close};
+window.__GX={open,close,pickAt:(x,y)=>{ray({clientX:x,clientY:y});const ll=hitLL();return{ll,r:ll&&window.BORD?(BORD.at(ll[0],ll[1],Y)||{}).n:null,hits:rc.intersectObject(earth).length}}};
 /* pulsante nell'intestazione, accanto a «Volo nel tempo 4D» */
 function addBtn(){if(document.getElementById("gxbtn"))return;const ref=document.getElementById("heroflt")||document.getElementById("wdbtn");if(!ref)return;
  const b=document.createElement("button");b.id="gxbtn";b.type="button";b.className=ref.className;b.textContent="🌍 Globo storico";b.onclick=open;ref.parentNode.insertBefore(b,ref);
