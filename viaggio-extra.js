@@ -51,6 +51,41 @@ st.textContent=`
 @media (max-width:700px){#top{flex-wrap:nowrap!important;overflow-x:auto;pointer-events:auto;scrollbar-width:none;padding:6px 8px}#top::-webkit-scrollbar{display:none}#top .chip,#top .btn{white-space:nowrap;flex:0 0 auto;font-size:12px}#top .btn{padding:6px 9px;min-height:34px}#top .sp{display:none}#banner{top:52px!important;font-size:11.5px!important;max-width:92vw}#banner.vx-hide{display:none!important}#vx-bar{top:150px;left:auto;right:6px}#vx-bar button{padding:6px 8px;font-size:12px;min-height:36px}#vx-bar button span{display:none}#vx{max-height:64vh;bottom:6px}}
 `;
 document.head.appendChild(st);
+/* ---------- aspetto futuristico, come nell'Atlante: vetro, neon, tutto galleggia ---------- */
+(function(){
+ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap";document.head.appendChild(fl);
+ const f=document.createElement("style");f.id="vx-futuro";
+ f.textContent=`
+ :root{--neo1:#4de8ff;--neo2:#a77bff}
+ #vx-bar button,#top button,#top a,#bmenu,#bparla,#bsnd,#bsrc,#tbtn,#reset,#trun{background:rgba(14,22,38,.55)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.45)!important;border-radius:14px!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(167,123,255,.15) inset,0 0 16px rgba(77,232,255,.15);font-family:"Space Grotesk",system-ui,sans-serif!important;transition:box-shadow .25s,border-color .25s}
+ #vx-bar button:hover,#top button:hover,#bparla:hover{border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 24px rgba(77,232,255,.45)}
+ #banner,#dlg,#quest,#toast,#vx>div,#drawer,#prompt,#help{background:rgba(10,16,30,.72)!important;border:1px solid rgba(77,232,255,.38)!important;border-radius:18px!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px -16px rgba(0,0,0,.8),0 0 26px -6px rgba(77,232,255,.3)!important;color:#eaf6ff}
+ #dlg h3,#quest h3,#vx h3,#pname{font-family:"Space Grotesk",system-ui,sans-serif!important;color:#bff6ff;text-shadow:0 0 12px rgba(77,232,255,.45)}
+ #top{font-family:"Orbitron",system-ui,sans-serif}
+ #top b,#top strong{color:var(--neo1);text-shadow:0 0 10px rgba(77,232,255,.6)}
+ #knob{background:radial-gradient(circle at 35% 30%,#fff,var(--neo1) 45%,#1a3a66)!important;box-shadow:0 0 18px var(--neo1)!important}
+ #joy{border-color:rgba(77,232,255,.5)!important;box-shadow:0 0 20px rgba(77,232,255,.25) inset}
+ .vxf{animation:vxf-bob var(--fd,7s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
+ .vxf:hover,.vxf:focus-within{animation-play-state:paused}
+ @keyframes vxf-bob{0%{translate:0 0}50%{translate:var(--fx,0px) calc(var(--fa,3px)*-1)}100%{translate:calc(var(--fx,0px)*-1) var(--fa,3px)}}
+ @media (prefers-reduced-motion:reduce){.vxf{animation:none}}`;
+ document.head.appendChild(f);
+ if(RM)return;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ const done=new WeakSet();
+ function apply(){
+  document.querySelectorAll("#vx-bar button,#top button,#top a,#banner,#quest,#dlg,#toast,#bparla,#bmenu,#bsnd,#bsrc,#tbtn").forEach(e=>{
+   if(done.has(e))return;done.add(e);
+   const big=e.id==="dlg"||e.id==="quest";
+   e.style.setProperty("--fd",rnd(5.5,9.5).toFixed(1)+"s");e.style.setProperty("--fdl",(-rnd(0,8)).toFixed(1)+"s");
+   e.style.setProperty("--fa",(big?rnd(1.5,2.5):rnd(2.5,4.5)).toFixed(1)+"px");e.style.setProperty("--fx",(big?0:rnd(-1.5,1.5)).toFixed(1)+"px");
+   e.classList.add("vxf")});
+ }
+ apply();setTimeout(apply,1500);setTimeout(apply,5000);
+})();
 if(matchMedia("(max-width:700px)").matches){const bn=document.getElementById("banner");if(bn){setTimeout(()=>bn.classList.add("vx-hide"),9000);bn.addEventListener("click",()=>bn.classList.add("vx-hide"))}}
 
 /* ---------- pannello ---------- */
