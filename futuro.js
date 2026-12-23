@@ -27,6 +27,10 @@ header.top.band h1{font-family:"Space Grotesk",system-ui,sans-serif!important;fo
  transition:transform .25s,box-shadow .25s,border-color .25s}
 #heroimm:hover,#gamebtn:hover,#wdbtn:hover,#heroflt:hover,#wdx-btn:hover{transform:translateY(-2px);border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 26px rgba(77,232,255,.45)}
 #heroimm{background:linear-gradient(120deg,rgba(77,232,255,.28),rgba(167,123,255,.28))!important}
+h2,h3{font-family:"Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em}
+h2{text-shadow:0 0 22px rgba(77,232,255,.18)}
+h2::after{content:"";display:block;width:84px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--neo1),var(--neo2),transparent);box-shadow:0 0 10px rgba(77,232,255,.6)}
+#wdx h2::after,#md h2::after,.md h2::after{display:none}
 #fx-orbs{position:absolute;inset:0;z-index:1;pointer-events:none}
 .fx-orb{position:absolute;width:62px;height:62px;border-radius:50%!important;min-width:0!important;pointer-events:auto;cursor:pointer;border:1px solid rgba(77,232,255,.5);
  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),rgba(77,232,255,.12) 38%,rgba(20,24,48,.55) 70%);
