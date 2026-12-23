@@ -38,6 +38,7 @@ header.top.band h1{font-family:"Space Grotesk",system-ui,sans-serif!important;fo
 .fx-orb span.l{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#bff6ff;opacity:0;transition:opacity .2s;text-shadow:0 0 8px rgba(0,0,0,.9);pointer-events:none}
 .fx-orb:hover span.l,.fx-orb:focus-visible span.l{opacity:1}
 .fx-orb.sm{width:46px;height:46px;font-size:20px}
+#fx-orbs .fx-orb:not(.sm){width:56px;height:56px;font-size:24px}
 @keyframes fx-float{0%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(var(--x1,10px),var(--y1,-16px),0) rotate(2deg)}100%{transform:translate3d(var(--x2,-8px),var(--y2,12px),0) rotate(-1deg)}}
 @keyframes fx-spin{to{transform:rotate(360deg)}}
 #fx-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:3000;background:rgba(10,18,32,.88);color:#e9fbff;border:1px solid rgba(77,232,255,.5);border-radius:12px;padding:8px 14px;font:600 13px "Space Grotesk",system-ui,sans-serif;box-shadow:0 0 20px rgba(77,232,255,.3);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -69,12 +70,12 @@ size();addEventListener("resize",()=>{size();place()});frame();
 const toast=document.createElement("div");toast.id="fx-toast";document.body.appendChild(toast);
 let tt=null;const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200)};
 function theme(t,label){
- const A=window.__ATL;
+ const A=window.__ATLX||window.__ATL;
  if(A&&A.S&&A.S.th){A.S.th=new Set([t]);try{A.setY(A.S.y)}catch(e){}say("Filtro: "+label+" · tocca ✦ per tornare a tutto")}
  else say(label);
  const g=document.getElementById("griglia")||document.getElementById("rows");if(g)g.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
 }
-function all(){const A=window.__ATL;if(A&&A.S){try{A.S.th=new Set(["pol","war","com","sci","cul","env"]);A.setY(A.S.y)}catch(e){}}say("Tutti i temi")}
+function all(){const A=window.__ATLX||window.__ATL;if(A&&A.S){try{A.S.th=new Set(["pol","war","com","sci","cul","env"]);A.setY(A.S.y)}catch(e){}}say("Tutti i temi")}
 const clickId=id=>()=>{const b=document.getElementById(id);if(b)b.click()};
 const O=[
  {i:"🏛️",l:"Politica e potere",f:()=>theme("pol","Politica e potere")},
@@ -107,7 +108,7 @@ function place(){
  const dock=els.filter((e,k)=>!O[k].sm||O[k].l==="Tutti i temi"),feat=els.filter((e,k)=>O[k].sm&&O[k].l!=="Tutti i temi");
  dock.forEach((b,k)=>{const n=dock.length;let x,y;
   if(mob){x=w*(.07+.86*(k/(n-1)));y=dockY}
-  else{const x0=Math.max(30,bl),x1=Math.min(gx-gr*.2,w*.62);x=x0+28+(x1-x0-56)*(k/(n-1));y=dockY+Math.sin(k*1.3)*8}
+  else{const x0=Math.max(30,bl),x1=Math.min(gx+gr*.1,w*.72);x=x0+28+(x1-x0-56)*(k/(n-1));y=dockY+Math.sin(k*1.3)*8}
   b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"});
  feat.forEach((b,k)=>{const n=feat.length;let x,y;
   if(mob){x=w*(.2+.6*(k/(n-1)));y=36}
