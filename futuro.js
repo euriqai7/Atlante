@@ -123,4 +123,46 @@ setTimeout(place,60);setTimeout(place,1200);
 /* parallasse col mouse */
 if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;
  box.style.transform=`translate3d(${(-mx*14).toFixed(1)}px,${(-my*10).toFixed(1)}px,0)`});
+
+/* ---------- tutto galleggia: ogni blocco ondeggia piano, ognuno col suo ritmo ---------- */
+(function(){
+ if(RM)return;
+ const st2=document.createElement("style");st2.textContent=`
+ .fx-fl{animation:fx-bob var(--fd,7s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
+ .fx-fl:hover,.fx-fl:focus-within{animation-play-state:paused}
+ .fx-off{animation-play-state:paused}
+ @keyframes fx-bob{0%{translate:0 0}50%{translate:var(--fx,0px) calc(var(--fa,4px)*-1)}100%{translate:calc(var(--fx,0px)*-1) var(--fa,4px)}}
+ .fx-lev{box-shadow:0 14px 34px -14px rgba(0,0,0,.65),0 0 0 1px rgba(77,232,255,.10),0 0 24px -8px rgba(77,232,255,.25)!important;border-radius:14px}
+ `;document.head.appendChild(st2);
+ const SKIP="#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,label,html,body,script,style";
+ /* chi contiene elementi fissi o adesivi non può muoversi, altrimenti li sposterebbe */
+ const lock=new Set();
+ function scanLocks(){lock.clear();document.querySelectorAll("body *").forEach(e=>{const p=getComputedStyle(e).position;if(p==="fixed"||p==="sticky"){lock.add(e);let a=e.parentElement;while(a){lock.add(a);a=a.parentElement}}})}
+ const SEL="main section > *, section > div > *, button, h2, h3, figure, .card, [class*='card'], [class*='box'], [class*='pane'], [class*='panel'], canvas, svg:not(.fx-orb svg)";
+ const io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle("fx-off",!en.isIntersecting)),{rootMargin:"120px"});
+ const done=new WeakSet();let n=0;
+ function apply(){
+  scanLocks();
+  document.querySelectorAll(SEL).forEach(e=>{
+   if(done.has(e)||n>420)return;if(lock.has(e))return;if(e.closest(SKIP))return;
+   const r=e.getBoundingClientRect();if(r.width<24||r.height<14)return;
+   const big=r.width*r.height>250000;
+   done.add(e);n++;
+   const rnd=(a,b)=>a+Math.random()*(b-a);
+   e.style.setProperty("--fd",rnd(5.5,10).toFixed(1)+"s");e.style.setProperty("--fdl",(-rnd(0,9)).toFixed(1)+"s");
+   e.style.setProperty("--fa",(big?rnd(1.5,3):e.tagName==="BUTTON"?rnd(2.5,4.5):rnd(3,6)).toFixed(1)+"px");
+   e.style.setProperty("--fx",(big?0:rnd(-1.5,1.5)).toFixed(1)+"px");
+   e.classList.add("fx-fl");
+   if(!big&&/card|box|pane|panel/i.test(e.className||"")||e.tagName==="FIGURE")e.classList.add("fx-lev");
+   io.observe(e);
+  });
+ }
+ setTimeout(apply,900);setTimeout(apply,3500);
+ /* quando l'app ridisegna parti della pagina, le nuove parti galleggiano anche loro */
+ let tm=null;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(apply,700)}).observe(document.body,{childList:true,subtree:true});
+ /* profondità allo scorrere: le sezioni salgono a velocità leggermente diverse */
+ const secs=[...document.querySelectorAll("section")].filter(e=>!lock.has(e)).slice(0,30);
+ let ticking=false;addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const vh=innerHeight;
+  secs.forEach((sc,i)=>{const r=sc.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const k=((r.top+r.height/2)-vh/2)/vh;sc.style.translate=`0 ${(k*-14*((i%3)+1)/2).toFixed(1)}px`});ticking=false})},{passive:true});
+})();
 })();
