@@ -108,6 +108,7 @@ function place(){
  const g=document.getElementById("hero3d");let gx=w*.75,gy=h*.45,gr=Math.min(w,h)*.26;
  if(g){const q=g.getBoundingClientRect();if(q.width>40){gx=q.left-r.left+q.width/2;gy=q.top-r.top+q.height/2;gr=Math.max(q.width,q.height)/2}}
  let bb=0,bl=w;["heroimm","gamebtn","wdbtn","heroflt"].forEach(id=>{const e=document.getElementById(id);if(e){const q=e.getBoundingClientRect();if(q.width){bb=Math.max(bb,q.bottom-r.top);bl=Math.min(bl,q.left-r.left)}}});
+ let tr=0;hero.querySelectorAll("h1,h1+p,.in p").forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&q.top-r.top<h*.6)tr=Math.max(tr,q.right-r.left)});
  const dockY=Math.min(h-34,(bb||h*.7)+46);
  const dock=els.filter((e,k)=>!O[k].sm||O[k].l==="Tutti i temi"),feat=els.filter((e,k)=>O[k].sm&&O[k].l!=="Tutti i temi");
  dock.forEach((b,k)=>{const n=dock.length;let x,y;
@@ -116,7 +117,7 @@ function place(){
   b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"});
  feat.forEach((b,k)=>{const n=feat.length;let x,y;
   if(mob){x=w*(.2+.6*(k/(n-1)));y=36}
-  else{const a=-Math.PI*.78+k*(Math.PI*.62/(n-1));const R=gr*1.22;x=gx+Math.cos(a)*R;y=gy+Math.sin(a)*R;y=Math.max(40,y);x=Math.min(w-40,x)}
+  else{const a=-Math.PI*.62+k*(Math.PI*.5/(n-1));const R=gr*1.22;x=gx+Math.cos(a)*R;y=gy+Math.sin(a)*R;y=Math.max(40,y);x=Math.min(w-40,Math.max(tr+40,x))}
   b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"});
 }
 setTimeout(place,60);setTimeout(place,1200);
@@ -134,7 +135,7 @@ if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRec
  @keyframes fx-bob{0%{translate:0 0}50%{translate:var(--fx,0px) calc(var(--fa,4px)*-1)}100%{translate:calc(var(--fx,0px)*-1) var(--fa,4px)}}
  .fx-lev{box-shadow:0 14px 34px -14px rgba(0,0,0,.65),0 0 0 1px rgba(77,232,255,.10),0 0 24px -8px rgba(77,232,255,.25)!important;border-radius:14px}
  `;document.head.appendChild(st2);
- const SKIP="#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,label,html,body,script,style";
+ const SKIP="#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,script,style";
  /* chi contiene elementi fissi o adesivi non può muoversi, altrimenti li sposterebbe */
  const lock=new Set();
  function scanLocks(){lock.clear();document.querySelectorAll("body *").forEach(e=>{const p=getComputedStyle(e).position;if(p==="fixed"||p==="sticky"){lock.add(e);let a=e.parentElement;while(a){lock.add(a);a=a.parentElement}}})}
