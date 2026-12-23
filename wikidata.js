@@ -7,8 +7,9 @@ const SPARQL="https://query.wikidata.org/sparql";
 const UA="AtlanteSincronico/1.0 (https://atlante-sincronico.pages.dev)";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(Math.abs(n)).padStart(4,"0");
-const xd=y=>`"${y<0?"-":""}${pad(y)}-01-01T00:00:00Z"^^xsd:dateTime`;
-const fy=y=>y<0?`${-y} a.C.`:y===0?"1 a.C.":String(y);
+/* Wikidata Query Service usa l'anno astronomico: 1 a.C. = 0, 331 a.C. = -330 */
+const xd=h=>{const y=h<0?h+1:h;return `"${y<0?"-":""}${pad(y)}-01-01T00:00:00Z"^^xsd:dateTime`};
+const fy=y=>y<0?`${-y} a.C.`:String(y);
 const LANG=()=>{try{return localStorage.getItem("vt-lang")==="en"?"en":"it"}catch(e){return "it"}};
 
 /* Ogni categoria: descrizione e corpo della query. ?d data, ?c coordinate (facoltative), ?sl notorietà */
@@ -66,7 +67,7 @@ function query1(cat,a,b,lim){
   .then(r=>{clearTimeout(to);if(!r.ok)throw new Error("Wikidata ha risposto "+r.status);return r.json()})
   .then(j=>j.results.bindings.map(b=>{
    const id=b.i.value.split("/").pop();const dt=b.dt&&b.dt.value||"";
-   const m=/^(-?)(\d+)-/.exec(dt);let y=m?(+m[2])*(m[1]?-1:1):null;
+   const m=/^(-?)(\d+)-/.exec(dt);let y=m?(+m[2])*(m[1]?-1:1):null;if(y!=null&&y<=0)y=y-1;
    let la=null,lo=null;if(b.co){const p=/Point\(([-\d.eE]+) ([-\d.eE]+)\)/.exec(b.co.value);if(p){lo=+p[1];la=+p[2]}}
    return {id,n:b.iLabel?b.iLabel.value:id,ds:b.iDescription?b.iDescription.value:"",y,la,lo,s:b.s?+b.s.value:0}
   }).filter(r=>r.n&&!/^Q\d+$/.test(r.n)));
@@ -90,9 +91,10 @@ const css=`#wdx-btn{position:fixed;left:14px;bottom:14px;z-index:60;background:#
 #wdx header{padding:12px 16px;border-bottom:1px solid #e4ddd0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #wdx header h2{font-size:17px;margin:0;flex:1 1 220px}
 #wdx .warn{background:#fff4cc;border-bottom:1px solid #eedc8f;padding:7px 16px;font-size:13px}
-#wdx select,#wdx input,#wdx button{font:inherit}
+#wdx select,#wdx input,#wdx button{font:inherit;color:#1d2a3a}
+#wdx #wdx-go{background:#1d2a3a;color:#fff;border:0;border-radius:6px;padding:5px 12px}
 #wdx .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid #e4ddd0}
-#wdx .tabs button{border:1px solid #d8cfbf;background:#fff;border-radius:16px;padding:5px 11px;cursor:pointer}
+#wdx .tabs button{border:1px solid #d8cfbf;background:#fff;color:#1d2a3a;opacity:1;border-radius:16px;padding:5px 11px;cursor:pointer}
 #wdx .tabs button.on{background:#1d2a3a;color:#fff;border-color:#1d2a3a}
 #wdx .main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;min-height:0}
 #wdx .mapw{position:relative;border-right:1px solid #e4ddd0;background:#dfe9ef}
