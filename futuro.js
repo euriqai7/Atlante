@@ -47,7 +47,7 @@ h2::after{content:"";display:block;width:84px;height:2px;margin-top:8px;backgrou
 @keyframes fx-spin{to{transform:rotate(360deg)}}
 #fx-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:3000;background:rgba(10,18,32,.88);color:#e9fbff;border:1px solid rgba(77,232,255,.5);border-radius:12px;padding:8px 14px;font:600 13px "Space Grotesk",system-ui,sans-serif;box-shadow:0 0 20px rgba(77,232,255,.3);opacity:0;transition:opacity .3s;pointer-events:none}
 #fx-toast.on{opacity:1}
-@media (max-width:760px){.fx-orb{width:44px;height:44px;font-size:19px}.fx-orb.sm{width:36px;height:36px;font-size:16px}.fx-orb.hm{display:none}}
+@media (max-width:760px){.fx-orb{width:40px;height:40px;font-size:18px}.fx-orb.sm{width:38px;height:38px;font-size:17px}.fx-orb.hm{display:none}.fx-orb:not(.sm){display:none}#fx-orbs .fx-orb:not(.sm){display:none}}
 @media (prefers-reduced-motion:reduce){.fx-orb,.fx-orb::before{animation:none}}
 `;
 const st=document.createElement("style");st.id="fx-css";st.textContent=css;document.head.appendChild(st);

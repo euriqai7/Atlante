@@ -112,7 +112,7 @@ const css=`#wdx-btn{position:fixed;left:14px;bottom:14px;z-index:60;background:#
 #wdx .x{border:0;background:none;font-size:22px;cursor:pointer;line-height:1}
 #wdx .st{padding:16px;color:#6b6253}
 #wdx .lic{font-size:12px;color:#6b6253;margin-top:8px}
-@media(max-width:760px){#wdx .main{grid-template-columns:1fr;grid-template-rows:38% 62%}#wdx .mapw{border-right:0;border-bottom:1px solid #e4ddd0}#wdx-btn{bottom:70px}}`;
+@media(max-width:760px){#wdx .main{grid-template-columns:1fr;grid-template-rows:38% 62%}#wdx .mapw{border-right:0;border-bottom:1px solid #e4ddd0}#wdx-btn{bottom:76px;left:10px;width:46px;height:46px;padding:0;border-radius:50%!important;font-size:0;overflow:hidden}#wdx-btn::before{content:"🌐";font-size:22px;line-height:46px}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const btn=document.createElement("button");btn.id="wdx-btn";btn.type="button";btn.textContent="🌐 Enciclopedie aperte";btn.title="Esplora migliaia di eventi e personaggi da Wikidata e Wikipedia (da verificare)";
