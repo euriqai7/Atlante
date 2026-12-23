@@ -105,7 +105,7 @@ function paint(){
 function sched(){clearTimeout(tmr);tmr=setTimeout(paint,play?0:140)}
 function mkLabel(txt,big){const c=document.createElement("canvas"),g=c.getContext("2d"),f=big?40:30,font=`700 ${f}px "Space Grotesk",Inter,system-ui,sans-serif`;g.font=font;
  const w=Math.ceil(g.measureText(txt).width)+16;c.width=w;c.height=f+12;g.font=font;g.lineJoin="round";g.lineWidth=7;g.strokeStyle="rgba(3,8,18,.85)";g.strokeText(txt,8,f*.86+4);g.fillStyle="#f2fdff";g.fillText(txt,8,f*.86+4);
- const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));s.userData.ar=w/c.height;return s}
+ const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false,depthTest:false}));s.renderOrder=10;s.userData.ar=w/c.height;return s}
 function labels(ok){while(labs.children.length){const s=labs.children.pop();s.material.map.dispose();s.material.dispose()}
  const B=window.BORD;if(!ok||!B)return;const rs=(B.act(Y)||[]).slice().sort((a,b)=>b.ar-a.ar).slice(0,innerWidth<700?22:45);
  rs.forEach((r,i)=>{let n="";try{n=B.nm(r)}catch(e){}if(!n)return;if(n.length>28)n=n.slice(0,27)+"…";
@@ -148,12 +148,12 @@ function loop(){if(!run)return;requestAnimationFrame(loop);
  G.rotation.set(pitch,yaw,0,"XYZ");cam.position.set(0,0,dist);cam.lookAt(0,0,0);
  /* nomi: più grandi quando ci si avvicina, nascosti sul retro */
  const k=Math.max(.55,Math.min(1.6,dist/3));const cw=new T.Vector3();
- labs.children.forEach(s=>{s.getWorldPosition(cw);const vis=cw.z>.15;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
+ labs.children.forEach(s=>{s.getWorldPosition(cw);const vis=cw.z>.3;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
  R.render(sc,cam)}
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
  const a=A();const y=a&&a.S?a.S.y:1789;
  /* guarda verso l'Europa e il Mediterraneo */
- yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?3.6:3.0;
+ yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?3.9:3.35;
  setYear(y,"app");paint();run=true;size();loop()}
 function close(){ov.hidden=true;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
 $("#gx-x").onclick=close;
