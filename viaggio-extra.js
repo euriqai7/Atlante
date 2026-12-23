@@ -54,7 +54,7 @@ document.head.appendChild(st);
 /* ---------- aspetto futuristico, come nell'Atlante: vetro, neon, tutto galleggia ---------- */
 (function(){
  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap";document.head.appendChild(fl);
+ const fl=document.createElement("link");fl.rel="stylesheet";fl.href="fonts/fonts.css";document.head.appendChild(fl);
  const f=document.createElement("style");f.id="vx-futuro";
  f.textContent=`
  :root{--neo1:#4de8ff;--neo2:#a77bff}

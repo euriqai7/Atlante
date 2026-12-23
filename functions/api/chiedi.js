@@ -1,7 +1,8 @@
 /* Assistente AI dell'Atlante: inoltra le domande allo scenario Make.
    L'indirizzo del webhook resta sul server (variabile d'ambiente ATLANTE_HOOK di Cloudflare Pages)
    e non compare mai nel codice pubblico. Limiti: solo POST dal sito, domande brevi,
-   al massimo 6 domande al minuto e 40 all'ora per indirizzo IP. */
+   al massimo 6 domande al minuto e 40 all'ora per indirizzo IP,
+   più un tetto giornaliero complessivo (variabile ATLANTE_LIMITE_GIORNO, predefinito 300) per contenere la spesa. */
 const PER_MIN = 6, PER_ORA = 40, MAX_BYTES = 6000;
 const ORIGINI = [/^https:\/\/([a-z0-9-]+\.)?atlante-sincronico\.pages\.dev$/, /^http:\/\/localhost(:\d+)?$/];
 
@@ -35,6 +36,9 @@ export async function onRequestPost({ request, env }) {
   const ora = Date.now();
   const okMin = await conta(ip + ":m:" + Math.floor(ora / 60000), 70, PER_MIN);
   const okOra = await conta(ip + ":h:" + Math.floor(ora / 3600000), 3700, PER_ORA);
+  const tetto = parseInt(env.ATLANTE_LIMITE_GIORNO || "300", 10);
+  const okGiorno = await conta("tutti:g:" + Math.floor(ora / 86400000), 90000, tetto);
+  if (!okGiorno) return risposta(429, "L'assistente ha raggiunto il limite di domande per oggi: riprova domani.", { "Retry-After": "3600" });
   if (!okMin || !okOra) return risposta(429, "Troppe domande in poco tempo: riprova tra qualche minuto.", { "Retry-After": "60" });
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
   try {

@@ -8,7 +8,7 @@ if(!hero)return;
 
 /* caratteri */
 const fl=document.createElement("link");fl.rel="stylesheet";
-fl.href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap";
+fl.href="fonts/fonts.css";
 document.head.appendChild(fl);
 
 const css=`

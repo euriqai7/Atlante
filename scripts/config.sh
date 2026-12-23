@@ -3,6 +3,8 @@
 # Le chiavi non stanno mai nel codice. L'indirizzo del webhook Make NON finisce nel file pubblico:
 # su Cloudflare le domande passano da /api/chiedi (functions/api/chiedi.js), che lo legge sul server.
 set -e
+# Prima di tutto: controlla dati e codice. Se qualcosa è rotto, la pubblicazione si ferma qui.
+node scripts/check.js
 HOOK_PUB=""
 if [ -n "${CF_PAGES:-}" ]; then HOOK_PUB="/api/chiedi"; elif [ -n "${ATLANTE_HOOK:-}" ]; then HOOK_PUB="${ATLANTE_HOOK}"; fi
 cat > config.js <<CFG

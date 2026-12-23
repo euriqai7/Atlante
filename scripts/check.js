@@ -1,0 +1,21 @@
+/* Controllo eseguito a ogni pubblicazione: se i dati o il codice sono rotti, la pubblicazione si ferma
+   e online resta la versione precedente, che funziona. */
+const fs=require("fs");let fail=0;
+const say=(ok,m)=>{console.log((ok?"OK   ":"ERRORE ")+m);if(!ok)fail++};
+const t=fs.readFileSync("index.html","utf8");
+try{const i=t.indexOf("const RAW=[");const j=t.indexOf("\n];",i);const RAW=eval(t.slice(i+10,j+3));
+ const bad=RAW.filter(r=>!Array.isArray(r)||r.length!==8||typeof r[1]!=="number"||typeof r[3]!=="string");
+ say(!bad.length,`schede dell'Atlante: ${RAW.length}, malformate: ${bad.length}`);
+ const names=new Set(RAW.map(r=>r[3]));say(names.size===RAW.length,`nomi doppi: ${RAW.length-names.size}`);
+}catch(e){say(false,"dati dell'Atlante illeggibili: "+e.message)}
+for(const f of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
+ const h=fs.readFileSync(f,"utf8");const re=/<script>([\s\S]*?)<\/script>/g;let m,n=0,e=0;
+ while(m=re.exec(h)){try{new Function(m[1]);n++}catch(x){e++;console.log("   "+f+": "+x.message)}}
+ say(!e,`${f}: ${n} script, ${e} con errori`);
+ if(/fonts\.(googleapis|gstatic)\.com/.test(h))say(false,`${f}: carica ancora caratteri da Google`);
+}
+for(const f of fs.readdirSync(".").filter(f=>f.endsWith(".js")&&f!=="sw.js"&&f!=="config.js")){
+ try{new Function(fs.readFileSync(f,"utf8"));say(true,f)}catch(x){say(false,f+": "+x.message)}
+}
+if(fail){console.log(`\n${fail} problemi: pubblicazione fermata.`);process.exit(1)}
+console.log("\nTutto a posto.");
