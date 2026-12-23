@@ -41,6 +41,10 @@ const css=`
 #gx .gtip{position:absolute;z-index:4;pointer-events:none;background:rgba(5,12,26,.9);border:1px solid rgba(77,232,255,.5);border-radius:10px;padding:5px 9px;font-size:13px;max-width:280px}
 #gx .gtip[hidden]{display:none}
 #gx .gtip b{color:#4de8ff;margin-right:6px}
+@keyframes gx-bob{0%{translate:0 0}50%{translate:var(--fx,1px) calc(var(--fa,5px)*-1)}100%{translate:calc(var(--fx,1px)*-1) var(--fa,5px)}}
+#gx .gtop h2,#gx .gy,#gx .gx-x,#gx .grow button,#gx .gep button,#gx .ginfo{animation:gx-bob var(--fd,6s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
+#gx .grow button:hover,#gx .gep button:hover,#gx .ginfo:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#gx *{animation:none!important}}
 @media(max-width:700px){#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .ginfo{top:auto;bottom:150px;max-height:40%}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -55,8 +59,9 @@ ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gy" id="
 document.body.appendChild(ov);
 const $=s=>ov.querySelector(s);
 const EP=[["Antichità",-500],["Impero romano",117],["Alto Medioevo",800],["Mongoli",1279],["Scoperte",1500],["Rivoluzioni",1789],["Imperi",1900],["Guerra fredda",1962],["Oggi",2020]];
-$("#gx-e").innerHTML=EP.map(([n,y])=>`<button type="button" data-y="${y}">${n} · ${fy(y)}</button>`).join("");
+EP.length;$("#gx-e").innerHTML=EP.map(([n,y])=>`<button type="button" data-y="${y}">${n} · ${fy(y)}</button>`).join("");
 
+ov.querySelectorAll(".gtop h2,.gy,.gx-x,.grow button,.gep button,.ginfo").forEach(e=>{const r=(a,b)=>a+Math.random()*(b-a);e.style.setProperty("--fd",r(4.5,8).toFixed(1)+"s");e.style.setProperty("--fdl",(-r(0,7)).toFixed(1)+"s");e.style.setProperty("--fa",(e.classList.contains("ginfo")?r(3,5):r(4,7)).toFixed(1)+"px");e.style.setProperty("--fx",r(-2,2).toFixed(1)+"px")});
 let R,sc,cam,G,earth,tex,cnv,ctx,atm,pins,labs,built=false,run=false,Y=1789,dist=3.1,yaw=0,pitch=.35,vy=0,drag=null,landF=null,tmr=null,play=null;
 const W=4096,H=2048;
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new T.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
@@ -145,10 +150,11 @@ $("#gx-pl").onclick=()=>{if(play){clearInterval(play);play=null;$("#gx-pl").text
 /* ciclo */
 function loop(){if(!run)return;requestAnimationFrame(loop);
  if(!drag){vy*=.94;yaw+=vy}
- G.rotation.set(pitch,yaw,0,"XYZ");cam.position.set(0,0,dist);cam.lookAt(0,0,0);
+ const tt=performance.now()/1000;G.rotation.set(pitch,yaw,0,"XYZ");if(!RM){G.position.y=Math.sin(tt*.7)*.035;G.position.x=Math.sin(tt*.45)*.015;atm.position.copy(G.position)}cam.position.set(0,0,dist);cam.lookAt(0,0,0);
  /* nomi: più grandi quando ci si avvicina, nascosti sul retro */
  const k=Math.max(.55,Math.min(1.6,dist/3));const cw=new T.Vector3();
- labs.children.forEach(s=>{s.getWorldPosition(cw);const vis=cw.z>.3;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
+ labs.children.forEach((s,i)=>{if(!s.userData.p0)s.userData.p0=s.position.clone();const b=RM?0:Math.sin(tt*1.3+i*1.7)*.006;s.position.copy(s.userData.p0).multiplyScalar(1+b+.006);s.getWorldPosition(cw);const vis=cw.z>.3;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
+ pins.children.forEach((m,i)=>{if(!m.userData.s0){m.userData.s0=m.scale.x;m.userData.p0=m.position.clone()}if(!RM){const b=Math.sin(tt*2+i);m.position.copy(m.userData.p0).multiplyScalar(1.004+.006*(b*.5+.5));m.scale.setScalar(m.userData.s0*(1+.25*b))}});
  R.render(sc,cam)}
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
  const a=A();const y=a&&a.S?a.S.y:1789;

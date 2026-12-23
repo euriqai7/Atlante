@@ -157,7 +157,7 @@ if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRec
    const rnd=(a,b)=>a+Math.random()*(b-a);
    e.style.setProperty("--fd",rnd(5.5,10).toFixed(1)+"s");e.style.setProperty("--fdl",(-rnd(0,9)).toFixed(1)+"s");
    const inHero=!!e.closest("header.top.band");
-   e.style.setProperty("--fa",(inHero?(big?rnd(1.5,3):e.tagName==="BUTTON"?rnd(2.5,4.5):rnd(3,6)):(big?rnd(.8,1.5):rnd(1.2,2.4))).toFixed(1)+"px");
+   e.style.setProperty("--fa",(inHero?(big?rnd(1.5,3):e.tagName==="BUTTON"?rnd(2.5,4.5):rnd(3,6)):(big?rnd(1.5,3):e.tagName==="BUTTON"?rnd(2.5,4.5):rnd(3,5.5))).toFixed(1)+"px");
    e.style.setProperty("--fx",(big?0:rnd(-1.5,1.5)).toFixed(1)+"px");
    e.classList.add("fx-fl");
    if(!big&&/card|box|pane|panel/i.test(e.className||"")||e.tagName==="FIGURE")e.classList.add("fx-lev");
