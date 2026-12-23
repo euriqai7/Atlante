@@ -71,13 +71,24 @@ document.head.appendChild(st);
  .vxf{animation:vxf-bob var(--fd,7s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
  .vxf:hover,.vxf:focus-within{animation-play-state:paused}
  @keyframes vxf-bob{0%{translate:0 0}50%{translate:var(--fx,0px) calc(var(--fa,3px)*-1)}100%{translate:calc(var(--fx,0px)*-1) var(--fa,3px)}}
+ #overlay .card{background:rgba(8,14,28,.78)!important;border:1px solid rgba(77,232,255,.35)!important;border-radius:22px!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 40px -10px rgba(77,232,255,.35)!important}
+ #overlay h1,#overlay h2,#overlay h3{font-family:"Space Grotesk",system-ui,sans-serif!important;background:linear-gradient(100deg,#fff,#bff6ff 40%,var(--neo1) 70%,var(--neo2));-webkit-background-clip:text;background-clip:text;color:transparent}
+ #overlay .era,#overlay .mcard{background:rgba(14,22,38,.6)!important;border:1px solid rgba(77,232,255,.28)!important;border-radius:16px!important;color:#e9fbff!important;transition:box-shadow .25s,border-color .25s}
+ #overlay .era.on,#overlay .mcard.on,#overlay .era:hover,#overlay .mcard:hover{border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 22px rgba(77,232,255,.4)!important}
+ #overlay .go{background:linear-gradient(120deg,rgba(77,232,255,.85),rgba(167,123,255,.85))!important;color:#06101f!important;border:0!important;border-radius:16px!important;box-shadow:0 0 26px rgba(77,232,255,.55)!important;font-family:"Space Grotesk",system-ui,sans-serif!important;font-weight:700}
+ #overlay input,#overlay select{background:rgba(14,22,38,.7)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.35)!important;border-radius:10px!important}
+ body.vx-ov #vx-bar{display:none}
  @media (prefers-reduced-motion:reduce){.vxf{animation:none}}`;
  document.head.appendChild(f);
+ /* la barra degli strumenti compare solo dentro il mondo, non sulla schermata iniziale */
+ const ov=document.getElementById("overlay");
+ const chk=()=>document.body.classList.toggle("vx-ov",!!ov&&getComputedStyle(ov).display!=="none");
+ chk();if(ov)new MutationObserver(chk).observe(ov,{attributes:true,attributeFilter:["style","class","hidden"]});
  if(RM)return;
  const rnd=(a,b)=>a+Math.random()*(b-a);
  const done=new WeakSet();
  function apply(){
-  document.querySelectorAll("#vx-bar button,#top button,#top a,#banner,#quest,#dlg,#toast,#bparla,#bmenu,#bsnd,#bsrc,#tbtn").forEach(e=>{
+  document.querySelectorAll("#vx-bar button,#top button,#top a,#banner,#quest,#dlg,#toast,#bparla,#bmenu,#bsnd,#bsrc,#tbtn,#overlay .era,#overlay .mcard,#overlay .go").forEach(e=>{
    if(done.has(e))return;done.add(e);
    const big=e.id==="dlg"||e.id==="quest";
    e.style.setProperty("--fd",rnd(5.5,9.5).toFixed(1)+"s");e.style.setProperty("--fdl",(-rnd(0,8)).toFixed(1)+"s");
