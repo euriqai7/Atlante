@@ -5860,8 +5860,28 @@ const selM=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),new THREE.MeshStanda
 const ring=new THREE.Mesh(new THREE.RingGeometry(1,1.12,48),new THREE.MeshBasicMaterial({color:0xd8b46a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));G.add(ring);
 /* cubi-continente in orbita: la grandezza dice quanti eventi ha ogni continente vicino all'anno */
 const cubes=((window.__ATL||{}).CO||[]).map((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial?new THREE.MeshPhysicalMaterial({color:new THREE.Color(c.hx).convertSRGBToLinear(),metalness:.3,roughness:.15,clearcoat:1,transparent:true,opacity:.92,emissive:new THREE.Color(c.hx).convertSRGBToLinear(),emissiveIntensity:.18}):new THREE.MeshStandardMaterial({color:c.hx}));m.userData={k:c.k,n:c.n,a:i/5*Math.PI*2,r:1.55+.08*(i%2),tilt:.35+.12*i,s:.08};sc.add(m);return m});
+/* confini politici dell'anno, colorati come una mappa (Cliopatria, Seshat, CC BY 4.0), con i nomi dei maggiori Stati */
+const bTex={};let bMesh=null,bTm=null,bLastY=null;const labG=new THREE.Group();G.add(labG);
+function bordCanvas(y){const B=window.BORD;if(!B||!B.has(y))return null;const k=String(y);if(bTex[k])return bTex[k];const c=document.createElement("canvas");c.width=2048;c.height=1024;
+ if(!B.draw(c.getContext("2d"),2048,1024,y,{fa:.46,sa:1,sl:80,lw:1.7}))return null;const ks=Object.keys(bTex);if(ks.length>4)delete bTex[ks[0]];return bTex[k]=c}
+function label(txt){const c=document.createElement("canvas"),g=c.getContext("2d"),f=30,font=`600 ${f}px "Space Grotesk",Inter,system-ui,sans-serif`;g.font=font;
+ const w=Math.ceil(g.measureText(txt).width)+20;c.width=w;c.height=f+16;g.font=font;g.fillStyle="rgba(5,12,26,.62)";
+ const r=12;g.beginPath();g.moveTo(r,0);g.lineTo(w-r,0);g.quadraticCurveTo(w,0,w,r);g.lineTo(w,c.height-r);g.quadraticCurveTo(w,c.height,w-r,c.height);g.lineTo(r,c.height);g.quadraticCurveTo(0,c.height,0,c.height-r);g.lineTo(0,r);g.quadraticCurveTo(0,0,r,0);g.fill();
+ g.strokeStyle="rgba(77,232,255,.55)";g.lineWidth=2;g.stroke();g.fillStyle="#e9fbff";g.textBaseline="middle";g.fillText(txt,10,c.height/2+1);
+ const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));const h=.055;s.scale.set(h*w/c.height,h,1);return s}
+function updBorders(y){const B=window.BORD;
+ if(bMesh){G.remove(bMesh);bMesh.material.map.dispose();bMesh.material.dispose();bMesh.geometry.dispose();bMesh=null}
+ while(labG.children.length){const s=labG.children.pop();s.material.map.dispose();s.material.dispose()}
+ const c=bordCanvas(y);if(!c)return;bLastY=y;const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
+ bMesh=new THREE.Mesh(new THREE.SphereGeometry(1.006,96,64),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));G.add(bMesh);
+ const rs=(B.act(y)||[]).slice().sort((a,b)=>b.ar-a.ar).slice(0,innerWidth<760?8:16);
+ rs.forEach(r=>{let n="";try{n=B.nm(r)}catch(e){}if(!n)return;if(n.length>26)n=n.slice(0,25)+"…";const la=(r.bb[1]+r.bb[3])/2,lo=(r.bb[0]+r.bb[2])/2;const s=label(n);s.position.copy(v3(la,lo,1.035));labG.add(s)})}
+function schedBorders(y){clearTimeout(bTm);bTm=setTimeout(()=>updBorders(y),220)}
+addEventListener("atlante:confini",()=>{const A=window.__ATL;if(A&&A.S)schedBorders(A.S.y)});
+/* nota di fonte, obbligatoria per la licenza */
+{const hd=host.parentElement;if(hd&&!document.getElementById("hero3dsrc")){const d=document.createElement("div");d.id="hero3dsrc";d.textContent="Confini: Cliopatria (Seshat Global History Databank), CC BY 4.0 · ricostruzione semplificata";d.style.cssText="position:absolute;right:12px;bottom:8px;font:11px Inter,system-ui,sans-serif;color:rgba(200,235,255,.55);z-index:2;pointer-events:none";hd.appendChild(d)}}
 let lastY=null,lastSel=null,target=null,drag=null,vel=0;
-function rebuild(){const A=window.__ATL;if(!A||!A.S)return;const S=A.S,E=A.E;const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
+function rebuild(){const A=window.__ATL;if(!A||!A.S)return;const S=A.S,E=A.E;if(S.y!==bLastY)schedBorders(S.y);const y=S.y,w=y<-3000?600:y<0?200:y<1500?60:y<1900?25:8;
  while(pins.children.length)pins.remove(pins.children[0]);const cnt={};
  const ev=E.filter(e=>e.la!=null&&e.lo!=null&&Math.abs(e.y-y)<=w&&(!S.cont||S.cont.has(e.c))).slice(0,500);
  ev.forEach(e=>{const m=new THREE.Mesh(pinG,mat(e.c));const k=1-Math.abs(e.y-y)/(w+1);m.scale.setScalar(.016+.022*k);m.position.copy(v3(e.la,e.lo,1.012));m.userData.e=e;pins.add(m);cnt[e.c]=(cnt[e.c]||0)+1});
