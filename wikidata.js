@@ -92,6 +92,7 @@ const css=`#wdx-btn{position:fixed;left:14px;bottom:14px;z-index:60;background:#
 #wdx header h2{font-size:17px;margin:0;flex:1 1 220px}
 #wdx .warn{background:#fff4cc;border-bottom:1px solid #eedc8f;padding:7px 16px;font-size:13px}
 #wdx select,#wdx input,#wdx button{font:inherit;color:#1d2a3a}
+#wdx input,#wdx select{background:#fff;border:1px solid #cfc5b3;border-radius:6px;padding:4px 6px}
 #wdx #wdx-go{background:#1d2a3a;color:#fff;border:0;border-radius:6px;padding:5px 12px}
 #wdx .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid #e4ddd0}
 #wdx .tabs button{border:1px solid #d8cfbf;background:#fff;color:#1d2a3a;opacity:1;border-radius:16px;padding:5px 11px;cursor:pointer}
@@ -169,7 +170,7 @@ function pick(i){
  <a href="https://www.treccani.it/enciclopedia/ricerca/${qs}/" target="_blank" rel="noopener">Treccani</a>
  <a href="https://www.britannica.com/search?query=${qs}" target="_blank" rel="noopener">Britannica</a>
  <a href="https://www.worldhistory.org/search/?q=${qs}" target="_blank" rel="noopener">World History Encyclopedia</a>
- ${r.la!=null?`<a href="https://pleiades.stoa.org/search?SearchableText=${qs}" target="_blank" rel="noopener">Pleiades</a><a href="https://www.openstreetmap.org/?mlat=${r.la}&mlon=${r.lo}#map=8/${r.la}/${r.lo}" target="_blank" rel="noopener">OpenStreetMap</a>`:""}</p>
+ ${r.y!=null&&r.y<700?`<a href="https://pleiades.stoa.org/search?SearchableText=${qs}" target="_blank" rel="noopener">Pleiades</a>`:""} ${r.la!=null?`<a href="https://www.openstreetmap.org/?mlat=${r.la}&mlon=${r.lo}#map=8/${r.la}/${r.lo}" target="_blank" rel="noopener">OpenStreetMap</a>`:""}</p>
  <p><button type="button" id="wdx-pr">✍️ Proponi per la verifica</button> <span id="wdx-prm"></span></p></div>`;
  $("#wdx-bk").onclick=()=>{list()};
  $("#wdx-pr").onclick=()=>{
