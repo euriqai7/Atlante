@@ -107,7 +107,7 @@ function place(){
  const r=hero.getBoundingClientRect(),w=r.width,h=r.height,mob=w<760;
  const g=document.getElementById("hero3d");let gx=w*.75,gy=h*.45,gr=Math.min(w,h)*.26;
  if(g){const q=g.getBoundingClientRect();if(q.width>40){gx=q.left-r.left+q.width/2;gy=q.top-r.top+q.height/2;gr=Math.max(q.width,q.height)/2}}
- let bb=0,bl=w;["heroimm","gamebtn","wdbtn","heroflt"].forEach(id=>{const e=document.getElementById(id);if(e){const q=e.getBoundingClientRect();if(q.width){bb=Math.max(bb,q.bottom-r.top);bl=Math.min(bl,q.left-r.left)}}});
+ let bb=0,bl=w;[...hero.querySelectorAll("button,a")].filter(e=>!e.closest("#fx-orbs")&&e.getBoundingClientRect().left-r.left<w*.6).forEach(e=>{{const q=e.getBoundingClientRect();if(q.width){bb=Math.max(bb,q.bottom-r.top);bl=Math.min(bl,q.left-r.left)}}});
  let tr=0;hero.querySelectorAll("h1,h1+p,.in p").forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&q.top-r.top<h*.6)tr=Math.max(tr,q.right-r.left)});
  const dockY=Math.min(h-34,(bb||h*.7)+46);
  const dock=els.filter((e,k)=>!O[k].sm||O[k].l==="Tutti i temi"),feat=els.filter((e,k)=>O[k].sm&&O[k].l!=="Tutti i temi");
