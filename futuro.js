@@ -133,16 +133,20 @@ if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRec
  .fx-fl:hover,.fx-fl:focus-within{animation-play-state:paused}
  .fx-off{animation-play-state:paused}
  @keyframes fx-bob{0%{translate:0 0}50%{translate:var(--fx,0px) calc(var(--fa,4px)*-1)}100%{translate:calc(var(--fx,0px)*-1) var(--fa,4px)}}
+ #rows .dot{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 9px -1px var(--glow,rgba(77,232,255,.6));transition:box-shadow .3s,transform .2s}
+ #rows .dot:hover{box-shadow:0 0 0 1px #fff,0 0 16px 2px var(--glow,rgba(77,232,255,.9));transform:scale(1.35)}
  .fx-lev{box-shadow:0 14px 34px -14px rgba(0,0,0,.65),0 0 0 1px rgba(77,232,255,.10),0 0 24px -8px rgba(77,232,255,.25)!important;border-radius:14px}
  `;document.head.appendChild(st2);
- const SKIP="#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,script,style";
+ const SKIP="#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,script,style,.dot,#rows,#trk,#rul,#labs,.t3wrap,#t3d,#linea,#tfit,#tzo,#tzi,#tzr,#tsel,#slice,#slh";
  /* chi contiene elementi fissi o adesivi non può muoversi, altrimenti li sposterebbe */
  const lock=new Set();
  function scanLocks(){lock.clear();document.querySelectorAll("body *").forEach(e=>{const p=getComputedStyle(e).position;if(p==="fixed"||p==="sticky"){lock.add(e);let a=e.parentElement;while(a){lock.add(a);a=a.parentElement}}})}
  const SEL="main section > *, section > div > *, button, h2, h3, figure, .card, [class*='card'], [class*='box'], [class*='pane'], [class*='panel'], canvas, svg:not(.fx-orb svg)";
  const io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle("fx-off",!en.isIntersecting)),{rootMargin:"120px"});
  const done=new WeakSet();let n=0;
+ function glow(){document.querySelectorAll("#rows .dot").forEach(d=>{const b=d.style.background||d.style.backgroundColor;if(b&&d.dataset.gl!==b){d.style.setProperty("--glow",b);d.dataset.gl=b}})}
  function apply(){
+  glow();
   scanLocks();
   document.querySelectorAll(SEL).forEach(e=>{
    if(done.has(e)||n>420)return;if(lock.has(e))return;if(e.closest(SKIP))return;
@@ -151,7 +155,8 @@ if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRec
    done.add(e);n++;
    const rnd=(a,b)=>a+Math.random()*(b-a);
    e.style.setProperty("--fd",rnd(5.5,10).toFixed(1)+"s");e.style.setProperty("--fdl",(-rnd(0,9)).toFixed(1)+"s");
-   e.style.setProperty("--fa",(big?rnd(1.5,3):e.tagName==="BUTTON"?rnd(2.5,4.5):rnd(3,6)).toFixed(1)+"px");
+   const inHero=!!e.closest("header.top.band");
+   e.style.setProperty("--fa",(inHero?(big?rnd(1.5,3):e.tagName==="BUTTON"?rnd(2.5,4.5):rnd(3,6)):(big?rnd(.8,1.5):rnd(1.2,2.4))).toFixed(1)+"px");
    e.style.setProperty("--fx",(big?0:rnd(-1.5,1.5)).toFixed(1)+"px");
    e.classList.add("fx-fl");
    if(!big&&/card|box|pane|panel/i.test(e.className||"")||e.tagName==="FIGURE")e.classList.add("fx-lev");
