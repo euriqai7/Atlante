@@ -144,7 +144,7 @@ $("#gx-e").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(
 $("#gx-pl").onclick=()=>{if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶";return}$("#gx-pl").textContent="⏸";play=setInterval(()=>{const step=Y<0?50:Y<1500?20:5;if(Y+step>2026){clearInterval(play);play=null;$("#gx-pl").textContent="▶";return}setYear(Y+step)},700)};
 /* ciclo */
 function loop(){if(!run)return;requestAnimationFrame(loop);
- if(!drag){vy*=.94;yaw+=vy+(RM?0:.0006)}
+ if(!drag){vy*=.94;yaw+=vy}
  G.rotation.set(pitch,yaw,0,"XYZ");cam.position.set(0,0,dist);cam.lookAt(0,0,0);
  /* nomi: più grandi quando ci si avvicina, nascosti sul retro */
  const k=Math.max(.55,Math.min(1.6,dist/3));const cw=new T.Vector3();
