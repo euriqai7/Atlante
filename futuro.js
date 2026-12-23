@@ -22,11 +22,11 @@ header.top.band h1{font-family:"Space Grotesk",system-ui,sans-serif!important;fo
  background:linear-gradient(100deg,#fff 0%,#bff6ff 35%,var(--neo1) 60%,var(--neo2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 0 18px rgba(77,232,255,.25))}
 #hy,.hy{font-family:"Orbitron",system-ui,sans-serif!important;color:var(--neo1)!important;text-shadow:0 0 12px rgba(77,232,255,.7),0 0 34px rgba(77,232,255,.35)}
-#heroimm,#gamebtn,#wdbtn,#heroflt,#wdx-btn{background:rgba(20,30,48,.45)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.45)!important;
+#heroimm,#gamebtn,#wdbtn,#heroflt,#gxbtn,#wdx-btn{background:rgba(20,30,48,.45)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.45)!important;
  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px!important;box-shadow:0 0 0 1px rgba(167,123,255,.15) inset,0 0 18px rgba(77,232,255,.12);
  transition:transform .25s,box-shadow .25s,border-color .25s}
-#heroimm:hover,#gamebtn:hover,#wdbtn:hover,#heroflt:hover,#wdx-btn:hover{transform:translateY(-2px);border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 26px rgba(77,232,255,.45)}
-#heroimm{background:linear-gradient(120deg,rgba(77,232,255,.28),rgba(167,123,255,.28))!important}
+#heroimm:hover,#gamebtn:hover,#wdbtn:hover,#heroflt:hover,#gxbtn:hover,#wdx-btn:hover{transform:translateY(-2px);border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 26px rgba(77,232,255,.45)}
+#heroimm,#gxbtn{background:linear-gradient(120deg,rgba(77,232,255,.28),rgba(167,123,255,.28))!important}
 h2,h3{font-family:"Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em}
 h2{text-shadow:0 0 22px rgba(77,232,255,.18)}
 h2::after{content:"";display:block;width:84px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--neo1),var(--neo2),transparent);box-shadow:0 0 10px rgba(77,232,255,.6)}
@@ -91,6 +91,7 @@ const O=[
  {i:"🚀",l:"Volo nel tempo 4D",f:clickId("heroflt"),sm:1},
  {i:"🕶️",l:"Esperienza immersiva",f:clickId("heroimm"),sm:1,hm:1},
  {i:"🎮",l:"Modalità gioco",f:clickId("gamebtn"),sm:1,hm:1},
+ {i:"🗺️",l:"Globo storico",f:()=>{window.__GX&&__GX.open()},sm:1},
  {i:"🌐",l:"Enciclopedie aperte",f:()=>{window.__WDX&&__WDX.open()},sm:1},
  {i:"✦",l:"Tutti i temi",f:all,sm:1}
 ];
