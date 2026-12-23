@@ -127,7 +127,7 @@ function hover(e){ray(e);const ev=hitPin(),tip=$("#gx-t");let txt=null;
 function click(e){ray(e);const ev=hitPin(),I=$("#gx-i");
  if(ev){I.hidden=false;I.innerHTML=`<h3>${esc(ev.n)}</h3><p><b>${esc(fy(ev.y))}</b></p><p>${esc(ev.d||"")}</p><button type="button" id="gx-open">Apri la scheda con le fonti</button>`;$("#gx-open").onclick=()=>{close();const a=A();if(a){a.select(ev.id,true);a.openModal&&a.openModal(ev.id)}};return}
  const ll=hitLL();if(!ll||!window.BORD){I.hidden=true;return}const r=BORD.at(ll[0],ll[1],Y);if(!r){I.hidden=true;return}
- const a=A(),near=a&&a.E?a.E.filter(x=>x.la!=null&&x.lo>=r.bb[0]&&x.lo<=r.bb[2]&&x.la>=r.bb[1]&&x.la<=r.bb[3]&&Math.abs(x.y-Y)<=50).slice(0,8):[];
+ const a=A(),near=a&&a.E?a.E.filter(x=>x.la!=null&&x.lo>=r.bb[0]&&x.lo<=r.bb[2]&&x.la>=r.bb[1]&&x.la<=r.bb[3]&&Math.abs(x.y-Y)<=50&&BORD.at(x.la,x.lo,Y)===r).sort((p,q)=>Math.abs(p.y-Y)-Math.abs(q.y-Y)).slice(0,8):[];
  const wu=BORD.wurl&&BORD.wurl(r.w);
  I.hidden=false;I.innerHTML=`<h3>${esc(BORD.nm(r))}</h3><p>Esiste in questa forma dal <b>${esc(fy(r.f))}</b> al <b>${esc(fy(r.t))}</b> <span style="opacity:.7">(secondo Cliopatria)</span></p>
  ${wu?`<p><a href="${esc(wu)}" target="_blank" rel="noopener">Approfondisci su Wikipedia</a></p>`:""}
