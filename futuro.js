@@ -102,11 +102,18 @@ function place(){
  const r=hero.getBoundingClientRect(),w=r.width,h=r.height,mob=w<760;
  const g=document.getElementById("hero3d");let gx=w*.75,gy=h*.45,gr=Math.min(w,h)*.26;
  if(g){const q=g.getBoundingClientRect();if(q.width>40){gx=q.left-r.left+q.width/2;gy=q.top-r.top+q.height/2;gr=Math.max(q.width,q.height)/2}}
- els.forEach((b,k)=>{let x,y;
-  if(mob){x=w*(.08+.84*((k%6)/5));y=k<6?h*.06+((k%2)*22):h*.9-((k%2)*20)}
-  else{const n=els.length,a0=-Math.PI*.62,a1=Math.PI*.2,a=a0+k*((a1-a0)/(n-1));const R=gr*(1.15+(k%2)*.28);x=gx+Math.cos(a)*R;y=gy+Math.sin(a)*R;
-   x=Math.max(gx-gr*.15,Math.min(w-46,x));y=Math.max(46,Math.min(h-90,y))}
-  b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"})}
+ let bb=0,bl=w;["heroimm","gamebtn","wdbtn","heroflt"].forEach(id=>{const e=document.getElementById(id);if(e){const q=e.getBoundingClientRect();if(q.width){bb=Math.max(bb,q.bottom-r.top);bl=Math.min(bl,q.left-r.left)}}});
+ const dockY=Math.min(h-34,(bb||h*.7)+46);
+ const dock=els.filter((e,k)=>!O[k].sm||O[k].l==="Tutti i temi"),feat=els.filter((e,k)=>O[k].sm&&O[k].l!=="Tutti i temi");
+ dock.forEach((b,k)=>{const n=dock.length;let x,y;
+  if(mob){x=w*(.07+.86*(k/(n-1)));y=dockY}
+  else{const x0=Math.max(30,bl),x1=Math.min(gx-gr*.2,w*.62);x=x0+28+(x1-x0-56)*(k/(n-1));y=dockY+Math.sin(k*1.3)*8}
+  b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"});
+ feat.forEach((b,k)=>{const n=feat.length;let x,y;
+  if(mob){x=w*(.2+.6*(k/(n-1)));y=36}
+  else{const a=-Math.PI*.78+k*(Math.PI*.62/(n-1));const R=gr*1.22;x=gx+Math.cos(a)*R;y=gy+Math.sin(a)*R;y=Math.max(40,y);x=Math.min(w-40,x)}
+  b.style.left=(x-b.offsetWidth/2)+"px";b.style.top=(y-b.offsetHeight/2)+"px"});
+}
 setTimeout(place,60);setTimeout(place,1200);
 /* parallasse col mouse */
 if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;
