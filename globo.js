@@ -19,6 +19,7 @@ const css=`
 #gx .gy{font-family:Orbitron,system-ui,sans-serif;font-size:30px;color:#4de8ff;text-shadow:0 0 14px rgba(77,232,255,.7);margin-left:auto}
 #gx button{font:inherit;color:#e9fbff;background:rgba(14,22,38,.6);border:1px solid rgba(77,232,255,.45);border-radius:12px;padding:6px 11px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #gx button:hover{border-color:#4de8ff;box-shadow:0 0 16px rgba(77,232,255,.45)}
+#gx .gmode{display:flex;gap:6px;flex-wrap:wrap}#gx .gmode button{font-size:13px;padding:5px 10px;border-radius:16px}#gx .gmode button.on{background:linear-gradient(120deg,rgba(77,232,255,.4),rgba(167,123,255,.4));border-color:#4de8ff;box-shadow:0 0 16px rgba(77,232,255,.45)}
 #gx .gx-x{font-size:20px;line-height:1;padding:4px 11px}
 #gx .gcv{position:absolute;left:0;right:0;top:0;bottom:0;cursor:grab;touch-action:none;overflow:hidden}
 #gx .gcv:active{cursor:grabbing}
@@ -45,11 +46,11 @@ const css=`
 #gx .gtop h2,#gx .gy,#gx .gx-x,#gx .grow button,#gx .gep button,#gx .ginfo{animation:gx-bob var(--fd,6s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
 #gx .grow button:hover,#gx .gep button:hover,#gx .ginfo:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#gx *{animation:none!important}}
-@media(max-width:700px){#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .gcv{bottom:150px}#gx .ginfo{top:auto;bottom:160px;max-height:38%}#gx .gep{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#gx .gep button{white-space:nowrap;flex:0 0 auto}#gx .grow button{padding:5px 8px}#gx .gsrc .lng{display:none}}`;
+@media(max-width:700px){#gx .gmode button{font-size:11px;padding:4px 7px}#gx .gtop{flex-wrap:wrap}#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .gcv{bottom:150px}#gx .ginfo{top:auto;bottom:160px;max-height:38%}#gx .gep{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#gx .gep button{white-space:nowrap;flex:0 0 auto}#gx .grow button{padding:5px 8px}#gx .gsrc .lng{display:none}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const ov=document.createElement("div");ov.id="gx";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Globo storico");
-ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gy" id="gx-y">1789</span><button class="gx-x" id="gx-x" type="button" aria-label="Chiudi">×</button></div>
+ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gmode" id="gx-md"><button type="button" data-m="confini" class="on">🗺️ Confini</button><button type="button" data-m="luci">✨ Luci</button><button type="button" data-m="cosmo">🪐 Cosmo</button></span><span class="gy" id="gx-y">1789</span><button class="gx-x" id="gx-x" type="button" aria-label="Chiudi">×</button></div>
 <div class="gcv" id="gx-c"><div class="gmsg" id="gx-m" hidden></div><div class="gtip" id="gx-t" hidden></div></div>
 <div class="ginfo" id="gx-i" hidden></div>
 <div class="gbot"><div class="grow"><button type="button" id="gx-pl" aria-label="Avvia">▶</button><button type="button" id="gx-m100">−100</button><button type="button" id="gx-m10">−10</button>
@@ -63,7 +64,11 @@ EP.length;$("#gx-e").innerHTML=EP.map(([n,y])=>`<button type="button" data-y="${
 
 ov.querySelectorAll(".gtop h2,.gy,.gx-x,.grow button,.gep button,.ginfo").forEach(e=>{const r=(a,b)=>a+Math.random()*(b-a);e.style.setProperty("--fd",r(4.5,8).toFixed(1)+"s");e.style.setProperty("--fdl",(-r(0,7)).toFixed(1)+"s");e.style.setProperty("--fa",(e.classList.contains("ginfo")?r(3,5):r(4,7)).toFixed(1)+"px");e.style.setProperty("--fx",r(-2,2).toFixed(1)+"px")});
 let R,sc,cam,G,earth,tex,cnv,ctx,atm,pins,labs,built=false,run=false,Y=1789,dist=3.1,yaw=0,pitch=.35,vy=0,drag=null,landF=null,tmr=null,play=null;
-const W=4096,H=2048;
+const W=4096,H=2048;let MODE="confini",night=null,glowT=null,cosmo=null;
+const SUBN={st:"Stati e imperi",ri:"Rivoluzioni",tr:"Trattati",gu:"Battaglie",co:"Conquiste",vi:"Violenze di massa",ro:"Rotte e commerci",es:"Esplorazioni",fi:"Crisi economiche",sc:"Scienza",ma:"Matematica",ps:"Psicologia",ge:"Geografia",sp:"Spazio",rb:"Robotica e IA",me:"Medicina",fc:"Fisica e chimica",bi:"Biologia",in:"Invenzioni",tp:"Trasporti",re:"Religioni",di:"Diritti",ar:"Arte e sapere",ep:"Popolazione e migrazioni",cl:"Clima",en:"Energia",ac:"Accordi ambientali"};
+const THC={pol:"#6f9bff",war:"#ff6b6b",com:"#f0b84a",sci:"#4fd1c5",cul:"#c58cff",env:"#7bd88f"};
+function glowTex(){if(glowT)return glowT;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,240,1)");r.addColorStop(.18,"rgba(255,225,140,.95)");r.addColorStop(.45,"rgba(255,170,60,.35)");r.addColorStop(1,"rgba(255,140,30,0)");g.fillStyle=r;g.fillRect(0,0,128,128);glowT=new T.CanvasTexture(c);return glowT}
+function nightTex(){if(night)return night;night=new T.TextureLoader().load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg");night.encoding=T.sRGBEncoding;night.anisotropy=8;return night}
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new T.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
 function build(){
  const host=$("#gx-c");
@@ -87,10 +92,10 @@ function build(){
  host.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,m:0,id:e.pointerId};host.setPointerCapture(e.pointerId);vy=0});
  host.addEventListener("pointermove",e=>{if(drag&&drag.id===e.pointerId&&!pinch){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);const k=.0035*(dist-.95);yaw+=dx*k;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*k));vy=dx*k;drag.x=e.clientX;drag.y=e.clientY;$("#gx-t").hidden=true;return}hover(e)});
  host.addEventListener("pointerup",e=>{const d=drag;drag=null;if(d&&d.m<6)click(e)});
- host.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(1.25,Math.min(5,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+ host.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(1.25,Math.min(MODE==="cosmo"?12:5,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
  let pinch=null;const pts=new Map();
  host.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),dist}}});
- host.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);dist=Math.max(1.25,Math.min(5,pinch.dist*pinch.d/d))}});
+ host.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);dist=Math.max(1.25,Math.min(MODE==="cosmo"?12:5,pinch.dist*pinch.d/d))}});
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};host.addEventListener("pointerup",up);host.addEventListener("pointercancel",up);
  addEventListener("atlante:confini",()=>{if(!ov.hidden)sched()});
  built=true;return true;
@@ -98,6 +103,9 @@ function build(){
 function size(){const h=$("#gx-c");const w=h.clientWidth||1,hh=h.clientHeight||1;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
 /* disegno della mappa dell'anno */
 function paint(){
+ if(MODE==="cosmo"){buildCosmo();return}
+ if(MODE==="luci"){earth.material.map=nightTex();earth.material.color.set(0xb8c4d8);earth.material.needsUpdate=true;$("#gx-m").hidden=true;oceanLabels();lights();return}
+ earth.material.map=tex;earth.material.color.set(0xffffff);earth.material.needsUpdate=true;
  const B=window.BORD;const msg=$("#gx-m");
  const og=ctx.createLinearGradient(0,0,0,H);og.addColorStop(0,"#0b2747");og.addColorStop(.5,"#123a63");og.addColorStop(1,"#0b2747");ctx.fillStyle=og;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle="rgba(77,232,255,.10)";ctx.lineWidth=2;for(let lo=-180;lo<=180;lo+=15){const x=(lo+180)/360*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let la=-75;la<=75;la+=15){const y=(90-la)/180*H;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
@@ -121,16 +129,42 @@ function events(){while(pins.children.length)pins.remove(pins.children[0]);const
  if(!Object.keys(COL).length)(a.CO||(window.__ATL&&window.__ATL.CO)||[]).forEach(c=>COL[c.k]=c.hx);
  const w=Y<-3000?600:Y<0?200:Y<1500?60:Y<1900?25:8;const g=new T.SphereGeometry(1,12,10);
  a.E.filter(e=>e.la!=null&&Math.abs(e.y-Y)<=w).slice(0,400).forEach(e=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:COL[e.c]||"#ffd36a"}));const k=1-Math.abs(e.y-Y)/(w+1);m.scale.setScalar(.007+.009*k);m.position.copy(v3(e.la,e.lo,1.014));m.userData.e=e;pins.add(m)})}
+function clearLabs(){while(labs.children.length){const s=labs.children.pop();s.material.map.dispose();s.material.dispose()}}
+function oceanLabels(){clearLabs();[["Oceano Atlantico",20,-38],["Oceano Pacifico",5,-150],["Oceano Pacifico",-10,170],["Oceano Indiano",-20,78],["Oceano Artico",80,10],["Mar Mediterraneo",35.5,17],["Oceano Antartico",-62,40]].forEach(([n,la,lo])=>{const c=document.createElement("canvas"),g=c.getContext("2d"),f=34,font=`italic 500 ${f}px "Playfair Display",Georgia,serif`;g.font=font;const w=Math.ceil(g.measureText(n).width)+12;c.width=w;c.height=f+12;g.font=font;g.fillStyle="rgba(200,230,255,.8)";g.fillText(n,6,f*.85+4);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false}));sp.renderOrder=10;sp.userData.ar=w/c.height;sp.userData.h=.04;sp.position.copy(v3(la,lo,1.012));labs.add(sp)})}
+function lights(){while(pins.children.length)pins.remove(pins.children[0]);const a=A();if(!a||!a.E)return;const gt=glowTex();
+ const w=Y<-3000?600:Y<0?200:Y<1500?60:Y<1900?25:8;
+ a.E.filter(e=>e.la!=null&&e.y<=Y).forEach(e=>{const near=Math.abs(e.y-Y)<=w;const sp=new T.Sprite(new T.SpriteMaterial({map:gt,color:near?0xffffff:0xffd27a,transparent:true,opacity:near?1:.55,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));sp.renderOrder=5;const sz=near?.075:.04;sp.scale.set(sz,sz,1);sp.userData.sz=sz;sp.userData.glow=1;sp.position.copy(v3(e.la,e.lo,1.01));sp.userData.e=e;pins.add(sp)});
+ /* piccolo nucleo cliccabile per ogni luce */
+ const g=new T.SphereGeometry(1,8,6);pins.children.slice().forEach(sp=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:.9}));m.scale.setScalar(.006);m.position.copy(sp.position);m.userData.e=sp.userData.e;pins.add(m)})}
+function buildCosmo(){clearLabs();while(pins.children.length)pins.remove(pins.children[0]);$("#gx-m").hidden=true;earth.material.map=nightTex();earth.material.color.set(0xb8c4d8);earth.material.needsUpdate=true;
+ if(cosmo){sc.remove(cosmo);}cosmo=new T.Group();sc.add(cosmo);const a=A();if(!a||!a.E)return;
+ const cnt={},th={};a.E.forEach(e=>{if(e.y>Y)return;cnt[e.sc]=(cnt[e.sc]||0)+1;th[e.sc]=e.t});
+ const keys=Object.keys(cnt).filter(k=>SUBN[k]).sort((p,q)=>cnt[q]-cnt[p]);
+ keys.forEach((k,i)=>{const n=cnt[k],ring=1.7+(i%4)*.55+Math.floor(i/12)*.25,ang=i*2.399,r=.05+Math.sqrt(n)*.028;
+  const c=document.createElement("canvas");c.width=256;c.height=128;const g=c.getContext("2d"),col=new T.Color(THC[th[k]]||"#9fe8ff");
+  for(let y=0;y<128;y+=8){const l=.35+.4*Math.abs(Math.sin(y*.07+i));g.fillStyle=`rgb(${(col.r*255*l+40)|0},${(col.g*255*l+40)|0},${(col.b*255*l+40)|0})`;g.fillRect(0,y,256,8)}
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
+  const m=new T.Mesh(new T.SphereGeometry(r,32,24),new T.MeshBasicMaterial({map:t}));m.userData={k,n,ring,ang,sp:.05+.12/ring,tilt:.25*Math.sin(i)};cosmo.add(m);
+  const orb=new T.Mesh(new T.RingGeometry(ring-.004,ring+.004,128),new T.MeshBasicMaterial({color:0x4de8ff,transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false}));orb.rotation.x=Math.PI/2;cosmo.add(orb);
+  const lab=mkLabel(`${SUBN[k]} · ${n}`,false);lab.userData.h=.07;lab.userData.planet=m;cosmo.add(lab)});
+ const el=mkLabel("TERRA",false);el.userData.h=.06;el.position.set(0,-.62,0);cosmo.add(el)}
 /* interazione */
 const rc=new T.Raycaster(),mp=new T.Vector2();
 function ray(e){const r=$("#gx-c").getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam)}
 function hitPin(){rc.params.Points={threshold:.01};const h=rc.intersectObjects(pins.children)[0];return h&&h.object.userData.e}
 function hitLL(){const h=rc.intersectObject(earth)[0];if(!h)return null;const p=G.worldToLocal(h.point.clone()).normalize();const la=90-Math.acos(Math.max(-1,Math.min(1,p.y)))*180/Math.PI;let lo=Math.atan2(p.z,-p.x)*180/Math.PI-180;if(lo<-180)lo+=360;return[la,lo]}
-function hover(e){ray(e);const ev=hitPin(),tip=$("#gx-t");let txt=null;
- if(ev)txt=`<b>${esc(fy(ev.y))}</b>${esc(ev.n)}`;else{const ll=hitLL();if(ll&&window.BORD){const r=BORD.at(ll[0],ll[1],Y);if(r)txt=esc(BORD.nm(r))}}
+function hover(e){ray(e);const tip=$("#gx-t");let txt=null;
+ if(MODE==="cosmo"){const h=cosmo&&rc.intersectObjects(cosmo.children.filter(o=>o.userData&&o.userData.k))[0];if(h){txt=esc(SUBN[h.object.userData.k])+" · "+h.object.userData.n+" schede"}if(!txt){tip.hidden=true;return}const r=$("#gx-c").getBoundingClientRect();tip.innerHTML=txt;tip.hidden=false;tip.style.left=(e.clientX-r.left+14)+"px";tip.style.top=(e.clientY-r.top+14)+"px";return}
+ const ev=hitPin();
+ if(ev)txt=`<b>${esc(fy(ev.y))}</b>${esc(ev.n)}`;else if(MODE==="confini"){const ll=hitLL();if(ll&&window.BORD){const r=BORD.at(ll[0],ll[1],Y);if(r)txt=esc(BORD.nm(r))}}
  if(!txt){tip.hidden=true;return}const r=$("#gx-c").getBoundingClientRect();tip.innerHTML=txt;tip.hidden=false;tip.style.left=(e.clientX-r.left+14)+"px";tip.style.top=(e.clientY-r.top+14)+"px"}
-function click(e){ray(e);const ev=hitPin(),I=$("#gx-i");
+function click(e){ray(e);const I=$("#gx-i");
+ if(MODE==="cosmo"&&cosmo){const h=rc.intersectObjects(cosmo.children.filter(o=>o.userData&&o.userData.k))[0];if(h){const k=h.object.userData.k,a=A();const L=a.E.filter(x=>x.sc===k&&x.y<=Y).sort((p,q)=>p.y-q.y);
+  I.hidden=false;I.innerHTML=`<h3>${esc(SUBN[k])} · ${L.length}</h3><p style="opacity:.8">Schede dell'Atlante fino al ${esc(fy(Y))}</p>`+L.map(x=>`<div class="ev" data-id="${x.id}"><b>${esc(fy(x.y))}</b> ${esc(x.n)}</div>`).join("");
+  I.querySelectorAll(".ev").forEach(d=>d.onclick=()=>{const id=+d.dataset.id;close();const a=A();if(a){a.select(id,true);a.openModal&&a.openModal(id)}});}else I.hidden=true;return}
+ const ev=hitPin();
  if(ev){I.hidden=false;I.innerHTML=`<h3>${esc(ev.n)}</h3><p><b>${esc(fy(ev.y))}</b></p><p>${esc(ev.d||"")}</p><button type="button" id="gx-open">Apri la scheda con le fonti</button>`;$("#gx-open").onclick=()=>{close();const a=A();if(a){a.select(ev.id,true);a.openModal&&a.openModal(ev.id)}};return}
+ if(MODE!=="confini"){I.hidden=true;return}
  const ll=hitLL();if(!ll||!window.BORD){I.hidden=true;return}const r=BORD.at(ll[0],ll[1],Y);if(!r){I.hidden=true;return}
  const a=A(),near=a&&a.E?a.E.filter(x=>x.la!=null&&x.lo>=r.bb[0]&&x.lo<=r.bb[2]&&x.la>=r.bb[1]&&x.la<=r.bb[3]&&Math.abs(x.y-Y)<=50&&BORD.at(x.la,x.lo,Y)===r).sort((p,q)=>Math.abs(p.y-Y)-Math.abs(q.y-Y)).slice(0,8):[];
  const wu=BORD.wurl&&BORD.wurl(r.w);
@@ -139,6 +173,8 @@ function click(e){ray(e);const ev=hitPin(),I=$("#gx-i");
  ${near.length?`<p style="margin:.6em 0 .2em"><b>Eventi dell'Atlante qui, intorno al ${esc(fy(Y))}</b></p>`+near.map(x=>`<div class="ev" data-id="${x.id}"><b>${esc(fy(x.y))}</b> ${esc(x.n)}</div>`).join(""):""}
  <div class="gsrc">🟡 Confini ricostruiti e semplificati: indicativi, non esatti.</div>`;
  I.querySelectorAll(".ev").forEach(d=>d.onclick=()=>{const id=+d.dataset.id;close();const a=A();if(a){a.select(id,true);a.openModal&&a.openModal(id)}})}
+$("#gx-md").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;ov.querySelectorAll("#gx-md button").forEach(x=>x.classList.toggle("on",x===b));$("#gx-i").hidden=true;
+ if(MODE!=="cosmo"&&cosmo){sc.remove(cosmo);cosmo=null}if(MODE==="cosmo"){dist=innerWidth<700?9:6.2;pitch=.35}else{dist=innerWidth<700?4.6:3.35}paint()});
 /* anno */
 function setYear(y,from){Y=Math.max(-3500,Math.min(2026,Math.round(y)));$("#gx-y").textContent=fy(Y);$("#gx-r").value=Y;
  ov.querySelectorAll("#gx-e button").forEach(b=>b.classList.toggle("on",+b.dataset.y===Y));
@@ -154,7 +190,8 @@ function loop(){if(!run)return;requestAnimationFrame(loop);
  /* nomi: più grandi quando ci si avvicina, nascosti sul retro */
  const k=Math.max(.55,Math.min(1.6,dist/3));const cw=new T.Vector3();
  labs.children.forEach((s,i)=>{if(!s.userData.p0)s.userData.p0=s.position.clone();const b=RM?0:Math.sin(tt*1.3+i*1.7)*.006;s.position.copy(s.userData.p0).multiplyScalar(1+b+.006);s.getWorldPosition(cw);const vis=cw.z>.3;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
- pins.children.forEach((m,i)=>{if(!m.userData.s0){m.userData.s0=m.scale.x;m.userData.p0=m.position.clone()}if(!RM){const b=Math.sin(tt*2+i);m.position.copy(m.userData.p0).multiplyScalar(1.004+.006*(b*.5+.5));m.scale.setScalar(m.userData.s0*(1+.25*b))}});
+ if(MODE==="cosmo"&&cosmo){earth.scale.setScalar(.5);atm.scale.setScalar(.5);labs.visible=false;cosmo.children.forEach(o=>{const u=o.userData;if(u.k){u.ang+=RM?0:u.sp*.01;o.position.set(Math.cos(u.ang)*u.ring,Math.sin(u.ang*1.3)*.12+u.tilt*.3+(RM?0:Math.sin(tt+u.ring)*.03),Math.sin(u.ang)*u.ring);o.rotation.y+=.01}else if(u.planet){o.position.copy(u.planet.position);o.position.y+=u.planet.geometry.parameters.radius+.09;const h=u.h*Math.max(.7,dist/5);o.scale.set(h*u.ar,h,1)}else if(u.h&&!u.planet){const h=u.h;o.scale.set(h*u.ar,h,1)}})}else{earth.scale.setScalar(1);atm.scale.setScalar(1);labs.visible=true}
+ pins.children.forEach((m,i)=>{if(m.userData.glow){m.getWorldPosition(cw);m.visible=cw.z>.05;const tw=RM?1:.8+.35*Math.sin(tt*3+i*1.3);m.scale.set(m.userData.sz*tw,m.userData.sz*tw,1);return}if(!m.userData.s0){m.userData.s0=m.scale.x;m.userData.p0=m.position.clone()}if(!RM){const b=Math.sin(tt*2+i);m.position.copy(m.userData.p0).multiplyScalar(1.004+.006*(b*.5+.5));m.scale.setScalar(m.userData.s0*(1+.25*b))}});
  R.render(sc,cam)}
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
  const a=A();const y=a&&a.S?a.S.y:1789;
