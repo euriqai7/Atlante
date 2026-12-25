@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }) {
   if (!okMin || !okOra) return risposta(429, "Troppe domande in poco tempo: riprova tra qualche minuto.", { "Retry-After": "60" });
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
   try {
-    const r = await fetch(hook, { method: "POST", body: corpo, headers: { "Content-Type": request.headers.get("Content-Type") || "application/json" }, signal: ctl.signal });
+    const r = await fetch(hook, { method: "POST", body: corpo, headers: { "Content-Type": (()=>{ try { JSON.parse(corpo); return "application/json"; } catch (e) { return request.headers.get("Content-Type") || "text/plain"; } })() }, signal: ctl.signal });
     const testo = await r.text();
     return new Response(testo, { status: r.ok ? 200 : 502, headers: { "Content-Type": r.headers.get("Content-Type") || "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   } catch (e) {
