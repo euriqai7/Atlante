@@ -86,7 +86,7 @@ var spans=[].slice.call(S.querySelectorAll(".xs-w span"));
 function fy(y){y=Math.round(y);return y<0?(-y)+" a.C.":String(y)}
 
 /* azioni */
-$(".xs-skip").onclick=function(){var t=first.getBoundingClientRect().top+scrollY;scrollTo({top:t,behavior:RM?"auto":"smooth"})};
+$(".xs-skip").onclick=function(){var tg=document.getElementById("hub")||first,t=tg.getBoundingClientRect().top+scrollY;scrollTo({top:t,behavior:RM?"auto":"smooth"})};
 S.querySelector(".xs-arr").onclick=function(e){var b=e.target.closest("button");if(!b)return;var r=$(".xs-row");r.scrollBy({left:(+b.dataset.d)*Math.min(420,innerWidth*.85),behavior:"smooth"})};
 S.querySelector(".xs-row").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var a=b.dataset.a;
  if(a[0]==="#"){var el=document.querySelector(a);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:"smooth"});return}

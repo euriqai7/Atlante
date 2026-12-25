@@ -94,6 +94,7 @@ function show(i){var a=A[i];[].forEach.call(tabs.children,function(b,j){b.setAtt
  (E.length?E.map(function(e){return '<button type="button" class="ar-ev" data-id="'+e.id+'"><span class="y">'+fy(e.y)+'</span><span class="t">'+esc(e.n)+'</span><span class="g">Apri la scheda ›</span></button>'}).join(""):'<p class="m">In arrivo.</p>')+'</div></div>'+
  (B?'<p class="ar-bib">Per approfondire: <b>'+esc(B.a)+'</b>, '+esc(B.t)+'.</p>':'');
 }
+window.__ARTI={show:function(i){show(i)}};
 tabs.addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b)show(+b.dataset.i)});
 body.addEventListener("click",function(e){var b=e.target.closest(".ar-ev");if(b&&window.__ATL)__ATL.openModal(+b.dataset.id)});
 (function wait(n){if(window.__ATL&&__ATL.E)show(0);else if(n<60)setTimeout(function(){wait(n+1)},200)})(0);
