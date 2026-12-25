@@ -104,7 +104,7 @@ function size(){const h=$("#gx-c");const w=h.clientWidth||1,hh=h.clientHeight||1
 /* disegno della mappa dell'anno */
 function paint(){
  if(MODE==="cosmo"){buildCosmo();return}
- if(MODE==="luci"){earth.material.map=nightTex();earth.material.color.set(0xb8c4d8);earth.material.needsUpdate=true;$("#gx-m").hidden=true;oceanLabels();lights();return}
+ if(MODE==="luci"){earth.material.map=nightTex();earth.material.color.set(0xe2e9f5);earth.material.needsUpdate=true;$("#gx-m").hidden=true;oceanLabels();lights();return}
  earth.material.map=tex;earth.material.color.set(0xffffff);earth.material.needsUpdate=true;
  const B=window.BORD;const msg=$("#gx-m");
  const og=ctx.createLinearGradient(0,0,0,H);og.addColorStop(0,"#0b2747");og.addColorStop(.5,"#123a63");og.addColorStop(1,"#0b2747");ctx.fillStyle=og;ctx.fillRect(0,0,W,H);
@@ -133,21 +133,21 @@ function clearLabs(){while(labs.children.length){const s=labs.children.pop();s.m
 function oceanLabels(){clearLabs();[["Oceano Atlantico",20,-38],["Oceano Pacifico",5,-150],["Oceano Pacifico",-10,170],["Oceano Indiano",-20,78],["Oceano Artico",80,10],["Mar Mediterraneo",35.5,17],["Oceano Antartico",-62,40]].forEach(([n,la,lo])=>{const c=document.createElement("canvas"),g=c.getContext("2d"),f=34,font=`italic 500 ${f}px "Playfair Display",Georgia,serif`;g.font=font;const w=Math.ceil(g.measureText(n).width)+12;c.width=w;c.height=f+12;g.font=font;g.fillStyle="rgba(200,230,255,.8)";g.fillText(n,6,f*.85+4);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false}));sp.renderOrder=10;sp.userData.ar=w/c.height;sp.userData.h=.04;sp.position.copy(v3(la,lo,1.012));labs.add(sp)})}
 function lights(){while(pins.children.length)pins.remove(pins.children[0]);const a=A();if(!a||!a.E)return;const gt=glowTex();
  const w=Y<-3000?600:Y<0?200:Y<1500?60:Y<1900?25:8;
- a.E.filter(e=>e.la!=null&&e.y<=Y).forEach(e=>{const near=Math.abs(e.y-Y)<=w;const sp=new T.Sprite(new T.SpriteMaterial({map:gt,color:near?0xffffff:0xffd27a,transparent:true,opacity:near?1:.55,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));sp.renderOrder=5;const sz=near?.075:.04;sp.scale.set(sz,sz,1);sp.userData.sz=sz;sp.userData.glow=1;sp.position.copy(v3(e.la,e.lo,1.01));sp.userData.e=e;pins.add(sp)});
+ a.E.filter(e=>e.la!=null&&e.y<=Y).forEach(e=>{const near=Math.abs(e.y-Y)<=w;const sp=new T.Sprite(new T.SpriteMaterial({map:gt,color:near?0xffffff:0xffd27a,transparent:true,opacity:near?1:.55,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));sp.renderOrder=5;const sz=near?.1:.055;sp.scale.set(sz,sz,1);sp.userData.sz=sz;sp.userData.glow=1;sp.position.copy(v3(e.la,e.lo,1.01));sp.userData.e=e;pins.add(sp)});
  /* piccolo nucleo cliccabile per ogni luce */
  const g=new T.SphereGeometry(1,8,6);pins.children.slice().forEach(sp=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:.9}));m.scale.setScalar(.006);m.position.copy(sp.position);m.userData.e=sp.userData.e;pins.add(m)})}
 function buildCosmo(){clearLabs();while(pins.children.length)pins.remove(pins.children[0]);$("#gx-m").hidden=true;earth.material.map=nightTex();earth.material.color.set(0xb8c4d8);earth.material.needsUpdate=true;
  if(cosmo){sc.remove(cosmo);}cosmo=new T.Group();sc.add(cosmo);const a=A();if(!a||!a.E)return;
  const cnt={},th={};a.E.forEach(e=>{if(e.y>Y)return;cnt[e.sc]=(cnt[e.sc]||0)+1;th[e.sc]=e.t});
  const keys=Object.keys(cnt).filter(k=>SUBN[k]).sort((p,q)=>cnt[q]-cnt[p]);
- keys.forEach((k,i)=>{const n=cnt[k],ring=1.7+(i%4)*.55+Math.floor(i/12)*.25,ang=i*2.399,r=.05+Math.sqrt(n)*.028;
+ keys.forEach((k,i)=>{const n=cnt[k],ring=1.7+(i%4)*.55+Math.floor(i/12)*.25,ang=i*2.399,r=.035+Math.sqrt(n)*.017;
   const c=document.createElement("canvas");c.width=256;c.height=128;const g=c.getContext("2d"),col=new T.Color(THC[th[k]]||"#9fe8ff");
   for(let y=0;y<128;y+=8){const l=.35+.4*Math.abs(Math.sin(y*.07+i));g.fillStyle=`rgb(${(col.r*255*l+40)|0},${(col.g*255*l+40)|0},${(col.b*255*l+40)|0})`;g.fillRect(0,y,256,8)}
   const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
   const m=new T.Mesh(new T.SphereGeometry(r,32,24),new T.MeshBasicMaterial({map:t}));m.userData={k,n,ring,ang,sp:.05+.12/ring,tilt:.25*Math.sin(i)};cosmo.add(m);
   const orb=new T.Mesh(new T.RingGeometry(ring-.004,ring+.004,128),new T.MeshBasicMaterial({color:0x4de8ff,transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false}));orb.rotation.x=Math.PI/2;cosmo.add(orb);
-  const lab=mkLabel(`${SUBN[k]} · ${n}`,false);lab.userData.h=.07;lab.userData.planet=m;cosmo.add(lab)});
- const el=mkLabel("TERRA",false);el.userData.h=.06;el.position.set(0,-.62,0);cosmo.add(el)}
+  const lab=mkLabel(`${SUBN[k]} · ${n}`,false);lab.material.sizeAttenuation=false;lab.userData.h=.026;lab.userData.planet=m;cosmo.add(lab)});
+ const el=mkLabel("TERRA",false);el.material.sizeAttenuation=false;el.userData.h=.024;el.position.set(0,-.62,0);cosmo.add(el)}
 /* interazione */
 const rc=new T.Raycaster(),mp=new T.Vector2();
 function ray(e){const r=$("#gx-c").getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam)}
@@ -174,7 +174,7 @@ function click(e){ray(e);const I=$("#gx-i");
  <div class="gsrc">🟡 Confini ricostruiti e semplificati: indicativi, non esatti.</div>`;
  I.querySelectorAll(".ev").forEach(d=>d.onclick=()=>{const id=+d.dataset.id;close();const a=A();if(a){a.select(id,true);a.openModal&&a.openModal(id)}})}
 $("#gx-md").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;ov.querySelectorAll("#gx-md button").forEach(x=>x.classList.toggle("on",x===b));$("#gx-i").hidden=true;
- if(MODE!=="cosmo"&&cosmo){sc.remove(cosmo);cosmo=null}if(MODE==="cosmo"){dist=innerWidth<700?9:6.2;pitch=.35}else{dist=innerWidth<700?4.6:3.35}paint()});
+ if(MODE!=="cosmo"&&cosmo){sc.remove(cosmo);cosmo=null}if(MODE==="cosmo"){dist=innerWidth<700?8.5:5.6;pitch=.35}else{dist=innerWidth<700?4.6:3.35}paint()});
 /* anno */
 function setYear(y,from){Y=Math.max(-3500,Math.min(2026,Math.round(y)));$("#gx-y").textContent=fy(Y);$("#gx-r").value=Y;
  ov.querySelectorAll("#gx-e button").forEach(b=>b.classList.toggle("on",+b.dataset.y===Y));
@@ -186,11 +186,11 @@ $("#gx-pl").onclick=()=>{if(play){clearInterval(play);play=null;$("#gx-pl").text
 /* ciclo */
 function loop(){if(!run)return;requestAnimationFrame(loop);
  if(!drag){vy*=.94;yaw+=vy}
- const tt=performance.now()/1000;G.rotation.set(pitch,yaw,0,"XYZ");if(!RM){G.position.y=Math.sin(tt*.7)*.035;G.position.x=Math.sin(tt*.45)*.015;atm.position.copy(G.position)}cam.position.set(0,0,dist);cam.lookAt(0,0,0);
+ const tt=performance.now()/1000;G.rotation.set(pitch,yaw,0,"XYZ");if(!RM){G.position.y=Math.sin(tt*.7)*.035;G.position.x=Math.sin(tt*.45)*.015;atm.position.copy(G.position)}if(MODE==="cosmo")cam.position.set(0,dist*.62,dist*.8);else cam.position.set(0,0,dist);cam.lookAt(0,0,0);
  /* nomi: più grandi quando ci si avvicina, nascosti sul retro */
  const k=Math.max(.55,Math.min(1.6,dist/3));const cw=new T.Vector3();
  labs.children.forEach((s,i)=>{if(!s.userData.p0)s.userData.p0=s.position.clone();const b=RM?0:Math.sin(tt*1.3+i*1.7)*.006;s.position.copy(s.userData.p0).multiplyScalar(1+b+.006);s.getWorldPosition(cw);const vis=cw.z>.3;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
- if(MODE==="cosmo"&&cosmo){earth.scale.setScalar(.5);atm.scale.setScalar(.5);labs.visible=false;cosmo.children.forEach(o=>{const u=o.userData;if(u.k){u.ang+=RM?0:u.sp*.01;o.position.set(Math.cos(u.ang)*u.ring,Math.sin(u.ang*1.3)*.12+u.tilt*.3+(RM?0:Math.sin(tt+u.ring)*.03),Math.sin(u.ang)*u.ring);o.rotation.y+=.01}else if(u.planet){o.position.copy(u.planet.position);o.position.y+=u.planet.geometry.parameters.radius+.09;const h=u.h*Math.max(.7,dist/5);o.scale.set(h*u.ar,h,1)}else if(u.h&&!u.planet){const h=u.h;o.scale.set(h*u.ar,h,1)}})}else{earth.scale.setScalar(1);atm.scale.setScalar(1);labs.visible=true}
+ if(MODE==="cosmo"&&cosmo){earth.scale.setScalar(.5);atm.scale.setScalar(.5);labs.visible=false;cosmo.children.forEach(o=>{const u=o.userData;if(u.k){u.ang+=RM?0:u.sp*.01;o.position.set(Math.cos(u.ang)*u.ring,Math.sin(u.ang*1.3)*.12+u.tilt*.3+(RM?0:Math.sin(tt+u.ring)*.03),Math.sin(u.ang)*u.ring);o.rotation.y+=.01}else if(u.planet){o.position.copy(u.planet.position);o.position.y+=u.planet.geometry.parameters.radius+.07;const h=u.h;o.scale.set(h*u.ar,h,1)}else if(u.h&&!u.planet){const h=u.h;o.scale.set(h*u.ar,h,1)}})}else{earth.scale.setScalar(1);atm.scale.setScalar(1);labs.visible=true}
  pins.children.forEach((m,i)=>{if(m.userData.glow){m.getWorldPosition(cw);m.visible=cw.z>.05;const tw=RM?1:.8+.35*Math.sin(tt*3+i*1.3);m.scale.set(m.userData.sz*tw,m.userData.sz*tw,1);return}if(!m.userData.s0){m.userData.s0=m.scale.x;m.userData.p0=m.position.clone()}if(!RM){const b=Math.sin(tt*2+i);m.position.copy(m.userData.p0).multiplyScalar(1.004+.006*(b*.5+.5));m.scale.setScalar(m.userData.s0*(1+.25*b))}});
  R.render(sc,cam)}
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
