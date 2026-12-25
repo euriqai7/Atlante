@@ -6,6 +6,7 @@ const t=fs.readFileSync("index.html","utf8");
 try{const i=t.indexOf("const RAW=[");const j=t.indexOf("\n];",i);const RAW=eval(t.slice(i+10,j+3));
  const bad=RAW.filter(r=>!Array.isArray(r)||r.length!==8||typeof r[1]!=="number"||typeof r[3]!=="string");
  say(!bad.length,`schede dell'Atlante: ${RAW.length}, malformate: ${bad.length}`);
+ const bi=t.indexOf("const BIB={"),bk=new Set((t.slice(bi,t.indexOf("\n};",bi)).match(/\n(\w+):\{g:/g)||[]).map(x=>x.slice(1,-4)));const nb=RAW.filter(r=>!bk.has(r[7]));say(!nb.length,`bibliografia mancante: ${nb.map(r=>r[3]).join(", ")||"nessuna"}`);
  const names=new Set(RAW.map(r=>r[3]));say(names.size===RAW.length,`nomi doppi: ${RAW.length-names.size}`);
 }catch(e){say(false,"dati dell'Atlante illeggibili: "+e.message)}
 for(const f of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
