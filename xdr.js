@@ -153,9 +153,6 @@ addEventListener("resize",size);
 words_();
 (function wait(n){if(window.THREE&&window.__ATL&&__ATL.E){if(build()){size();loop()}}else if(n<80)setTimeout(function(){wait(n+1)},150);else draw()})(0);
 draw();
-function blk(){document.querySelectorAll("section.band button").forEach(function(b){if(b.closest("#xdr"))return;b.classList.toggle("xa-blk",b.offsetHeight>50)})}
-var bt=0;function sched(){clearTimeout(bt);bt=setTimeout(blk,400)}
-blk();addEventListener("resize",sched);new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
 })();
 
 /* ===== Tema "nero assoluto" per tutta la pagina ===== */
