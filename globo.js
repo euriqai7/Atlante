@@ -50,7 +50,7 @@ const css=`
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const ov=document.createElement("div");ov.id="gx";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Globo storico");
-ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gmode" id="gx-md"><button type="button" data-m="confini" class="on">🗺️ Confini</button><button type="button" data-m="luci">✨ Luci</button><button type="button" data-m="cosmo">🪐 Cosmo</button></span><span class="gy" id="gx-y">1789</span><button class="gx-x" id="gx-x" type="button" aria-label="Chiudi">×</button></div>
+ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gmode" id="gx-md"><button type="button" data-m="confini" class="on">🗺️ Confini</button><button type="button" data-m="luci">✨ Luci</button><button type="button" data-m="cosmo">🪐 Cosmo</button><button type="button" data-m="viaggi">🧭 Viaggi</button></span><span class="gy" id="gx-y">1789</span><button class="gx-x" id="gx-x" type="button" aria-label="Chiudi">×</button></div>
 <div class="gcv" id="gx-c"><div class="gmsg" id="gx-m" hidden></div><div class="gtip" id="gx-t" hidden></div></div>
 <div class="ginfo" id="gx-i" hidden></div>
 <div class="gbot"><div class="grow"><button type="button" id="gx-pl" aria-label="Avvia">▶</button><button type="button" id="gx-m100">−100</button><button type="button" id="gx-m10">−10</button>
@@ -102,7 +102,58 @@ function build(){
 }
 function size(){const h=$("#gx-c");const w=h.clientWidth||1,hh=h.clientHeight||1;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
 /* disegno della mappa dell'anno */
+/* ===== Viaggi delle idee: strumenti, tecniche e arti che attraversano i continenti ===== */
+const W_=n=>"https://en.wikipedia.org/wiki/"+n;
+const VG=[
+{n:"La carta",ic:"📜",c:"#f5f5dc",y0:105,p:[[34.62,112.45,"Cina",105],[39.65,66.96,"Samarcanda",751],[33.31,44.36,"Baghdad",794],[30.04,31.24,"Il Cairo",900],[38.98,-0.52,"Spagna",1150],[43.34,12.9,"Fabriano",1276]],
+ d:"Inventata in Cina, la carta arriva a Samarcanda nell'VIII secolo; da lì passa a Baghdad, dove sorgono grandi cartiere, poi al Cairo, alla Spagna musulmana e infine a Fabriano, da cui si diffonde in Europa.",
+ s:[["Robert C. Williams Museum of Papermaking (Georgia Tech), The Birth of Papermaking","https://paper.gatech.edu/index.php/early-papermaking"],["UNESCO, Silk Roads: The importance of paper making technology","https://fr.unesco.org/silkroad/node/11083"]]},
+{n:"Dall'oud al liuto",ic:"🪕",c:"#ffb347",y0:800,p:[[33.31,44.36,"Baghdad",800],[37.88,-4.78,"Córdoba",850],[39.86,-4.03,"Toledo",1283],[43.77,11.25,"Firenze",1450]],
+ d:"L'oud arabo arriva in Spagna con i Mori nel IX secolo; dal Duecento si distingue il liuto europeo, che nel Rinascimento diventa lo strumento più amato delle corti.",
+ s:[["The Metropolitan Museum of Art, The Lute","https://www.metmuseum.org/essays/the-lute"],["Yale Collection of Musical Instruments, Oud","https://music.yale.edu/browse-collection/oud-45501977"]]},
+{n:"Le radici africane del banjo",ic:"🎶",c:"#ff6b6b",y0:1600,p:[[13.45,-16.58,"Senegambia",1600],[18.1,-77.3,"Caraibi",1680],[37.27,-76.7,"Virginia",1750]],
+ d:"Strumenti a corda con la cassa di zucca dell'Africa occidentale, come l'akonting, attraversano l'Atlantico con le persone schiavizzate: nei Caraibi e in Nord America nasce il banjo, creazione afroamericana.",
+ s:[["Smithsonian Music, Banjos","https://music.si.edu/spotlight/banjos-smithsonian"],["National Park Service, Blue Ridge Parkway, The Banjo","https://home.nps.gov/blri/learn/historyculture/the-banjo.htm"]]},
+{n:"Il pianoforte",ic:"🎹",c:"#bf5af2",y0:1700,p:[[43.77,11.25,"Firenze",1700],[48.21,16.37,"Vienna",1780],[51.51,-0.13,"Londra",1790]],
+ d:"Bartolomeo Cristofori inventa il pianoforte a Firenze intorno al 1700; alla fine del Settecento è lo strumento di Mozart e Beethoven a Vienna e delle grandi fabbriche di Londra.",
+ s:[["The Metropolitan Museum of Art, The Pianofortes of Bartolomeo Cristofori","https://www.metmuseum.org/essays/the-piano-the-pianofortes-of-bartolomeo-cristofori-1655-1731"],["Wikipedia, Piano",W_("Piano")]]},
+{n:"Il dagherrotipo",ic:"📷",c:"#64d2ff",y0:1839,p:[[48.857,2.337,"Parigi",1839],[40.71,-74.0,"New York",1839]],
+ d:"Presentato a Parigi nel 1839, il procedimento di Daguerre viene reso pubblico e in pochi mesi si fanno dagherrotipi anche negli Stati Uniti.",
+ s:[["The Metropolitan Museum of Art, Daguerre and the Invention of Photography","https://www.metmuseum.org/essays/daguerre-1787-1851-and-the-invention-of-photography"],["Wikipedia, Daguerreotype",W_("Daguerreotype")]]},
+{n:"Le stampe giapponesi in Europa",ic:"🌊",c:"#5ac8fa",y0:1853,p:[[35.68,139.77,"Edo",1853],[48.86,2.35,"Parigi",1867]],
+ d:"Dopo la riapertura dei porti giapponesi (1853) le stampe ukiyo-e arrivano in Europa; all'Esposizione di Parigi del 1867 il Giappone ha un padiglione, e Monet, Degas e van Gogh ne sono ispirati.",
+ s:[["The Metropolitan Museum of Art, Japonisme","https://www.metmuseum.org/essays/japonisme"],["Wikipedia, Japonisme",W_("Japonisme")]]},
+{n:"Il cinema arriva in India",ic:"🎬",c:"#ffd60a",y0:1895,p:[[48.87,2.33,"Parigi",1895],[18.93,72.83,"Bombay",1896]],
+ d:"Pochi mesi dopo la prima proiezione a Parigi, il 7 luglio 1896 i film dei Lumière vengono proiettati al Watson's Hotel di Bombay: comincia la storia del cinema in India.",
+ s:[["Wikipedia, Cinema of India",W_("Cinema_of_India")],["Deccan Herald, Beginning of the dream world: Indian cinema","https://www.deccanherald.com/features/beginning-dream-world-2330920"]]},
+{n:"Il tango conquista Parigi",ic:"💃",c:"#ff375f",y0:1880,p:[[-34.6,-58.38,"Buenos Aires",1880],[48.86,2.35,"Parigi",1912]],
+ d:"Nato nei quartieri popolari del Río de la Plata, il tango attraversa l'oceano e prima della Grande guerra diventa una moda nei saloni di Parigi, da cui torna in Argentina come ballo rispettabile.",
+ s:[["Wikipedia, Tango",W_("Tango")],["UNESCO, Tango","https://ich.unesco.org/en/RL/00258"]]},
+{n:"Il jazz risale il Mississippi",ic:"🎷",c:"#30d158",y0:1900,p:[[29.96,-90.07,"New Orleans",1900],[41.88,-87.63,"Chicago",1922],[40.71,-74.0,"New York",1925],[48.86,2.35,"Parigi",1925]],
+ d:"Dal New Orleans di inizio Novecento il jazz segue i musicisti afroamericani verso Chicago e New York e negli anni Venti arriva in Europa.",
+ s:[["Wikipedia, Jazz",W_("Jazz")],["National Park Service, New Orleans Jazz National Historical Park","https://www.nps.gov/jazz/"]]}
+];
+let vg=null,vgSel=-1;
+function vgPanel(){const I=$("#gx-i");I.hidden=false;
+ if(vgSel<0){I.innerHTML=`<h3>🧭 Viaggi delle idee</h3><p style="opacity:.8">Strumenti, tecniche e arti che attraversano i continenti. Tocca un viaggio.</p>`+VG.map((v,i)=>`<div class="ev" data-v="${i}" role="button" tabindex="0"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${v.c};margin-right:8px"></span>${v.ic} ${esc(v.n)} <span style="float:right;opacity:.7">›</span></div>`).join("")+`<div class="gsrc">🟢 Le tappe hanno due fonti ciascuna · 🟡 le linee sono percorsi semplificati, non strade esatte.</div>`;
+  I.querySelectorAll("[data-v]").forEach(d=>d.onclick=()=>{vgSel=+d.dataset.v;vgFocus();vgDraw();vgPanel()});return}
+ const v=VG[vgSel];I.innerHTML=`<p><a href="#" id="vg-b">← Tutti i viaggi</a></p><h3>${v.ic} ${esc(v.n)}</h3><p>${esc(v.d)}</p>`+v.p.map(q=>`<div class="ev" style="cursor:default"><b>${esc(fy(q[3]))}</b> ${esc(q[2])}</div>`).join("")+
+ `<p style="margin:.7em 0 .2em"><b>🟢 Fonti</b></p>`+v.s.map(s=>`<p style="margin:.2em 0"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a></p>`).join("")+`<div class="gsrc">🟡 La linea è un percorso semplificato tra le tappe.</div>`;
+ $("#vg-b").onclick=e=>{e.preventDefault();vgSel=-1;vgDraw();vgPanel()}}
+function vgFocus(){const v=VG[vgSel];if(!v)return;const a=v.p[0],b=v.p[v.p.length-1];const lo=(a[1]+b[1])/2,la=(a[0]+b[0])/2;yaw=-(Math.PI/2)-lo*Math.PI/180;pitch=Math.max(-.9,Math.min(.9,la*Math.PI/180*.8));vy=0}
+function vgDraw(){if(vg){G.remove(vg);vg.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map&&o.material.map!==glowT)o.material.map.dispose();o.material.dispose()}})}
+ vg=new T.Group();G.add(vg);clearLabs();const gt=glowTex();
+ VG.forEach((v,i)=>{const on=vgSel<0||vgSel===i,future=v.y0>Y;const col=new T.Color(v.c);const pts=[];
+  for(let k=0;k<v.p.length-1;k++){const A0=v3(v.p[k][0],v.p[k][1],1),B0=v3(v.p[k+1][0],v.p[k+1][1],1);const ang=A0.angleTo(B0),h=.04+ang*.22;
+   for(let t=0;t<=1.0001;t+=1/48){const p=A0.clone().lerp(B0,t).normalize().multiplyScalar(1.006+Math.sin(Math.PI*t)*h);if(k&&t===0)continue;pts.push(p)}}
+  const ln=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:col,transparent:true,opacity:!on?.12:future?.3:.95,depthWrite:false}));ln.renderOrder=6;vg.add(ln);
+  v.p.forEach((q,k)=>{const s=new T.Sprite(new T.SpriteMaterial({map:gt,color:col,transparent:true,blending:T.AdditiveBlending,depthWrite:false,depthTest:false,opacity:on?1:.25}));const sz=on?.07:.04;s.scale.set(sz,sz,1);s.position.copy(v3(q[0],q[1],1.012));s.renderOrder=7;vg.add(s);
+   if(on&&(vgSel===i||k===0)){const L=mkLabel(vgSel===i?q[2]+" · "+fy(q[3]):v.ic+" "+v.n);L.userData.h=vgSel===i?.034:.028;L.position.copy(v3(q[0],q[1],1.05));labs.add(L)}});
+  if(on&&!future&&!RM){const c=new T.Sprite(new T.SpriteMaterial({map:gt,color:0xffffff,transparent:true,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));c.scale.set(.09,.09,1);c.renderOrder=8;c.userData.vgPts=pts;c.userData.t=Math.random();vg.add(c)}});
+}
 function paint(){
+ if(MODE!=="viaggi"&&vg){G.remove(vg);vg=null}
+ if(MODE==="viaggi"){earth.material.map=nightTex();earth.material.color.set(0xd6dff0);earth.material.needsUpdate=true;$("#gx-m").hidden=true;while(pins.children.length)pins.remove(pins.children[0]);vgDraw();vgPanel();return}
  if(MODE==="cosmo"){buildCosmo();return}
  if(MODE==="luci"){earth.material.map=nightTex();earth.material.color.set(0xe2e9f5);earth.material.needsUpdate=true;$("#gx-m").hidden=true;oceanLabels();lights();return}
  earth.material.map=tex;earth.material.color.set(0xffffff);earth.material.needsUpdate=true;
@@ -155,12 +206,12 @@ const rc=new T.Raycaster(),mp=new T.Vector2();
 function ray(e){const r=$("#gx-c").getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam)}
 function hitPin(){rc.params.Points={threshold:.01};const h=rc.intersectObjects(pins.children)[0];return h&&h.object.userData.e}
 function hitLL(){const h=rc.intersectObject(earth)[0];if(!h)return null;const p=G.worldToLocal(h.point.clone()).normalize();const la=90-Math.acos(Math.max(-1,Math.min(1,p.y)))*180/Math.PI;let lo=Math.atan2(p.z,-p.x)*180/Math.PI-180;if(lo<-180)lo+=360;return[la,lo]}
-function hover(e){ray(e);const tip=$("#gx-t");let txt=null;
+function hover(e){ray(e);const tip=$("#gx-t");let txt=null;if(MODE==="viaggi"){tip.hidden=true;return}
  if(MODE==="cosmo"){const pl=cosmoHit();cosmoHover=pl;$("#gx-c").style.cursor=pl?"pointer":"";if(pl){txt=esc(SUBN[pl.userData.k])+" · "+pl.userData.n+" schede · tocca per aprirle"}if(!txt){tip.hidden=true;return}const r=$("#gx-c").getBoundingClientRect();tip.innerHTML=txt;tip.hidden=false;tip.style.left=(e.clientX-r.left+14)+"px";tip.style.top=(e.clientY-r.top+14)+"px";return}
  const ev=hitPin();
  if(ev)txt=`<b>${esc(fy(ev.y))}</b>${esc(ev.n)}`;else if(MODE==="confini"){const ll=hitLL();if(ll&&window.BORD){const r=BORD.at(ll[0],ll[1],Y);if(r)txt=esc(BORD.nm(r))}}
  if(!txt){tip.hidden=true;return}const r=$("#gx-c").getBoundingClientRect();tip.innerHTML=txt;tip.hidden=false;tip.style.left=(e.clientX-r.left+14)+"px";tip.style.top=(e.clientY-r.top+14)+"px"}
-function click(e){ray(e);const I=$("#gx-i");
+function click(e){ray(e);const I=$("#gx-i");if(MODE==="viaggi")return;
  if(MODE==="cosmo"&&cosmo){const pl=cosmoHit();if(pl){const k=pl.userData.k,a=A();const L=a.E.filter(x=>x.sc===k&&x.y<=Y).sort((p,q)=>p.y-q.y);
   I.hidden=false;I.innerHTML=`<h3>🪐 ${esc(SUBN[k])} · ${L.length}</h3><p style="opacity:.8">Schede dell'Atlante fino al ${esc(fy(Y))}. Tocca una scheda per aprirla con le sue fonti.</p>`+L.map(x=>`<div class="ev" data-id="${x.id}" role="button" tabindex="0"><b>${esc(fy(x.y))}</b> ${esc(x.n)} <span style="float:right;opacity:.7">›</span></div>`).join("");
   I.querySelectorAll(".ev").forEach(d=>d.onclick=()=>{const id=+d.dataset.id;close();const a=A();if(a){a.select(id,true);a.openModal&&a.openModal(id)}});}else I.hidden=true;return}
@@ -194,6 +245,7 @@ function loop(){if(!run)return;requestAnimationFrame(loop);
  labs.children.forEach((s,i)=>{if(!s.userData.p0)s.userData.p0=s.position.clone();const b=RM?0:Math.sin(tt*1.3+i*1.7)*.006;s.position.copy(s.userData.p0).multiplyScalar(1+b+.006);s.getWorldPosition(cw);const vis=cw.z>.3;s.visible=vis;const h=s.userData.h*k;s.scale.set(h*s.userData.ar,h,1)});
  if(MODE==="cosmo"&&cosmo){earth.scale.setScalar(.5);atm.scale.setScalar(.5);labs.visible=false;cosmo.children.forEach(o=>{const u=o.userData;if(u.k){u.ang+=(RM||o===cosmoHover)?0:u.sp*.01;o.position.set(Math.cos(u.ang)*u.ring,Math.sin(u.ang*1.3)*.12+u.tilt*.3+(RM?0:Math.sin(tt+u.ring)*.03),Math.sin(u.ang)*u.ring);o.rotation.y+=.01}else if(u.planet){o.position.copy(u.planet.position);o.position.y+=u.planet.geometry.parameters.radius+.07;const h=u.h;o.scale.set(h*u.ar,h,1)}else if(u.h&&!u.planet){const h=u.h;o.scale.set(h*u.ar,h,1)}})}else{earth.scale.setScalar(1);atm.scale.setScalar(1);labs.visible=true}
  pins.children.forEach((m,i)=>{if(m.userData.glow){m.getWorldPosition(cw);m.visible=cw.z>.05;const tw=RM?1:.8+.35*Math.sin(tt*3+i*1.3);m.scale.set(m.userData.sz*tw,m.userData.sz*tw,1);return}if(!m.userData.s0){m.userData.s0=m.scale.x;m.userData.p0=m.position.clone()}if(!RM){const b=Math.sin(tt*2+i);m.position.copy(m.userData.p0).multiplyScalar(1.004+.006*(b*.5+.5));m.scale.setScalar(m.userData.s0*(1+.25*b))}});
+ if(MODE==="viaggi"&&vg)vg.children.forEach(o=>{const u=o.userData;if(u.vgPts){u.t=(u.t+.0035)%1;const n=u.vgPts.length-1,f=u.t*n,i0=Math.floor(f);o.position.copy(u.vgPts[i0]).lerp(u.vgPts[Math.min(n,i0+1)],f-i0)}});
  R.render(sc,cam)}
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
  const a=A();const y=a&&a.S?a.S.y:1789;
