@@ -4,7 +4,7 @@
 if(document.getElementById("xdr"))return;
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var css=`
-#xdr{background:#000;color:#f5f5f7;position:relative;z-index:3;font-family:Inter,system-ui,sans-serif}
+#xdr{background:#000;color:#f5f5f7;position:relative;font-family:Inter,system-ui,sans-serif}
 #xdr *{box-sizing:border-box}
 #xdr .xs-stage{height:330vh;position:relative}
 #xdr .xs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
@@ -207,7 +207,7 @@ html.xa section.band .lede,html.xa section.band p,html.xa section.band li{font-f
 html.xa section.band button.xa-blk{border-radius:20px!important;text-align:left}
 html.xa nav.nv,html.xa nav.nv *{scrollbar-width:none}
 html.xa nav.nv ::-webkit-scrollbar,html.xa nav.nv::-webkit-scrollbar{display:none}
-html.xa #md.md{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html.xa #md.md{z-index:2147483000!important;background:rgba(0,0,0,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 html.xa #md .mdbox{background:#0b0b0d!important;border:1px solid #1f1f22!important;border-radius:28px!important;box-shadow:0 40px 120px rgba(0,0,0,.8)!important;font-family:Inter,system-ui,sans-serif!important;color:#f5f5f7}
 html.xa #md .mdh{background:transparent!important;border-bottom:1px solid #1d1d1f!important;color:#f5f5f7!important}
 html.xa #md .mdtags span{background:#1d1d1f!important;color:#d2d2d7!important;border:1px solid #2c2c2e!important;border-radius:980px!important;font-family:Inter,system-ui,sans-serif!important;font-weight:500;box-shadow:none!important}
