@@ -14,10 +14,10 @@ var css=`
 #xdr h1,#xdr h2,#xdr h3{font-family:Inter,system-ui,sans-serif!important}
 #xdr h1{font-weight:700;font-size:clamp(40px,7.4vw,96px);line-height:1.04;letter-spacing:-.035em;margin:0;color:#f5f5f7}
 #xdr h1 em{font-style:normal;background:linear-gradient(90deg,#ffd27a,#ff8a5c 40%,#c77dff 75%,#6ab8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#xdr .xs-year{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,54px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;opacity:0;color:#fff;text-shadow:0 0 30px rgba(150,170,255,.45);pointer-events:none}
+#xdr .xs-year{position:absolute;left:0;right:0;bottom:19vh;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,54px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;opacity:0;color:#fff;text-shadow:0 0 30px rgba(150,170,255,.45);pointer-events:none}
 #xdr .xs-year em{display:block;font-style:normal;font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:0;color:#c7cbe0;margin-top:8px;text-shadow:none}
 #xdr .xs-year small{display:block;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#86868b;margin-bottom:6px;text-shadow:none}
-#xdr .xs-stat{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:clamp(15px,1.5vw,19px);color:#a1a1a6;opacity:0;pointer-events:none}
+#xdr .xs-stat{position:absolute;left:0;right:0;bottom:10vh;text-align:center;font-size:clamp(15px,1.5vw,19px);color:#a1a1a6;opacity:0;pointer-events:none}
 #xdr .xs-stat b{color:#f5f5f7;font-weight:600}
 #xdr .xs-skip{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);color:#2997ff;font-size:15px;text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit;z-index:2}
 #xdr .xs-skip:hover{text-decoration:underline}
@@ -123,7 +123,7 @@ function build(){
   var a=arm+sp+rnd;gp[j*3]=Math.cos(a)*rr+(Math.random()-.5)*.3;gp[j*3+1]=(Math.random()-.5)*(.5-rr*.03)*Math.max(.15,1-rr/10);gp[j*3+2]=Math.sin(a)*rr+(Math.random()-.5)*.3;
   var cc=inC.clone().lerp(outC,rr/10);if(Math.random()<.06)cc=pk.clone();gc[j*3]=cc.r;gc[j*3+1]=cc.g;gc[j*3+2]=cc.b}
  var gg=new T.BufferGeometry();gg.setAttribute("position",new T.BufferAttribute(gp,3));gg.setAttribute("color",new T.BufferAttribute(gc,3));
- gal=new T.Points(gg,new T.PointsMaterial({size:.09,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gal.rotation.x=.12;scene.add(gal);
+ gal=new T.Points(gg,new T.PointsMaterial({size:.12,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gal.rotation.x=.12;scene.add(gal);
  var core=sprite(glowTex([[0,"rgba(255,240,210,1)"],[.2,"rgba(255,200,140,.6)"],[1,"rgba(255,160,90,0)"]]),5,.9);gal.add(core);
  /* nebulose */
  [["rgba(170,90,255,.55)",-14,4,-22,26],["rgba(255,90,170,.45)",18,-6,-30,30],["rgba(60,200,255,.4)",-24,-8,10,24],["rgba(255,170,80,.35)",26,10,4,22]].forEach(function(q){var s=sprite(glowTex([[0,q[0]],[1,"rgba(0,0,0,0)"]]),q[4],.7);s.position.set(q[1],q[2],q[3]);scene.add(s);neb.push(s)});
@@ -161,7 +161,7 @@ function draw(t){
  cam.lookAt(lerp(0,w.x,d),lerp(0,w.y,d),lerp(0,w.z,d));
  var es=ease(clamp((P-.58)/.32,0,1));earth.position.copy(w);halo.position.copy(w);earth.scale.setScalar(Math.max(.0001,es));halo.scale.setScalar(Math.max(.0001,es*2.62));earth.rotation.y=tt*.05+P*3;
  sun.position.copy(w).add(new T.Vector3(-1.6,.3,-2.2));sun.material.opacity=clamp((P-.4)*5,0,1)*clamp((1-P)*6+.3,0,1);sun.scale.setScalar(.6+1.6*clamp((P-.4)*2,0,1));
- gal.material.opacity=1-.6*es;
+ gal.material.opacity=1-.85*es;
  R.render(scene,cam)}
 /* parole che si accendono */
 function words_(){var r=S.querySelector(".xs-w").getBoundingClientRect(),vh=innerHeight;var p=clamp((vh*.85-r.top)/(r.height+vh*.35),0,1),n=Math.round(p*spans.length);for(var i=0;i<spans.length;i++)spans[i].classList.toggle("on",i<n)}
