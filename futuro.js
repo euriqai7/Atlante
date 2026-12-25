@@ -138,7 +138,7 @@ if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRec
  #rows .dot:hover{box-shadow:0 0 0 1px #fff,0 0 16px 2px var(--glow,rgba(77,232,255,.9));transform:scale(1.35)}
  .fx-lev{box-shadow:0 14px 34px -14px rgba(0,0,0,.65),0 0 0 1px rgba(77,232,255,.10),0 0 24px -8px rgba(77,232,255,.25)!important;border-radius:14px}
  `;document.head.appendChild(st2);
- const SKIP="#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,script,style,.dot,#rows,#trk,#rul,#labs,.t3wrap,#t3d,#linea,#tfit,#tzo,#tzi,#tzr,#tsel,#slice,#slh";
+ const SKIP="#xdr,#wdx,#wdx-btn,#fx-orbs,#fx-toast,#md,.md,dialog,[role=dialog],input,select,textarea,option,script,style,.dot,#rows,#trk,#rul,#labs,.t3wrap,#t3d,#linea,#tfit,#tzo,#tzi,#tzr,#tsel,#slice,#slh";
  /* chi contiene elementi fissi o adesivi non può muoversi, altrimenti li sposterebbe */
  const lock=new Set();
  function scanLocks(){lock.clear();document.querySelectorAll("body *").forEach(e=>{const p=getComputedStyle(e).position;if(p==="fixed"||p==="sticky"){lock.add(e);let a=e.parentElement;while(a){lock.add(a);a=a.parentElement}}})}
