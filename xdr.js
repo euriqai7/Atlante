@@ -1,4 +1,4 @@
-/* Atlante – prologo cinematografico (nero assoluto, titolo grande, globo che si accende con lo scorrimento) */
+/* Atlante – prologo cinematografico: l'universo dal Big Bang alla Terra, con lo scorrimento */
 (function(){
 "use strict";
 if(document.getElementById("xdr"))return;
@@ -14,7 +14,8 @@ var css=`
 #xdr h1,#xdr h2,#xdr h3{font-family:Inter,system-ui,sans-serif!important}
 #xdr h1{font-weight:700;font-size:clamp(40px,7.4vw,96px);line-height:1.04;letter-spacing:-.035em;margin:0;color:#f5f5f7}
 #xdr h1 em{font-style:normal;background:linear-gradient(90deg,#ffd27a,#ff8a5c 40%,#c77dff 75%,#6ab8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#xdr .xs-year{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;opacity:0;color:#fff;text-shadow:0 0 30px rgba(255,200,120,.35);pointer-events:none}
+#xdr .xs-year{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,54px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;opacity:0;color:#fff;text-shadow:0 0 30px rgba(150,170,255,.45);pointer-events:none}
+#xdr .xs-year em{display:block;font-style:normal;font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:0;color:#c7cbe0;margin-top:8px;text-shadow:none}
 #xdr .xs-year small{display:block;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#86868b;margin-bottom:6px;text-shadow:none}
 #xdr .xs-stat{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:clamp(15px,1.5vw,19px);color:#a1a1a6;opacity:0;pointer-events:none}
 #xdr .xs-stat b{color:#f5f5f7;font-weight:600}
@@ -63,8 +64,8 @@ var S=document.createElement("section");S.id="xdr";S.setAttribute("aria-label","
 S.innerHTML=
 '<div class="xs-stage"><div class="xs-sticky"><canvas aria-hidden="true"></canvas>'+
 '<div class="xs-head"><p class="xs-eye">Atlante sincronico del mondo</p><h1>Tutta la storia.<br><em>In un solo istante.</em></h1></div>'+
-'<div class="xs-year"><small>Anno</small><span>3500 a.C.</span></div>'+
-'<div class="xs-stat"><b class="xs-n">0</b> eventi accesi · <b>5</b> continenti · ogni fatto con <b>2 fonti</b></div>'+
+'<div class="xs-year"><small>Tempo</small><span>13,8 miliardi di anni fa<em>Il Big Bang</em></span></div>'+
+'<div class="xs-stat"><b class="xs-n">425</b> eventi · <b>5</b> continenti · ogni fatto con <b>2 fonti</b></div>'+
 '<button class="xs-skip" type="button">Salta la presentazione ↓</button></div></div>'+
 '<div class="xs-txt"><p class="xs-eye xr">Il metodo</p><h2 class="xr">A colpo d\u2019occhio. Con le prove.</h2><p class="xs-w">'+words+'</p></div>'+
 '<div class="xs-cards"><div class="xs-ct"><h2 class="xr">Esplora.</h2><div class="xs-arr"><button type="button" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-d="1" aria-label="Avanti">›</button></div></div><div class="xs-row">'+
@@ -97,50 +98,70 @@ function markReveal(){S.querySelectorAll(".xr").forEach(function(el){io.observe(
  document.querySelectorAll("section.band > h2, section.band .h2, section.band > header h2").forEach(function(el){if(el.closest("#xdr"))return;el.classList.add("xr");io.observe(el)})}
 markReveal();
 
-/* globo notturno */
-var T,R,scene,cam,earth,grp,halo,pts=[],ready=false,E=[];
+/* universo: dal Big Bang alla Terra */
+var T,R,scene,cam,gal,stars,earth,halo,sun,flash,neb=[],ready=false,TGT;
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-function glowTex(r,g,b){var c=document.createElement("canvas");c.width=c.height=64;var x=c.getContext("2d"),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.18,"rgba("+r+","+g+","+b+",.9)");gr.addColorStop(.5,"rgba("+r+","+g+","+b+",.25)");gr.addColorStop(1,"rgba("+r+","+g+","+b+",0)");x.fillStyle=gr;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)}
-function v3(la,lo,r){var p=(90-la)*Math.PI/180,t=(lo+180)*Math.PI/180;return new T.Vector3(-r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t))}
+function lerp(a,b,t){return a+(b-a)*t}
+function glowTex(stops){var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d"),gr=x.createRadialGradient(64,64,0,64,64,64);stops.forEach(function(s){gr.addColorStop(s[0],s[1])});x.fillStyle=gr;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
+function sprite(tex,s,op){var m=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:op==null?1:op}));m.scale.set(s,s,1);return m}
+var TAPPE=[[0,"13,8 miliardi di anni fa","Il Big Bang"],[.14,"oltre 13 miliardi di anni fa","Le prime stelle e le prime galassie"],[.42,"4,6 miliardi di anni fa","Nasce il Sole"],[.6,"4,5 miliardi di anni fa","Nasce la Terra"],[.78,"300.000 anni fa","Compare Homo sapiens"],[.9,"oggi","Tutta la storia dell\u2019umanità"]];
 function build(){
  T=window.THREE;if(!T)return false;
  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return false}
  R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setClearColor(0x000000,1);
- scene=new T.Scene();cam=new T.PerspectiveCamera(32,1,.1,100);
- grp=new T.Group();scene.add(grp);
+ scene=new T.Scene();cam=new T.PerspectiveCamera(50,1,.01,400);
+ var dot=glowTex([[0,"rgba(255,255,255,1)"],[.25,"rgba(255,255,255,.6)"],[1,"rgba(255,255,255,0)"]]);
+ /* stelle di fondo */
+ var n=7000,p=new Float32Array(n*3),c=new Float32Array(n*3),col=new T.Color();
+ for(var i=0;i<n;i++){var r=60+Math.random()*120,th=Math.random()*6.2832,ph=Math.acos(2*Math.random()-1);p[i*3]=r*Math.sin(ph)*Math.cos(th);p[i*3+1]=r*Math.cos(ph);p[i*3+2]=r*Math.sin(ph)*Math.sin(th);col.setHSL(Math.random()<.5?.6:.1,.5,.75+Math.random()*.25);c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b}
+ var g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(p,3));g.setAttribute("color",new T.BufferAttribute(c,3));
+ stars=new T.Points(g,new T.PointsMaterial({size:.9,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:true}));scene.add(stars);
+ /* galassia a spirale */
+ var m=26000,gp=new Float32Array(m*3),gc=new Float32Array(m*3),inC=new T.Color("#ffcf8a"),outC=new T.Color("#6aa8ff"),pk=new T.Color("#ff7ad9");
+ for(var j=0;j<m;j++){var rr=Math.pow(Math.random(),1.6)*10,arm=(j%4)*Math.PI/2,sp=rr*.55,rnd=Math.pow(Math.random(),3)*(Math.random()<.5?1:-1)*(.35+rr*.08);
+  var a=arm+sp+rnd;gp[j*3]=Math.cos(a)*rr+(Math.random()-.5)*.3;gp[j*3+1]=(Math.random()-.5)*(.5-rr*.03)*Math.max(.15,1-rr/10);gp[j*3+2]=Math.sin(a)*rr+(Math.random()-.5)*.3;
+  var cc=inC.clone().lerp(outC,rr/10);if(Math.random()<.06)cc=pk.clone();gc[j*3]=cc.r;gc[j*3+1]=cc.g;gc[j*3+2]=cc.b}
+ var gg=new T.BufferGeometry();gg.setAttribute("position",new T.BufferAttribute(gp,3));gg.setAttribute("color",new T.BufferAttribute(gc,3));
+ gal=new T.Points(gg,new T.PointsMaterial({size:.09,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gal.rotation.x=.12;scene.add(gal);
+ var core=sprite(glowTex([[0,"rgba(255,240,210,1)"],[.2,"rgba(255,200,140,.6)"],[1,"rgba(255,160,90,0)"]]),5,.9);gal.add(core);
+ /* nebulose */
+ [["rgba(170,90,255,.55)",-14,4,-22,26],["rgba(255,90,170,.45)",18,-6,-30,30],["rgba(60,200,255,.4)",-24,-8,10,24],["rgba(255,170,80,.35)",26,10,4,22]].forEach(function(q){var s=sprite(glowTex([[0,q[0]],[1,"rgba(0,0,0,0)"]]),q[4],.7);s.position.set(q[1],q[2],q[3]);scene.add(s);neb.push(s)});
+ /* lampo iniziale */
+ flash=sprite(glowTex([[0,"rgba(255,255,255,1)"],[.15,"rgba(255,240,220,.9)"],[.5,"rgba(200,170,255,.3)"],[1,"rgba(0,0,0,0)"]]),30,1);scene.add(flash);
+ /* il Sole e la Terra, in un braccio della galassia */
+ TGT=new T.Vector3(Math.cos(.9+3.6)*6.5,0,Math.sin(.9+3.6)*6.5);
+ sun=sprite(glowTex([[0,"rgba(255,255,240,1)"],[.12,"rgba(255,230,150,.95)"],[.4,"rgba(255,170,60,.35)"],[1,"rgba(255,120,30,0)"]]),1,0);sun.position.copy(TGT).add(new T.Vector3(-1.2,.25,-1.6));scene.add(sun);
  var tl=new T.TextureLoader();tl.setCrossOrigin("anonymous");
- var tex=tl.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg",function(){draw()});
- earth=new T.Mesh(new T.SphereGeometry(1,96,64),new T.MeshBasicMaterial({map:tex,color:0xffffff}));grp.add(earth);
- var hc=document.createElement("canvas");hc.width=hc.height=256;var hx=hc.getContext("2d"),hg=hx.createRadialGradient(128,128,0,128,128,128);hg.addColorStop(0,"rgba(90,160,255,0)");hg.addColorStop(.74,"rgba(90,160,255,0)");hg.addColorStop(.79,"rgba(120,180,255,.55)");hg.addColorStop(.86,"rgba(80,150,255,.14)");hg.addColorStop(1,"rgba(80,150,255,0)");hx.fillStyle=hg;hx.fillRect(0,0,256,256);
- halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(hc),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));halo.scale.set(2.62,2.62,1);scene.add(halo);
- var gold=glowTex(255,196,110),white=glowTex(255,250,235);
- E=((window.__ATL&&__ATL.E)||[]).filter(function(e){return isFinite(e.la)&&isFinite(e.lo)}).sort(function(a,b){return a.y-b.y});
- E.forEach(function(e,i){var s=new T.Sprite(new T.SpriteMaterial({map:gold,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));s.position.copy(v3(e.la,e.lo,1.012));s.visible=false;s.userData={y:e.y,ph:Math.random()*6.28,w:white,g:gold};grp.add(s);pts.push(s)});
- var ne=S.querySelector(".xs-ne");if(ne&&E.length)ne.textContent=E.length;
+ var tex=tl.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg");
+ earth=new T.Mesh(new T.SphereGeometry(1,96,64),new T.MeshBasicMaterial({map:tex}));earth.position.copy(TGT);earth.scale.setScalar(.0001);scene.add(earth);
+ halo=sprite(glowTex([[0,"rgba(90,160,255,0)"],[.74,"rgba(90,160,255,0)"],[.79,"rgba(120,180,255,.55)"],[.86,"rgba(80,150,255,.14)"],[1,"rgba(80,150,255,0)"]]),.0001,1);halo.position.copy(TGT);scene.add(halo);
+ var ne=((window.__ATL&&__ATL.E)||[]).length;if(nEl&&ne)nEl.textContent=ne;
  ready=true;size();return true}
 function size(){if(!R)return;var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
-var P=0,lastY=null;
 function prog(){var r=stage.getBoundingClientRect(),tot=r.height-innerHeight;return tot>0?clamp(-r.top/tot,0,1):0}
+var lastT=-1;
 function draw(t){
- P=RM?.55:prog();
- /* testo */
+ var P=RM?.55:prog();
  var a=clamp(1-P*4,0,1);head.style.opacity=a;head.style.transform="translateY("+(-P*140)+"px) scale("+(1-P*.15)+")";head.style.filter="blur("+(P*20).toFixed(1)+"px)";
- var yp=ease(clamp((P-.18)/.64,0,1)),Y=-3500+(2026+3500)*yp;
- yearEl.style.opacity=clamp((P-.12)*6,0,1)*clamp((1-P)*8,0,1);yearT.textContent=fy(Y);
- stat.style.opacity=clamp((P-.82)*8,0,1);
+ var k=0;for(var i=0;i<TAPPE.length;i++)if(P>=TAPPE[i][0])k=i;
+ if(k!==lastT){lastT=k;yearT.innerHTML=TAPPE[k][1]+'<em>'+TAPPE[k][2]+'</em>'}
+ yearEl.style.opacity=clamp((P-.04)*8,0,1);
+ stat.style.opacity=clamp((P-.9)*10,0,1);
  if(!ready)return;
- var mob=innerWidth<700;
- /* il globo sale dal basso e cresce fino a riempire lo schermo */
- var g=ease(clamp(P/.85,0,1));
- var d0=mob?11:8.6,d1=mob?5.6:4.1;cam.position.set(0,0,d0+(d1-d0)*g);
- var oy=(mob?-1.05:-1.15)*(1-g);grp.position.y=oy;halo.position.y=oy;
- cam.lookAt(0,0,0);
- var tt=(t||performance.now())/1000;
- grp.rotation.y=-2.2+P*6.2832+(RM?0:tt*.02);grp.rotation.x=.32-.18*g;
- var on=0,sz=mob?.07:.055;
- for(var i=0;i<pts.length;i++){var s=pts[i],u=s.userData;if(u.y<=Y){s.visible=true;on++;var age=Y-u.y,fresh=age<120;s.material.map=fresh?u.w:u.g;var k=(fresh?1.9:1)*(1+.25*Math.sin(tt*2+u.ph));s.scale.set(sz*k,sz*k,1);s.material.opacity=fresh?1:.85}else s.visible=false}
- nEl.textContent=on;
+ var tt=(t||performance.now())/1000,mob=innerWidth<700;
+ /* espansione dal Big Bang */
+ var ex=ease(clamp(P/.3,0,1));gal.scale.setScalar(.05+.95*ex);gal.rotation.y=tt*.03+P*1.2;
+ flash.material.opacity=clamp(1-P*7,0,1);flash.scale.setScalar(30+P*120);
+ stars.material.opacity=clamp(P*6,0,1);neb.forEach(function(s){s.material.opacity=.7*clamp((P-.05)*5,0,1)});
+ /* la camera: da fuori la galassia fino alla Terra */
+ var w=TGT.clone().applyAxisAngle(new T.Vector3(0,1,0),gal.rotation.y).applyAxisAngle(new T.Vector3(1,0,0),gal.rotation.x).multiplyScalar(gal.scale.x);
+ var d=ease(clamp((P-.35)/.55,0,1)),far=mob?34:26;
+ var cx=lerp(0,w.x,d),cy=lerp(far*.62,w.y+.35,d),cz=lerp(far,w.z+(mob?4.2:3.2),d);cam.position.set(cx,cy,cz);
+ cam.lookAt(lerp(0,w.x,d),lerp(0,w.y,d),lerp(0,w.z,d));
+ var es=ease(clamp((P-.58)/.32,0,1));earth.position.copy(w);halo.position.copy(w);earth.scale.setScalar(Math.max(.0001,es));halo.scale.setScalar(Math.max(.0001,es*2.62));earth.rotation.y=tt*.05+P*3;
+ sun.position.copy(w).add(new T.Vector3(-1.6,.3,-2.2));sun.material.opacity=clamp((P-.4)*5,0,1)*clamp((1-P)*6+.3,0,1);sun.scale.setScalar(.6+1.6*clamp((P-.4)*2,0,1));
+ gal.material.opacity=1-.6*es;
  R.render(scene,cam)}
 /* parole che si accendono */
 function words_(){var r=S.querySelector(".xs-w").getBoundingClientRect(),vh=innerHeight;var p=clamp((vh*.85-r.top)/(r.height+vh*.35),0,1),n=Math.round(p*spans.length);for(var i=0;i<spans.length;i++)spans[i].classList.toggle("on",i<n)}
