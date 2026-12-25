@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 if(document.getElementById("hub"))return;
-var NIGHT="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg";
+var NIGHT="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg",DAY="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg";
 var ERE=[
 {k:"or",n:"Origini umane",d:"7 milioni – 300.000 a.C.",ic:"🦴",g:"linear-gradient(135deg,#5b4636,#c9a36b)",pos:"l:2;t:63",go:{sec:"origini"}},
 {k:"hs",n:"Homo sapiens",d:"300.000 – 12.000 a.C.",ic:"🦬",g:"linear-gradient(135deg,#6b3a1f,#d9a066)",pos:"l:1;t:41",go:{sec:"origini"}},
@@ -28,11 +28,11 @@ var css=`
 #hub .hb-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
 #hub .hb-nav button.on{background:rgba(10,132,255,.18);color:#5ac8fa}
 #hub .hb-srch{width:52px;height:52px;border-radius:50%;border:1px solid #2c2c2e;background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;flex:0 0 auto}
-#hub .hb-stage{position:relative;z-index:2;max-width:1280px;height:min(74vw,720px);margin:0 auto}
+#hub .hb-stage{position:relative;z-index:2;max-width:1280px;height:min(62vw,640px);margin:0 auto}
 #hub .hb-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#hub .hb-globe{position:absolute;left:50%;top:52%;width:min(36vw,440px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000 url(${NIGHT}) 0 0/200% 100% repeat-x;box-shadow:inset -40px -30px 80px rgba(0,0,0,.85),inset 18px 12px 50px rgba(120,180,255,.25),0 0 60px rgba(70,140,255,.55),0 0 140px rgba(150,80,255,.25);animation:hbspin 90s linear infinite}
+#hub .hb-globe{position:absolute;left:50%;top:52%;width:min(36vw,440px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(${NIGHT}) 0 0/200% 100% repeat-x,url(${DAY}) 0 0/200% 100% repeat-x #04122e;background-blend-mode:screen;filter:saturate(1.25) brightness(.95);box-shadow:inset -40px -30px 80px rgba(0,0,0,.85),inset 18px 12px 50px rgba(120,180,255,.25),0 0 60px rgba(70,140,255,.55),0 0 140px rgba(150,80,255,.25);animation:hbspin 90s linear infinite}
 #hub .hb-globe::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(140,190,255,.55);box-shadow:0 0 24px rgba(120,170,255,.6)}
-@keyframes hbspin{from{background-position:0 0}to{background-position:-200% 0}}
+@keyframes hbspin{from{background-position:0 0,0 0}to{background-position:-200% 0,-200% 0}}
 #hub .hb-play{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(14vw,170px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;color:#fff;background:radial-gradient(circle,rgba(10,20,50,.75) 58%,transparent 60%),conic-gradient(from 0deg,#ffd27a,#ff8a5c,#c77dff,#6ab8ff,#ffd27a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 clamp(13px,1.4vw,18px)/1.15 Inter,system-ui,sans-serif;box-shadow:0 0 40px rgba(199,125,255,.5);transition:transform .3s}
 #hub .hb-play:hover{transform:translate(-50%,-50%) scale(1.06)}
 #hub .hb-play b{font-size:clamp(26px,3vw,40px);line-height:1}
@@ -50,6 +50,7 @@ var css=`
 #hub .hb-menu a{display:block;color:#f5f5f7;text-decoration:none;padding:10px 14px;border-radius:12px;font-size:15px}
 #hub .hb-menu a:hover{background:#1d1d1f}
 #hub .hb-note{position:relative;z-index:3;text-align:center;color:#86868b;font-size:12px;margin-top:14px}
+body.hb-on #dock,body.hb-on #wdx-btn{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
 @media (max-width:820px){
 #hub .hb-top{flex-wrap:wrap;gap:10px;padding:14px}#hub .hb-logo{font-size:20px}#hub .hb-logo small{font-size:18px}#hub .hb-logo span:first-child{font-size:30px}
 #hub .hb-nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}#hub .hb-nav button{flex:0 0 auto;padding:8px 10px;font-size:12px}
@@ -83,6 +84,7 @@ H.innerHTML='<div class="hb-top"><div class="hb-logo"><span aria-hidden="true">�
  '<p class="hb-note">Tocca un\u2019epoca per entrarci, una disciplina per la sua storia. Ogni fatto con le sue fonti.</p>';
 var hdr=document.querySelector("header.top");if(!hdr)return;hdr.parentNode.insertBefore(H,hdr);
 var menu=H.querySelector(".hb-menu");
+new IntersectionObserver(function(es){document.body.classList.toggle("hb-on",es[0].isIntersecting)},{threshold:.25}).observe(H);
 function to(id){var el=id==="home"?H:document.getElementById(id);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==="home"?0:60),behavior:"smooth"})}
 function globe(y,mode,play){try{if(y!=null&&window.__ATLX)__ATLX.setY(y)}catch(e){}if(!window.__GX)return;__GX.open();setTimeout(function(){if(mode){var b=document.querySelector('#gx-md [data-m="'+mode+'"]');if(b)b.click()}if(play){var p=document.getElementById("gx-pl");if(p&&p.textContent.indexOf("▶")>=0)p.click()}},900)}
 H.querySelector(".hb-nav").addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(!b)return;var g=b.dataset.go;
