@@ -9,6 +9,7 @@ const T=(it,en)=>EN&&en?en:it;
 if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-en.js?v=2";document.head.appendChild(e)}
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
 wait();
+{const cs=document.createElement("script");cs.src="cultura.js?v=1";cs.defer=true;document.head.appendChild(cs)}
 
 function init(){
 const V=window.__VT, M=window.__VTMETA;
