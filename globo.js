@@ -146,7 +146,7 @@ function buildCosmo(){clearLabs();while(pins.children.length)pins.remove(pins.ch
   const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
   const m=new T.Mesh(new T.SphereGeometry(r,32,24),new T.MeshBasicMaterial({map:t}));m.userData={k,n,ring,ang,sp:.05+.12/ring,tilt:.25*Math.sin(i)};cosmo.add(m);
   const orb=new T.Mesh(new T.RingGeometry(ring-.004,ring+.004,128),new T.MeshBasicMaterial({color:0x4de8ff,transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false}));orb.rotation.x=Math.PI/2;cosmo.add(orb);
-  const lab=mkLabel(`${SUBN[k]} · ${n}`,false);lab.material.sizeAttenuation=false;lab.userData.h=.026;lab.userData.planet=m;cosmo.add(lab)});
+  const lab=mkLabel(`${SUBN[k]} · ${n}`,false);lab.material.sizeAttenuation=false;lab.userData.h=.021;lab.userData.planet=m;cosmo.add(lab)});
  const el=mkLabel("TERRA",false);el.material.sizeAttenuation=false;el.userData.h=.024;el.position.set(0,-.62,0);cosmo.add(el)}
 /* interazione */
 const rc=new T.Raycaster(),mp=new T.Vector2();
@@ -174,7 +174,7 @@ function click(e){ray(e);const I=$("#gx-i");
  <div class="gsrc">🟡 Confini ricostruiti e semplificati: indicativi, non esatti.</div>`;
  I.querySelectorAll(".ev").forEach(d=>d.onclick=()=>{const id=+d.dataset.id;close();const a=A();if(a){a.select(id,true);a.openModal&&a.openModal(id)}})}
 $("#gx-md").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;ov.querySelectorAll("#gx-md button").forEach(x=>x.classList.toggle("on",x===b));$("#gx-i").hidden=true;
- if(MODE!=="cosmo"&&cosmo){sc.remove(cosmo);cosmo=null}if(MODE==="cosmo"){dist=innerWidth<700?8.5:5.6;pitch=.35}else{dist=innerWidth<700?4.6:3.35}paint()});
+ if(MODE!=="cosmo"&&cosmo){sc.remove(cosmo);cosmo=null}if(MODE==="cosmo"){dist=innerWidth<700?9.5:6.8;pitch=.35}else{dist=innerWidth<700?4.6:3.35}paint()});
 /* anno */
 function setYear(y,from){Y=Math.max(-3500,Math.min(2026,Math.round(y)));$("#gx-y").textContent=fy(Y);$("#gx-r").value=Y;
  ov.querySelectorAll("#gx-e button").forEach(b=>b.classList.toggle("on",+b.dataset.y===Y));
