@@ -59,7 +59,7 @@ var css2=`
 @media (max-width:820px){
 #hub .hb-grid{grid-template-columns:1fr 1fr;grid-auto-rows:34vw;gap:12px;padding:0 14px}
 #hub .hb-grid .hb-t{grid-column:auto!important;grid-row:auto!important;transform:none!important}
-#hub .hb-gc{grid-column:1/-1!important;grid-row:auto!important;height:78vw}
+#hub .hb-gc{grid-column:1/-1!important;grid-row:auto!important;height:78vw;order:-1}
 #hub .hb-gc .hb-globe,#hub .hb-gc .hb-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}#hub .hb-gc .hb-globe{width:66vw}#hub .hb-gc .hb-play{width:28vw}
 #hub .hb-ttl h2{padding:8px 22px}
 #hub .hb-t .lb{font-size:14px;bottom:8px;padding:6px 12px 6px 6px}}
