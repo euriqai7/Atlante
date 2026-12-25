@@ -223,7 +223,7 @@ html.xa #md a{color:#2997ff!important}
 html.xa ::selection{background:#0071e3;color:#fff}
 `;
 var st=document.createElement("style");st.id="xa-tema";st.textContent=css;document.head.appendChild(st);
-var EYE={oggi:"Oggi",chiedi:"Assistente",griglia:"Confronta",linea:"Il tempo",doppia:"Tempo e spazio",popolo:"Vita quotidiana",epoche:"Epoche",confronto:"Confronto",aree:"Aree del mondo",protagonisti:"Persone",scuola:"Per la scuola",globo:"Il pianeta",rete:"Connessioni",gioca:"Gioca","controfattuali":"E se…",editor:"I tuoi contenuti",passaporto:"Passaporto",origini:"Prima della storia","mappa-storica":"Mappe",musei:"Collezioni"};
+var EYE={arti:"Le arti",oggi:"Oggi",chiedi:"Assistente",griglia:"Confronta",linea:"Il tempo",doppia:"Tempo e spazio",popolo:"Vita quotidiana",epoche:"Epoche",confronto:"Confronto",aree:"Aree del mondo",protagonisti:"Persone",scuola:"Per la scuola",globo:"Il pianeta",rete:"Connessioni",gioca:"Gioca","controfattuali":"E se…",editor:"I tuoi contenuti",passaporto:"Passaporto",origini:"Prima della storia","mappa-storica":"Mappe",musei:"Collezioni"};
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll("section.band").forEach(function(sec){if(sec.closest("#xdr"))return;var h=sec.querySelector("h2");if(!h)return;
  if(EYE[sec.id]&&!sec.querySelector(".xa-eye")){var p=document.createElement("p");p.className="xa-eye xr";p.textContent=EYE[sec.id];h.parentNode.insertBefore(p,h);io2.observe(p)}
