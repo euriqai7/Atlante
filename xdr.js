@@ -47,6 +47,7 @@ var css=`
 #xdr .xs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 22px;position:relative;z-index:1}
 #xdr .xs-chips a{color:#f5f5f7;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:980px;background:#1d1d1f;border:1px solid #2c2c2e}
 #xdr .xs-chips a:hover{background:#2c2c2e}
+body.xs-on #dock,body.xs-on #wdx-btn,body.xs-on #fx-orbs,body.xs-on #fx-toast{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
 .xr{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
 .xr.in{opacity:1;transform:none;filter:none}
 @media (max-width:700px){#xdr .xs-stage{height:260vh}#xdr .xs-head{top:11vh}#xdr .xs-card{min-height:460px}#xdr .xs-arr{display:none}}
@@ -110,9 +111,9 @@ function build(){
  grp=new T.Group();scene.add(grp);
  var tl=new T.TextureLoader();tl.setCrossOrigin("anonymous");
  var tex=tl.load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg",function(){draw()});
- earth=new T.Mesh(new T.SphereGeometry(1,96,64),new T.MeshBasicMaterial({map:tex,color:0xc9d6ee}));grp.add(earth);
- var hc=document.createElement("canvas");hc.width=hc.height=256;var hx=hc.getContext("2d"),hg=hx.createRadialGradient(128,128,90,128,128,128);hg.addColorStop(0,"rgba(80,150,255,.0)");hg.addColorStop(.72,"rgba(80,150,255,.55)");hg.addColorStop(1,"rgba(80,150,255,0)");hx.fillStyle=hg;hx.fillRect(0,0,256,256);
- halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(hc),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));halo.scale.set(2.95,2.95,1);scene.add(halo);
+ earth=new T.Mesh(new T.SphereGeometry(1,96,64),new T.MeshBasicMaterial({map:tex,color:0xffffff}));grp.add(earth);
+ var hc=document.createElement("canvas");hc.width=hc.height=256;var hx=hc.getContext("2d"),hg=hx.createRadialGradient(128,128,0,128,128,128);hg.addColorStop(0,"rgba(90,160,255,0)");hg.addColorStop(.74,"rgba(90,160,255,0)");hg.addColorStop(.79,"rgba(120,180,255,.55)");hg.addColorStop(.86,"rgba(80,150,255,.14)");hg.addColorStop(1,"rgba(80,150,255,0)");hx.fillStyle=hg;hx.fillRect(0,0,256,256);
+ halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(hc),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));halo.scale.set(2.62,2.62,1);scene.add(halo);
  var gold=glowTex(255,196,110),white=glowTex(255,250,235);
  E=((window.__ATL&&__ATL.E)||[]).filter(function(e){return isFinite(e.la)&&isFinite(e.lo)}).sort(function(a,b){return a.y-b.y});
  E.forEach(function(e,i){var s=new T.Sprite(new T.SpriteMaterial({map:gold,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));s.position.copy(v3(e.la,e.lo,1.012));s.visible=false;s.userData={y:e.y,ph:Math.random()*6.28,w:white,g:gold};grp.add(s);pts.push(s)});
@@ -136,7 +137,7 @@ function draw(t){
  var oy=(mob?-1.05:-1.15)*(1-g);grp.position.y=oy;halo.position.y=oy;
  cam.lookAt(0,0,0);
  var tt=(t||performance.now())/1000;
- grp.rotation.y=-1.2+P*3.4+(RM?0:tt*.02);grp.rotation.x=.32-.18*g;
+ grp.rotation.y=-2.2+P*3.2+(RM?0:tt*.02);grp.rotation.x=.32-.18*g;
  var on=0,sz=mob?.07:.055;
  for(var i=0;i<pts.length;i++){var s=pts[i],u=s.userData;if(u.y<=Y){s.visible=true;on++;var age=Y-u.y,fresh=age<120;s.material.map=fresh?u.w:u.g;var k=(fresh?1.9:1)*(1+.25*Math.sin(tt*2+u.ph));s.scale.set(sz*k,sz*k,1);s.material.opacity=fresh?1:.85}else s.visible=false}
  nEl.textContent=on;
@@ -144,7 +145,7 @@ function draw(t){
 /* parole che si accendono */
 function words_(){var r=S.querySelector(".xs-w").getBoundingClientRect(),vh=innerHeight;var p=clamp((vh*.85-r.top)/(r.height+vh*.35),0,1),n=Math.round(p*spans.length);for(var i=0;i<spans.length;i++)spans[i].classList.toggle("on",i<n)}
 var vis=true,raf=0;
-new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)loop()}).observe(stage);
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;document.body.classList.toggle("xs-on",vis);if(vis&&!raf)loop()}).observe(stage);
 function loop(){raf=0;if(!vis)return;draw();if(!RM)raf=requestAnimationFrame(loop)}
 addEventListener("scroll",function(){words_();if(RM)draw()},{passive:true});
 addEventListener("resize",size);
