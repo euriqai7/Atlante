@@ -11,7 +11,8 @@ var css=`
 #xdr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #xdr .xs-head{position:absolute;left:0;right:0;top:13vh;text-align:center;padding:0 20px;will-change:transform,opacity,filter;pointer-events:none}
 #xdr .xs-eye{font-size:clamp(15px,1.6vw,21px);font-weight:600;letter-spacing:.01em;color:#f5f5f7;margin:0 0 12px}
-#xdr h1{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(40px,7.4vw,96px);line-height:1.04;letter-spacing:-.035em;margin:0;color:#f5f5f7}
+#xdr h1,#xdr h2,#xdr h3{font-family:Inter,system-ui,sans-serif!important}
+#xdr h1{font-weight:700;font-size:clamp(40px,7.4vw,96px);line-height:1.04;letter-spacing:-.035em;margin:0;color:#f5f5f7}
 #xdr h1 em{font-style:normal;background:linear-gradient(90deg,#ffd27a,#ff8a5c 40%,#c77dff 75%,#6ab8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #xdr .xs-year{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;opacity:0;color:#fff;text-shadow:0 0 30px rgba(255,200,120,.35);pointer-events:none}
 #xdr .xs-year small{display:block;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#86868b;margin-bottom:6px;text-shadow:none}
@@ -39,7 +40,7 @@ var css=`
 #xdr .xs-card .k{font-size:14px;font-weight:600;color:#86868b;margin:0 0 10px}
 #xdr .xs-card h3{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:700;color:#f5f5f7}
 #xdr .xs-card p{font-size:17px;line-height:1.45;color:#a1a1a6;margin:0}
-#xdr .xs-card .big{font-size:clamp(64px,7vw,92px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:auto 0 6px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+#xdr .xs-card .big{display:block;text-align:left;font-family:Inter,system-ui,sans-serif!important;font-size:clamp(64px,7vw,92px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:auto 0 6px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 #xdr .xs-card .sm{font-size:14px;color:#86868b;margin-bottom:22px}
 #xdr .xs-card .glow{position:absolute;inset:auto -30% -40% -30%;height:70%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.28;filter:blur(10px);pointer-events:none}
 #xdr .xs-pill{align-self:flex-start;background:#0071e3;color:#fff;border:0;border-radius:980px;padding:11px 22px;font-size:16px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;position:relative;z-index:1}
@@ -133,11 +134,11 @@ function draw(t){
  var mob=innerWidth<700;
  /* il globo sale dal basso e cresce fino a riempire lo schermo */
  var g=ease(clamp(P/.85,0,1));
- var d0=mob?11:8.6,d1=mob?4.4:3.25;cam.position.set(0,0,d0+(d1-d0)*g);
+ var d0=mob?11:8.6,d1=mob?5.6:4.1;cam.position.set(0,0,d0+(d1-d0)*g);
  var oy=(mob?-1.05:-1.15)*(1-g);grp.position.y=oy;halo.position.y=oy;
  cam.lookAt(0,0,0);
  var tt=(t||performance.now())/1000;
- grp.rotation.y=-2.2+P*3.2+(RM?0:tt*.02);grp.rotation.x=.32-.18*g;
+ grp.rotation.y=-2.2+P*6.2832+(RM?0:tt*.02);grp.rotation.x=.32-.18*g;
  var on=0,sz=mob?.07:.055;
  for(var i=0;i<pts.length;i++){var s=pts[i],u=s.userData;if(u.y<=Y){s.visible=true;on++;var age=Y-u.y,fresh=age<120;s.material.map=fresh?u.w:u.g;var k=(fresh?1.9:1)*(1+.25*Math.sin(tt*2+u.ph));s.scale.set(sz*k,sz*k,1);s.material.opacity=fresh?1:.85}else s.visible=false}
  nEl.textContent=on;
