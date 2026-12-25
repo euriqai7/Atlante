@@ -81,9 +81,9 @@ var css=`
 #hub .hb-srch{width:52px;height:52px;border-radius:50%;border:1px solid #2c2c2e;background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;flex:0 0 auto}
 #hub .hb-stage{position:relative;z-index:2;max-width:1280px;height:min(62vw,640px);margin:0 auto}
 #hub .hb-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#hub .hb-globe{position:absolute;left:50%;top:52%;width:min(36vw,440px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(${NIGHT}) 0 0/200% 100% repeat-x,url(${DAY}) 0 0/200% 100% repeat-x #04122e;background-blend-mode:screen;filter:saturate(1.25) brightness(.95);box-shadow:inset -40px -30px 80px rgba(0,0,0,.85),inset 18px 12px 50px rgba(120,180,255,.25),0 0 60px rgba(70,140,255,.55),0 0 140px rgba(150,80,255,.25);animation:hbspin 90s linear infinite}
+#hub .hb-globe{position:absolute;left:50%;top:52%;width:min(36vw,440px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(${DAY}) 0 0/200% 100% repeat-x #04122e;filter:saturate(1.25) brightness(.95);box-shadow:inset -40px -30px 80px rgba(0,0,0,.85),inset 18px 12px 50px rgba(120,180,255,.25),0 0 60px rgba(70,140,255,.55),0 0 140px rgba(150,80,255,.25);animation:hbspin 90s linear infinite}
 #hub .hb-globe::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(140,190,255,.55);box-shadow:0 0 24px rgba(120,170,255,.6)}
-@keyframes hbspin{from{background-position:0 0,0 0}to{background-position:-200% 0,-200% 0}}
+@keyframes hbspin{from{background-position:0 0}to{background-position:-200% 0}}
 #hub .hb-play{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(14vw,170px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;color:#fff;background:radial-gradient(circle,rgba(10,20,50,.75) 58%,transparent 60%),conic-gradient(from 0deg,#ffd27a,#ff8a5c,#c77dff,#6ab8ff,#ffd27a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 clamp(13px,1.4vw,18px)/1.15 Inter,system-ui,sans-serif;box-shadow:0 0 40px rgba(199,125,255,.5);transition:transform .3s}
 #hub .hb-play:hover{transform:translate(-50%,-50%) scale(1.06)}
 #hub .hb-play b{font-size:clamp(26px,3vw,40px);line-height:1}
@@ -130,7 +130,7 @@ H.innerHTML='<div class="hb-top"><div class="hb-logo"><span aria-hidden="true">�
  '<ellipse cx="500" cy="560" rx="440" ry="360" fill="none" stroke="url(#hbg)" stroke-width="5" opacity=".5" filter="url(#hbf)"/><ellipse cx="500" cy="560" rx="440" ry="360" fill="none" stroke="url(#hbg)" stroke-width="2"/>'+
  '<ellipse cx="500" cy="760" rx="470" ry="70" fill="none" stroke="url(#hbg)" stroke-width="2" opacity=".8"/>'+
  [[140,345],[60,560],[95,730],[500,200],[860,345],[940,560],[905,730],[500,830]].map(function(c){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="7" fill="#9fd0ff" filter="url(#hbf)"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="4" fill="#e8f4ff"/>'}).join("")+'</svg>'+
- '<div class="hb-globe" role="img" aria-label="La Terra di notte"></div><button type="button" class="hb-play"><b aria-hidden="true">▶</b>Entra<br>nel tempo</button>'+
+ '<div class="hb-globe" role="img" aria-label="La Terra"></div><button type="button" class="hb-play"><b aria-hidden="true">▶</b>Entra<br>nel tempo</button>'+
  '<div class="hb-eras">'+ERE.map(function(e,i){return '<button type="button" class="hb-era" data-e="'+i+'" style="'+pos(e.pos)+';animation-delay:-'+(i*.8)+'s"><span class="th" style="background:'+e.g+'" aria-hidden="true">'+e.ic+'</span><span><b>'+e.n+'</b><small>'+e.d+'</small></span></button>'}).join("")+'</div></div>'+
  '<div class="hb-dock" role="toolbar" aria-label="Discipline">'+DIS.map(function(d,i){return '<button type="button" data-d="'+i+'"><span aria-hidden="true">'+d[0]+'</span>'+d[1]+'</button>'}).join("")+'</div>'+
  '<details class="hb-cr"><summary>Crediti delle immagini</summary><p>'+TL.map(function(x){return x.n+': <a href="'+FP(x.f)+'" target="_blank" rel="noopener">'+x.cr+'</a>'}).join(' · ')+'. Tutte da Wikimedia Commons, con licenza libera o di pubblico dominio.</p></details>'+
@@ -145,14 +145,14 @@ H.querySelector(".hb-nav").addEventListener("click",function(e){var b=e.target.c
  menu.style.display="none";to(g)});
 document.addEventListener("click",function(e){if(!e.target.closest(".hb-menu")&&!e.target.closest('[data-go="mondi"]'))menu.style.display="none"});
 H.querySelector(".hb-srch").onclick=function(){var f=document.getElementById("fnav");if(f){f.click();setTimeout(function(){var q=document.getElementById("fq");if(q)q.focus()},300)}};
-H.querySelector(".hb-play").onclick=function(){globe(-3500,"luci",true)};
+H.querySelector(".hb-play").onclick=function(){globe(-3500,"confini",true)};
 H.querySelector(".hb-eras").addEventListener("click",function(e){var b=e.target.closest("[data-e]");if(!b)return;var g=ERE[+b.dataset.e].go;
  if(g.globe)return globe(g.y,"confini");try{if(g.y!=null&&window.__ATLX)__ATLX.setY(g.y)}catch(x){}to(g.sec)});
 H.querySelector(".hb-dock").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;var g=DIS[+b.dataset.d][2];
  if(g.cosmo)return globe(null,"cosmo");to("arti");if(window.__ARTI)__ARTI.show(g.arte)});
 var grid=H.querySelector(".hb-grid"),gc='<div class="hb-gc"><div class="hb-ring" aria-hidden="true"></div><div class="hb-ring b2" aria-hidden="true"></div><div class="hb-globe g2" role="img" aria-label="La Terra"></div><button type="button" class="hb-play g2"><b aria-hidden="true">▶</b>Entra<br>nel tempo</button></div>';
 grid.innerHTML=TL.map(function(x){var q=POS[x.k].split(";"),side=q[0]==="1/3"?" L":q[0]==="5/7"?" R":"";return '<button type="button" class="hb-t '+x.glow+side+'" data-t="'+x.k+'" style="grid-column:'+q[0]+';grid-row:'+q[1]+';background-image:url(&quot;'+SF(x.f)+'&quot;);background-position:'+(x.bp||'center')+'"><span class="lb"><i aria-hidden="true">'+x.ic+'</i>'+x.n+'</span></button>'}).join("")+gc;
-grid.querySelector(".hb-play.g2").onclick=function(){globe(-3500,"luci",true)};
+grid.querySelector(".hb-play.g2").onclick=function(){globe(-3500,"confini",true)};
 grid.addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;var x=TL.filter(function(z){return z.k===b.dataset.t})[0],g=x.go;
  if(g.mondi){var r=b.getBoundingClientRect(),hr=H.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(r.left-hr.left+20,hr.width-260))+"px";menu.style.top=(r.bottom-hr.top-20)+"px";menu.style.display="block";e.stopPropagation();return}
  if(g.globe)return globe(g.y==null?null:g.y,"confini");if(g.cosmo)return globe(null,"cosmo");if(g.sec)return to(g.sec);to("arti");if(window.__ARTI)__ARTI.show(g.arte)});
