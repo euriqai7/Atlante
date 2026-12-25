@@ -45,7 +45,7 @@ const css=`
 #gx .gtop h2,#gx .gy,#gx .gx-x,#gx .grow button,#gx .gep button,#gx .ginfo{animation:gx-bob var(--fd,6s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
 #gx .grow button:hover,#gx .gep button:hover,#gx .ginfo:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#gx *{animation:none!important}}
-@media(max-width:700px){#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .gcv{bottom:150px}#gx .ginfo{top:auto;bottom:160px;max-height:38%}#gx .gep{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#gx .gep button{white-space:nowrap}#gx .grow button{padding:5px 8px}#gx .gsrc .lng{display:none}}`;
+@media(max-width:700px){#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .gcv{bottom:150px}#gx .ginfo{top:auto;bottom:160px;max-height:38%}#gx .gep{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#gx .gep button{white-space:nowrap;flex:0 0 auto}#gx .grow button{padding:5px 8px}#gx .gsrc .lng{display:none}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const ov=document.createElement("div");ov.id="gx";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Globo storico");
@@ -159,7 +159,7 @@ function loop(){if(!run)return;requestAnimationFrame(loop);
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
  const a=A();const y=a&&a.S?a.S.y:1789;
  /* guarda verso l'Europa e il Mediterraneo */
- yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?3.3:3.35;
+ yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?4.6:3.35;
  setYear(y,"app");paint();run=true;size();loop()}
 function close(){ov.hidden=true;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
 $("#gx-x").onclick=close;
