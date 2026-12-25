@@ -2545,7 +2545,7 @@ function renderTL(){if(!PXY)return;drawTrack();
 /* Filtri dinamici */
 const ALLSUB=Object.keys(SUBN),FK="atlante-filtri";
 const F={q:"",cont:new Set(CO.map(c=>c.k)),sub:new Set(ALLSUB),lv:new Set([1,2,3]),y0:YMIN,y1:2026};
-try{const o=JSON.parse(localStorage.getItem(FK)||"null");if(o){F.q=o.q||"";if(o.cont){F.cont.clear();o.cont.forEach(k=>CN[k]&&F.cont.add(k))}if(o.sub){F.sub.clear();o.sub.forEach(k=>SUBN[k]&&F.sub.add(k));const kn=new Set(o.all||ALLSUB.filter(k=>!["mu","da","fo","ci","te","le","pi"].includes(k)));ALLSUB.forEach(k=>{if(!kn.has(k))F.sub.add(k)})}if(o.lv){F.lv.clear();o.lv.forEach(k=>F.lv.add(+k))}F.y0=(+o.y0===1||!o.y0)?YMIN:Math.max(YMIN,+o.y0);F.y1=Math.min(2026,+o.y1||2026)}}catch(err){}
+try{const o=JSON.parse(localStorage.getItem(FK)||"null");if(o){F.q=o.q||"";if(o.cont){F.cont.clear();o.cont.forEach(k=>CN[k]&&F.cont.add(k))}if(o.sub){F.sub.clear();o.sub.forEach(k=>SUBN[k]&&F.sub.add(k));const kn=new Set(o.all||ALLSUB.filter(k=>!["mu","da","fo","ci","te","le","pi","sv"].includes(k)));ALLSUB.forEach(k=>{if(!kn.has(k))F.sub.add(k)})}if(o.lv){F.lv.clear();o.lv.forEach(k=>F.lv.add(+k))}F.y0=(+o.y0===1||!o.y0)?YMIN:Math.max(YMIN,+o.y0);F.y1=Math.min(2026,+o.y1||2026)}}catch(err){}
 const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify({q:F.q,cont:[...F.cont],sub:[...F.sub],all:ALLSUB,lv:[...F.lv],y0:F.y0,y1:F.y1}))}catch(err){}};
 const passF=(e,x)=>!e.hid&&(!FCONLY||FCV(e))&&(x==="cont"||F.cont.has(e.c))&&(x==="sub"||F.sub.has(e.sc))&&(x==="lv"||F.lv.has(e.lv))&&(x==="y"||(e.y>=F.y0&&e.y<=F.y1))&&(x==="q"||!F.q||(e.n+" "+e.d+" "+SUBN[e.sc]).toLowerCase().includes(F.q));
 const cntF=(x,p)=>E.filter(e=>passF(e,x)&&p(e)).length;
