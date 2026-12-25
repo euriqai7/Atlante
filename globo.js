@@ -20,9 +20,9 @@ const css=`
 #gx button{font:inherit;color:#e9fbff;background:rgba(14,22,38,.6);border:1px solid rgba(77,232,255,.45);border-radius:12px;padding:6px 11px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #gx button:hover{border-color:#4de8ff;box-shadow:0 0 16px rgba(77,232,255,.45)}
 #gx .gx-x{font-size:20px;line-height:1;padding:4px 11px}
-#gx .gcv{flex:1;position:relative;cursor:grab;touch-action:none}
+#gx .gcv{position:absolute;left:0;right:0;top:0;bottom:0;cursor:grab;touch-action:none;overflow:hidden}
 #gx .gcv:active{cursor:grabbing}
-#gx .gcv canvas{display:block;width:100%;height:100%}
+#gx .gcv canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important}
 #gx .gbot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px 14px 14px;background:linear-gradient(#050a1400,#050a14f0 40%)}
 #gx .grow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #gx input[type=range]{flex:1;min-width:180px;accent-color:#4de8ff}
@@ -45,7 +45,7 @@ const css=`
 #gx .gtop h2,#gx .gy,#gx .gx-x,#gx .grow button,#gx .gep button,#gx .ginfo{animation:gx-bob var(--fd,6s) ease-in-out var(--fdl,0s) infinite alternate;will-change:translate}
 #gx .grow button:hover,#gx .gep button:hover,#gx .ginfo:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#gx *{animation:none!important}}
-@media(max-width:700px){#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .ginfo{top:auto;bottom:150px;max-height:40%}}`;
+@media(max-width:700px){#gx .gy{font-size:22px}#gx h2{font-size:14px}#gx .gcv{bottom:150px}#gx .ginfo{top:auto;bottom:160px;max-height:38%}#gx .gep{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#gx .gep button{white-space:nowrap}#gx .grow button{padding:5px 8px}#gx .gsrc .lng{display:none}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const ov=document.createElement("div");ov.id="gx";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Globo storico");
@@ -55,7 +55,7 @@ ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gy" id="
 <div class="gbot"><div class="grow"><button type="button" id="gx-pl" aria-label="Avvia">▶</button><button type="button" id="gx-m100">−100</button><button type="button" id="gx-m10">−10</button>
 <input type="range" id="gx-r" min="-3500" max="2026" step="1" aria-label="Anno"><button type="button" id="gx-p10">+10</button><button type="button" id="gx-p100">+100</button></div>
 <div class="gep" id="gx-e"></div>
-<div class="gsrc">Confini: Cliopatria (Seshat Global History Databank), CC BY 4.0 · ricostruzione semplificata, non confini esatti · Terre emerse: Natural Earth · Punti: schede dell'Atlante · Trascina per ruotare, rotella o due dita per ingrandire, tocca uno Stato o un punto.</div></div>`;
+<div class="gsrc">Confini: Cliopatria (Seshat), CC BY 4.0 · ricostruzione semplificata, non confini esatti<span class="lng"> · Terre emerse: Natural Earth · Punti: schede dell'Atlante · Trascina per ruotare, rotella o due dita per ingrandire, tocca uno Stato o un punto.</span></div></div>`;
 document.body.appendChild(ov);
 const $=s=>ov.querySelector(s);
 const EP=[["Antichità",-500],["Impero romano",117],["Alto Medioevo",800],["Mongoli",1279],["Scoperte",1500],["Rivoluzioni",1789],["Imperi",1900],["Guerra fredda",1962],["Oggi",2020]];
@@ -159,7 +159,7 @@ function loop(){if(!run)return;requestAnimationFrame(loop);
 function open(){ov.hidden=false;document.documentElement.style.overflow="hidden";if(!built&&!build())return;
  const a=A();const y=a&&a.S?a.S.y:1789;
  /* guarda verso l'Europa e il Mediterraneo */
- yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?3.9:3.35;
+ yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?3.3:3.35;
  setYear(y,"app");paint();run=true;size();loop()}
 function close(){ov.hidden=true;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
 $("#gx-x").onclick=close;
