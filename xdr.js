@@ -153,6 +153,9 @@ addEventListener("resize",size);
 words_();
 (function wait(n){if(window.THREE&&window.__ATL&&__ATL.E){if(build()){size();loop()}}else if(n<80)setTimeout(function(){wait(n+1)},150);else draw()})(0);
 draw();
+function blk(){document.querySelectorAll("section.band button").forEach(function(b){if(b.closest("#xdr"))return;b.classList.toggle("xa-blk",b.offsetHeight>50)})}
+var bt=0;function sched(){clearTimeout(bt);bt=setTimeout(blk,400)}
+blk();addEventListener("resize",sched);new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
 })();
 
 /* ===== Tema "nero assoluto" per tutta la pagina ===== */
@@ -203,6 +206,10 @@ html.xa #dock b,html.xa #dock strong{font-family:Inter,system-ui,sans-serif!impo
 html.xa #wdx-btn{font-family:Inter,system-ui,sans-serif!important;background:#1d1d1f!important;border:1px solid #2c2c2e!important;color:#f5f5f7!important;border-radius:980px!important;box-shadow:none!important}
 html.xa footer{background:#000!important;color:#86868b!important;font-size:12px;border-top:1px solid #1d1d1f!important;padding:28px 0!important}
 html.xa footer a{color:#d2d2d7!important}
+html.xa section.band .lede,html.xa section.band p,html.xa section.band li{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+html.xa section.band button.xa-blk{border-radius:20px!important;text-align:left}
+html.xa nav.nv,html.xa nav.nv *{scrollbar-width:none}
+html.xa nav.nv ::-webkit-scrollbar,html.xa nav.nv::-webkit-scrollbar{display:none}
 html.xa ::selection{background:#0071e3;color:#fff}
 `;
 var st=document.createElement("style");st.id="xa-tema";st.textContent=css;document.head.appendChild(st);
@@ -211,4 +218,7 @@ var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 document.querySelectorAll("section.band").forEach(function(sec){if(sec.closest("#xdr"))return;var h=sec.querySelector("h2");if(!h)return;
  if(EYE[sec.id]&&!sec.querySelector(".xa-eye")){var p=document.createElement("p");p.className="xa-eye xr";p.textContent=EYE[sec.id];h.parentNode.insertBefore(p,h);io2.observe(p)}
  [h,sec.querySelector(".lede")].forEach(function(el){if(el&&!el.classList.contains("xr")){el.classList.add("xr");io2.observe(el)}})});
+function blk(){document.querySelectorAll("section.band button").forEach(function(b){if(b.closest("#xdr"))return;b.classList.toggle("xa-blk",b.offsetHeight>50)})}
+var bt=0;function sched(){clearTimeout(bt);bt=setTimeout(blk,400)}
+blk();addEventListener("resize",sched);new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
 })();
