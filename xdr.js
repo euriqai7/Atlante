@@ -207,6 +207,19 @@ html.xa section.band .lede,html.xa section.band p,html.xa section.band li{font-f
 html.xa section.band button.xa-blk{border-radius:20px!important;text-align:left}
 html.xa nav.nv,html.xa nav.nv *{scrollbar-width:none}
 html.xa nav.nv ::-webkit-scrollbar,html.xa nav.nv::-webkit-scrollbar{display:none}
+html.xa #md.md{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html.xa #md .mdbox{background:#0b0b0d!important;border:1px solid #1f1f22!important;border-radius:28px!important;box-shadow:0 40px 120px rgba(0,0,0,.8)!important;font-family:Inter,system-ui,sans-serif!important;color:#f5f5f7}
+html.xa #md .mdh{background:transparent!important;border-bottom:1px solid #1d1d1f!important;color:#f5f5f7!important}
+html.xa #md .mdtags span{background:#1d1d1f!important;color:#d2d2d7!important;border:1px solid #2c2c2e!important;border-radius:980px!important;font-family:Inter,system-ui,sans-serif!important;font-weight:500;box-shadow:none!important}
+html.xa #md .mdtags .fco{color:#30d158!important}
+html.xa #md .mdy{font-family:Inter,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;background:linear-gradient(180deg,#fff,#a1a1a6)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+html.xa #md h2,html.xa #md h3{font-family:Inter,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important;color:#f5f5f7!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;padding:0!important}
+html.xa #md h2::after{display:none!important}
+html.xa #md p,html.xa #md li,html.xa #md small{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+html.xa #md button{font-family:Inter,system-ui,sans-serif!important;background:#1d1d1f!important;color:#f5f5f7!important;border:1px solid #2c2c2e!important;border-radius:980px!important;box-shadow:none!important}
+html.xa #md button:hover{background:#2c2c2e!important}
+html.xa #md button.pri{background:#0071e3!important;border-color:#0071e3!important;color:#fff!important}
+html.xa #md a{color:#2997ff!important}
 html.xa ::selection{background:#0071e3;color:#fff}
 `;
 var st=document.createElement("style");st.id="xa-tema";st.textContent=css;document.head.appendChild(st);
