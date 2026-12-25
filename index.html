@@ -5903,7 +5903,7 @@ const clk=new THREE.Clock();
  const AS=window.__ATL&&window.__ATL.S;if(AS&&(AS.y!==lastY||AS.sel!==lastSel)){lastY=AS.y;lastSel=AS.sel;rebuild()}
  if(!drag){if(target!=null){let d=target-G.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));G.rotation.y+=d*Math.min(1,dt*2.5);if(Math.abs(d)<.002)target=null}else{vel*=.95;G.rotation.y+=vel+(RM?0:dt*.04)}}
  ring.material.opacity=.75-.5*((t*.8)%1);ring.scale.setScalar(.04+.05*((t*.8)%1));
- cubes.forEach((c,i)=>{const u=c.userData;const a=u.a+(RM?0:t*(.18+.03*i));c.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*Math.sin(u.tilt)*.6+Math.sin(t*.7+i)*.05,Math.sin(a)*u.r*Math.cos(u.tilt));c.rotation.x+=RM?0:dt*.6;c.rotation.y+=RM?0:dt*.9;const s=c.scale.x+(u.s-c.scale.x)*Math.min(1,dt*3);c.scale.setScalar(s)});
+ cubes.forEach((c,i)=>{c.visible=!window.__XA;const u=c.userData;const a=u.a+(RM?0:t*(.18+.03*i));c.position.set(Math.cos(a)*u.r,Math.sin(a)*u.r*Math.sin(u.tilt)*.6+Math.sin(t*.7+i)*.05,Math.sin(a)*u.r*Math.cos(u.tilt));c.rotation.x+=RM?0:dt*.6;c.rotation.y+=RM?0:dt*.9;const s=c.scale.x+(u.s-c.scale.x)*Math.min(1,dt*3);c.scale.setScalar(s)});
  R.render(sc,cam)})();
 })();
 </script>
@@ -6020,8 +6020,7 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 </script>
 <script src="wikidata.js?v=5" defer></script>
 <script src="globo.js?v=12" defer></script>
-<script src="futuro.js?v=14" defer></script>
-<script src="xdr.js?v=3" defer></script>
+<script src="xdr.js?v=4" defer></script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
 <div id="pwat" style="flex:1">Installa l'Atlante sul telefono: si apre come un'app e funziona anche offline.</div>
