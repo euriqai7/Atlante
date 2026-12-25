@@ -16,15 +16,15 @@ var NAV=[["🏠","Home","home"],["📍","Mappa","mappa-storica"],["⏱️","Line
 var MONDI=[["africa","Africa · 100.000 anni fa"],["tebe","Tebe · 1250 a.C."],["roma","Roma · 80"],["firenze","Firenze · 1490"],["nassau","Nassau · 1717"],["parigi","Parigi · 1789"]];
 var SF=function(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+(w||900)},FP=function(f){return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"))};
 var TL=[
-{k:"a",n:"Esplora il Mondo",ic:"🧭",f:"Sunset at the Pyramids.jpg",cr:"Spottedviper · CC BY-SA 4.0",go:{globe:1},glow:"o"},
+{k:"a",n:"Esplora il Mondo",ic:"🧭",f:"Sunset at the Pyramids.jpg",bp:"center 82%",cr:"Spottedviper · CC BY-SA 4.0",go:{globe:1},glow:"o"},
 {k:"t",n:"Viaggia nel Tempo",ic:"📅",f:"Czech-2013-Prague-Astronomical clock face.jpg",cr:"Godot13 · CC BY-SA 4.0",go:{sec:"linea"},glow:"b"},
 {k:"s",n:"Entra nella Storia",ic:"🎮",f:"Golden Hinde, Londres, Inglaterra, 2014-08-11, DD 107.JPG",cr:"Diego Delso · CC BY-SA 4.0",go:{mondi:1},glow:"o"},
 {k:"c",n:"Civiltà",ic:"🏛️",f:"Acropolis Parthenon Athens Greece.jpg",cr:"Jebulon · CC0",go:{globe:1,y:-500},glow:"b"},
 {k:"m",n:"Musica",ic:"🎵",f:"Caravaggio, Michelangelo Merisi da - The Lute-Player.jpg",cr:"Caravaggio, Il suonatore di liuto · Pubblico dominio",go:{arte:0},glow:"o"},
 {k:"f",n:"Fotografia",ic:"📷",f:"Susse Frères Daguerreotype camera 1839.jpg",cr:"Fotocamera per dagherrotipi Susse Frères, 1839 · Pubblico dominio",go:{arte:2},glow:"o"},
 {k:"d",n:"Danza",ic:"💃",f:"Edgar Degas - The Ballet Class - Google Art Project.jpg",cr:"Edgar Degas, La lezione di danza · Pubblico dominio",go:{arte:1},glow:"b"},
-{k:"k",n:"Cinema",ic:"🎬",f:"Cinématographe Lumière numéro 101 équipé pour la prise de vue (1896) - Institut Lumière (Lyon) - 3.JPG",cr:"Cinématographe Lumière n. 101 (1896), Benoît Prieur · CC0",go:{arte:3},glow:"o"},
-{k:"r",n:"Arte",ic:"🎨",f:"David 05.jpg",cr:"David di Michelangelo, Korido · CC BY-SA 4.0",go:{arte:6},glow:"b"},
+{k:"k",n:"Cinema",ic:"🎬",f:"Institut Lumière - CINEMATOGRAPHE Camera.jpg",bp:"center 40%",cr:"Cinématographe Lumière all'Institut Lumière di Lione, Victorgrigas · CC BY-SA 4.0",go:{arte:3},glow:"o"},
+{k:"r",n:"Arte",ic:"🎨",f:"David 05.jpg",bp:"center 6%",cr:"David di Michelangelo, Korido · CC BY-SA 4.0",go:{arte:6},glow:"b"},
 {k:"n",n:"Manoscritti",ic:"📖",f:"Book of Kells ChiRho Folio 34R.png",cr:"Libro di Kells, folio 34r · Pubblico dominio",go:{arte:5},glow:"o"},
 {k:"p",n:"Reperti",ic:"🏺",f:"Mask of Tutankhamun in 2025.jpg",cr:"Maschera di Tutankhamon, Dawid Wdowczyk · CC BY 4.0",go:{sec:"musei"},glow:"o"},
 {k:"x",n:"Scienza",ic:"⚛️",f:"Galilei telescopes, Museo Galileo, Florence, Inv. 242, 2428, 224088.jpg",cr:"Telescopi di Galileo, Museo Galileo, Zde · CC BY-SA 4.0",go:{cosmo:1},glow:"b"}];
@@ -151,7 +151,7 @@ H.querySelector(".hb-eras").addEventListener("click",function(e){var b=e.target.
 H.querySelector(".hb-dock").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;var g=DIS[+b.dataset.d][2];
  if(g.cosmo)return globe(null,"cosmo");to("arti");if(window.__ARTI)__ARTI.show(g.arte)});
 var grid=H.querySelector(".hb-grid"),gc='<div class="hb-gc"><div class="hb-ring" aria-hidden="true"></div><div class="hb-ring b2" aria-hidden="true"></div><div class="hb-globe g2" role="img" aria-label="La Terra"></div><button type="button" class="hb-play g2"><b aria-hidden="true">▶</b>Entra<br>nel tempo</button></div>';
-grid.innerHTML=TL.map(function(x){var q=POS[x.k].split(";"),side=q[0]==="1/3"?" L":q[0]==="5/7"?" R":"";return '<button type="button" class="hb-t '+x.glow+side+'" data-t="'+x.k+'" style="grid-column:'+q[0]+';grid-row:'+q[1]+';background-image:url(&quot;'+SF(x.f)+'&quot;)"><span class="lb"><i aria-hidden="true">'+x.ic+'</i>'+x.n+'</span></button>'}).join("")+gc;
+grid.innerHTML=TL.map(function(x){var q=POS[x.k].split(";"),side=q[0]==="1/3"?" L":q[0]==="5/7"?" R":"";return '<button type="button" class="hb-t '+x.glow+side+'" data-t="'+x.k+'" style="grid-column:'+q[0]+';grid-row:'+q[1]+';background-image:url(&quot;'+SF(x.f)+'&quot;);background-position:'+(x.bp||'center')+'"><span class="lb"><i aria-hidden="true">'+x.ic+'</i>'+x.n+'</span></button>'}).join("")+gc;
 grid.querySelector(".hb-play.g2").onclick=function(){globe(-3500,"luci",true)};
 grid.addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;var x=TL.filter(function(z){return z.k===b.dataset.t})[0],g=x.go;
  if(g.mondi){var r=b.getBoundingClientRect(),hr=H.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(r.left-hr.left+20,hr.width-260))+"px";menu.style.top=(r.bottom-hr.top-20)+"px";menu.style.display="block";e.stopPropagation();return}
