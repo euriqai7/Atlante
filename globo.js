@@ -50,7 +50,7 @@ const css=`
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const ov=document.createElement("div");ov.id="gx";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Globo storico");
-ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gmode" id="gx-md"><button type="button" data-m="confini" class="on">🗺️ Confini</button><button type="button" data-m="luci">✨ Luci</button><button type="button" data-m="cosmo">🪐 Cosmo</button><button type="button" data-m="viaggi">🧭 Viaggi</button></span><span class="gy" id="gx-y">1789</span><button class="gx-x" id="gx-x" type="button" aria-label="Chiudi">×</button></div>
+ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gmode" id="gx-md"><button type="button" data-m="confini" class="on">🗺️ Confini</button><button type="button" data-m="cosmo">🪐 Cosmo</button><button type="button" data-m="viaggi">🧭 Viaggi</button></span><span class="gy" id="gx-y">1789</span><button class="gx-x" id="gx-x" type="button" aria-label="Chiudi">×</button></div>
 <div class="gcv" id="gx-c"><div class="gmsg" id="gx-m" hidden></div><div class="gtip" id="gx-t" hidden></div></div>
 <div class="ginfo" id="gx-i" hidden></div>
 <div class="gbot"><div class="grow"><button type="button" id="gx-pl" aria-label="Avvia">▶</button><button type="button" id="gx-m100">−100</button><button type="button" id="gx-m10">−10</button>

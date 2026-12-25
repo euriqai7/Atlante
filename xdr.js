@@ -68,8 +68,7 @@ S.innerHTML=
 '<button class="xs-skip" type="button">Salta la presentazione ↓</button></div></div>'+
 '<div class="xs-txt"><p class="xs-eye xr">Il metodo</p><h2 class="xr">A colpo d\u2019occhio. Con le prove.</h2><p class="xs-w">'+words+'</p></div>'+
 '<div class="xs-cards"><div class="xs-ct"><h2 class="xr">Esplora.</h2><div class="xs-arr"><button type="button" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-d="1" aria-label="Avanti">›</button></div></div><div class="xs-row">'+
-card("Globo storico","Confini, luci, cosmo.","I confini del mondo anno per anno, la Terra di notte che si accende di storia, le materie come pianeti.","#5ac8fa","linear-gradient(90deg,#5ac8fa,#0a84ff)",'<b class="big">3</b><div class="sm">viste del globo</div>','<button class="xs-pill" data-a="globo">Apri il globo</button>')+
-card("Luci","La Terra di notte.","Ogni evento è un punto d\u2019oro. Premi play e guarda il mondo accendersi secolo dopo secolo.","#ffcf7a","linear-gradient(90deg,#ffe29a,#ff9f43)",'<b class="big xs-ne">362</b><div class="sm">luci della storia</div>','<button class="xs-pill" data-a="luci">Accendi</button>')+
+card("Globo storico","Confini, cosmo, viaggi.","I confini del mondo anno per anno, le materie come pianeti, i viaggi delle idee da un continente all\u2019altro.","#5ac8fa","linear-gradient(90deg,#5ac8fa,#0a84ff)",'<b class="big">3</b><div class="sm">viste del globo</div>','<button class="xs-pill" data-a="globo">Apri il globo</button>')+
 card("Viaggio temporale","Sei mondi in 3D.","Cammina tra i personaggi. Ogni frase ha il suo bollino: documentato, ricostruito, inventato.","#c77dff","linear-gradient(90deg,#e0aaff,#9d4edd)",'<div class="xs-chips"><a href="africa.html">Africa · 100.000 anni fa</a><a href="tebe.html">Tebe · 1250 a.C.</a><a href="roma.html">Roma · 80</a><a href="firenze.html">Firenze · 1490</a><a href="nassau.html">Nassau · 1717</a><a href="parigi.html">Parigi · 1789</a></div>','')+
 card("Griglia comparativa","Lo stesso anno, ovunque.","Cinque continenti affiancati sulla stessa scala del tempo.","#30d158","linear-gradient(90deg,#7ee8a2,#30d158)",'<b class="big">5</b><div class="sm">continenti in parallelo</div>','<button class="xs-pill" data-a="#griglia">Apri la griglia</button>')+
 card("Chiedi all\u2019Atlante","Una domanda, le fonti.","Fai una domanda: la risposta cita le schede dell\u2019Atlante. È un assistente AI, e lo diciamo.","#ff6b6b","linear-gradient(90deg,#ff9a8b,#ff5e62)",'<b class="big">AI</b><div class="sm">con le fonti citate</div>','<button class="xs-pill" data-a="#chiedi">Chiedi</button>')+
@@ -90,7 +89,7 @@ $(".xs-skip").onclick=function(){var tg=document.getElementById("hub")||first,t=
 S.querySelector(".xs-arr").onclick=function(e){var b=e.target.closest("button");if(!b)return;var r=$(".xs-row");r.scrollBy({left:(+b.dataset.d)*Math.min(420,innerWidth*.85),behavior:"smooth"})};
 S.querySelector(".xs-row").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var a=b.dataset.a;
  if(a[0]==="#"){var el=document.querySelector(a);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:"smooth"});return}
- if(window.__GX){__GX.open();if(a==="luci")setTimeout(function(){var m=document.querySelector('#gx-md [data-m=luci]');if(m)m.click()},900)}});
+ if(window.__GX)__GX.open()});
 
 /* comparsa dei titoli in tutta la pagina */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
