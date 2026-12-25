@@ -16,7 +16,7 @@ var NAV=[["🏠","Home","home"],["📍","Mappa","mappa-storica"],["⏱️","Line
 var MONDI=[["africa","Africa · 100.000 anni fa"],["tebe","Tebe · 1250 a.C."],["roma","Roma · 80"],["firenze","Firenze · 1490"],["nassau","Nassau · 1717"],["parigi","Parigi · 1789"]];
 var SF=function(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+(w||900)},FP=function(f){return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"))};
 var TL=[
-{k:"a",n:"Esplora il Mondo",ic:"🧭",f:"Sunset at the Pyramids.jpg",bp:"center 82%",cr:"Spottedviper · CC BY-SA 4.0",go:{globe:1},glow:"o"},
+{k:"a",n:"Esplora il Mondo",ic:"🧭",f:"All Gizah Pyramids.jpg",bp:"center 60%",cr:"Le piramidi di Giza, Ricardo Liberato · CC BY-SA 2.0",go:{globe:1},glow:"o"},
 {k:"t",n:"Viaggia nel Tempo",ic:"📅",f:"Czech-2013-Prague-Astronomical clock face.jpg",cr:"Godot13 · CC BY-SA 4.0",go:{sec:"linea"},glow:"b"},
 {k:"s",n:"Entra nella Storia",ic:"🎮",f:"Golden Hinde, Londres, Inglaterra, 2014-08-11, DD 107.JPG",cr:"Diego Delso · CC BY-SA 4.0",go:{mondi:1},glow:"o"},
 {k:"c",n:"Civiltà",ic:"🏛️",f:"Acropolis Parthenon Athens Greece.jpg",cr:"Jebulon · CC0",go:{globe:1,y:-500},glow:"b"},
