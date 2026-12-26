@@ -12,7 +12,7 @@ var ERE=[
 {k:"mo",n:"Età moderna",d:"1500 – 1800",ic:"⛵",g:"linear-gradient(135deg,#1f3b5c,#e0b36b)",pos:"r:1;t:41",go:{y:1650,globe:1}},
 {k:"co",n:"Età contemporanea",d:"1800 – oggi",ic:"🏙️",g:"linear-gradient(135deg,#1b1f4b,#6aa8ff)",pos:"r:2;t:63",go:{y:1950,globe:1}}];
 var DIS=[["🎵","Musica",{arte:0}],["📷","Fotografia",{arte:2}],["💃","Danza",{arte:1}],["🎭","Teatro",{arte:4}],["🎬","Cinema",{arte:3}],["🎨","Arte",{arte:6}],["📖","Letteratura",{arte:5}],["🧪","Scienza",{cosmo:1}],["⚙️","Tecnologia",{cosmo:1}]];
-var NAV=[["🏠","Home","home"],["📍","Mappa","mappa-storica"],["⏱️","Linea del tempo","linea"],["🏛️","Musei","musei"],["🎮","Esplora 3D","mondi"],["🗂️","Discipline","arti"]];
+var NAV=[["🏠","Home","home"],["📍","Mappa","mappa-storica"],["⏱️","Linea del tempo","linea"],["🏛️","Musei","musei"],["🎮","Esplora 3D","mondi"],["🗂️","Arti","arti"],["🎒","Materie","materie"]];
 var MONDI=[["africa","Africa · 100.000 anni fa"],["tebe","Tebe · 1250 a.C."],["roma","Roma · 80"],["firenze","Firenze · 1490"],["nassau","Nassau · 1717"],["parigi","Parigi · 1789"]];
 var SF=function(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+(w||900)},FP=function(f){return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"))};
 var TL=[
@@ -27,6 +27,7 @@ var TL=[
 {k:"r",n:"Arte",ic:"🎨",f:"David 05.jpg",bp:"center 6%",cr:"David di Michelangelo, Korido · CC BY-SA 4.0",go:{arte:6},glow:"b"},
 {k:"n",n:"Manoscritti",ic:"📖",f:"Book of Kells ChiRho Folio 34R.png",cr:"Libro di Kells, folio 34r · Pubblico dominio",go:{arte:5},glow:"o"},
 {k:"p",n:"Reperti",ic:"🏺",f:"Mask of Tutankhamun in 2025.jpg",cr:"Maschera di Tutankhamon, Dawid Wdowczyk · CC BY 4.0",go:{sec:"musei"},glow:"o"},
+{k:"q",n:"Materie",ic:"🎒",f:"\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",bp:"center 62%",cr:"Raffaello, La scuola di Atene · Pubblico dominio",go:{sec:"materie"},glow:"b"},
 {k:"x",n:"Scienza",ic:"⚛️",f:"Galilei telescopes, Museo Galileo, Florence, Inv. 242, 2428, 224088.jpg",cr:"Telescopi di Galileo, Museo Galileo, Zde · CC BY-SA 4.0",go:{cosmo:1},glow:"b"}];
 var css2=`
 #hub .hb-vw{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid #2c2c2e;flex:0 0 auto}
@@ -64,7 +65,7 @@ var css2=`
 #hub .hb-ttl h2{padding:8px 22px}
 #hub .hb-t .lb{font-size:14px;bottom:8px;padding:6px 12px 6px 6px}}
 `;
-var POS={"a": "1/3;1", "t": "3/5;1", "s": "5/7;1", "c": "1/3;2", "m": "5/7;2", "f": "1/3;3", "d": "5/7;3", "k": "1/3;4", "r": "3/5;4", "n": "5/7;4", "p": "1/4;5", "x": "4/7;5"};
+var POS={"a": "1/3;1", "t": "3/5;1", "s": "5/7;1", "c": "1/3;2", "m": "5/7;2", "f": "1/3;3", "d": "5/7;3", "k": "1/3;4", "r": "3/5;4", "n": "5/7;4", "p": "1/3;5", "x": "5/7;5", "q": "3/5;5"};
 var css=`
 #hub{position:relative;background:radial-gradient(ellipse at 50% 55%,#0b1a3a 0%,#050816 55%,#000 100%);color:#f5f5f7;font-family:Inter,system-ui,sans-serif;overflow:hidden;padding:0 0 40px}
 #hub *{box-sizing:border-box}
@@ -74,7 +75,7 @@ var css=`
 #hub .hb-logo span:first-child{font-size:38px;filter:drop-shadow(0 0 12px rgba(120,170,255,.7))}
 #hub .hb-logo small{display:block;font-weight:400;font-size:24px}
 #hub .hb-nav{display:flex;gap:6px;margin:0 auto;flex-wrap:wrap;justify-content:center}
-#hub .hb-nav button{background:none;border:0;color:#d2d2d7;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 16px;border-radius:16px;cursor:pointer;font:500 14px Inter,system-ui,sans-serif}
+#hub .hb-nav button{background:none;border:0;color:#d2d2d7;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 11px;border-radius:16px;cursor:pointer;font:500 14px Inter,system-ui,sans-serif}
 #hub .hb-nav button span{font-size:22px}
 #hub .hb-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
 #hub .hb-nav button.on{background:rgba(10,132,255,.18);color:#5ac8fa}

@@ -65,7 +65,7 @@ S.innerHTML=
 '<div class="xs-stage"><div class="xs-sticky"><canvas aria-hidden="true"></canvas>'+
 '<div class="xs-head"><p class="xs-eye">Atlante sincronico del mondo</p><h1>Tutta la storia.<br><em>In un solo istante.</em></h1></div>'+
 '<div class="xs-year"><small>Tempo</small><span>13,8 miliardi di anni fa<em>Il Big Bang</em></span></div>'+
-'<div class="xs-stat"><b class="xs-n">425</b> eventi · <b>5</b> continenti · ogni fatto con <b>2 fonti</b></div>'+
+'<div class="xs-stat"><b class="xs-n">427</b> eventi · <b>5</b> continenti · ogni fatto con <b>2 fonti</b></div>'+
 '<button class="xs-skip" type="button">Salta la presentazione ↓</button></div></div>'+
 '<div class="xs-txt"><p class="xs-eye xr">Il metodo</p><h2 class="xr">A colpo d\u2019occhio. Con le prove.</h2><p class="xs-w">'+words+'</p></div>'+
 '<div class="xs-cards"><div class="xs-ct"><h2 class="xr">Esplora.</h2><div class="xs-arr"><button type="button" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-d="1" aria-label="Avanti">›</button></div></div><div class="xs-row">'+
@@ -243,7 +243,7 @@ html.xa #md a{color:#2997ff!important}
 html.xa ::selection{background:#0071e3;color:#fff}
 `;
 var st=document.createElement("style");st.id="xa-tema";st.textContent=css;document.head.appendChild(st);
-var EYE={arti:"Le arti",oggi:"Oggi",chiedi:"Assistente",griglia:"Confronta",linea:"Il tempo",doppia:"Tempo e spazio",popolo:"Vita quotidiana",epoche:"Epoche",confronto:"Confronto",aree:"Aree del mondo",protagonisti:"Persone",scuola:"Per la scuola",globo:"Il pianeta",rete:"Connessioni",gioca:"Gioca","controfattuali":"E se…",editor:"I tuoi contenuti",passaporto:"Passaporto",origini:"Prima della storia","mappa-storica":"Mappe",musei:"Collezioni"};
+var EYE={materie:"Dalla nascita a oggi",arti:"Le arti",oggi:"Oggi",chiedi:"Assistente",griglia:"Confronta",linea:"Il tempo",doppia:"Tempo e spazio",popolo:"Vita quotidiana",epoche:"Epoche",confronto:"Confronto",aree:"Aree del mondo",protagonisti:"Persone",scuola:"Per la scuola",globo:"Il pianeta",rete:"Connessioni",gioca:"Gioca","controfattuali":"E se…",editor:"I tuoi contenuti",passaporto:"Passaporto",origini:"Prima della storia","mappa-storica":"Mappe",musei:"Collezioni"};
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll("section.band").forEach(function(sec){if(sec.closest("#xdr"))return;var h=sec.querySelector("h2");if(!h)return;
  if(EYE[sec.id]&&!sec.querySelector(".xa-eye")){var p=document.createElement("p");p.className="xa-eye xr";p.textContent=EYE[sec.id];h.parentNode.insertBefore(p,h);io2.observe(p)}

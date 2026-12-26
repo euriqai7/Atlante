@@ -60,7 +60,7 @@ async function render(prog){
  var est=null;try{est=navigator.storage&&await navigator.storage.estimate()}catch(x){}
  var on=navigator.onLine;
  pn.innerHTML='<div class="bx"><h3>📥 Atlante offline</h3><p class="mut">'+(on?'Sei online. Scarica il pacchetto per usare l\u2019Atlante anche senza rete: in treno, a scuola, in un museo.':'Sei offline. Ecco che cosa è salvato su questo dispositivo.')+'</p><ul>'+
- '<li><span>Atlante, 426 schede con le fonti, griglia, linea del tempo, arti</span><span class="'+(o["./index.html"]?"ok":"no")+'">'+(o["./index.html"]?"✓ pronto":"da salvare")+'</span></li>'+
+ '<li><span>Atlante, 427 schede con le fonti, griglia, linea del tempo, arti</span><span class="'+(o["./index.html"]?"ok":"no")+'">'+(o["./index.html"]?"✓ pronto":"da salvare")+'</span></li>'+
  '<li><span>Confini storici del globo</span><span class="'+(cnt(CONF)===CONF.length?"ok":"no")+'">'+cnt(CONF)+' / '+CONF.length+'</span></li>'+
  '<li><span>Foto d\u2019epoca e immagini della home</span><span class="'+(cnt(imgs)===imgs.length?"ok":"no")+'">'+cnt(imgs)+' / '+imgs.length+'</span></li>'+
  '<li><span>Personaggi dei mondi 3D</span><span class="'+(cnt(CHARS)===CHARS.length?"ok":"no")+'">'+cnt(CHARS)+' / '+CHARS.length+'</span></li>'+
@@ -68,7 +68,7 @@ async function render(prog){
  '</ul>'+(est?'<p class="mut">Spazio usato dall\u2019Atlante su questo dispositivo: circa '+mb(est.usage||0)+'.</p>':'')+
  (prog?'<div class="bar"><i style="width:'+prog.p+'%"></i></div><p class="mut" id="off-st">'+prog.t+'</p>':'')+
  '<div class="row">'+(on?'<button type="button" data-o="pack"'+(busy?' disabled':'')+'>'+(busy?'Sto scaricando…':'Scarica tutto per l\u2019offline')+'</button>':'')+'<button type="button" class="sec" data-o="close">Chiudi</button></div>'+
- '<h4>Senza rete funziona</h4><div class="two"><div>Tutte le schede, con fonti e collegamenti</div><div>Griglia, linea del tempo, filtri</div><div>Globo storico: confini, cosmo, viaggi</div><div>Storia delle arti</div><div>Chiedi all\u2019Atlante, in versione offline</div><div>I mondi 3D salvati, con i suoni</div><div>Foto d\u2019epoca salvate</div><div>Presentazione e home</div></div>'+
+ '<h4>Senza rete funziona</h4><div class="two"><div>Tutte le schede, con fonti e collegamenti</div><div>Griglia, linea del tempo, filtri</div><div>Globo storico: confini, cosmo, viaggi</div><div>Storia delle arti e delle materie</div><div>Chiedi all\u2019Atlante, in versione offline</div><div>I mondi 3D salvati, con i suoni</div><div>Foto d\u2019epoca salvate</div><div>Presentazione e home</div></div>'+
  '<h4>Serve la rete</h4><div class="two no"><div>Assistente AI</div><div>Video d\u2019epoca</div><div>Import da Wikidata e Wikipedia</div><div>Mappe stradali, Street View, Google 3D</div><div>Link alle fonti esterne</div><div>Eventi «da verificare» non ancora scaricati</div></div>'+
  '<p class="mut" style="margin-top:16px">Il pacchetto resta salvato nel browser anche dopo gli aggiornamenti dell\u2019Atlante. Il primo scaricamento può richiedere qualche minuto: i mondi 3D vengono aperti uno alla volta, in sottofondo.</p></div>'}
 var busy=false;
