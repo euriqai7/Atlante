@@ -185,7 +185,7 @@ var land=null;function globe(cv,e){var w=cv.clientWidth,h=cv.clientHeight;if(!w|
  var r=Math.min(w,h)*.4,p=d3.geo.orthographic().scale(r).translate([w/2,h*.5]).rotate([-e.lo,-e.la+8]).clipAngle(90),q=d3.geo.path().projection(p).context(g);
  var bg=g.createRadialGradient(w/2-r*.4,h*.5-r*.4,r*.1,w/2,h*.5,r);bg.addColorStop(0,"#16386b");bg.addColorStop(1,"#071226");
  g.beginPath();q({type:"Sphere"});g.fillStyle=bg;g.fill();g.beginPath();q(d3.geo.graticule()());g.strokeStyle="rgba(140,190,255,.12)";g.lineWidth=.7;g.stroke();
- g.beginPath();q(land);g.fillStyle="#3f6f58";g.fill();g.strokeStyle="rgba(0,0,0,.35)";g.stroke();
+ g.beginPath();q(land);g.fillStyle=g.strokeStyle="#3f6f58";g.fill();g.lineWidth=1;g.stroke(); /* niente confini: sarebbero quelli di oggi */
  g.beginPath();q({type:"Sphere"});g.strokeStyle="rgba(140,190,255,.55)";g.lineWidth=1.5;g.stroke();
  var c=p([e.lo,e.la]);if(!c)return;[[22,.18],[13,.35]].forEach(function(z){g.beginPath();g.arc(c[0],c[1],z[0],0,7);g.fillStyle="rgba(255,207,122,"+z[1]+")";g.fill()});g.beginPath();g.arc(c[0],c[1],6,0,7);g.fillStyle="#ffcf7a";g.fill()}
 function gap(a,b){var d=b.y-a.y;return d===0?"nello stesso anno":d===1?"un anno dopo":d.toLocaleString("it-IT",{useGrouping:d>9999})+" anni dopo"}
