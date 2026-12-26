@@ -68,7 +68,10 @@ const W=4096,H=2048;let MODE="confini",night=null,glowT=null,cosmo=null;
 const SUBN={st:"Stati e imperi",ri:"Rivoluzioni",tr:"Trattati",gu:"Battaglie",co:"Conquiste",vi:"Violenze di massa",ro:"Rotte e commerci",es:"Esplorazioni",fi:"Crisi economiche",sc:"Scienza",ma:"Matematica",ps:"Psicologia",ge:"Geografia",sp:"Spazio",rb:"Robotica e IA",me:"Medicina",fc:"Fisica e chimica",bi:"Biologia",in:"Invenzioni",tp:"Trasporti",re:"Religioni",di:"Diritti",ar:"Arte e sapere",ep:"Popolazione e migrazioni",cl:"Clima",en:"Energia",ac:"Accordi ambientali"};
 const THC={pol:"#6f9bff",war:"#ff6b6b",com:"#f0b84a",sci:"#4fd1c5",cul:"#c58cff",env:"#7bd88f"};
 function glowTex(){if(glowT)return glowT;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,240,1)");r.addColorStop(.18,"rgba(255,225,140,.95)");r.addColorStop(.45,"rgba(255,170,60,.35)");r.addColorStop(1,"rgba(255,140,30,0)");g.fillStyle=r;g.fillRect(0,0,128,128);glowT=new T.CanvasTexture(c);return glowT}
-function nightTex(){if(night)return night;night=new T.TextureLoader().load("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg");night.encoding=T.sRGBEncoding;night.anisotropy=8;return night}
+function nightTex(){if(night)return night;/* Terra senza luci moderne né confini di oggi: vale per ogni epoca */
+ const c=document.createElement("canvas"),w=c.width=2048,h=c.height=1024,g=c.getContext("2d"),o=g.createLinearGradient(0,0,0,h);o.addColorStop(0,"#0a2140");o.addColorStop(.5,"#0f3157");o.addColorStop(1,"#0a2140");g.fillStyle=o;g.fillRect(0,0,w,h);
+ if(landF&&window.d3){const q=d3.geo.path().projection(d3.geo.equirectangular().scale(w/(2*Math.PI)).translate([w/2,h/2]).precision(.2)).context(g);g.fillStyle=g.strokeStyle="#4d8a68";g.lineWidth=1;landF.forEach(e=>{g.beginPath();q(e);g.fill();g.stroke()})}
+ night=new T.CanvasTexture(c);night.encoding=T.sRGBEncoding;night.anisotropy=8;return night}
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new T.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
 function build(){
  const host=$("#gx-c");
@@ -255,7 +258,7 @@ function open(){ov.hidden=false;document.documentElement.style.overflow="hidden"
 function close(){ov.hidden=true;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
 $("#gx-x").onclick=close;
 document.addEventListener("keydown",e=>{if(ov.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")setYear(Y+(e.shiftKey?100:10));if(e.key==="ArrowLeft")setYear(Y-(e.shiftKey?100:10))});
-window.__GX={open,close,viaggi:VG,viaggio(i){open();setTimeout(()=>{const b=document.querySelector('#gx-md [data-m="viaggi"]');if(b)b.click();vgSel=i;vgFocus();vgDraw();vgPanel()},900)},pickAt:(x,y)=>{ray({clientX:x,clientY:y});const ll=hitLL();return{ll,r:ll&&window.BORD?(BORD.at(ll[0],ll[1],Y)||{}).n:null,hits:rc.intersectObject(earth).length}}};
+window.__GX={open,close,viaggi:VG,viaggio(i){open();setTimeout(()=>{const b=document.querySelector('#gx-md [data-m="viaggi"]');if(b)b.click();vgSel=i;const p=VG[i].p;setYear(p[p.length-1][3],"app");vgFocus();vgDraw();vgPanel()},900)},pickAt:(x,y)=>{ray({clientX:x,clientY:y});const ll=hitLL();return{ll,r:ll&&window.BORD?(BORD.at(ll[0],ll[1],Y)||{}).n:null,hits:rc.intersectObject(earth).length}}};
 /* pulsante nell'intestazione, accanto a «Volo nel tempo 4D» */
 function addBtn(){if(document.getElementById("gxbtn"))return;const ref=document.getElementById("heroflt")||document.getElementById("wdbtn");if(!ref)return;
  const b=document.createElement("button");b.id="gxbtn";b.type="button";b.className=ref.className;b.textContent="🌍 Globo storico";b.onclick=open;ref.parentNode.insertBefore(b,ref);
