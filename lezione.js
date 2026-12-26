@@ -93,11 +93,14 @@ parole:function(c){if(!c.w||c.w.length<2||c.pw)return null;c.pw=1;return{t:"mt",
 function ordina(c,n){var u=[],s=sh(c.ev).filter(function(e){if(u.indexOf(e.y)>=0)return false;u.push(e.y);return true}).slice(0,n);if(s.length<3)return null;return{t:"or",k:"Rimetti in ordine",q:"Tocca le tappe dalla più antica alla più recente",o:s.map(function(e){return{n:e.n,y:e.y,l:yl(e)}})}}
 function anno(e){var y=e.y,w=y<-1000?2000:y<0?600:y<1400?500:y<1800?240:90,s=y<-1000?50:y<1400?10:1,a=Math.round((y-w*(.2+rnd()*.6))/s)*s,b=a+w;if(b>2025){a-=b-2025;b=2025}return{t:"an",k:"Prova a indovinare",q:"In che anno? «"+e.n+"»",y:y,a:a,b:b,s:s,w:w,r:[e.n]}}
 function bivio(n){var b=BV[n];return{t:"sc",biv:1,k:"Al bivio",q:b[0],o:sh([[b[1][0],1,""],[b[1][1],0,""],[b[1][2],0,""]]),x:b[2],r:[n]}}
-function build(k){rnd=rng(k.seed);var c={ev:k.ev,seen:[],pool:k.pool,w:k.w},S=[],T=["mappa","causa","intanto","prima","foto","parole"],q=sh(T),el=k.lv==="el";
+/* all'indietro: dopo ogni tappa si cerca la causa. Le risposte sbagliate sono fatti successivi, quindi non possono esserlo */
+function perche(e,c){var w=e.id!=null&&F.perche&&F.perche(e);if(!w||!w.c)return null;var no=function(P){return P.filter(function(z){return ok(z)&&z.y>e.y&&z.n!==w.e.n})},D=sh(no(c.ev)).concat(no(c.pool).sort(function(a,b){return a.y-b.y}).slice(0,6)).filter(function(z,i,a){return a.indexOf(z)===i}).slice(0,2);if(D.length<2)return null;
+ return{t:"sc",k:"Perché?",q:"«"+e.n+"»: perché si è arrivati a questo?",o:sh([[w.e.n,1,yl(w.e)]].concat(D.map(function(z){return[z.n,0,yl(z)]}))),x:w.t,r:[e.n]}}
+function build(k){rnd=rng(k.seed);var c={ev:k.ev,seen:[],pool:k.pool,w:k.w},S=[],T=k.rev?["mappa","intanto","prima","foto","parole"]:["mappa","causa","intanto","prima","foto","parole"],q=sh(T),el=k.lv==="el";
  function next(){for(var j=0;j<q.length;j++){var f=q[j],r=M[f](c);if(r){q.splice(j,1);q.push(f);return r}}return null}
  if(k.play){c.seen=k.ev.slice();k.ev.filter(function(e){return BV[e.n]}).slice(0,2).forEach(function(e){S.push(bivio(e.n))});q=q.filter(function(f){return f!=="parole"});for(var z=0;z<5;z++){var a=next();if(a)S.splice(Math.min(S.length,z*2),0,a)}S.push(anno(sh(k.ev)[0]));var o=ordina(c,5);if(o)S.push(o);S.push({t:"fine"});return S}
  S.push({t:"in"});
- k.ev.forEach(function(e,i){if(BV[e.n])S.push(bivio(e.n));else if(i&&i%3===2&&!el&&e.id!=null)S.push(anno(e));S.push({t:"tp",e:e,i:i});c.seen.push(e);if(i%2===1&&i<k.ev.length-1){var r=next();if(r)S.push(r)}});
+ k.ev.forEach(function(e,i){if(BV[e.n])S.push(bivio(e.n));else if(i&&i%3===2&&!el&&e.id!=null)S.push(anno(e));S.push({t:"tp",e:e,i:i});c.seen.push(e);var pq=k.rev?perche(e,c):null;if(pq&&i%5!==4)S.push(pq);else if(i%2===1&&i<k.ev.length-1){var r=next();if(r)S.push(r)}});
  if(!c.pw){var p=M.parole(c);if(p)S.push(p)}
  var o2=ordina(c,el?4:5);if(o2)S.push(o2);if(k.q&&k.q.length)S.push({t:"ri",q:k.q[Math.floor(rnd()*k.q.length)]});S.push({t:"fine"});return S}
 /* ---- avvio ---- */

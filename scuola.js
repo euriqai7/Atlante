@@ -92,6 +92,7 @@ function pic(m){return m?'<img loading="lazy" alt="'+esc(m.c)+'" style="object-p
 function step(t,n){var e=by[n];if(!e||e.hid)return"";var k=t.lv.k,f=A.fc&&A.fc(e),h='<li>'+(F.img&&k!=="un"?pic(F.img(n)):"")+'<div class="sk-y">'+fy(e.y)+'</div><h4>'+esc(e.n)+'</h4><p class="tx">'+esc(k==="el"&&SE[n]||e.d)+'</p>';
  if(k==="su"||k==="un"){var ks=X.links(e.id).filter(function(x){return x.t==="cau"||k==="un"&&x.n}).filter(function(x){return x.n}).slice(0,k==="un"?4:3);if(ks.length)h+='<ul class="sk-x">'+ks.map(function(x){return '<li><i>'+(x.t==="cau"?(x.dir<0?"Causa":"Conseguenza"):TY[x.t])+'</i> \u00b7 <b>'+esc(x.e.n)+'</b> ('+fy(x.e.y)+'). '+esc(x.n)+'</li>'}).join("")+'</ul>'}
  if(k==="un"&&f){h+='<ul class="sk-x"><li><i>'+(BD[f.v]||"")+'</i>'+(f.d?" \u00b7 Datazione: "+esc(f.d):"")+'</li>'+(f.n?'<li><i>Nota critica</i> \u00b7 '+esc(f.n)+'</li>':"")+'</ul>'+src(f.s)}
+ if(F.rev&&F.rev()&&F.pbox)h+=F.pbox(e);
  return h+'<button type="button" class="sk-b" data-o="'+e.id+'">'+(k==="un"?"Apri la scheda":"Scheda e fonti")+'</button></li>'}
 function vs(a){return F.rev&&F.rev()?a.slice().reverse():a}
 function open(t){if(typeof t==="string")t=find(t.replace(/^sc\./,""));if(!t)return home(1);T=t;cur.l=t.lv.k;cur.c=t.cl.k;R.className="sk "+t.lv.k;
