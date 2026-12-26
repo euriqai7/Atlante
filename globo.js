@@ -70,7 +70,7 @@ const THC={pol:"#6f9bff",war:"#ff6b6b",com:"#f0b84a",sci:"#4fd1c5",cul:"#c58cff"
 function glowTex(){if(glowT)return glowT;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,240,1)");r.addColorStop(.18,"rgba(255,225,140,.95)");r.addColorStop(.45,"rgba(255,170,60,.35)");r.addColorStop(1,"rgba(255,140,30,0)");g.fillStyle=r;g.fillRect(0,0,128,128);glowT=new T.CanvasTexture(c);return glowT}
 function nightTex(){if(night)return night;/* Terra senza luci moderne né confini di oggi: vale per ogni epoca */
  const c=document.createElement("canvas"),w=c.width=2048,h=c.height=1024,g=c.getContext("2d"),o=g.createLinearGradient(0,0,0,h);o.addColorStop(0,"#0a2140");o.addColorStop(.5,"#0f3157");o.addColorStop(1,"#0a2140");g.fillStyle=o;g.fillRect(0,0,w,h);
- if(landF&&window.d3){const q=d3.geo.path().projection(d3.geo.equirectangular().scale(w/(2*Math.PI)).translate([w/2,h/2]).precision(.2)).context(g);g.fillStyle=g.strokeStyle="#4d8a68";g.lineWidth=1;landF.forEach(e=>{g.beginPath();q(e);g.fill();g.stroke()})}
+ if(landF&&window.d3){const q=d3.geo.path().projection(d3.geo.equirectangular().scale(w/(2*Math.PI)).translate([w/2,h/2]).precision(.2)).context(g);g.fillStyle=g.strokeStyle="#33604c";g.lineWidth=1;landF.forEach(e=>{g.beginPath();q(e);g.fill();g.stroke()})}
  night=new T.CanvasTexture(c);night.encoding=T.sRGBEncoding;night.anisotropy=8;return night}
 const v3=(la,lo,r)=>{const p=(90-la)*Math.PI/180,th=(lo+180)*Math.PI/180;return new T.Vector3(-r*Math.sin(p)*Math.cos(th),r*Math.cos(p),r*Math.sin(p)*Math.sin(th))};
 function build(){
