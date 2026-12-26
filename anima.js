@@ -89,7 +89,7 @@ function cielo(g,w,h,S,t,al){S.forEach(function(s){g.globalAlpha=al*(.35+.45*(.5
 var pr=null,pt=null;function globo(g,x,y,r,lon){if(!window.d3||r<2)return;if(!pr){pr=d3.geo.orthographic().clipAngle(90).precision(.6);pt=d3.geo.path().projection(pr)}
  var hl=g.createRadialGradient(x,y,r*.9,x,y,r*1.28);hl.addColorStop(0,"rgba(90,160,255,.55)");hl.addColorStop(1,"rgba(90,160,255,0)");g.fillStyle=hl;g.beginPath();g.arc(x,y,r*1.28,0,7);g.fill();
  var s=g.createRadialGradient(x-r*.4,y-r*.4,r*.1,x,y,r);s.addColorStop(0,"#2a63b8");s.addColorStop(1,"#071a3d");g.fillStyle=s;g.beginPath();g.arc(x,y,r,0,7);g.fill();
- var q=F.DM&&F.DM();if(q){pr.scale(r).translate([x,y]).rotate([lon,-18]);pt.context(g);g.beginPath();pt(q);g.fillStyle="#4d8a68";g.fill()}
+ var q=F.DM&&F.DM();if(q){pr.scale(r).translate([x,y]).rotate([lon-95,-18]);pt.context(g);g.beginPath();pt(q);g.fillStyle="#4d8a68";g.fill()}
  var o=g.createRadialGradient(x-r*.45,y-r*.45,r*.3,x+r*.1,y+r*.1,r*1.05);o.addColorStop(0,"rgba(0,0,0,0)");o.addColorStop(1,"rgba(0,0,8,.72)");g.fillStyle=o;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 /* ---- Esplora: ogni materia è un pianeta ---- */
 var NM={st:"Stati e imperi",ri:"Rivoluzioni",tr:"Trattati",gu:"Battaglie",co:"Conquiste",ro:"Commerci",es:"Esplorazioni",sc:"Scienza",ma:"Matematica",ps:"Psicologia",ge:"Geografia",sp:"Spazio",rb:"Robotica e IA",me:"Medicina",fc:"Fisica e chimica",bi:"Biologia","in":"Invenzioni",re:"Religioni",di:"Diritti",ar:"Arte e sapere",cl:"Clima",mu:"Musica",le:"Letteratura",pi:"Pittura",da:"Danza"},TC={pol:"#6f9bff",war:"#ff6b6b",com:"#f0b84a",sci:"#4fd1c5",cul:"#c58cff",env:"#7bd88f"};
