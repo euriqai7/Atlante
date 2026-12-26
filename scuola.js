@@ -12,7 +12,7 @@ su:["Gli argomenti di storia seguono le Indicazioni nazionali per i licei del 20
 un:["All\u2019università non c\u2019è un programma unico: ogni corso ha il suo. Questi sono temi ricorrenti negli esami di base, da affiancare alla bibliografia del tuo docente."]};PR.me=PR.el;
 /* ogni argomento è anche una verifica di cinque domande */
 L.forEach(function(l){var pool=[];l.c.forEach(function(c){c.a.forEach(function(t){pool=pool.concat(t.e)})});pool=pool.filter(function(x,i){return pool.indexOf(x)===i});
- l.c.forEach(function(c){c.a.forEach(function(t){t.lv=l;t.cl=c;if(t.e.length>=3)X.LES.push({k:"sc."+t.k,sc:1,t:t.t,q:t.i,intro:"",out:"",lv:l.n,min:15,nq:l.k==="el",pool:pool,st:t.e.map(function(n){return["e",n,""]})})})})});
+ l.c.forEach(function(c){var cp=[];c.a.forEach(function(t){cp=cp.concat(t.e)});cp=cp.filter(function(x,i){return cp.indexOf(x)===i});if(cp.length<14)cp=pool;c.a.forEach(function(t){t.lv=l;t.cl=c;if(t.e.length>=3)X.LES.push({k:"sc."+t.k,sc:1,t:t.t,q:t.i,intro:"",out:"",lv:l.n,min:15,nq:l.k==="el",pool:cp,st:t.e.map(function(n){return["e",n,""]})})})})});
 var css=`
 #scuola .sk{max-width:900px;margin:0 auto;font-family:Inter,system-ui,sans-serif;color:#f5f5f7}
 #scuola .sk *{box-sizing:border-box}
@@ -36,6 +36,7 @@ var css=`
 #scuola .sk-n{margin:18px 0 0!important;color:#98989d!important;font-size:14px!important;line-height:1.45!important;text-align:left}
 #scuola .sk-n a,#scuola .sk a{color:#6cb4ff}
 #scuola .sk-bk{border:0!important;background:none!important;color:#2997ff!important;font-size:17px!important;padding:10px 0!important;min-height:44px}
+#scuola .sk-b2{display:block;border:0!important;background:none!important;box-shadow:none!important;color:#2997ff!important;font:500 17px Inter,system-ui,sans-serif!important;padding:10px 0!important;min-height:44px;cursor:pointer}#scuola .sk-b2[hidden]{display:none}
 #scuola .sk-t{font:700 clamp(30px,6vw,48px)/1.06 Inter,system-ui,sans-serif!important;letter-spacing:-.035em!important;margin:4px 0 10px!important;color:#f5f5f7;text-align:left}
 #scuola .sk-m{color:#ffcf7a;font-size:15px;font-weight:600;margin:0;text-align:left}
 #scuola .sk-i{font-size:20px!important;line-height:1.42!important;color:#e3e3e8!important;margin:0 0 22px!important;text-align:left}
@@ -70,8 +71,8 @@ var R=document.createElement("div");R.className="sk";inn.insertBefore(R,les);
 var cur={l:get("vt-sc-l","me"),c:get("vt-sc-c","")},T=null;
 var lv=function(){return L.filter(function(l){return l.k===cur.l})[0]||L[1]},cl=function(){var l=lv();return l.c.filter(function(c){return c.k===cur.c})[0]||l.c[0]};
 var GL={el:["idee"],me:["confini","viaggiatori","mille","1492","natura"],su:["rivoluzioni","vapore","decolonizzazione"],un:[]};
-function mode(m){R.hidden=m!=="home"&&m!=="topic";les.hidden=m!=="les";qz.hidden=m!=="quiz";[h2,led].forEach(function(x){x.style.display=m==="home"?"":"none"});var e=S.querySelector(".xa-eye");if(e)e.style.display=m==="home"?"":"none";bk.style.display=m==="les"||m==="quiz"?"":"none"}
-var bk=document.createElement("button");bk.type="button";bk.style.cssText="border:0;background:none;color:#2997ff;font:500 17px Inter,system-ui,sans-serif;padding:10px 0;min-height:44px;cursor:pointer;display:none";bk.textContent="\u2039 Torna agli argomenti";bk.onclick=function(){if(T)open(T);else home(1)};inn.insertBefore(bk,les);
+function mode(m){R.hidden=m!=="home"&&m!=="topic";les.hidden=m!=="les";qz.hidden=m!=="quiz";[h2,led].forEach(function(x){if(m==="home")x.style.removeProperty("display");else x.style.setProperty("display","none","important")});var e=S.querySelector(".xa-eye");if(e){if(m==="home")e.style.removeProperty("display");else e.style.setProperty("display","none","important")};bk.hidden=!(m==="les"||m==="quiz")}
+var bk=document.createElement("button");bk.type="button";bk.className="sk-b2";bk.hidden=true;bk.textContent="\u2039 Torna agli argomenti";bk.onclick=function(){if(T)open(T);else home(1)};inn.insertBefore(bk,les);
 function span(t){if(t.x)return"Prima della scrittura";var a=by[t.e[0]],b=by[t.e[t.e.length-1]];return fy(a.y)+" \u2192 "+fy(b.y)}
 function res(t){var r=X.P.les["sc."+t.k];return r?'<em class="ok">\u2713 '+r.ok+" su "+r.n+"</em>":'<em>\u203a</em>'}
 function home(top){T=null;var l=lv(),c=cl(),p=PR[l.k];cur.l=l.k;cur.c=c.k;put("vt-sc-l",l.k);put("vt-sc-c",c.k);R.className="sk "+l.k;
