@@ -1,4 +1,4 @@
-const V="atlante-v149";
+const V="atlante-v150";
 const MEDIA="atlante-media-1"; // immagini, modelli 3D e librerie esterne: restano anche dopo un aggiornamento
 const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./favicon.png",
 "./crediti.html","./privacy.html","./config.js","./fonts/fonts.css","./fonts/inter.woff","./fonts/inter-italic.woff","./fonts/playfair.woff","./fonts/playfair-italic.woff","./fonts/fraunces.woff","./fonts/space-grotesk.woff","./fonts/orbitron.woff",
