@@ -1,4 +1,4 @@
-/* Animazioni d'apertura: l'universo per le Storie, i confini che cambiano per la Scuola, il cosmo delle materie per Esplora.
+/* Animazioni d'apertura: l'universo per le Storie, i confini che cambiano per la Scuola, il cosmo delle materie per Esplora, i viaggi delle idee per Tempo.
    Si fermano da sole fuori dallo schermo, con il pulsante di pausa e con «riduci movimento». Confini: Cliopatria (Seshat), CC BY 4.0, semplificati. */
 (function(){
 "use strict";
@@ -24,6 +24,8 @@ var css=`
 #lz .lz-mm{position:relative;height:min(34vh,300px);border-radius:20px;overflow:hidden;background:#050a16}#lz .lz-mm canvas{width:100%;height:100%;display:block}
 #fd .an-es{height:clamp(300px,46vh,430px);margin:0 0 12px;width:100%;border:0;padding:0;display:block}
 #fd .an-es .an-op{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
+#fd .an-tm{height:clamp(300px,46vh,430px);margin:0 0 8px}
+#fd .an-tv{display:block;width:100%;min-height:44px;margin:0 0 18px;padding:0;border:0;background:none;color:#2997ff;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
 #an-st{position:absolute;inset:0;z-index:6;background:#000;display:none;overflow:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s;touch-action:none;font-family:Inter,system-ui,sans-serif}
 #an-st.on{display:block}#an-st.via{transform:translateY(-100%);opacity:.2}
 #an-st canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -86,10 +88,10 @@ function mini(box,e){var c=document.createElement("canvas");c.setAttribute("role
 /* ---- globo e stelle ---- */
 function stelle(n){var a=[];for(var i=0;i<n;i++)a.push([Math.random(),Math.random(),.4+Math.random()*1.3,Math.random()*7]);return a}
 function cielo(g,w,h,S,t,al){S.forEach(function(s){g.globalAlpha=al*(.35+.45*(.5+.5*Math.sin(t/900+s[3])));g.fillStyle="#dfe8ff";g.fillRect(s[0]*w,s[1]*h,s[2],s[2])});g.globalAlpha=1}
-var pr=null,pt=null;function globo(g,x,y,r,lon){if(!window.d3||r<2)return;if(!pr){pr=d3.geo.orthographic().clipAngle(90).precision(.6);pt=d3.geo.path().projection(pr)}
+var pr=null,pt=null;function globo(g,x,y,r,lon,lat){if(!window.d3||r<2)return;if(!pr){pr=d3.geo.orthographic().clipAngle(90).precision(.6);pt=d3.geo.path().projection(pr)}
  var hl=g.createRadialGradient(x,y,r*.9,x,y,r*1.28);hl.addColorStop(0,"rgba(90,160,255,.55)");hl.addColorStop(1,"rgba(90,160,255,0)");g.fillStyle=hl;g.beginPath();g.arc(x,y,r*1.28,0,7);g.fill();
  var s=g.createRadialGradient(x-r*.4,y-r*.4,r*.1,x,y,r);s.addColorStop(0,"#2a63b8");s.addColorStop(1,"#071a3d");g.fillStyle=s;g.beginPath();g.arc(x,y,r,0,7);g.fill();
- var q=F.DM&&F.DM();if(q){pr.scale(r).translate([x,y]).rotate([lon-95,-18]);pt.context(g);g.beginPath();pt(q);g.fillStyle="#4d8a68";g.fill()}
+ var q=F.DM&&F.DM();if(q){pr.scale(r).translate([x,y]).rotate(lat==null?[lon-95,-18]:[-lon,-lat]);pt.context(g);g.beginPath();pt(q);g.fillStyle="#4d8a68";g.fill()}
  var o=g.createRadialGradient(x-r*.45,y-r*.45,r*.3,x+r*.1,y+r*.1,r*1.05);o.addColorStop(0,"rgba(0,0,0,0)");o.addColorStop(1,"rgba(0,0,8,.72)");g.fillStyle=o;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 /* ---- Esplora: ogni materia è un pianeta ---- */
 var NM={st:"Stati e imperi",ri:"Rivoluzioni",tr:"Trattati",gu:"Battaglie",co:"Conquiste",ro:"Commerci",es:"Esplorazioni",sc:"Scienza",ma:"Matematica",ps:"Psicologia",ge:"Geografia",sp:"Spazio",rb:"Robotica e IA",me:"Medicina",fc:"Fisica e chimica",bi:"Biologia","in":"Invenzioni",re:"Religioni",di:"Diritti",ar:"Arte e sapere",cl:"Clima",mu:"Musica",le:"Letteratura",pi:"Pittura",da:"Danza"},TC={pol:"#6f9bff",war:"#ff6b6b",com:"#f0b84a",sci:"#4fd1c5",cul:"#c58cff",env:"#7bd88f"};
@@ -102,6 +104,24 @@ function cosmo(){var n={},th={};A.E.forEach(function(e){if(e.hid)return;n[e.sc]=
   Q.forEach(function(q){if(!fatto&&q.z>0){globo(g,x,y,r,t*.012);fatto=true}pian(q)});if(!fatto)globo(g,x,y,r,t*.012);
   g.font="600 12.5px Inter,system-ui,sans-serif";g.textAlign="center";Q.slice().reverse().forEach(function(q){if(q.z<-.15)return;var tw=g.measureText(q.p.t).width/2+5,ty=q.y+q.r+15;if(q.x-tw<2||q.x+tw>w-2||ty>hh-74)return;if(box.some(function(b){return Math.abs(b[0]-q.x)<b[2]+tw&&Math.abs(b[1]-ty)<16}))return;box.push([q.x,ty,tw]);g.globalAlpha=cl((q.z+.15)*4,0,1);g.fillStyle="#e8f0ff";g.fillText(q.p.t,q.x,ty)});g.globalAlpha=1});return h}
 function esplora(){var p=document.querySelector('#fd [data-p="esplora"]');if(!p)return;function metti(){var w=p.querySelector(".fz-tg");if(w&&!p.querySelector(".an-es"))w.before(cosmo())}new MutationObserver(metti).observe(p,{childList:true});metti()}
+/* ---- Tempo: i viaggi delle idee, seguiti dal globo ---- */
+function viaggi(V){var h=document.createElement("div"),S=stelle(110),LG=1900,FI=2200;h.className="an-h an-tm";h.innerHTML='<canvas role="img" aria-label="Globo animato: '+esc(V.map(function(v){return v.n+", "+v.p.map(function(q){return q[2]+" "+fy(q[3])}).join(", ")}).join("; "))+'"></canvas><div class="an-t"><b></b><span></span></div>';h.appendChild(pb());
+ var W=V.map(function(v){return{v:v,d:(v.p.length-1)*LG+FI,s:v.p.slice(1).map(function(q,k){var a=v.p[k];return d3.geo.interpolate([a[1],a[0]],[q[1],q[0]])})}}),bt=document.createElement("button"),c=h.querySelector("canvas");bt.type="button";bt.className="an-tv";
+ var o=an(c,function(g,w,hh,o){if(o.i==null)o.i=0;var J=W[o.i],t=o.t-(o.t0||0);if(!fermo&&t>J.d){o.i=(o.i+1)%W.length;o.t0=o.t;t=0;J=W[o.i]}if(fermo)t=J.d-1;
+  var v=J.v,n=J.s.length,u=t/LG,k=Math.min(n-1,Math.floor(u)),f=u>=n?1:es(cl((u-k)/.86,0,1)),P=J.s[k](f),x=w/2,y=hh*.43,r=Math.min(w*.46,hh*.4);
+  if(o.vi!==o.i){o.vi=o.i;if(!o.C)o.C=P.slice();bt.textContent="Apri il viaggio: "+v.n+" \u203a"}
+  /* la camera segue il viaggio con un po' di ritardo */
+  var dl=((P[0]-o.C[0]+540)%360)-180,q=fermo?1:.09;o.C[0]+=dl*q;o.C[1]+=(P[1]*.8-o.C[1])*q;
+  g.fillStyle="#03060f";g.fillRect(0,0,w,hh);cielo(g,w,hh,S,o.t,1);globo(g,x,y,r,o.C[0],o.C[1]);
+  g.save();g.lineCap=g.lineJoin="round";g.strokeStyle=v.c;for(var m=0;m<=k;m++){var B=[],N=36,e=m<k?1:f;for(var z=0;z<=N;z++)B.push(J.s[m](e*z/N));[[7,.25],[2.6,1]].forEach(function(z){g.globalAlpha=z[1];g.lineWidth=z[0];g.beginPath();pt.context(g);pt({type:"LineString",coordinates:B});g.stroke()})}g.restore();
+  var vis=function(p){var C=[o.C[0],o.C[1]];return d3.geo.distance(C,p)<1.5},box=[];g.font="600 13px Inter,system-ui,sans-serif";g.textAlign="center";
+  for(var a=k+(f>=1?1:0);a>=0;a--){var S0=v.p[a],L0=[S0[1],S0[0]];if(!vis(L0))continue;var X=pr(L0);g.beginPath();g.arc(X[0],X[1],4.5,0,7);g.fillStyle=v.c;g.fill();g.lineWidth=1.5;g.strokeStyle="#000";g.stroke();var tx=S0[2]+" \u00b7 "+fy(S0[3]),tw=g.measureText(tx).width/2+4,lx=cl(X[0],tw+4,w-tw-4),ly=X[1]-12;if(ly<30)ly=X[1]+20;if(box.some(function(b){return Math.abs(b[0]-lx)<b[2]+tw&&Math.abs(b[1]-ly)<17}))continue;box.push([lx,ly,tw]);g.lineWidth=3.5;g.strokeStyle="rgba(0,0,0,.7)";g.strokeText(tx,lx,ly);g.fillStyle="#fff";g.fillText(tx,lx,ly)}
+  if(f<1){var M=pr(P);var hl=g.createRadialGradient(M[0],M[1],0,M[0],M[1],15);hl.addColorStop(0,"#fff");hl.addColorStop(.3,v.c);hl.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=hl;g.beginPath();g.arc(M[0],M[1],15,0,7);g.fill()}
+  testo(o,fy(Math.round(mx(v.p[k][3],v.p[k+1][3],f))),v.n);
+  var bw=(w-32-4*(W.length-1))/W.length;for(var j=0;j<W.length;j++){g.fillStyle=j<o.i?"rgba(255,255,255,.9)":"rgba(255,255,255,.28)";g.fillRect(16+j*(bw+4),12,bw,3);if(j===o.i){g.fillStyle="#fff";g.fillRect(16+j*(bw+4),12,bw*cl(t/J.d,0,1),3)}}});
+ o.B=h.querySelector("b");o.S=h.querySelector("span");c.style.cursor="pointer";c.addEventListener("click",function(e){o.i=((o.i||0)+(e.offsetX<c.clientWidth*.35?-1:1)+W.length)%W.length;o.t0=o.t;o.dirty=true;kick()});
+ bt.addEventListener("click",function(e){e.stopPropagation();__GX.viaggio(o.i||0)});return[h,bt]}
+function tempo(){var p=document.querySelector('#fd [data-p="tempo"]'),V=window.__GX&&__GX.viaggi,N=null;if(!p||!V||!window.d3)return;function metti(){var s=p.querySelector(".fz-sub");if(!s||p.querySelector(".an-tm"))return;if(!N||!L.some(function(o){return o.cv===N[0].querySelector("canvas")}))N=viaggi(V);s.after(N[0],N[1])}new MutationObserver(metti).observe(p,{childList:true});metti()}
 /* ---- Storie: dal Big Bang alle storie ---- */
 var TP=[[0,"13,8 miliardi di anni fa","Il Big Bang"],[1700,"oltre 13 miliardi di anni fa","Le prime stelle e le prime galassie"],[3800,"4,6 miliardi di anni fa","Nasce il Sole"],[5300,"4,5 miliardi di anni fa","Nasce la Terra"],[6900,"300.000 anni fa","Compare Homo sapiens"]];
 function apertura(){var fd=document.getElementById("fd");if(!fd||document.getElementById("an-st"))return;var O=document.createElement("div"),n=F.ST.length;O.id="an-st";O.dataset.p="storie";O.setAttribute("aria-label","Apertura");
@@ -123,7 +143,7 @@ function apertura(){var fd=document.getElementById("fd");if(!fd||document.getEle
  O.querySelector(".an-go").onclick=via;var y0=null;O.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});O.addEventListener("touchend",function(e){if(y0!=null&&y0-e.changedTouches[0].clientY>40)via();y0=null},{passive:true});O.addEventListener("wheel",function(e){if(e.deltaY>8)via()},{passive:true});
  addEventListener("keydown",function k(e){if(O._v)return removeEventListener("keydown",k,true);if(!O.classList.contains("on")||H.classList.contains("fd-sec"))return;if(/^(ArrowDown|ArrowRight|Escape|PageDown)$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();via()}},true)}
 window.__ANIMA={mini:mini,apri:function(){F.go("storie",{force:1});apertura()},state:function(){return{f:fermo,n:L.length,c:!!CF}},_L:function(){return L}};
-scuola();esplora();
+scuola();esplora();tempo();
 var ss=null;try{ss=sessionStorage.getItem("vt-ap");sessionStorage.setItem("vt-ap","1")}catch(e){}
 if(!ss&&!H.classList.contains("fd-intro")&&H.classList.contains("fd-lock")&&F.tab()==="storie"&&!/[?&]s=/.test(location.search))apertura();
 })();
