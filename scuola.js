@@ -93,12 +93,13 @@ function step(t,n){var e=by[n];if(!e||e.hid)return"";var k=t.lv.k,f=A.fc&&A.fc(e
  if(k==="su"||k==="un"){var ks=X.links(e.id).filter(function(x){return x.t==="cau"||k==="un"&&x.n}).filter(function(x){return x.n}).slice(0,k==="un"?4:3);if(ks.length)h+='<ul class="sk-x">'+ks.map(function(x){return '<li><i>'+(x.t==="cau"?(x.dir<0?"Causa":"Conseguenza"):TY[x.t])+'</i> \u00b7 <b>'+esc(x.e.n)+'</b> ('+fy(x.e.y)+'). '+esc(x.n)+'</li>'}).join("")+'</ul>'}
  if(k==="un"&&f){h+='<ul class="sk-x"><li><i>'+(BD[f.v]||"")+'</i>'+(f.d?" \u00b7 Datazione: "+esc(f.d):"")+'</li>'+(f.n?'<li><i>Nota critica</i> \u00b7 '+esc(f.n)+'</li>':"")+'</ul>'+src(f.s)}
  return h+'<button type="button" class="sk-b" data-o="'+e.id+'">'+(k==="un"?"Apri la scheda":"Scheda e fonti")+'</button></li>'}
+function vs(a){return F.rev&&F.rev()?a.slice().reverse():a}
 function open(t){if(typeof t==="string")t=find(t.replace(/^sc\./,""));if(!t)return home(1);T=t;cur.l=t.lv.k;cur.c=t.cl.k;R.className="sk "+t.lv.k;
  var i=t.cl.a.indexOf(t),nx=t.cl.a[i+1],q=X.LES.some(function(x){return x.k==="sc."+t.k}),bib=[];
  if(t.lv.k==="un"||t.lv.k==="su")t.e.forEach(function(n){var b=by[n]&&X.BIB[by[n].s];if(b&&bib.indexOf(by[n].s)<0)bib.push(by[n].s)});
- R.innerHTML='<button type="button" class="sk-bk" data-a="home">\u2039 '+esc(t.lv.n)+', '+esc(t.cl.n.toLowerCase())+'</button><p class="sk-m">'+esc(t.m)+' \u00b7 '+span(t)+'</p><h3 class="sk-t">'+esc(t.t)+'</h3><p class="sk-i">'+esc(t.i)+'</p>'+(window.__LEZ?'<button type="button" class="sk-go" data-r="'+t.k+'">'+(__LEZ.cur()&&__LEZ.cur().k===t.k&&__LEZ.cur().i?"Riprendi la lezione":"Inizia la lezione")+'</button><p class="sk-gs">Una tappa alla volta, con mappe, bivi e sfide. Oppure leggi tutto qui sotto.</p>':"")+
+ R.innerHTML='<button type="button" class="sk-bk" data-a="home">\u2039 '+esc(t.lv.n)+', '+esc(t.cl.n.toLowerCase())+'</button><p class="sk-m">'+esc(t.m)+' \u00b7 '+span(t)+'</p><h3 class="sk-t">'+esc(t.t)+'</h3><p class="sk-i">'+esc(t.i)+'</p>'+(window.__LEZ?'<button type="button" class="sk-go" data-r="'+t.k+'">'+(__LEZ.cur()&&__LEZ.cur().k===t.k&&__LEZ.cur().i?"Riprendi la lezione":"Inizia la lezione")+'</button><p class="sk-gs">Una tappa alla volta, con mappe, bivi e sfide. Oppure leggi tutto qui sotto.</p>':"")+(F.vb?F.vb("s"):"")+
  (t.w.length?'<dl class="sk-w">'+t.w.map(function(w){return '<div><dt>'+esc(w[0])+'</dt>: <dd>'+esc(w[1])+'</dd></div>'}).join("")+'</dl>':"")+
- '<ol class="sk-s">'+(t.x?t.x.map(function(x){return '<li>'+(x[4]?pic({f:x[4][0],c:x[4][1],a:x[4][2],l:x[4][3]}):"")+'<div class="sk-y" style="font-size:24px">'+esc(x[0])+'</div><h4>'+esc(x[1])+'</h4><p class="tx">'+esc(x[2])+'</p>'+src(x[3])+'</li>'}).join(""):t.e.map(function(n){return step(t,n)}).join(""))+'</ol>'+
+ '<ol class="sk-s">'+(t.x?vs(t.x).map(function(x){return '<li>'+(x[4]?pic({f:x[4][0],c:x[4][1],a:x[4][2],l:x[4][3]}):"")+'<div class="sk-y" style="font-size:24px">'+esc(x[0])+'</div><h4>'+esc(x[1])+'</h4><p class="tx">'+esc(x[2])+'</p>'+src(x[3])+'</li>'}).join(""):vs(t.e).map(function(n){return step(t,n)}).join(""))+'</ol>'+
  '<div class="sk-q"><h4>'+(t.lv.k==="el"?"Pensaci su":t.lv.k==="un"?"Domande di ricerca":"Per ragionare")+'</h4><ul>'+t.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
  (bib.length?'<div class="sk-bib"><h4>'+(t.lv.k==="un"?"Bibliografia di partenza":"Per approfondire")+'</h4><ul>'+bib.slice(0,t.lv.k==="un"?12:4).map(function(b){var z=X.BIB[b];return '<li>'+esc(z.a)+', <a href="'+esc(X.blink(b))+'" target="_blank" rel="noopener">'+esc(z.t)+'</a>, '+esc(z.e)+'</li>'}).join("")+'</ul></div>':"")+
  '<div class="sk-e">'+(q?'<button type="button" class="sk-b p" data-a="ver">Mettiti alla prova: 5 domande</button>':"")+(t.x?'<button type="button" class="sk-b" data-a="ori">Origini dell\u2019uomo</button>':"")+(nx?'<button type="button" class="sk-b" data-t="'+nx.k+'">Prossimo: '+esc(nx.t)+'</button>':"")+'</div>';
@@ -112,6 +113,7 @@ R.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)re
  if(d.a==="quiz"){X.QZ.les=null;X.QZ.st="set";X.renderQuiz();mode("quiz");return up()}
  if(d.a==="big"){document.getElementById("classe").click();return home()}
  if(d.a==="mat"||d.a==="ori"){var id=d.a==="mat"?"materie":"origini";if(F.sec)F.sec(id);else document.getElementById(id).scrollIntoView()}});
+addEventListener("atlante:verso",function(){if(T&&!R.hidden){var y=scrollY;open(T);scrollTo(0,y)}});
 window.__SCUOLA={open:open,home:home,L:L,B:D.B,S:SE,redraw:function(){T?open(T):home()}};
 home();
 })();
