@@ -134,7 +134,7 @@ html.fd-sec #fd-top{display:flex}
 #fd .fz-tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
 #fd .fz-tl{position:relative;aspect-ratio:1.15;border:0;border-radius:20px;overflow:hidden;background:#0b1430 center/cover;text-align:left;padding:0}
 #fd .fz-tl.fz-big{grid-column:1/-1;aspect-ratio:auto;height:190px}
-#fd .fz-tl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82))}
+#fd .fz-tl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.6) 65%,rgba(0,0,0,.9))}
 #fd .fz-tl span{position:absolute;left:14px;right:12px;bottom:12px;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
 #fd .fz-tl small{display:block;font-size:13px;font-weight:500;color:#d2d2d7;margin-top:2px}
 #fd .fz-rw{border-radius:18px;background:#111113;overflow:hidden}
@@ -146,6 +146,7 @@ html.fd-sec #fd-top{display:flex}
 #fd .fz-sb input{width:100%;height:52px;border:0;border-radius:16px;background:#1d1d1f;color:#fff;font:500 17px Inter,system-ui,sans-serif;padding:0 16px 0 50px}
 #fd .fz-sb input::placeholder{color:#98989d}
 #fd .fz-cs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+#fd .fz-ln{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px -20px 0;padding:0 20px}#fd .fz-ln .fz-chip{height:36px;padding:0 13px;background:none;border:1px solid #3a3a3c;color:#d2d2d7;font-size:14px}#fd .fz-ln .fz-chip.on{background:#3a3a3c;color:#fff}
 #fd .fz-em{color:#a1a1a6;font-size:17px;line-height:1.45;margin:18px 0}
 #fd .fz-pri{height:48px;border:0;border-radius:99px;background:#0071e3;color:#fff;font-size:16px;font-weight:600;padding:0 22px}
 #fd-enter{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:60;height:48px;padding:0 22px;border:0;border-radius:99px;background:#f5f5f7;color:#000;font-size:16px;font-weight:600;cursor:pointer;display:none}
@@ -191,14 +192,14 @@ function gap(a,b){var d=b.y-a.y;return d===0?"nello stesso anno":d===1?"un anno 
 function pic(el,e,m){if(m){var i=new Image();i.alt=m.c||"";i.style.objectPosition=m.p;i.draggable=false;i.onload=function(){i.classList.add("ok")};i.onerror=function(){i.remove();mk()};i.src=SF(m.f);el.appendChild(i)}else mk();
  function mk(){var c=document.createElement("canvas");c.setAttribute("role","img");c.setAttribute("aria-label","Il luogo sul globo: "+CN[e.c]);el.appendChild(c);requestAnimationFrame(function(){globe(c,e)})}}
 function draw(i){var s=ST[i],el=F.children[i];if(!s||!el)return;var n=s.e.length,p=el._p;el._d=true;
- var head='<div class="fz-bars" aria-hidden="true">'+s.e.map(function(_,j){return '<i'+(j<p?' class="f"':'')+'></i>'}).join("")+'</div><div class="fz-fh"><div>'+(p===0?'':'<b>'+esc(s.t)+'</b><span>'+(p>n?span(s):'Tappa '+p+' di '+n)+'</span>')+'</div><button type="button" data-a="lista">'+ic("lista")+'Tutte le storie</button></div>';
+ var head='<div class="fz-bars" aria-hidden="true">'+s.e.map(function(_,j){return '<i'+(j<p?' class="f"':'')+'></i>'}).join("")+'</div><div class="fz-fh"><div>'+(p===0||p>n?'':'<b>'+esc(s.t)+'</b><span>Tappa '+p+' di '+n+'</span>')+'</div><button type="button" data-a="lista">'+ic("lista")+'Tutte le storie</button></div>';
  if(p===0){var ce=s.e.filter(function(e){return img(e.n)})[0]||s.e[0],cm=img((s.e.filter(function(e){var m=img(e.n);return m&&COV[s.k]===e.n})[0]||ce).n);
   el.className="fz-fs fz-cv";el.innerHTML='<div class="fz-im"></div>'+head+'<div class="fz-tx"><div class="fz-sp">'+span(s)+'</div><h2>'+esc(s.t)+'</h2><p>'+esc(s.s)+'</p><button type="button" class="fz-st" data-a="next">Inizia · '+n+' tappe, '+(mins(s)===1?"1 minuto":mins(s)+" minuti")+'</button><p class="fz-hint">'+(i<ST.length-1?ic("giu")+'Scorri per la prossima storia':'Questa è l\u2019ultima storia')+'</p></div>';pic(el.querySelector(".fz-im"),ce,cm);return}
- if(p>n){el.className="fz-fs";var nx=ST[i+1];el.innerHTML=head+'<div class="fz-en"><h2>'+esc(s.t)+'</h2><p>Tutta la storia, in ordine di tempo.</p><ol class="fz-rl">'+s.e.map(function(e,j){return '<li><button type="button" data-j="'+(j+1)+'"><span>'+fy(e.y)+'</span>'+esc(e.n)+'</button></li>'}).join("")+'</ol>'+(nx?'<button type="button" class="fz-nx" data-a="giu"><div><small>Prossima storia · '+span(nx)+'</small>'+esc(nx.t)+'</div>'+ic("giu")+'</button>':'<button type="button" class="fz-nx" data-a="lista"><div>Tutte le storie</div>'+ic("next")+'</button>')+'</div>';return}
+ if(p>n){el.className="fz-fs";var nx=ST[i+1];el.innerHTML=head+'<div class="fz-en"><h2>'+esc(s.t)+'</h2><p>'+span(s)+'. Tocca una tappa per rileggerla.</p><ol class="fz-rl">'+s.e.map(function(e,j){return '<li><button type="button" data-j="'+(j+1)+'"><span>'+fy(e.y)+'</span>'+esc(e.n)+'</button></li>'}).join("")+'</ol>'+(nx?'<button type="button" class="fz-nx" data-a="giu"><div><small>Prossima storia · '+span(nx)+'</small>'+esc(nx.t)+'</div>'+ic("giu")+'</button>':'<button type="button" class="fz-nx" data-a="lista"><div>Tutte le storie</div>'+ic("next")+'</button>')+'</div>';return}
  var e=s.e[p-1],m=img(e.n),o=near(e),k="e:"+e.n;el.className="fz-fs";
  el.innerHTML='<div class="fz-im"></div>'+head+'<button type="button" class="fz-tz l" data-a="prev" tabindex="-1" aria-label="Tappa precedente"></button><button type="button" class="fz-tz r" data-a="next" tabindex="-1" aria-label="Tappa successiva"></button><div class="fz-tx"><div class="fz-yr"><b>'+fy(e.y)+'</b><span>'+(p>1?gap(s.e[p-2],e):CN[e.c])+'</span></div><h2>'+esc(e.n)+'</h2><p>'+esc(e.d)+'</p>'+
  (o?'<button type="button" class="fz-al" data-o="'+o.id+'">'+ic("mondo")+'<span>Intanto '+IN[o.c]+(o.y!==e.y?', '+fy(o.y):'')+': <b>'+esc(o.n)+'</b></span></button>':'')+
- '<div class="fz-ac"><button type="button" data-o="'+e.id+'">'+ic("fonti")+'Scheda e fonti</button><button type="button" data-a="save" data-k="'+esc(k)+'" class="'+(isS(k)?"on":"")+'" aria-pressed="'+isS(k)+'" aria-label="Salva">'+ic("salvati")+'</button><button type="button" data-a="share" aria-label="Condividi">'+ic("share")+'</button><button type="button" class="fz-go" data-a="next" aria-label="Avanti">Avanti'+ic("next")+'</button></div>'+
+ '<div class="fz-ac"><button type="button" data-o="'+e.id+'">'+ic("fonti")+'Fonti</button><button type="button" data-a="save" data-k="'+esc(k)+'" class="'+(isS(k)?"on":"")+'" aria-pressed="'+isS(k)+'" aria-label="Salva">'+ic("salvati")+'</button><button type="button" data-a="share" aria-label="Condividi">'+ic("share")+'</button><button type="button" class="fz-go" data-a="next" >Avanti'+ic("next")+'</button></div>'+
  (m?'<p class="fz-cr">'+BD[m.b]+'. '+esc(m.c)+'. <a href="'+FP(m.f)+'" target="_blank" rel="noopener">'+esc(m.a)+' · '+esc(m.l)+'</a></p>':'<p class="fz-cr">Il punto segna il luogo dell\u2019evento.</p>')+'</div>';
  pic(el.querySelector(".fz-im"),e,m);
  /* spazio per l'immagine: segue l'altezza del testo */
@@ -231,7 +232,7 @@ function rLista(){var p=pg("lista");if(p._d)return;p._d=1;p.innerHTML='<div clas
 var ERE=[["Prime società","Fino al 3500 a.C.",-1e9,-3500],["Civiltà antiche","3500 a.C. – 500",-3500,500],["Medioevo","500 – 1500",500,1500],["Età moderna","1500 – 1800",1500,1800],["Età contemporanea","1800 – oggi",1800,1e9]],fc="";
 function evb(e){return '<button type="button" class="fz-ev" data-o="'+e.id+'"><div class="fz-y">'+fy(e.y)+'<small><i style="background:'+CC[e.c]+'"></i>'+CN[e.c]+'</small></div><div><b>'+esc(e.n)+'</b><p>'+esc(e.d)+'</p></div></button>'}
 var list=function(){return E.filter(function(e){return !e.hid&&(!fc||e.c===fc)}).sort(function(a,b){return a.y-b.y||a.id-b.id})};
-function rTempo(){var p=pg("tempo"),L=list();p.innerHTML='<div class="fz-w"><h1>Tempo</h1><p class="fz-sub">Tutta la storia, dall\u2019inizio a oggi. Scorri.</p><div class="fz-ch" role="group" aria-label="Vai a un\u2019epoca">'+ERE.map(function(r,i){return '<button type="button" class="fz-chip" data-e="'+i+'">'+r[0]+'</button>'}).join("")+'</div><div class="fz-cs" role="group" aria-label="Continente">'+[["","Tutto il mondo"]].concat(Object.keys(CN).map(function(k){return[k,CN[k]]})).map(function(c){return '<button type="button" class="fz-chip'+(c[0]===fc?" on":"")+'" data-c="'+c[0]+'" aria-pressed="'+(c[0]===fc)+'">'+c[1]+'</button>'}).join("")+'</div>'+
+function rTempo(){var p=pg("tempo"),L=list();p.innerHTML='<div class="fz-w"><h1>Tempo</h1><p class="fz-sub">Tutta la storia, dall\u2019inizio a oggi. Scorri.</p><div class="fz-ch" role="group" aria-label="Vai a un\u2019epoca">'+ERE.map(function(r,i){return '<button type="button" class="fz-chip" data-e="'+i+'">'+r[0]+'</button>'}).join("")+'</div><div class="fz-cs fz-ln" role="group" aria-label="Continente">'+[["","Tutto il mondo"]].concat(Object.keys(CN).map(function(k){return[k,CN[k]]})).map(function(c){return '<button type="button" class="fz-chip'+(c[0]===fc?" on":"")+'" data-c="'+c[0]+'" aria-pressed="'+(c[0]===fc)+'">'+c[1]+'</button>'}).join("")+'</div>'+
  ERE.map(function(r,i){var x=L.filter(function(e){return e.y>=r[2]&&e.y<r[3]});return '<section class="fz-er" data-i="'+i+'"><h2>'+r[0]+'</h2><p>'+r[1]+' · '+(x.length===1?"1 evento":x.length+" eventi")+'</p>'+x.map(evb).join("")+'</section>'}).join("")+'</div>';p._n=E.length;mark()}
 function mark(){var p=pg("tempo"),k=0;[].forEach.call(p.querySelectorAll(".fz-er"),function(s,i){if(s.getBoundingClientRect().top<130)k=i});[].forEach.call(p.querySelectorAll(".fz-ch .fz-chip"),function(c,i){var on=i===k;if(on!==c.classList.contains("on")){c.classList.toggle("on",on);if(on)c.parentNode.scrollTo({left:c.offsetLeft-40,behavior:"smooth"})}})}
 var mt=0;pg("tempo").addEventListener("scroll",function(){if(!mt)mt=requestAnimationFrame(function(){mt=0;mark()})},{passive:true});
@@ -272,7 +273,7 @@ function go(k,o){o=o||{};H.classList.add("fd","fd-lock");H.classList.remove("fd-
  tab=k;[].forEach.call(R.children,function(p){p.classList.toggle("on",p.dataset.p===k)});
  [].forEach.call(T.children,function(b){var on=b.dataset.t===(k==="lista"?"storie":k);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(k==="storie"){F.scrollTo({top:cur*F.clientHeight,behavior:"instant"});if(!F.children[cur]._d)draw(cur)}
- if(!o.nohist&&!same)hist(k)}
+ if(k==="tempo")mark();if(!o.nohist&&!same)hist(k)}
 function sec(id,o){o=o||{};var s=document.getElementById(id);s=s&&s.closest("section.band");if(!s)return;from=tab;
  document.querySelectorAll("section.band.fd-on").forEach(function(x){x.classList.remove("fd-on")});s.classList.add("fd-on");
  H.classList.add("fd","fd-sec");H.classList.remove("fd-lock","fd-intro");H.classList.toggle("fd-dk",!!DK[s.id]);
@@ -287,7 +288,7 @@ T.addEventListener("click",function(e){var b=e.target.closest("button");if(b){va
 TP.querySelector("button").onclick=function(){go(from==="cerca"?"cerca":from==="storie"?"esplora":from)};
 R.addEventListener("click",function(e){if(e.target.closest(".fz-feed"))return;var b=e.target.closest("button");if(!b)return;var d=b.dataset;
  if(d.o)return A.openModal(+d.o);if(d.s)return cur=+d.s,F.children[cur]._p=0,F.children[cur]._d=0,put("vt-st",ST[cur].k),go("storie");if(d.g)return go(d.g);
- if(d.e)return pg("tempo").querySelector('.er[data-i="'+d.e+'"]').scrollIntoView({behavior:RM?"auto":"smooth"});
+ if(d.e)return pg("tempo").querySelector('.fz-er[data-i="'+d.e+'"]').scrollIntoView({behavior:RM?"auto":"smooth"});
  if(d.c!=null)return fc=d.c,rTempo();
  if(d.q){var q=pg("cerca").querySelector("input");q.value=d.q;find(d.q);return}
  if(d.ask!=null){sec("chiedi");var t=document.getElementById("askq");if(t){t.value=d.ask;document.getElementById("askgo").click()}return}
