@@ -8,6 +8,7 @@ try{const i=t.indexOf("const RAW=[");const j=t.indexOf("\n];",i);const RAW=eval(
  say(!bad.length,`schede dell'Atlante: ${RAW.length}, malformate: ${bad.length}`);
  const bi=t.indexOf("const BIB={"),bk=new Set((t.slice(bi,t.indexOf("\n};",bi)).match(/\n(\w+):\{g:/g)||[]).map(x=>x.slice(1,-4)));const nb=RAW.filter(r=>!bk.has(r[7]));say(!nb.length,`bibliografia mancante: ${nb.map(r=>r[3]).join(", ")||"nessuna"}`);
  const names=new Set(RAW.map(r=>r[3]));say(names.size===RAW.length,`nomi doppi: ${RAW.length-names.size}`);
+const W={};new Function("window",fs.readFileSync("storie.js","utf8"))(W);const Y={};RAW.forEach(r=>Y[r[3]]=r[1]);let st=0;W.__STORIE.L.forEach(s=>s.e.forEach((n,i)=>{if(!(n in Y)||(i&&Y[n]<Y[s.e[i-1]])){st++;console.log("   storia "+s.k+": "+n)}}));say(!st,`storie: ${W.__STORIE.L.length}, tappe mancanti o fuori ordine: ${st}`);
 }catch(e){say(false,"dati dell'Atlante illeggibili: "+e.message)}
 for(const f of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
  const h=fs.readFileSync(f,"utf8");const re=/<script>([\s\S]*?)<\/script>/g;let m,n=0,e=0;

@@ -9,7 +9,7 @@ var LIBS=["https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLo
 function SF(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w}
 function scripts(){return [].slice.call(document.scripts).map(function(s){return s.getAttribute("src")}).filter(function(s){return s&&!/^https?:/.test(s)}).map(function(s){return "./"+s.replace(/^\.\//,"")})}
 function images(){var out=[];document.querySelectorAll("#hub .hb-t").forEach(function(b){var m=(b.style.backgroundImage||"").match(/url\("?([^")]+)"?\)/);if(m)out.push(m[1])});
- var M=window.__MED||{};Object.keys(M).forEach(function(k){M[k].forEach(function(x){if(x[0]==="i")out.push(SF(x[1],800))})});return out}
+ if(window.__FEED)out=out.concat(__FEED.imgs());var M=window.__MED||{};Object.keys(M).forEach(function(k){M[k].forEach(function(x){if(x[0]==="i")out.push(SF(x[1],800))})});return out.filter(function(u,i){return out.indexOf(u)===i})}
 var css=`
 #off-bar{position:fixed;left:50%;top:12px;transform:translate(-50%,-140%);z-index:2147483100;max-width:min(680px,94vw);background:rgba(28,28,30,.96);color:#f5f5f7;border:1px solid #3a3a3c;border-radius:18px;padding:10px 14px 10px 16px;font:500 14px/1.4 Inter,system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #off-bar.on{transform:translate(-50%,0)}
