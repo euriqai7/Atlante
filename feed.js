@@ -175,6 +175,7 @@ html.fd-intro #fd-enter{display:block}
 #fd .fz-sl{grid-template-columns:1fr 1fr}#fd .fz-tg{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-height:700px) and (max-width:899px){#fd .fz-im{height:52%}#fd .fz-tx p{font-size:16px;line-height:1.36}#fd .fz-yr b{font-size:38px}#fd .fz-al{margin-top:10px;padding:8px 12px}#fd .fz-ac{margin-top:8px}#fd .fz-tx p.fz-cr{margin-top:6px}}
+#fd .fz-cp .fz-tx{max-height:calc(100% - 92px);overflow-y:auto;scrollbar-width:none;pointer-events:auto}#fd .fz-cp .fz-yr b{font-size:40px}#fd .fz-cp .fz-tx h2{font-size:24px}#fd .fz-cp .fz-tx p,#fd .fz-cp .fz-tx p.fz-nt{font-size:16px!important;line-height:1.38!important}#fd .fz-cp .fz-tx p.fz-cr{font-size:12px!important}@media (min-width:900px){#fd .fz-cp .fz-tx{top:calc(50% + 40px)}#fd .fz-cp .fz-tx p{font-size:17px!important}}
 @media (prefers-reduced-motion:reduce){#fd .fz-hint svg{animation:none}#fd .fz-im img{transition:none}}
 `;
 var se=document.createElement("style");se.textContent=css;document.head.appendChild(se);
@@ -202,6 +203,10 @@ var land=null;function globe(cv,e){var w=cv.clientWidth,h=cv.clientHeight;if(!w|
 function gap(a,b){var d=b.y-a.y;if(d<0){d=-d;return d===1?"un anno prima":d.toLocaleString("it-IT",{useGrouping:d>9999})+" anni prima"}return d===0?"nello stesso anno":d===1?"un anno dopo":d.toLocaleString("it-IT",{useGrouping:d>9999})+" anni dopo"}
 function pic(el,e,m){if(m){var i=new Image();i.alt=m.c||"";i.style.objectPosition=m.p;i.draggable=false;i.onload=function(){i.classList.add("ok")};i.onerror=function(){i.remove();mk()};i.src=SF(m.f);el.appendChild(i)}else mk();
  function mk(){var c=document.createElement("canvas");c.setAttribute("role","img");c.setAttribute("aria-label","Il luogo sul globo: "+CN[e.c]);el.appendChild(c);requestAnimationFrame(function(){globe(c,e)})}}
+/* testo lungo su schermi bassi: caratteri più piccoli e, se serve, scorrimento, senza coprire l'intestazione */
+function fit(el){var x=el.querySelector(".fz-tx");if(!x||el.classList.contains("fz-cv"))return;el.classList.remove("fz-cp");if(x.offsetHeight>el.clientHeight-(innerWidth<900?96:180))el.classList.add("fz-cp")}
+F.addEventListener("toggle",function(e){var el=e.target.closest(".fz-fs");if(el)fit(el)},true);
+addEventListener("resize",function(){[].forEach.call(F.children,function(el){if(el._d)fit(el)})});
 function draw(i){var s=ST[i],el=F.children[i];if(!s||!el)return;var n=s.e.length,p=el._p;el._d=true;
  var head='<div class="fz-bars" aria-hidden="true">'+s.e.map(function(_,j){return '<i'+(j<p?' class="f"':'')+'></i>'}).join("")+'</div><div class="fz-fh"><div>'+(p===0||p>n?'':'<b>'+esc(s.t)+'</b><span>Tappa '+p+' di '+n+(rv(s)?" · all\u2019indietro":"")+'</span>')+'</div><button type="button" data-a="lista">'+ic("lista")+'Tutte le storie</button></div>';
  if(p===0){var ce=s.e.filter(function(e){return img(e.n)})[0]||s.e[0],cm=img((s.e.filter(function(e){var m=img(e.n);return m&&COV[s.k]===e.n})[0]||ce).n);
@@ -212,7 +217,7 @@ function draw(i){var s=ST[i],el=F.children[i];if(!s||!el)return;var n=s.e.length
  (s.m[e.n]?'<p class="fz-nt">'+esc(s.m[e.n])+'</p>':'')+(rv(s)&&perche(e)?pbox(e):o?'<button type="button" class="fz-al" data-o="'+o.id+'">'+ic("mondo")+'<span>Intanto '+IN[o.c]+(o.y!==e.y?', '+fy(o.y):'')+': <b>'+esc(o.n)+'</b></span></button>':'')+
  '<div class="fz-ac"><button type="button" data-o="'+e.id+'">'+ic("fonti")+'Fonti</button><button type="button" data-a="save" data-k="'+esc(k)+'" class="'+(isS(k)?"on":"")+'" aria-pressed="'+isS(k)+'" aria-label="Salva">'+ic("salvati")+'</button><button type="button" data-a="share" aria-label="Condividi">'+ic("share")+'</button><button type="button" class="fz-go" data-a="next" >Avanti'+ic("next")+'</button></div>'+
  (m?'<p class="fz-cr">'+BD[m.b]+'. '+esc(m.c)+'. <a href="'+FP(m.f)+'" target="_blank" rel="noopener">'+esc(m.a)+' · '+esc(m.l)+'</a></p>':'<p class="fz-cr">Il punto segna il luogo dell\u2019evento.</p>')+'</div>';
- pic(el.querySelector(".fz-im"),e,m);
+ pic(el.querySelector(".fz-im"),e,m);fit(el);
  /* spazio per l'immagine: segue l'altezza del testo */
  if(innerWidth<900)requestAnimationFrame(function(){var x=el.querySelector(".fz-tx"),b=el.querySelector(".fz-im");if(x&&b){b.style.height=Math.max(el.clientHeight*.34,el.clientHeight-x.offsetHeight+70)+"px";var c=b.querySelector("canvas");if(c)globe(c,e)}});
  var q=s.e[p];q=q&&img(q.n);if(q)(new Image()).src=SF(q.f)}
