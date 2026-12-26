@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 if(document.getElementById("fd")||!window.__ATL||!window.__STORIE)return;
-var A=window.__ATL,E=A.E,ST=window.__STORIE.L,IM=window.__STORIE.I,MED=window.__MED||{},H=document.documentElement;
+var A=window.__ATL,E=A.E,ST=window.__STORIE.L,IM=window.__STORIE.I,GR=window.__STORIE.G||[],MED=window.__MED||{},H=document.documentElement;
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var CN={eu:"Europa",am:"Americhe",as:"Asia",af:"Africa",oc:"Oceania"},CC={eu:"#6ab8ff",am:"#ff8a5c",as:"#ffd27a",af:"#5fd38a",oc:"#c77dff"},IN={eu:"in Europa",am:"nelle Americhe",as:"in Asia",af:"in Africa",oc:"in Oceania"};
@@ -11,7 +11,7 @@ var fy=function(y){return y<0?(-y).toLocaleString("it-IT",{useGrouping:-y>9999})
 var SF=function(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+(w||800)},FP=function(f){return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"))};
 var by={};E.forEach(function(e){by[e.n]=e});
 var get=function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},put=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-ST=ST.map(function(s){var o={k:s.k,ic:s.ic,t:s.t,s:s.s,e:s.e.map(function(n){return by[n]}).filter(Boolean)};return o}).filter(function(s){return s.e.length>2});
+ST=ST.map(function(s){var o={k:s.k,g:s.g,ic:s.ic,t:s.t,s:s.s,e:s.e.map(function(n){return by[n]}).filter(Boolean)};return o}).filter(function(s){return s.e.length>2});
 function img(n){var x=IM[n];if(x)return{f:x[0],b:x[1],c:x[2],a:x[3],l:x[4],p:x[5]||"center 30%"};
  var m=(MED[n]||[]).filter(function(z){return z[0]==="i"})[0];return m?{f:m[1],b:m[5]==="y"?"r":m[5],c:m[2],a:m[3],l:m[4],p:"center 30%"}:null}
 var BD={g:"Documento d\u2019epoca",a:"Immagine realizzata dopo i fatti",o:"Foto di oggi",r:"Ricostruzione"};
@@ -205,7 +205,7 @@ function draw(i){var s=ST[i],el=F.children[i];if(!s||!el)return;var n=s.e.length
  /* spazio per l'immagine: segue l'altezza del testo */
  if(innerWidth<900)requestAnimationFrame(function(){var x=el.querySelector(".fz-tx"),b=el.querySelector(".fz-im");if(x&&b){b.style.height=Math.max(el.clientHeight*.34,el.clientHeight-x.offsetHeight+70)+"px";var c=b.querySelector("canvas");if(c)globe(c,e)}});
  var q=s.e[p];q=q&&img(q.n);if(q)(new Image()).src=SF(q.f)}
-var COV={greci:"Si comincia il Partenone",cina:"Qin Shi Huang unifica la Cina",islam:"L'Alhambra di Granada",medioevo:"Università di Bologna",precol:"Chichén Itzá",viaggi:"Il viaggio di Humboldt in America",numeri:"La pascalina, la calcolatrice di Pascal",medicina:"Il vaccino di Jenner",libri:"I racconti di Canterbury di Chaucer",fredda:"Caduta del Muro di Berlino",donne:"Le note di Ada Lovelace",oceania:"I moai di Rapa Nui",italia:"La spedizione dei Mille",arte:"La Notte stellata di Van Gogh",civ:"La Grande Piramide di Giza",roma:"Inaugurazione dell'Anfiteatro Flavio",seta:"Petra, città carovaniera dei Nabatei",africa:"Le chiese nella roccia di Lalibela",rina:"Leonardo comincia la Gioconda",mondi:"Machu Picchu",rivo:"La presa della Bastiglia",tech:"Brevetto di Watt",foto:"Migrant Mother di Dorothea Lange",musica:"Woodstock",guerre:"Lo sbarco in Normandia",diritti:"La marcia su Washington",spazio:"Earthrise, la Terra vista dalla Luna",sport:"Jesse Owens a Berlino",terra:"Eruzione del Tambora"};
+var COV={egitto:"La Grande Piramide di Giza",mesop:"Il Codice di Hammurabi",cristiani:"Le 95 tesi di Lutero",barbari:"Incoronazione di Carlo Magno",mongoli:"Gengis Khan",giappone:"La grande onda di Hokusai",india:"Il Taj Mahal",sudest:"Angkor Wat",carte:"La carta del mondo di Mercatore",poli:"Amundsen al Polo Sud",scienza:"Il Sidereus Nuncius di Galileo",atomo:"I Curie scoprono polonio e radio",vita:"La doppia elica del DNA",mente:"L'interpretazione dei sogni di Freud",macchine:"La macchina di Turing",filosofi:"L'Accademia di Platone",scuole:"La Casa dei Bambini di Maria Montessori",epidemie:"Peste nera",danza:"La Sagra della primavera",tratta:"Abolizione negli Stati Uniti",usa:"Ellis Island",latina:"Battaglia di Ayacucho",risorg:"Le Cinque giornate di Milano",africalib:"Battaglia di Adua",europa:"Caduta del Muro di Berlino",oggi:"Smartphone",greci:"Si comincia il Partenone",cina:"Qin Shi Huang unifica la Cina",islam:"L'Alhambra di Granada",medioevo:"Università di Bologna",precol:"Chichén Itzá",viaggi:"Il viaggio di Humboldt in America",numeri:"La pascalina, la calcolatrice di Pascal",medicina:"Il vaccino di Jenner",libri:"I racconti di Canterbury di Chaucer",fredda:"Caduta del Muro di Berlino",donne:"Le note di Ada Lovelace",oceania:"I moai di Rapa Nui",italia:"La spedizione dei Mille",arte:"La Notte stellata di Van Gogh",civ:"La Grande Piramide di Giza",roma:"Inaugurazione dell'Anfiteatro Flavio",seta:"Petra, città carovaniera dei Nabatei",africa:"Le chiese nella roccia di Lalibela",rina:"Leonardo comincia la Gioconda",mondi:"Machu Picchu",rivo:"La presa della Bastiglia",tech:"Brevetto di Watt",foto:"Migrant Mother di Dorothea Lange",musica:"Woodstock",guerre:"Lo sbarco in Normandia",diritti:"La marcia su Washington",spazio:"Earthrise, la Terra vista dalla Luna",sport:"Jesse Owens a Berlino",terra:"Eruzione del Tambora"};
 ST.forEach(function(s,i){var el=document.createElement("section");el.className="fz-fs";el.setAttribute("aria-label",s.t);el._p=0;el._i=i;F.appendChild(el)});
 function step(i,d){var el=F.children[i],n=ST[i].e.length;setP(i,el._p+d,n)}
 function setP(i,p){var n=ST[i].e.length,el=F.children[i];p=Math.max(0,Math.min(n+1,p));if(p===el._p&&el._d)return;el._p=p;POS[ST[i].k]=p;put("vt-pos",POS);draw(i)}
@@ -226,7 +226,8 @@ function share(i,p){var s=ST[i],e=s.e[p-1],u=(/^https?:/.test(location.origin)&&
 
 /* ---------- elenco delle storie ---------- */
 function sbtn(s,i){var c=img(COV[s.k]);return '<button type="button" data-s="'+i+'"><span class="fz-t" style="'+(c?"background-image:url(&quot;"+esc(SF(c.f,320))+"&quot;);background-position:"+c.p:"")+'"></span><div><b>'+esc(s.t)+'</b><span>'+span(s)+'</span><span>'+s.e.length+' tappe</span></div></button>'}
-function rLista(){var p=pg("lista");if(p._d)return;p._d=1;p.innerHTML='<div class="fz-w"><button type="button" class="fz-bk" data-g="storie">'+ic("back")+'Storie</button><h1>Tutte le storie</h1><p class="fz-sub">Ognuna ha un inizio, una fine e le tappe in ordine di data.</p><div class="fz-sl">'+ST.map(sbtn).join("")+'</div></div>'}
+function rLista(){var p=pg("lista");if(p._d)return;p._d=1;p.innerHTML='<div class="fz-w"><button type="button" class="fz-bk" data-g="storie">'+ic("back")+'Storie</button><h1>Tutte le storie</h1><p class="fz-sub">'+ST.length+' storie, con le tappe in ordine di data.</p><div class="fz-cs fz-ln" role="group" aria-label="Tema">'+[""].concat(GR).map(function(g,i){return '<button type="button" class="fz-chip'+(i?"":" on")+'" data-tm="'+g+'" aria-pressed="'+!i+'">'+(g||"Tutte")+'</button>'}).join("")+'</div>'+GR.map(function(g){return '<section data-gr="'+g+'"><h2 class="fz-gt">'+g+'</h2><div class="fz-sl">'+ST.map(function(s,i){return s.g===g?sbtn(s,i):""}).join("")+'</div></section>'}).join("")+'</div>'}
+function tema(g){[].forEach.call(pg("lista").querySelectorAll("[data-gr]"),function(x){x.hidden=!!g&&x.dataset.gr!==g});[].forEach.call(pg("lista").querySelectorAll("[data-tm]"),function(x){var on=x.dataset.tm===g;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}
 
 /* ---------- tempo ---------- */
 var ERE=[["Prime società","Fino al 3500 a.C.",-1e9,-3500],["Civiltà antiche","3500 a.C. – 500",-3500,500],["Medioevo","500 – 1500",500,1500],["Età moderna","1500 – 1800",1500,1800],["Età contemporanea","1800 – oggi",1800,1e9]],fc="";
@@ -287,7 +288,7 @@ var sk=document.querySelector("#xdr .xs-skip");if(sk)sk.addEventListener("click"
 T.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var x=H.classList.contains("fd-sec");go(b.dataset.t,{tap:!x})}});
 TP.querySelector("button").onclick=function(){go(from==="cerca"?"cerca":from==="storie"?"esplora":from)};
 R.addEventListener("click",function(e){if(e.target.closest(".fz-feed"))return;var b=e.target.closest("button");if(!b)return;var d=b.dataset;
- if(d.o)return A.openModal(+d.o);if(d.s)return cur=+d.s,F.children[cur]._p=0,F.children[cur]._d=0,put("vt-st",ST[cur].k),go("storie");if(d.g)return go(d.g);
+ if(d.tm!=null)return tema(d.tm);if(d.o)return A.openModal(+d.o);if(d.s)return cur=+d.s,F.children[cur]._p=0,F.children[cur]._d=0,put("vt-st",ST[cur].k),go("storie");if(d.g)return go(d.g);
  if(d.e)return pg("tempo").querySelector('.fz-er[data-i="'+d.e+'"]').scrollIntoView({behavior:RM?"auto":"smooth"});
  if(d.c!=null)return fc=d.c,rTempo();
  if(d.q){var q=pg("cerca").querySelector("input");q.value=d.q;find(d.q);return}
