@@ -154,7 +154,7 @@ html.fd-intro #fd-enter{display:block}
 @media (min-width:900px){
 #fd .fz-fs{display:block}
 #fd .fz-im,#fd .fz-cv .fz-im{left:auto;right:0;width:62%;height:100%}
-#fd .fz-im::after,#fd .fz-cv .fz-im::after{background:linear-gradient(90deg,#000 0,rgba(0,0,0,.25) 32%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 18%)}
+#fd .fz-im::after,#fd .fz-cv .fz-im::after{background:linear-gradient(90deg,#000 0,rgba(0,0,0,.25) 32%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 18%);left:-3px}
 #fd .fz-tx{right:auto;width:46%;padding:0 0 0 5vw;top:50%;bottom:auto;transform:translateY(-50%)}
 #fd .fz-tz.l{left:0;width:4vw;bottom:0}#fd .fz-tz.r{width:52%;bottom:0}
 #fd .fz-bars,#fd .fz-fh{left:5vw;right:5vw}
@@ -274,7 +274,7 @@ function go(k,o){o=o||{};H.classList.add("fd","fd-lock");H.classList.remove("fd-
  [].forEach.call(T.children,function(b){var on=b.dataset.t===(k==="lista"?"storie":k);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(k==="storie"){F.scrollTo({top:cur*F.clientHeight,behavior:"instant"});if(!F.children[cur]._d)draw(cur)}
  if(k==="tempo")mark();if(!o.nohist&&!same)hist(k)}
-function sec(id,o){o=o||{};var s=document.getElementById(id);s=s&&s.closest("section.band");if(!s)return;from=tab;
+function sec(id,o){o=o||{};var s=document.getElementById(id);s=s&&s.closest("section.band");if(!s)return;from=tab;[].forEach.call(T.children,function(b){if(b.dataset.t===(from==="cerca"?"cerca":"esplora"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  document.querySelectorAll("section.band.fd-on").forEach(function(x){x.classList.remove("fd-on")});s.classList.add("fd-on");
  H.classList.add("fd","fd-sec");H.classList.remove("fd-lock","fd-intro");H.classList.toggle("fd-dk",!!DK[s.id]);
  TP.querySelector("b").textContent=NM[s.id]||"";scrollTo(0,0);requestAnimationFrame(function(){dispatchEvent(new Event("resize"))});setTimeout(function(){dispatchEvent(new Event("resize"))},350);if(!o.nohist)hist("sezione/"+s.id)}
