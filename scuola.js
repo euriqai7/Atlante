@@ -33,7 +33,7 @@ var css=`
 #scuola .sk-ls em{grid-column:2;grid-row:1/3;font-style:normal;font-size:14px;font-weight:600;color:#636366;white-space:nowrap}
 #scuola .sk-ls em.ok{color:#30d158}
 #scuola .sk-ls em.st{color:#ffcf7a;font-size:16px;letter-spacing:1px}#scuola .sk-ls em.st s{color:#3a3a3c;text-decoration:none}
-#scuola .sk-go{display:block;width:100%;max-width:420px;min-height:54px;margin:0 0 8px;border:0!important;border-radius:99px!important;background:#0071e3!important;color:#fff!important;font-size:18px!important;font-weight:600!important;padding:0 24px!important}
+#scuola .sk-go{display:block;text-align:center!important;width:100%;max-width:420px;min-height:54px;margin:0 0 8px;border:0!important;border-radius:99px!important;background:#0071e3!important;color:#fff!important;font-size:18px!important;font-weight:600!important;padding:0 24px!important}
 #scuola .sk p.sk-gs{margin:0 0 26px!important;color:#98989d;font-size:15px;text-align:left}
 #scuola .sk h4.sk-h{font:600 20px/1.2 Inter,system-ui,sans-serif!important;margin:32px 0 12px!important;letter-spacing:-.02em;color:#f5f5f7}
 #scuola .sk-n{margin:18px 0 0!important;color:#98989d!important;font-size:14px!important;line-height:1.45!important;text-align:left}
