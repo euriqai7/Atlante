@@ -254,16 +254,20 @@ function rEsplora(){var p=pg("esplora");if(p._d)return;p._d=1;p.innerHTML='<div 
 /* ---------- cerca ---------- */
 var nz=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u2019']/g," ")};
 function rCerca(){var p=pg("cerca");if(p._d)return;p._d=1;p.innerHTML='<div class="fz-w"><h1>Cerca</h1><div class="fz-sb">'+ic("cerca")+'<input type="search" placeholder="Un anno, un luogo, una persona" aria-label="Cerca nell\u2019Atlante" autocomplete="off" enterkeyhint="search"></div><div class="fz-rs" aria-live="polite"></div></div>';var q=p.querySelector("input"),t=0;q.oninput=function(){clearTimeout(t);t=setTimeout(function(){find(q.value)},140)};find("")}
-function find(v){var o=pg("cerca").querySelector(".fz-rs"),q=nz(v.trim());if(!q){o.innerHTML='<p class="fz-em">Che cosa succedeva nel mondo nel\u2026</p><div class="fz-cs">'+["500 a.C.","80","800","1324","1492","1789","1914","1969"].map(function(y){return '<button type="button" class="fz-chip" data-q="'+y+'">'+y+'</button>'}).join("")+'</div>';return}
+function avvisa(q,L){try{dispatchEvent(new CustomEvent("atlante:cerca",{detail:{q:q,ids:L.map(function(e){return e.id})}}))}catch(e){}}
+function lezioni(q){var o=[];if(window.__SCUOLA)__SCUOLA.L.forEach(function(l){l.c.forEach(function(c){c.a.forEach(function(t){if(nz(t.t+" "+t.i).indexOf(q)>=0)o.push([nz(t.t).indexOf(q)>=0?0:1,t,l,c])})})});return o.sort(function(a,b){return a[0]-b[0]}).slice(0,6)}
+function find(v){var o=pg("cerca").querySelector(".fz-rs"),q=nz(v.trim());if(!q){avvisa("",[]);o.innerHTML='<p class="fz-em">Che cosa succedeva nel mondo nel\u2026</p><div class="fz-cs">'+["500 a.C.","80","800","1324","1492","1789","1914","1969"].map(function(y){return '<button type="button" class="fz-chip" data-q="'+y+'">'+y+'</button>'}).join("")+'</div>';return}
  var m=q.match(/^(-?\d{1,5})\s*(a\.?\s*c\.?)?\s*(d\.?\s*c\.?)?$/),L,h="";
  if(m){var y=+m[1]*(m[2]?-1:1);L=list0().map(function(e){return[Math.abs(e.y-y),e]}).sort(function(a,b){return a[0]-b[0]}).slice(0,14).map(function(x){return x[1]}).sort(function(a,b){return a.y-b.y});h='<p class="fz-em">Gli eventi più vicini al '+fy(y)+'.</p>'}
  else{var ws=q.split(/\s+/).filter(function(w){return w.length>1});L=ws.length?list0().map(function(e){var n=nz(e.n),d=nz(e.d+" "+CN[e.c]),s=0;for(var i=0;i<ws.length;i++){if(n.indexOf(ws[i])>=0)s+=5;else if(d.indexOf(ws[i])>=0)s+=1;else return[0,e]}return[s,e]}).filter(function(x){return x[0]}).sort(function(a,b){return b[0]-a[0]||a[1].y-b[1].y}).slice(0,40).map(function(x){return x[1]}):[]}
  var ss=m?[]:ST.map(function(s,i){return[s,i]}).filter(function(x){return nz(x[0].t+" "+x[0].s).indexOf(q)>=0});
- o.innerHTML=h+(ss.length?'<h2 class="fz-gt">Storie</h2><div class="fz-sl">'+ss.map(function(x){return sbtn(x[0],x[1])}).join("")+'</div>':"")+(L.length?(m?"":'<h2 class="fz-gt">'+(L.length===1?"1 evento":(L.length===40?"Primi 40 eventi":L.length+" eventi"))+'</h2>')+L.map(evb).join(""):(ss.length?"":'<p class="fz-em">Nessun evento per \u201c'+esc(v)+'\u201d. Prova con un anno o con una parola sola, oppure fai la domanda all\u2019Atlante.</p>'))+(m?"":'<p style="margin:22px 0 0"><button type="button" class="fz-pri" data-ask="'+esc(v)+'">Chiedi all\u2019Atlante</button></p>')}
+ avvisa(q,L);var lz=m?[]:lezioni(q);
+ o.innerHTML=h+(ss.length?'<h2 class="fz-gt">Storie</h2><div class="fz-sl">'+ss.map(function(x){return sbtn(x[0],x[1])}).join("")+'</div>':"")+(lz.length?'<h2 class="fz-gt">Lezioni</h2><div class="fz-rw">'+lz.map(function(x){return '<button type="button" data-lz="'+x[1].k+'"><span>'+esc(x[1].t)+'<small>'+esc(x[2].n+", "+x[3].n.toLowerCase())+'</small></span>'+ic("next")+'</button>'}).join("")+'</div>':"")+(L.length?(m?"":'<h2 class="fz-gt">'+(L.length===1?"1 evento":(L.length===40?"Primi 40 eventi":L.length+" eventi"))+'</h2>')+L.map(evb).join(""):(ss.length||lz.length?"":'<p class="fz-em">Nessun evento per \u201c'+esc(v)+'\u201d. Prova con un anno o con una parola sola, oppure fai la domanda all\u2019Atlante.</p>'))+(m?"":'<p style="margin:22px 0 0"><button type="button" class="fz-pri" data-ask="'+esc(v)+'">Chiedi all\u2019Atlante</button></p>')}
 var list0=function(){return E.filter(function(e){return !e.hid})};
 
 /* ---------- salvati ---------- */
-function rSalvati(){var L=saved.map(function(k){return by[k.slice(2)]}).filter(Boolean);pg("salvati").innerHTML='<div class="fz-w"><h1>Salvati</h1>'+(L.length?'<p class="fz-sub">Restano su questo dispositivo.</p>'+L.map(evb).join(""):'<p class="fz-em">Non hai ancora salvato niente. Nelle storie tocca il segnalibro per ritrovare qui una tappa.</p><button type="button" class="fz-pri" data-g="storie">Vai alle storie</button>')+'</div>'}
+function salvE(){return saved.map(function(k){return by[k.slice(2)]}).filter(function(e){return e&&!e.hid}).sort(function(a,b){return a.y-b.y||a.id-b.id})}
+function rSalvati(){var L=salvE();pg("salvati").innerHTML='<div class="fz-w"><h1>Salvati</h1>'+(L.length?'<p class="fz-sub">'+(L.length===1?"1 scheda":L.length+" schede")+', in ordine di data. Restano su questo dispositivo.</p>'+(L.length>3?'<button type="button" class="fz-pri" data-sg="1" style="margin:0 0 18px">Gioca con i tuoi salvati</button>':"")+L.map(evb).join(""):'<p class="fz-em">Non hai ancora salvato niente. Nelle storie tocca il segnalibro per ritrovare qui una tappa.</p><button type="button" class="fz-pri" data-g="storie">Vai alle storie</button>')+'</div>'}
 
 /* ---------- navigazione ---------- */
 var tab="storie",from="esplora",DK={griglia:1,doppia:1,globo:1,popolo:1};
@@ -289,7 +293,7 @@ var sk=document.querySelector("#xdr .xs-skip");if(sk)sk.addEventListener("click"
 T.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var x=H.classList.contains("fd-sec");go(b.dataset.t,{tap:!x})}});
 TP.querySelector("button").onclick=function(){go(from==="cerca"?"cerca":from==="storie"?"esplora":from)};
 R.addEventListener("click",function(e){if(e.target.closest(".fz-feed"))return;var b=e.target.closest("button");if(!b)return;var d=b.dataset;
- if(d.tm!=null)return tema(d.tm);if(d.o)return A.openModal(+d.o);if(d.s)return cur=+d.s,F.children[cur]._p=0,F.children[cur]._d=0,put("vt-st",ST[cur].k),go("storie");if(d.g)return go(d.g);
+ if(d.lz){sec("scuola",{keep:1});__SCUOLA.open(d.lz);return}if(d.sg)return window.__LEZ&&__LEZ.play({t:"I tuoi salvati",e:salvE()});if(d.tm!=null)return tema(d.tm);if(d.o)return A.openModal(+d.o);if(d.s)return cur=+d.s,F.children[cur]._p=0,F.children[cur]._d=0,put("vt-st",ST[cur].k),go("storie");if(d.g)return go(d.g);
  if(d.e)return pg("tempo").querySelector('.fz-er[data-i="'+d.e+'"]').scrollIntoView({behavior:RM?"auto":"smooth"});
  if(d.c!=null)return fc=d.c,rTempo();
  if(d.q){var q=pg("cerca").querySelector("input");q.value=d.q;find(d.q);return}
@@ -305,7 +309,7 @@ var rz=0,lw=innerWidth,lh=innerHeight;addEventListener("resize",function(){if(in
 
 /* avvio */
 var gl=document.createElement("style");gl.textContent="#fd .fz-pl{margin:18px 0 0;width:100%}";document.head.appendChild(gl);
-window.__FEED={tab:function(){return tab},DM:function(){return land||(function(){try{var t=Datamap.prototype.worldTopo;return land=topojson.feature(t,t.objects.world)}catch(x){return null}})()},img:img,SF:SF,FP:FP,BD:BD,go:go,sec:sec,setP:setP,goS:goS,ST:ST,imgs:function(){var o=[];ST.forEach(function(s){s.e.forEach(function(e){var m=img(e.n);if(m)o.push(SF(m.f))});var c=img(COV[s.k]);if(c)o.push(SF(c.f,320))});Object.keys(HI).forEach(function(k){o.push(SF(HI[k],800))});return o}};
+window.__FEED={salvati:salvE,tab:function(){return tab},DM:function(){return land||(function(){try{var t=Datamap.prototype.worldTopo;return land=topojson.feature(t,t.objects.world)}catch(x){return null}})()},img:img,SF:SF,FP:FP,BD:BD,go:go,sec:sec,setP:setP,goS:goS,ST:ST,imgs:function(){var o=[];ST.forEach(function(s){s.e.forEach(function(e){var m=img(e.n);if(m)o.push(SF(m.f))});var c=img(COV[s.k]);if(c)o.push(SF(c.f,320))});Object.keys(HI).forEach(function(k){o.push(SF(HI[k],800))});return o}};
 var dl=location.search.match(/[?&]s=([a-z]+)(?:\.(\d+))?/),h0=decodeURIComponent(location.hash.slice(1)),ls=get("vt-st",null),k0=dl?dl[1]:ls;
 ST.forEach(function(s,i){if(s.k===k0)cur=i;var p=POS[s.k];if(p&&p<=s.e.length)F.children[i]._p=p});
 if(dl)F.children[cur]._p=Math.max(0,Math.min(ST[cur].e.length,+(dl[2]||0)));

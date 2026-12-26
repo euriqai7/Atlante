@@ -1,4 +1,5 @@
-/* Animazioni d'apertura: l'universo per le Storie, i confini che cambiano per la Scuola, il cosmo delle materie per Esplora, i viaggi delle idee per Tempo.
+/* Animazioni d'apertura: l'universo per le Storie, i confini che cambiano per la Scuola, il cosmo delle materie per Esplora, i viaggi delle idee per Tempo,
+   tutte le schede come punti per Cerca, la propria costellazione per Salvati.
    Si fermano da sole fuori dallo schermo, con il pulsante di pausa e con «riduci movimento». Confini: Cliopatria (Seshat), CC BY 4.0, semplificati. */
 (function(){
 "use strict";
@@ -26,6 +27,8 @@ var css=`
 #fd .an-es .an-op{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
 #fd .an-tm{height:clamp(300px,46vh,430px);margin:0 0 8px}
 #fd .an-tv{display:block;width:100%;min-height:44px;margin:0 0 18px;padding:0;border:0;background:none;color:#2997ff;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#fd .an-ce{height:clamp(170px,25vh,230px);margin:14px 0 16px}#fd .an-sa{height:clamp(260px,40vh,380px);margin:0 0 18px}
+.an-h .an-t.an-pic b{font-size:22px}
 #an-st{position:absolute;inset:0;z-index:6;background:#000;display:none;overflow:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s;touch-action:none;font-family:Inter,system-ui,sans-serif}
 #an-st.on{display:block}#an-st.via{transform:translateY(-100%);opacity:.2}
 #an-st canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -122,6 +125,35 @@ function viaggi(V){var h=document.createElement("div"),S=stelle(110),LG=1900,FI=
  o.B=h.querySelector("b");o.S=h.querySelector("span");c.style.cursor="pointer";c.addEventListener("click",function(e){o.i=((o.i||0)+(e.offsetX<c.clientWidth*.35?-1:1)+W.length)%W.length;o.t0=o.t;o.dirty=true;kick()});
  bt.addEventListener("click",function(e){e.stopPropagation();__GX.viaggio(o.i||0)});return[h,bt]}
 function tempo(){var p=document.querySelector('#fd [data-p="tempo"]'),V=window.__GX&&__GX.viaggi,N=null;if(!p||!V||!window.d3)return;function metti(){var s=p.querySelector(".fz-sub");if(!s||p.querySelector(".an-tm"))return;if(!N||!L.some(function(o){return o.cv===N[0].querySelector("canvas")}))N=viaggi(V);s.after(N[0],N[1])}new MutationObserver(metti).observe(p,{childList:true});metti()}
+/* ---- Cerca: ogni scheda è un punto, e la ricerca lo accende ---- */
+var CC={eu:"#6ab8ff",am:"#ff8a5c",as:"#ffd27a",af:"#5fd38a",oc:"#c77dff"},CO=["eu","as","af","am","oc"];
+function cerca(){var p=document.querySelector('#fd [data-p="cerca"]');if(!p)return;var o=null,on=null,q="";
+ addEventListener("atlante:cerca",function(e){q=e.detail.q;on=q?{}:null;if(on)e.detail.ids.forEach(function(i){on[i]=1});if(o){o.ca=o.t;o.dirty=true;kick()}});
+ function crea(){var h=document.createElement("div"),E=A.E.filter(function(e){return !e.hid}).sort(function(a,b){return a.y-b.y||a.id-b.id}),P=E.map(function(e,i){return{e:e,x:i/(E.length-1),r:CO.indexOf(e.c),s:Math.random()*7,v:0,w:Math.random()-.5}}),TK=[-3000,-500,500,1500,1800,1900,2000].map(function(y){var i=0;while(i<E.length-1&&E[i].y<y)i++;return[y,i/(E.length-1)]});
+  h.className="an-h an-ce";h.innerHTML='<canvas role="img" aria-label="Tutte le schede come punti, dalla più antica alla più recente. Quelle trovate si accendono."></canvas><div class="an-t an-pic"><b></b><span></span></div>';h.appendChild(pb());var c=h.querySelector("canvas"),pos=[];
+  o=an(c,function(g,w,hh,o){g.fillStyle="#050a16";g.fillRect(0,0,w,hh);var n=0,top=18,H1=hh-102,pk=Math.floor(o.t/2600)%P.length,sp=null;pos=[];
+   /* a riposo, una scheda alla volta si fa avanti */
+   var sc=on?null:P[(pk*97+31)%P.length];g.font="500 11px Inter,system-ui,sans-serif";g.textAlign="center";TK.forEach(function(k){var x=14+k[1]*(w-28);g.fillStyle="rgba(255,255,255,.07)";g.fillRect(x,top-6,1,H1+12);g.fillStyle="#98989d";if(x>20&&x<w-20)g.fillText(k[0]<0?(-k[0])+" a.C.":k[0],x,top+H1+20)});
+   P.forEach(function(z){var t=on?(on[z.e.id]?1:-.75):0;z.v+=(t-z.v)*(fermo?1:.14);if(t>0)n++;var x=14+z.x*(w-28),y=top+(z.r+.5+z.w*.72)*H1/5+(fermo?0:Math.sin(o.t/1100+z.s)*2),a=.62+z.v*(z.v<0?.66:.38),r=1.7+Math.max(0,z.v)*2.6;g.globalAlpha=a;g.fillStyle=CC[z.e.c];if(z.v>.3){g.globalAlpha=.25*z.v;g.beginPath();g.arc(x,y,r*2.6,0,7);g.fill();g.globalAlpha=1}g.beginPath();g.arc(x,y,r,0,7);g.fill();if(!on||t>0)pos.push([x,y,z.e]);if(z===sc)sp=[x,y]});g.globalAlpha=1;
+   if(sp){var u=fermo?.5:(o.t%2600)/2600;g.beginPath();g.arc(sp[0],sp[1],5+u*13,0,7);g.strokeStyle="rgba(255,255,255,"+(1-u)+")";g.lineWidth=2;g.stroke();g.beginPath();g.arc(sp[0],sp[1],4,0,7);g.fillStyle="#fff";g.fill();testo(o,fy(sc.e.y),sc.e.n);o.sc=sc.e}
+   else{testo(o,n?(n===1?"1 scheda accesa":n+" schede accese"):"Nessuna scheda",n?"Tocca un punto per aprirla":"Prova con un\u2019altra parola");o.sc=null}});
+  o.B=h.querySelector("b");o.S=h.querySelector("span");c.style.cursor="pointer";c.addEventListener("click",function(ev){var b=null,d=28;pos.forEach(function(z){var k=Math.hypot(z[0]-ev.offsetX,z[1]-ev.offsetY);if(k<d){d=k;b=z[2]}});if(!b&&o.sc&&ev.offsetY>c.clientHeight-90)b=o.sc;if(b)A.openModal(b.id)});return h}
+ function metti(){var s=p.querySelector(".fz-sb");if(s&&!p.querySelector(".an-ce"))s.after(crea())}new MutationObserver(metti).observe(p,{childList:true});metti()}
+/* ---- Salvati: le proprie schede, unite come una costellazione ---- */
+function salvati(){var p=document.querySelector('#fd [data-p="salvati"]');if(!p)return;
+ function crea(){var E=F.salvati(),vuoto=!E.length,h=document.createElement("div"),S=stelle(130),MAX=14,V=E.length>MAX?E.slice(0,MAX):E,n=vuoto?7:V.length,pos=[];
+  /* posizioni fisse: la stessa raccolta disegna sempre la stessa figura */
+  var N=[];for(var i=0;i<n;i++){var k=vuoto?i*3+1:V[i].id,a=((k*137)%100)/100;N.push({x:n===1?.5:.1+.8*i/(n-1),y:.16+.62*(n===1?.4:i%2?a*.42:.52+a*.42),e:V[i],m:null});if(!vuoto){var m=F.img(V[i].n);if(m){N[i].m=new Image();N[i].m.src=F.SF(m.f,320)}}}
+  h.className="an-h an-sa";h.innerHTML='<canvas role="img" aria-label="'+(vuoto?"Una costellazione vuota":"La tua costellazione: "+esc(V.map(function(e){return e.n}).join(", ")))+'"></canvas><div class="an-t an-pic"><b></b><span></span></div>';h.appendChild(pb());var c=h.querySelector("canvas");
+  var o=an(c,function(g,w,hh,o){g.fillStyle="#03060f";g.fillRect(0,0,w,hh);cielo(g,w,hh,S,o.t,1);var T=fermo?1e9:o.t,H1=hh-64,Q=N.map(function(z,i){return[z.x*w,z.y*H1+(fermo?0:Math.sin(o.t/1500+i*1.7)*4),z]}),st=420;pos=Q;
+   g.lineWidth=1.6;g.lineCap="round";for(var i=1;i<Q.length;i++){var f=es((T-i*st)/st);if(f<=0)break;var a=Q[i-1],b=Q[i];g.setLineDash(vuoto?[4,7]:[]);g.strokeStyle=vuoto?"rgba(160,190,255,.32)":"rgba(255,207,122,.6)";g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(mx(a[0],b[0],f),mx(a[1],b[1],f));g.stroke()}g.setLineDash([]);
+   var cur=vuoto||n<1?-1:Math.floor(Math.max(0,o.t-n*st)/2400)%n,R=cl(w/(n+2.5),13,30);
+   Q.forEach(function(q,i){var f=es((T-i*st)/300);if(f<=0)return;var z=q[2],r=(vuoto?3.5:R*(i===cur?1.22:1))*f,gl=g.createRadialGradient(q[0],q[1],r*.5,q[0],q[1],r*2);gl.addColorStop(0,vuoto?"rgba(160,190,255,.5)":"rgba(255,207,122,.4)");gl.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gl;g.beginPath();g.arc(q[0],q[1],r*2,0,7);g.fill();
+    if(z.m&&z.m.complete&&z.m.naturalWidth){var s=Math.min(z.m.naturalWidth,z.m.naturalHeight);g.save();g.beginPath();g.arc(q[0],q[1],r,0,7);g.clip();g.drawImage(z.m,(z.m.naturalWidth-s)/2,(z.m.naturalHeight-s)*.3,s,s,q[0]-r,q[1]-r,r*2,r*2);g.restore()}else{g.fillStyle=vuoto?"#cfe0ff":CC[z.e.c];g.beginPath();g.arc(q[0],q[1],vuoto?r:r*.5,0,7);g.fill()}
+    if(!vuoto){g.beginPath();g.arc(q[0],q[1],r,0,7);g.strokeStyle=i===cur?"#fff":"rgba(255,255,255,.5)";g.lineWidth=i===cur?2.5:1.3;g.stroke()}});
+   if(vuoto)testo(o,"La tua costellazione","Ogni scheda che salvi diventa una stella.");else testo(o,fy(V[cur].y),V[cur].n)});
+  o.B=h.querySelector("b");o.S=h.querySelector("span");if(!vuoto){c.style.cursor="pointer";c.addEventListener("click",function(ev){var b=null,d=36;pos.forEach(function(q){var k=Math.hypot(q[0]-ev.offsetX,q[1]-ev.offsetY);if(k<d){d=k;b=q[2].e}});if(b)A.openModal(b.id)})}return h}
+ function metti(){var t=p.querySelector("h1");if(!t||p.querySelector(".an-sa"))return;(p.querySelector(".fz-sub")||t).after(crea())}new MutationObserver(metti).observe(p,{childList:true});metti()}
 /* ---- Storie: dal Big Bang alle storie ---- */
 var TP=[[0,"13,8 miliardi di anni fa","Il Big Bang"],[1700,"oltre 13 miliardi di anni fa","Le prime stelle e le prime galassie"],[3800,"4,6 miliardi di anni fa","Nasce il Sole"],[5300,"4,5 miliardi di anni fa","Nasce la Terra"],[6900,"300.000 anni fa","Compare Homo sapiens"]];
 function apertura(){var fd=document.getElementById("fd");if(!fd||document.getElementById("an-st"))return;var O=document.createElement("div"),n=F.ST.length;O.id="an-st";O.dataset.p="storie";O.setAttribute("aria-label","Apertura");
@@ -143,7 +175,7 @@ function apertura(){var fd=document.getElementById("fd");if(!fd||document.getEle
  O.querySelector(".an-go").onclick=via;var y0=null;O.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});O.addEventListener("touchend",function(e){if(y0!=null&&y0-e.changedTouches[0].clientY>40)via();y0=null},{passive:true});O.addEventListener("wheel",function(e){if(e.deltaY>8)via()},{passive:true});
  addEventListener("keydown",function k(e){if(O._v)return removeEventListener("keydown",k,true);if(!O.classList.contains("on")||H.classList.contains("fd-sec"))return;if(/^(ArrowDown|ArrowRight|Escape|PageDown)$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();via()}},true)}
 window.__ANIMA={mini:mini,apri:function(){F.go("storie",{force:1});apertura()},state:function(){return{f:fermo,n:L.length,c:!!CF}},_L:function(){return L}};
-scuola();esplora();tempo();
+scuola();esplora();tempo();cerca();salvati();
 var ss=null;try{ss=sessionStorage.getItem("vt-ap");sessionStorage.setItem("vt-ap","1")}catch(e){}
 if(!ss&&!H.classList.contains("fd-intro")&&H.classList.contains("fd-lock")&&F.tab()==="storie"&&!/[?&]s=/.test(location.search))apertura();
 })();
