@@ -4,7 +4,7 @@
 if(window.__OFF)return;
 var MONDI=[["africa","Africa · 100.000 anni fa"],["tebe","Tebe · 1250 a.C."],["roma","Roma · 80 d.C."],["firenze","Firenze · 1490"],["nassau","Nassau · 1717"],["parigi","Parigi · 1789"]];
 var CHARS=["animazioni","donna","uomo","eyebrows_female","eyebrows_regular","hair_beard","hair_buns","hair_long","hair_simpleparted"].map(function(n){return "./chars/"+n+".glb"});
-var CONF=[];for(var i=0;i<=20;i++)CONF.push("./dati/confini/c"+(i<10?"0":"")+i+".json");for(i=1;i<=35;i++)CONF.push("./dati/confini/m"+(i<10?"0":"")+i+".json");
+var CONF=["./dati/confini-anima.json"];for(var i=0;i<=20;i++)CONF.push("./dati/confini/c"+(i<10?"0":"")+i+".json");for(i=1;i<=35;i++)CONF.push("./dati/confini/m"+(i<10?"0":"")+i+".json");
 var LIBS=["https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js","https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/waternormals.jpg"];
 function SF(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w}
 function scripts(){return [].slice.call(document.scripts).map(function(s){return s.getAttribute("src")}).filter(function(s){return s&&!/^https?:/.test(s)}).map(function(s){return "./"+s.replace(/^\.\//,"")})}
