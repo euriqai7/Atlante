@@ -106,7 +106,7 @@ function cosmo(){var n={},th={};A.E.forEach(function(e){if(e.hid)return;n[e.sc]=
 function esplora(){var p=document.querySelector('#fd [data-p="esplora"]');if(!p)return;function metti(){var w=p.querySelector(".fz-tg");if(w&&!p.querySelector(".an-es"))w.before(cosmo())}new MutationObserver(metti).observe(p,{childList:true});metti()}
 /* ---- Tempo: i viaggi delle idee, seguiti dal globo ---- */
 function viaggi(V){var h=document.createElement("div"),S=stelle(110),LG=1900,FI=2200;h.className="an-h an-tm";h.innerHTML='<canvas role="img" aria-label="Globo animato: '+esc(V.map(function(v){return v.n+", "+v.p.map(function(q){return q[2]+" "+fy(q[3])}).join(", ")}).join("; "))+'"></canvas><div class="an-t"><b></b><span></span></div>';h.appendChild(pb());
- var W=V.map(function(v){return{v:v,d:(v.p.length-1)*LG+FI,s:v.p.slice(1).map(function(q,k){var a=v.p[k];return d3.geo.interpolate([a[1],a[0]],[q[1],q[0]])})}}),bt=document.createElement("button"),c=h.querySelector("canvas");bt.type="button";bt.className="an-tv";
+ var W=V.map(function(v){return{v:v,d:(v.p.length-1)*LG+FI,s:v.p.slice(1).map(function(q,k){var a=v.p[k];return d3.geo.interpolate([a[1],a[0]],[q[1],q[0]])})}}),bt=document.createElement("button"),c=h.querySelector("canvas");bt.type="button";bt.className="an-tv";bt.textContent="Apri il viaggio: "+V[0].n+" \u203a";
  var o=an(c,function(g,w,hh,o){if(o.i==null)o.i=0;var J=W[o.i],t=o.t-(o.t0||0);if(!fermo&&t>J.d){o.i=(o.i+1)%W.length;o.t0=o.t;t=0;J=W[o.i]}if(fermo)t=J.d-1;
   var v=J.v,n=J.s.length,u=t/LG,k=Math.min(n-1,Math.floor(u)),f=u>=n?1:es(cl((u-k)/.86,0,1)),P=J.s[k](f),x=w/2,y=hh*.43,r=Math.min(w*.46,hh*.4);
   if(o.vi!==o.i){o.vi=o.i;if(!o.C)o.C=P.slice();bt.textContent="Apri il viaggio: "+v.n+" \u203a"}
