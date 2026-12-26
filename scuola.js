@@ -45,7 +45,7 @@ var css=`
 #scuola .sk-s{list-style:none;margin:0;padding:0}
 #scuola .sk-s>li{border-top:1px solid #232326;padding:24px 0;margin:0}
 #scuola .sk-s img{width:100%;height:clamp(180px,42vw,340px);object-fit:cover;border-radius:18px;display:block;margin:0 0 6px;background:#111113}
-#scuola .sk-c{color:#98989d;font-size:12px;line-height:1.35;margin:0 0 14px!important}
+#scuola .sk .sk-s p.sk-c{color:#98989d;font-size:12px;line-height:1.35;margin:0 0 14px!important}
 #scuola .sk-y{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 #scuola .sk-s h4{font:600 22px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;margin:6px 0 8px!important;color:#f5f5f7}
 #scuola .sk-s p{font-size:18px;line-height:1.5;margin:0;color:#d2d2d7;text-align:left}
