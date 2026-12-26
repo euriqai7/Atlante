@@ -27,7 +27,7 @@ var css=`
 #fd .an-es .an-op{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
 #fd .an-tm{height:clamp(300px,46vh,430px);margin:0 0 8px}
 #fd .an-tv{display:block;width:100%;min-height:44px;margin:0 0 18px;padding:0;border:0;background:none;color:#2997ff;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
-#fd .an-ce{height:clamp(170px,25vh,230px);margin:14px 0 16px}#fd .an-sa{height:clamp(260px,40vh,380px);margin:0 0 18px}
+#fd .an-ce{height:clamp(220px,31vh,280px);margin:14px 0 16px}#fd .an-sa{height:clamp(260px,40vh,380px);margin:0 0 18px}
 .an-h .an-t.an-pic b{font-size:22px}
 #an-st{position:absolute;inset:0;z-index:6;background:#000;display:none;overflow:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s;touch-action:none;font-family:Inter,system-ui,sans-serif}
 #an-st.on{display:block}#an-st.via{transform:translateY(-100%);opacity:.2}
@@ -131,9 +131,9 @@ function cerca(){var p=document.querySelector('#fd [data-p="cerca"]');if(!p)retu
  addEventListener("atlante:cerca",function(e){q=e.detail.q;on=q?{}:null;if(on)e.detail.ids.forEach(function(i){on[i]=1});if(o){o.ca=o.t;o.dirty=true;kick()}});
  function crea(){var h=document.createElement("div"),E=A.E.filter(function(e){return !e.hid}).sort(function(a,b){return a.y-b.y||a.id-b.id}),P=E.map(function(e,i){return{e:e,x:i/(E.length-1),r:CO.indexOf(e.c),s:Math.random()*7,v:0,w:Math.random()-.5}}),TK=[-3000,-500,500,1500,1800,1900,2000].map(function(y){var i=0;while(i<E.length-1&&E[i].y<y)i++;return[y,i/(E.length-1)]});
   h.className="an-h an-ce";h.innerHTML='<canvas role="img" aria-label="Tutte le schede come punti, dalla più antica alla più recente. Quelle trovate si accendono."></canvas><div class="an-t an-pic"><b></b><span></span></div>';h.appendChild(pb());var c=h.querySelector("canvas"),pos=[];
-  o=an(c,function(g,w,hh,o){g.fillStyle="#050a16";g.fillRect(0,0,w,hh);var n=0,top=18,H1=hh-102,pk=Math.floor(o.t/2600)%P.length,sp=null;pos=[];
+  o=an(c,function(g,w,hh,o){g.fillStyle="#050a16";g.fillRect(0,0,w,hh);var n=0,top=34,H1=hh-34-78,pk=Math.floor(o.t/2600)%P.length,sp=null;pos=[];
    /* a riposo, una scheda alla volta si fa avanti */
-   var sc=on?null:P[(pk*97+31)%P.length];g.font="500 11px Inter,system-ui,sans-serif";g.textAlign="center";TK.forEach(function(k){var x=14+k[1]*(w-28);g.fillStyle="rgba(255,255,255,.07)";g.fillRect(x,top-6,1,H1+12);g.fillStyle="#98989d";if(x>20&&x<w-20)g.fillText(k[0]<0?(-k[0])+" a.C.":k[0],x,top+H1+20)});
+   var sc=on?null:P[(pk*97+31)%P.length];g.font="500 11px Inter,system-ui,sans-serif";g.textAlign="center";var lx=-99;TK.forEach(function(k){var x=14+k[1]*(w-28),t=k[0]<0?(-k[0])+" a.C.":String(k[0]),tw=g.measureText(t).width/2;g.fillStyle="rgba(255,255,255,.07)";g.fillRect(x,top-6,1,H1+12);if(x-tw<lx+8||x-tw<6||x+tw>w-6)return;lx=x+tw;g.fillStyle="#a1a1a6";g.fillText(t,x,18)});
    P.forEach(function(z){var t=on?(on[z.e.id]?1:-.75):0;z.v+=(t-z.v)*(fermo?1:.14);if(t>0)n++;var x=14+z.x*(w-28),y=top+(z.r+.5+z.w*.72)*H1/5+(fermo?0:Math.sin(o.t/1100+z.s)*2),a=.62+z.v*(z.v<0?.66:.38),r=1.7+Math.max(0,z.v)*2.6;g.globalAlpha=a;g.fillStyle=CC[z.e.c];if(z.v>.3){g.globalAlpha=.25*z.v;g.beginPath();g.arc(x,y,r*2.6,0,7);g.fill();g.globalAlpha=1}g.beginPath();g.arc(x,y,r,0,7);g.fill();if(!on||t>0)pos.push([x,y,z.e]);if(z===sc)sp=[x,y]});g.globalAlpha=1;
    if(sp){var u=fermo?.5:(o.t%2600)/2600;g.beginPath();g.arc(sp[0],sp[1],5+u*13,0,7);g.strokeStyle="rgba(255,255,255,"+(1-u)+")";g.lineWidth=2;g.stroke();g.beginPath();g.arc(sp[0],sp[1],4,0,7);g.fillStyle="#fff";g.fill();testo(o,fy(sc.e.y),sc.e.n);o.sc=sc.e}
    else{testo(o,n?(n===1?"1 scheda accesa":n+" schede accese"):"Nessuna scheda",n?"Tocca un punto per aprirla":"Prova con un\u2019altra parola");o.sc=null}});
