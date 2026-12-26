@@ -27,7 +27,7 @@ var css=`
 #fd .an-es .an-op{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
 #fd .an-tm{height:clamp(300px,46vh,430px);margin:0 0 8px}
 #fd .an-tv{display:block;width:100%;min-height:44px;margin:0 0 18px;padding:0;border:0;background:none;color:#2997ff;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
-#fd .an-ce{height:clamp(220px,31vh,280px);margin:14px 0 16px}#fd .an-sa{height:clamp(260px,40vh,380px);margin:0 0 18px}
+#fd .an-ce{height:clamp(220px,31vh,280px);margin:14px 0 16px}#fd .an-sa{height:clamp(260px,40vh,380px);margin:0 0 18px}#fd h1+.an-sa{margin-top:16px}
 .an-h .an-t.an-pic b{font-size:22px}
 #an-st{position:absolute;inset:0;z-index:6;background:#000;display:none;overflow:hidden;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s;touch-action:none;font-family:Inter,system-ui,sans-serif}
 #an-st.on{display:block}#an-st.via{transform:translateY(-100%);opacity:.2}
