@@ -5239,7 +5239,7 @@ function askCtx(q){const t=q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"
 function askOffline(q,ctx){
  if(!ctx.length)return `<div class="askans"><p><b>🧭 Risposta offline</b></p><p>Non ho trovato schede vicine alla tua domanda. Prova con un luogo, un anno o un nome: per esempio «Roma 80», «peste nera», «Woodstock».</p></div>`;
  const top=ctx.slice(0,4),y0=Math.min(...top.map(e=>e.y)),y1=Math.max(...top.map(e=>e.y)),cs=new Set(top.map(e=>e.c));
- const same=E.filter(e=>!e.hid&&!cs.has(e.c)&&e.y>=y0-25&&e.y<=y1+25&&!ctx.includes(e)).sort((a,b)=>a.lv-b.lv).slice(0,4);
+ const same=E.filter(e=>!e.hid&&!cs.has(e.c)&&e.y>=y0-15&&e.y<=y1+15&&!ctx.includes(e)).sort((a,b)=>Math.abs(a.y-(y0+y1)/2)-Math.abs(b.y-(y0+y1)/2)||a.lv-b.lv).slice(0,4);
  const li=e=>`<li><button class="askref cnb" data-id="${e.id}">${esc(e.n)}</button> <span class="num">${yTxt(e.y)}</span> · ${esc(CN[e.c].n)}${e.rg?" · "+esc(e.rg):""}. ${esc(e.d)}</li>`;
  return `<div class="askans"><p><b>🧭 Risposta offline</b>, composta dalle schede dell'Atlante salvate su questo dispositivo (nessuna AI).</p><p>Ecco che cosa dice l'archivio:</p><ul>${top.map(li).join("")}</ul>${same.length?`<p>Nello stesso periodo, in altre parti del mondo:</p><ul>${same.map(li).join("")}</ul>`:""}<p class="ogmut">${navigator.onLine?"L'assistente AI è disponibile nella versione web dell'Atlante.":"Quando torni online puoi fare la stessa domanda all'assistente AI."} Apri una scheda per leggere le sue fonti.</p></div>`}
 async function askRun(){const q=$("#askq").value.trim(),out=$("#askout");if(q.length<4){out.innerHTML=`<p class="ogmut">Scrivi una domanda un po' più lunga.</p>`;return}
