@@ -187,7 +187,7 @@ html.fd-intro #fd-enter{display:block}
 `;
 var se=document.createElement("style");se.textContent=css;document.head.appendChild(se);
 var R=document.createElement("main");R.id="fd";
-R.innerHTML='<div class="fz-pg fz-feed" data-p="storie" aria-label="Storie"></div><div class="fz-pg" data-p="lista"></div><div class="fz-pg" data-p="tempo"></div><div class="fz-pg" data-p="esplora"></div><div class="fz-pg" data-p="cerca"></div><div class="fz-pg" data-p="salvati"></div>';
+R.innerHTML='<div class="fz-pg fz-feed" data-p="storie" aria-label="Storie"></div><div class="fz-pg" data-p="lista"></div><div class="fz-pg" data-p="tempo"></div><div class="fz-pg" data-p="esplora"></div><div class="fz-pg" data-p="portale"></div><div class="fz-pg" data-p="cerca"></div><div class="fz-pg" data-p="salvati"></div>';
 var T=document.createElement("nav");T.id="fd-tab";T.setAttribute("aria-label","Menu principale");
 T.innerHTML=[["storie","Storie"],["tempo","Tempo"],["esplora","Esplora"],["cerca","Cerca"],["salvati","Salvati"]].map(function(x){return '<button type="button" data-t="'+x[0]+'">'+ic(x[0])+x[1]+'</button>'}).join("");
 var TP=document.createElement("div");TP.id="fd-top";TP.innerHTML='<button type="button">'+ic("back")+'Indietro</button><b></b>';
@@ -263,12 +263,12 @@ function mark(){var p=pg("tempo"),k=0;[].forEach.call(p.querySelectorAll(".fz-er
 var mt=0;pg("tempo").addEventListener("scroll",function(){if(!mt)mt=requestAnimationFrame(function(){mt=0;mark()})},{passive:true});
 
 /* ---------- esplora ---------- */
-var HI={scuola:"\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",globo:"All Gizah Pyramids.jpg",mondi:"Golden Hinde, Londres, Inglaterra, 2014-08-11, DD 107.JPG",xmat:"\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",arti:"Caravaggio, Michelangelo Merisi da - The Lute-Player.jpg",musei:"Mask of Tutankhamun in 2025.jpg",cosmo:"Galilei telescopes, Museo Galileo, Florence, Inv. 242, 2428, 224088.jpg"};
-var HC=[["Le piramidi di Giza, Ricardo Liberato · CC BY-SA 2.0","globo"],["Golden Hinde, Diego Delso · CC BY-SA 4.0","mondi"],["Raffaello, La scuola di Atene · Pubblico dominio","scuola"],["Caravaggio, Il suonatore di liuto · Pubblico dominio","arti"],["Maschera di Tutankhamon, Dawid Wdowczyk · CC BY 4.0","musei"],["Telescopi di Galileo, Zde · CC BY-SA 4.0","cosmo"]];
+var HI={portale:"Sunset at the Pyramids.jpg",scuola:"\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",globo:"All Gizah Pyramids.jpg",mondi:"Golden Hinde, Londres, Inglaterra, 2014-08-11, DD 107.JPG",xmat:"\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",arti:"Caravaggio, Michelangelo Merisi da - The Lute-Player.jpg",musei:"Mask of Tutankhamun in 2025.jpg",cosmo:"Galilei telescopes, Museo Galileo, Florence, Inv. 242, 2428, 224088.jpg"};
+var HC=[["Tramonto alle piramidi, Spottedviper · CC BY-SA 4.0","portale"],["Le piramidi di Giza, Ricardo Liberato · CC BY-SA 2.0","globo"],["Golden Hinde, Diego Delso · CC BY-SA 4.0","mondi"],["Raffaello, La scuola di Atene · Pubblico dominio","scuola"],["Caravaggio, Il suonatore di liuto · Pubblico dominio","arti"],["Maschera di Tutankhamon, Dawid Wdowczyk · CC BY 4.0","musei"],["Telescopi di Galileo, Zde · CC BY-SA 4.0","cosmo"]];
 var MO=[["africa","Africa","100.000 anni fa"],["tebe","Tebe","1250 a.C."],["roma","Roma","80"],["firenze","Firenze","1490"],["nassau","Nassau","1717"],["parigi","Parigi","1789"]];
 function tl(k,t,s,cls){return '<button type="button" class="fz-tl '+(cls||"")+'" data-x="'+k+'" style="background-image:url(&quot;'+esc(SF(HI[k],800))+'&quot;)'+(k==="scuola"?";background-position:center 62%":"")+'"><span>'+t+'<small>'+s+'</small></span></button>'}
 function rw(L){return '<div class="fz-rw">'+L.filter(function(x){return x[0][0]!=="#"||document.getElementById(x[0].slice(1))}).map(function(x){return '<button type="button" data-x="'+x[0]+'"><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span>'+ic("next")+'</button>'}).join("")+'</div>'}
-function rEsplora(){var p=pg("esplora");if(p._d)return;p._d=1;p.innerHTML='<div class="fz-w"><h1>Esplora</h1><p class="fz-sub">Scegli da dove partire.</p><div class="fz-tg">'+tl("globo","Globo storico","I confini del mondo, anno per anno","fz-big")+tl("scuola","Scuola","Argomenti per classe","fz-big")+tl("arti","Arti","Musica, danza, cinema")+tl("musei","Musei","Reperti e collezioni")+'</div>'+
+function rEsplora(){var p=pg("esplora");if(p._d)return;p._d=1;p.innerHTML='<div class="fz-w"><h1>Esplora</h1><p class="fz-sub">Scegli da dove partire.</p><div class="fz-tg">'+tl("portale","Il Portale","Tutto l\u2019Atlante attorno al globo","fz-big")+tl("globo","Globo storico","I confini del mondo, anno per anno","fz-big")+tl("scuola","Scuola","Argomenti per classe","fz-big")+tl("arti","Arti","Musica, danza, cinema")+tl("musei","Musei","Reperti e collezioni")+'</div>'+
  '<h2 class="fz-gt" id="fd-mondi">Entra in un mondo 3D</h2><div class="fz-rw">'+MO.map(function(m){return '<a href="'+m[0]+'.html"><span>'+m[1]+'<small>'+m[2]+'</small></span>'+ic("next")+'</a>'}).join("")+'</div>'+
  '<h2 class="fz-gt">Confronta e approfondisci</h2>'+rw([["#chiedi","Chiedi all\u2019Atlante","Una domanda, una risposta con le fonti"],["#griglia","Griglia del mondo","Cinque continenti, stesso anno"],["#confronto","Confronta due epoche"],["#protagonisti","Protagonisti","Chi viveva quando"],["#popolo","Vita quotidiana"],["#origini","Origini dell\u2019uomo"],["#mappa-storica","Mappe storiche"],["#rete","Cause e conseguenze"],["#controfattuali","E se fosse andata diversamente?"]])+
  '<h2 class="fz-gt">Altro</h2>'+rw([["#materie","Storia delle materie"],["#passaporto","Il tuo passaporto"],["#editor","I tuoi contenuti"],["#fonti","Tutte le fonti"],["off","Usa l\u2019Atlante offline"],["apri","Rivedi l\u2019apertura delle Storie"],["intro","Rivedi la presentazione"],["tutto","Versione completa","Tutte le sezioni in una pagina"]])+
@@ -302,8 +302,9 @@ function go(k,o){o=o||{};H.classList.add("fd","fd-lock");H.classList.remove("fd-
  if(k==="lista")rLista();if(k==="tempo"&&pg("tempo")._n!==E.length)rTempo();if(k==="esplora")rEsplora();if(k==="cerca")rCerca();if(k==="salvati")rSalvati();
  if(same&&o.tap)pg(k).scrollTo({top:0,behavior:"smooth"});
  tab=k;[].forEach.call(R.children,function(p){p.classList.toggle("on",p.dataset.p===k)});
- [].forEach.call(T.children,function(b){var on=b.dataset.t===(k==="lista"?"storie":k);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ [].forEach.call(T.children,function(b){var on=b.dataset.t===(k==="lista"?"storie":k==="portale"?"esplora":k);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(k==="storie"){F.scrollTo({top:cur*F.clientHeight,behavior:"instant"});if(!F.children[cur]._d)draw(cur)}
+ if(k==="portale"&&window.__PORTALE)__PORTALE.apri();
  if(k==="tempo")mark();if(!o.nohist&&!same)hist(k)}
 function sec(id,o){o=o||{};var s=document.getElementById(id);s=s&&s.closest("section.band");if(!s)return;from=tab;[].forEach.call(T.children,function(b){if(b.dataset.t===(from==="cerca"?"cerca":"esplora"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  document.querySelectorAll("section.band.fd-on").forEach(function(x){x.classList.remove("fd-on")});s.classList.add("fd-on");if(s.id==="scuola"&&window.__SCUOLA&&!o.nohist&&!o.keep)__SCUOLA.home();
@@ -324,7 +325,7 @@ R.addEventListener("click",function(e){if(e.target.closest(".fz-feed"))return;va
  if(d.q){var q=pg("cerca").querySelector("input");q.value=d.q;find(d.q);return}
  if(d.ask!=null){sec("chiedi");var t=document.getElementById("askq");if(t){t.value=d.ask;document.getElementById("askgo").click()}return}
  var x=d.x;if(!x)return;if(x==="globo"||x==="cosmo"){if(window.__GX){__GX.open();if(x==="cosmo")setTimeout(function(){var c=document.querySelector('#gx-md [data-m="cosmo"]');if(c)c.click()},900)}return}
- if(x==="off"){var ob=document.querySelector("#off-bar [data-o=info]");if(ob)ob.click();return}
+ if(x==="portale")return go("portale");if(x==="off"){var ob=document.querySelector("#off-bar [data-o=info]");if(ob)ob.click();return}
  if(x==="apri")return window.__ANIMA&&__ANIMA.apri();if(x==="intro")return intro();if(x==="tutto")return full();sec(x.replace("#",""))});
 /* i pulsanti che portavano a un punto della pagina unica ora aprono quella sezione */
 var siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){if(H.classList.contains("fd")&&!H.classList.contains("fd-intro")){var s=this.closest&&this.closest("section.band");if(s&&!s.classList.contains("fd-on"))sec(s.id)}return siv.apply(this,arguments)};
