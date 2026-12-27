@@ -156,9 +156,9 @@ function vgDraw(){if(vg){G.remove(vg);vg.traverse(o=>{if(o.geometry)o.geometry.d
 }
 /* luci delle città: solo sul globo di oggi. La ripresa è del 2012: prima di quell'anno non si disegna niente */
 let cit=null;
-function luciOggi(){if(cit&&cit.ok){ctx.save();ctx.globalAlpha=.55;ctx.drawImage(cit.ok,0,0,W,H);ctx.restore();return}if(cit)return;cit={};
+function luciOggi(){if(cit&&cit.ok){ctx.save();ctx.globalAlpha=.8;ctx.drawImage(cit.ok,0,0,W,H);ctx.restore();return}if(cit)return;cit={};
  const im=new Image();im.crossOrigin="anonymous";im.onerror=()=>{cit=null};im.onload=()=>{const c=document.createElement("canvas"),w=c.width=2048,h=c.height=1024,g=c.getContext("2d");g.drawImage(im,0,0,w,h);
-  try{const d=g.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const a=Math.max(0,p[i]-70)*1.6;p[i]=255;p[i+1]=222;p[i+2]=160;p[i+3]=Math.min(255,a)}g.putImageData(d,0,0)}catch(e){return}
+  try{const d=g.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const a=Math.max(0,p[i]-45)*3;p[i]=255;p[i+1]=222;p[i+2]=160;p[i+3]=Math.min(255,a)}g.putImageData(d,0,0)}catch(e){return}
   cit.ok=c;if(Y>=2012)sched()};im.src="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg"}
 function paint(){
  if(MODE!=="viaggi"&&vg){G.remove(vg);vg=null}
@@ -170,7 +170,7 @@ function paint(){
  const og=ctx.createLinearGradient(0,0,0,H);og.addColorStop(0,"#0b2747");og.addColorStop(.5,"#123a63");og.addColorStop(1,"#0b2747");ctx.fillStyle=og;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle="rgba(77,232,255,.10)";ctx.lineWidth=2;for(let lo=-180;lo<=180;lo+=15){const x=(lo+180)/360*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let la=-75;la<=75;la+=15){const y=(90-la)/180*H;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
  if(landF&&window.d3){const path=d3.geo.path().projection(d3.geo.equirectangular().scale(W/(2*Math.PI)).translate([W/2,H/2]).precision(.2)).context(ctx);ctx.fillStyle="#34475e";ctx.strokeStyle="rgba(190,230,255,.35)";ctx.lineWidth=1.5;landF.forEach(f=>{ctx.beginPath();path(f);ctx.fill();ctx.stroke()})}
- let ok=false;if(B&&B.has(Y)){ok=B.draw(ctx,W,H,Y,{fa:.86,sa:1,sl:86,lw:2.4})}
+ let ok=false;if(B&&B.has(Y)){ok=B.draw(ctx,W,H,Y,{fa:Y>=2012?.5:.86,sa:1,sl:86,lw:2.4})}
  if(Y>=2012)luciOggi();
  tex.needsUpdate=true;
  msg.hidden=ok;if(!ok)msg.textContent=B&&!B.has(Y)?"Carico i confini…":"Nessun confine disponibile per questo anno.";
