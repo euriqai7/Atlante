@@ -229,7 +229,7 @@ html.xa nav.nv,html.xa nav.nv *{scrollbar-width:none}
 html.xa nav.nv ::-webkit-scrollbar,html.xa nav.nv::-webkit-scrollbar{display:none}
 html.xa #md.md{z-index:2147483000!important;background:rgba(0,0,0,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 html.xa #md .mdbox{background:#0b0b0d!important;border:1px solid #1f1f22!important;border-radius:28px!important;box-shadow:0 40px 120px rgba(0,0,0,.8)!important;font-family:Inter,system-ui,sans-serif!important;color:#f5f5f7}
-html.xa #md .mdh{background:transparent!important;border-bottom:1px solid #1d1d1f!important;color:#f5f5f7!important}
+html.xa #md .mdh{background:#0b0b0c!important;border-bottom:1px solid #1d1d1f!important;color:#f5f5f7!important}
 html.xa #md .mdtags span{background:#1d1d1f!important;color:#d2d2d7!important;border:1px solid #2c2c2e!important;border-radius:980px!important;font-family:Inter,system-ui,sans-serif!important;font-weight:500;box-shadow:none!important}
 html.xa #md .mdtags .fco{color:#30d158!important}
 html.xa #md .mdy{font-family:Inter,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;background:linear-gradient(180deg,#fff,#a1a1a6)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
