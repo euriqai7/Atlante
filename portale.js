@@ -21,7 +21,7 @@ var W=[["africa","Africa","100.000 anni fa"],["tebe","Tebe","1250 a.C."],["roma"
 /* spessore del pannello: strati sottili verso l'esterno e il basso */
 function lato(sx,o){var a=[],i,c;for(i=1;i<=9;i++){c=i<3?(o?"#ffd9a0":"#bfe0ff"):i<8?(o?"#5b4a3c":"#2b4a78"):(o?"#ffb457":"#4da3ff");a.push((sx*i*.9).toFixed(1)+"px "+(i*1.1).toFixed(1)+"px 0 "+c)}a.push("0 0 0 1.5px "+(o?"#ffe2b8":"#cfe6ff"),"0 16px 44px 4px "+(o?"rgba(255,150,50,.38)":"rgba(50,130,255,.42)"));return a.join(",")}
 var css=`
-#fd .fz-pg[data-p=portale]{background:radial-gradient(ellipse 70% 60% at 50% 46%,#12305f 0,#081633 45%,#02040c 100%);container-type:size;overflow-x:hidden}
+#fd .fz-pg[data-p=portale]{background:radial-gradient(ellipse 70% 60% at 50% 46%,#12305f 0,#081633 45%,#02040c 100%);container:portale/size;overflow-x:hidden}
 .pt{position:relative;margin:0 auto;overflow:hidden;min-height:100%}
 .pt *{box-sizing:border-box}
 .pt-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -64,10 +64,9 @@ var css=`
 #fd .pt-m button{width:100%;height:46px;margin-top:12px;border:0;border-radius:99px;background:#2c2c2e;font-size:16px;font-weight:600}
 .pt-c{position:relative;z-index:4;margin:0 auto;padding:10px 20px 18px;font-size:12px;line-height:1.6;color:#98989d}.pt-c summary{cursor:pointer;min-height:30px}.pt-c a{color:#b8c4dc}
 /* schermo largo: scena intera, come un quadro 3:2 */
-@container (min-width:760px){.pt-s{position:relative;margin:0 auto;width:min(100cqw,155cqh);height:min(100cqh,72cqw)}.pt{container-type:inline-size;width:min(100cqw,155cqh);overflow:visible}}
+@container portale (min-width:760px){.pt-s{container:scena/inline-size;position:relative;margin:0 auto;width:min(100cqw,155cqh);height:min(100cqh,72cqw)}}
 /* telefono: due colonne che scorrono */
-@container (max-width:759px){
-.pt{container-type:inline-size}
+@container portale (max-width:759px){
 .pt-s{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:74px 20px 26px;position:relative}
 .pt-h,.pt-g{position:relative;left:auto;top:auto;grid-column:1/-1}.pt-h{width:100%}.pt-h h1{font-size:34px!important;gap:12px;padding:10px 40px!important}.pt-h p{font-size:15px;margin-top:14px}
 .pt-g{width:62%;margin:10px auto 14px}
