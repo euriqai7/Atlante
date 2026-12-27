@@ -1,4 +1,4 @@
-/* Portale: dodici pannelli attorno al globo. Si apre da Esplora (indirizzo #/portale). */
+/* Portale: quattordici pannelli attorno al globo. Si apre da Esplora (indirizzo #/portale). */
 (function(){
 "use strict";
 var F=window.__FEED,P=document.querySelector('#fd [data-p="portale"]');if(!F||!P)return;
@@ -15,8 +15,10 @@ var T=[
 ["k","Cinema",'<path d="M4 10h16v10H4zM4 10l-.6-3.500L18.600 4l.6 3.400zM8 6l2 3.500M13 5.200l2 3.600"/>',"A display full of vintage film projectors and film memorabilia - 0735.jpg","center 40%","Proiettori d\u2019epoca, Jorge Royan · CC BY-SA 3.0",[2.800,64.200,29.600,14],"rotateY(16deg) rotateZ(-1.600deg)","o",{arte:3}],
 ["r","Arte",'<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10zM7.500 11h.01M10 7.500h.01M14.500 7.500h.01M17 11h.01"/>',"David 05.jpg","54% 9%/290%","David di Michelangelo, Korido · CC BY-SA 4.0",[35.800,64.200,28.400,12.600],"rotateX(8deg)","b",{arte:6}],
 ["n","Manoscritti",'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',"Book of Kells ChiRho Folio 34R.png","center 30%","Libro di Kells, folio 34r · Pubblico dominio",[67.600,64.200,29.600,14],"rotateY(-16deg) rotateZ(1.600deg)","o",{arte:5}],
-["p","Reperti",'<path d="M9 3h6M10 3v3c-3 1.500-5 4-5 7 0 3.500 2.500 6 5 7h4c2.500-1 5-3.500 5-7 0-3-2-5.500-5-7V3M9 21h6M6 11h12"/>',"King Tut Burial Mask (23785641449).jpg","center 28%","Maschera di Tutankhamon, Mark Fischer · CC BY-SA 2.0",[13.600,78.800,34.600,12.800],"rotateY(9deg) rotateZ(-2deg)","o",{sec:"musei"}],
-["x","Scienza",'<ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',"Open Skies and an Open Dome (iotw2327a).jpg","center 22%","Cupola aperta, CTIO/NOIRLab/NSF/AURA/T. Matsopoulos · CC BY 4.0",[51.800,78.800,34.600,12.800],"rotateY(-9deg) rotateZ(2deg)","b",{sec:"materie"}]];
+["p","Reperti",'<path d="M9 3h6M10 3v3c-3 1.500-5 4-5 7 0 3.500 2.500 6 5 7h4c2.500-1 5-3.500 5-7 0-3-2-5.500-5-7V3M9 21h6M6 11h12"/>',"King Tut Burial Mask (23785641449).jpg","center 28%","Maschera di Tutankhamon, Mark Fischer · CC BY-SA 2.0",[2.800,79.600,21.600,12.400],"rotateY(14deg) rotateZ(-2deg)","o",{sec:"musei"}],
+["x","Scienza",'<ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',"Open Skies and an Open Dome (iotw2327a).jpg","center 22%","Cupola aperta, CTIO/NOIRLab/NSF/AURA/T. Matsopoulos · CC BY 4.0",[75.600,79.600,21.600,12.400],"rotateY(-14deg) rotateZ(2deg)","b",{sec:"materie"}],
+["1","Storie",'<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3.500 7v10M20.500 7v10"/>',"France-000687 - Tapestry - 38-39 (14994772181) (cropped).jpg","center 48%","Arazzo di Bayeux, foto di Dennis G. Jarvis · CC BY-SA 2.0",[26,79.200,23.200,14.400],"rotateY(5deg) rotateZ(-.8deg)","o",{go:"storie"}],
+["2","Scuola",'<path d="M2 9l10-5 10 5-10 5zM6 11.500V16c2 2 10 2 12 0v-4.500M22 9v6"/>','"The School of Athens" by Raffaello Sanzio da Urbino.jpg',"center 62%","Raffaello, La scuola di Atene · Pubblico dominio",[50.800,79.200,23.200,14.400],"rotateY(-5deg) rotateZ(.8deg)","b",{sec:"scuola"}]];
 var W=[["africa","Africa","100.000 anni fa"],["tebe","Tebe","1250 a.C."],["roma","Roma","80"],["firenze","Firenze","1490"],["nassau","Nassau","1717"],["parigi","Parigi","1789"]];
 /* spessore del pannello: strati sottili verso l'esterno e il basso */
 function lato(sx,o){var a=[],i,c;for(i=1;i<=9;i++){c=i<3?(o?"#ffd9a0":"#bfe0ff"):i<8?(o?"#5b4a3c":"#2b4a78"):(o?"#ffb457":"#4da3ff");a.push((sx*i*.9).toFixed(1)+"px "+(i*1.1).toFixed(1)+"px 0 "+c)}a.push("0 0 0 1.5px "+(o?"#ffe2b8":"#cfe6ff"),"0 16px 44px 4px "+(o?"rgba(255,150,50,.38)":"rgba(50,130,255,.42)"));return a.join(",")}
@@ -69,7 +71,7 @@ var css=`
 @container portale (max-width:759px){
 .pzl-s{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:74px 20px 26px;position:relative}
 .pzl-h,.pzl-g{position:relative;left:auto;top:auto;grid-column:1/-1}.pzl-h{width:100%}.pzl-h h1{font-size:34px!important;gap:12px;padding:10px 40px!important}.pzl-h p{font-size:15px;margin-top:14px}
-.pzl-g{width:62%;margin:10px auto 14px}
+.pzl-g{width:62%;margin:10px auto 14px}.pzl-h,.pzl-g{order:-2}#fd .pzl-t:is([data-t="12"],[data-t="13"]){order:-1}
 #fd .pzl-t{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:1.55;transform:none}#fd .pzl-t:is(:hover,:focus-visible){transform:scale(1.02)}
 .pzl-t span{font-size:14px;gap:6px;left:4px;right:4px}.pzl-t i{width:30px;height:30px}#fd .pzl-t svg{width:19px;height:19px}.pzl-f{display:none}.pzl-top{position:absolute}}
 html:not(.an-off) .pzl-t{animation:pzl-b 6s ease-in-out infinite alternate;animation-delay:var(--d)}
