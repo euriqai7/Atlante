@@ -1,16 +1,17 @@
 /* Notizie collegate: solo per i temi che continuano oggi, e solo quando si tocca il pulsante. */
 (function(){
 "use strict";
-var G={'"Striscia di Gaza"':["Gaza dopo la tregua","La tregua di ottobre a Gaza","Gaza davanti ai giudici internazionali","La guerra a Gaza","L'attacco del 7 ottobre","Hamas prende il controllo di Gaza"],
-"Ucraina negoziati":["Invasione russa dell'Ucraina"],
-"clima emissioni":["Accordo di Parigi","Protocollo di Kyoto","Vertice della Terra di Rio"],
-'"intelligenza artificiale"':["Turing e il gioco dell'imitazione","Il seminario di Dartmouth"],
-'"Unione europea"':["Trattati di Roma","Il trattato di Maastricht"],
-'"Stazione spaziale internazionale"':["Il primo modulo della Stazione spaziale internazionale"],
-'"telescopio spaziale" Hubble':["Il telescopio spaziale Hubble"],
-"CERN Higgs":["Il bosone di Higgs al CERN"],"NATO vertice":["Nasce la NATO"],
-'"Nazioni Unite" "Consiglio di sicurezza"':["Nascita dell'ONU"],
-"petrolio OPEC":["La crisi petrolifera del 1973"],"Fukushima":["L'incidente di Fukushima"]},M={};
+/* GDELT cerca nella traduzione inglese degli articoli italiani: per questo le parole sono in inglese */
+var G={'"Gaza Strip"':["Gaza dopo la tregua","La tregua di ottobre a Gaza","Gaza davanti ai giudici internazionali","La guerra a Gaza","L'attacco del 7 ottobre","Hamas prende il controllo di Gaza"],
+"Ukraine negotiations":["Invasione russa dell'Ucraina"],
+"climate emissions":["Accordo di Parigi","Protocollo di Kyoto","Vertice della Terra di Rio"],
+'"artificial intelligence"':["Turing e il gioco dell'imitazione","Il seminario di Dartmouth"],
+'"European Union"':["Trattati di Roma","Il trattato di Maastricht"],
+'"International Space Station"':["Il primo modulo della Stazione spaziale internazionale"],
+'"space telescope" Hubble':["Il telescopio spaziale Hubble"],
+"CERN physics":["Il bosone di Higgs al CERN"],"NATO summit":["Nasce la NATO"],
+'"Security Council" "United Nations"':["Nascita dell'ONU"],
+"OPEC oil":["La crisi petrolifera del 1973"],"Fukushima":["L'incidente di Fukushima"]},M={};
 Object.keys(G).forEach(function(q){G[q].forEach(function(n){M[n]=q})});
 var es=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var web=/pages\.dev$|^localhost$/.test(location.hostname);

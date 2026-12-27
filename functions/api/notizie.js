@@ -8,7 +8,7 @@ const json = (stato, dati, cache) => new Response(JSON.stringify(dati), { status
 export async function onRequestGet({ request, waitUntil }) {
   const q = (new URL(request.url).searchParams.get("q") || "").replace(/[^\p{L}\p{N} '’"-]/gu, " ").replace(/\s+/g, " ").trim();
   if (q.length < 3 || q.length > 80) return json(400, { errore: "Ricerca non valida." });
-  const cache = caches.default, chiave = new URL("https://notizie.atlante.invalid/1/" + encodeURIComponent(q.toLowerCase()));
+  const cache = caches.default, chiave = new URL("https://notizie.atlante.invalid/2/" + encodeURIComponent(q.toLowerCase()));
   const pronta = await cache.match(chiave);
   if (pronta) return new Response(pronta.body, pronta);
   const ip = request.headers.get("CF-Connecting-IP") || "?", conto = new URL("https://notizie.atlante.invalid/ip/" + encodeURIComponent(ip) + "/" + Math.floor(Date.now() / 60000));
@@ -16,12 +16,21 @@ export async function onRequestGet({ request, waitUntil }) {
   if (n > 8) return json(429, { errore: "Troppe ricerche: riprova tra un minuto." });
   await cache.put(conto, new Response(String(n), { headers: { "Cache-Control": "max-age=70" } }));
   const u = "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=12&sort=hybridrel&timespan=1month&query=" + encodeURIComponent(q + " sourcelang:italian");
-  let d;
-  try {
-    const r = await fetch(u, { signal: AbortSignal.timeout(20000) });
-    if (!r.ok) return json(503, { errore: "L'archivio delle notizie è occupato: riprova tra poco.", stato: r.status });
-    d = JSON.parse(await r.text() || "{}");
-  } catch (e) { return json(503, { errore: "L'archivio delle notizie non risponde: riprova tra poco." }); }
+  /* GDELT accetta poche richieste: un secondo tentativo dopo 6 secondi, poi l'ultima risposta buona (fino a 7 giorni) */
+  const scorta = new URL("https://notizie.atlante.invalid/scorta/" + encodeURIComponent(q.toLowerCase()));
+  let d = null;
+  for (let i = 0; i < 2 && !d; i++) {
+    if (i) await new Promise(r => setTimeout(r, 6000));
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(18000) });
+      if (r.ok) { const j = JSON.parse(await r.text() || "{}"); if (j.articles) d = j; }
+    } catch (e) { /* si riprova */ }
+  }
+  if (!d) {
+    const s = await cache.match(scorta);
+    if (s) return new Response(s.body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    return json(503, { errore: "L'archivio delle notizie è occupato: riprova tra poco." });
+  }
   const visti = new Set(), L = [];
   for (const a of d.articles || []) {
     const t = String(a.title || "").replace(/\s+/g, " ").trim(), k = t.toLowerCase().slice(0, 50);
@@ -30,6 +39,6 @@ export async function onRequestGet({ request, waitUntil }) {
     if (L.length === 5) break;
   }
   const out = json(200, { notizie: L }, "public, max-age=" + ORE * 3600);
-  waitUntil(cache.put(chiave, out.clone()));
+  if (L.length) { waitUntil(cache.put(chiave, out.clone())); waitUntil(cache.put(scorta, json(200, { notizie: L }, "public, max-age=604800"))); }
   return out;
 }
