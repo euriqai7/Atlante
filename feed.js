@@ -313,7 +313,9 @@ function sec(id,o){o=o||{};var s=document.getElementById(id);s=s&&s.closest("sec
 function full(){H.classList.remove("fd","fd-sec","fd-lock","fd-dk","fd-intro");R.style.display=T.style.display=TP.style.display="none";document.querySelectorAll(".fd-on").forEach(function(x){x.classList.remove("fd-on")});scrollTo(0,0);var hb=document.getElementById("hub");dispatchEvent(new Event("resize"));setTimeout(function(){if(hb)scrollTo(0,hb.offsetTop)},120);BK.style.display="block"}
 var BK=document.createElement("button");BK.type="button";BK.textContent="\u2039 App";BK.setAttribute("aria-label","Torna all\u2019app a schede");BK.style.cssText="position:fixed;left:14px;top:14px;z-index:120;height:44px;padding:0 18px;border:0;border-radius:99px;background:#f5f5f7;color:#000;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;display:none";BK.onclick=function(){BK.style.display="none";R.style.display=T.style.display=TP.style.display="";go("esplora",{force:1})};document.body.appendChild(BK);
 function intro(){H.classList.add("fd","fd-intro");H.classList.remove("fd-lock","fd-sec");scrollTo(0,0);dispatchEvent(new Event("resize"))}
-function enter(){put("vt-visto",1);go("storie",{force:1})}
+/* prima schermata: il Portale. Per tornare alle Storie basta scrivere "storie" qui */
+var CASA="portale";
+function enter(){put("vt-visto",1);go(CASA,{force:1})}
 EN.onclick=enter;
 var sk=document.querySelector("#xdr .xs-skip");if(sk)sk.addEventListener("click",function(e){if(H.classList.contains("fd-intro")){e.stopImmediatePropagation();enter()}},true);
 T.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var x=H.classList.contains("fd-sec");go(b.dataset.t,{tap:!x})}});
@@ -343,6 +345,6 @@ if(h0.indexOf("/sezione/")===0)sec(h0.slice(9),{nohist:1});
 else if(h0[0]==="/"&&pg(h0.slice(1))){go(h0.slice(1),{nohist:1,force:1})}
 else if(h0&&document.getElementById(h0)&&document.getElementById(h0).closest("section.band"))sec(h0,{nohist:1});
 else if(!dl&&!get("vt-visto",0))intro();
-else{go("storie",{nohist:1,force:1});hist("storie",true)}
+else{var c0=dl?"storie":CASA;go(c0,{nohist:1,force:1});hist(c0,true)}
 H.classList.remove("fd-boot");
 })();
