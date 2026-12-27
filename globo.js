@@ -56,7 +56,7 @@ ov.innerHTML=`<div class="gtop"><h2>🌍 Globo storico</h2><span class="gmode" i
 <div class="gbot"><div class="grow"><button type="button" id="gx-pl" aria-label="Avvia">▶</button><button type="button" id="gx-m100">−100</button><button type="button" id="gx-m10">−10</button>
 <input type="range" id="gx-r" min="-3500" max="2026" step="1" aria-label="Anno"><button type="button" id="gx-p10">+10</button><button type="button" id="gx-p100">+100</button></div>
 <div class="gep" id="gx-e"></div>
-<div class="gsrc">Confini: Cliopatria (Seshat), CC BY 4.0 · ricostruzione semplificata, non confini esatti<span class="lng"> · Terre emerse: Natural Earth · Punti: schede dell'Atlante · Trascina per ruotare, rotella o due dita per ingrandire, tocca uno Stato o un punto.</span></div></div>`;
+<div class="gsrc">Confini: Cliopatria (Seshat), CC BY 4.0 · ricostruzione semplificata, non confini esatti<span class="lng"> · Dal 2012: luci delle città, NASA Black Marble · Terre emerse: Natural Earth · Punti: schede dell'Atlante · Trascina per ruotare, rotella o due dita per ingrandire, tocca uno Stato o un punto.</span></div></div>`;
 document.body.appendChild(ov);
 const $=s=>ov.querySelector(s);
 const EP=[["Antichità",-500],["Impero romano",117],["Alto Medioevo",800],["Mongoli",1279],["Scoperte",1500],["Rivoluzioni",1789],["Imperi",1900],["Guerra fredda",1962],["Oggi",2020]];
@@ -154,6 +154,12 @@ function vgDraw(){if(vg){G.remove(vg);vg.traverse(o=>{if(o.geometry)o.geometry.d
    if(on&&(vgSel===i||k===0)){const L=mkLabel(vgSel===i?q[2]+" · "+fy(q[3]):v.ic+" "+v.n);L.userData.h=vgSel===i?.034:.028;L.position.copy(v3(q[0],q[1],1.05));labs.add(L)}});
   if(on&&!future&&!RM){const c=new T.Sprite(new T.SpriteMaterial({map:gt,color:0xffffff,transparent:true,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));c.scale.set(.09,.09,1);c.renderOrder=8;c.userData.vgPts=pts;c.userData.t=Math.random();vg.add(c)}});
 }
+/* luci delle città: solo sul globo di oggi. La ripresa è del 2012: prima di quell'anno non si disegna niente */
+let cit=null;
+function luciOggi(){if(cit&&cit.ok){ctx.save();ctx.globalAlpha=.55;ctx.drawImage(cit.ok,0,0,W,H);ctx.restore();return}if(cit)return;cit={};
+ const im=new Image();im.crossOrigin="anonymous";im.onerror=()=>{cit=null};im.onload=()=>{const c=document.createElement("canvas"),w=c.width=2048,h=c.height=1024,g=c.getContext("2d");g.drawImage(im,0,0,w,h);
+  try{const d=g.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const a=Math.max(0,p[i]-70)*1.6;p[i]=255;p[i+1]=222;p[i+2]=160;p[i+3]=Math.min(255,a)}g.putImageData(d,0,0)}catch(e){return}
+  cit.ok=c;if(Y>=2012)sched()};im.src="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg"}
 function paint(){
  if(MODE!=="viaggi"&&vg){G.remove(vg);vg=null}
  if(MODE==="viaggi"){earth.material.map=nightTex();earth.material.color.set(0xd6dff0);earth.material.needsUpdate=true;$("#gx-m").hidden=true;while(pins.children.length)pins.remove(pins.children[0]);vgDraw();vgPanel();return}
@@ -165,6 +171,7 @@ function paint(){
  ctx.strokeStyle="rgba(77,232,255,.10)";ctx.lineWidth=2;for(let lo=-180;lo<=180;lo+=15){const x=(lo+180)/360*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let la=-75;la<=75;la+=15){const y=(90-la)/180*H;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
  if(landF&&window.d3){const path=d3.geo.path().projection(d3.geo.equirectangular().scale(W/(2*Math.PI)).translate([W/2,H/2]).precision(.2)).context(ctx);ctx.fillStyle="#34475e";ctx.strokeStyle="rgba(190,230,255,.35)";ctx.lineWidth=1.5;landF.forEach(f=>{ctx.beginPath();path(f);ctx.fill();ctx.stroke()})}
  let ok=false;if(B&&B.has(Y)){ok=B.draw(ctx,W,H,Y,{fa:.86,sa:1,sl:86,lw:2.4})}
+ if(Y>=2012)luciOggi();
  tex.needsUpdate=true;
  msg.hidden=ok;if(!ok)msg.textContent=B&&!B.has(Y)?"Carico i confini…":"Nessun confine disponibile per questo anno.";
  labels(ok);events();

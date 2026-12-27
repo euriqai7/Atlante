@@ -49,8 +49,10 @@ function kick(){if(!raf)raf=requestAnimationFrame(tick)}
 function tick(now){raf=0;var dt=Math.min(200,now-last);last=now;var again=false;L.slice().forEach(function(o){if(!o.cv.isConnected){o.stop();return}if(!o.vis||document.hidden)return;if(fermo&&!o.dirty)return;if(!fermo){o.t+=dt;again=true}o.dirty=false;frame(o)});if(again)kick()}
 function frame(o){var c=o.cv,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;var d=Math.min(devicePixelRatio||1,2),W=Math.round(w*d),HH=Math.round(h*d);if(c.width!==W||c.height!==HH){c.width=W;c.height=HH;o.sz=1}var g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);o.draw(g,w,h,o,d);o.sz=0}
 document.addEventListener("visibilitychange",kick);
+function segna(){document.documentElement.classList.toggle("an-off",fermo)}
+segna();
 function pb(){var b=document.createElement("button");b.type="button";b.className="an-p";set(b);b.addEventListener("click",function(e){e.stopPropagation();fermo=!fermo;put("vt-anim",fermo?"0":"1");document.querySelectorAll(".an-p").forEach(set);L.forEach(function(o){o.dirty=true});kick()});return b}
-function set(b){b.innerHTML=fermo?IG:IP;b.setAttribute("aria-label",fermo?"Avvia l\u2019animazione":"Ferma l\u2019animazione")}
+function set(b){segna();b.innerHTML=fermo?IG:IP;b.setAttribute("aria-label",fermo?"Avvia l\u2019animazione":"Ferma l\u2019animazione")}
 /* ---- terra e confini ---- */
 var LAND=null;function rings(P,cs){cs.forEach(function(r){if(r.every(function(p){return p[1]<-60}))return;var o=0,a=0,b=0,q=r.map(function(p,i){if(i){var d=p[0]-r[i-1][0];if(d>180)o-=360;else if(d<-180)o+=360}a=Math.min(a,o);b=Math.max(b,o);return[p[0]+o,-p[1]]});if(o){q.push([q[q.length-1][0],90],[q[0][0],90])} /* anelli a cavallo dell'antimeridiano: si disegnano su entrambi i lati */
  (o||!a&&!b?[0]:a?[0,360]:[0,-360]).forEach(function(s){q.forEach(function(p,i){if(i)P.lineTo(p[0]+s,p[1]);else P.moveTo(p[0]+s,p[1])});P.closePath()})})}

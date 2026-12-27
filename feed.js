@@ -176,6 +176,13 @@ html.fd-intro #fd-enter{display:block}
 }
 @media (max-height:700px) and (max-width:899px){#fd .fz-im{height:52%}#fd .fz-tx p{font-size:16px;line-height:1.36}#fd .fz-yr b{font-size:38px}#fd .fz-al{margin-top:10px;padding:8px 12px}#fd .fz-ac{margin-top:8px}#fd .fz-tx p.fz-cr{margin-top:6px}}
 #fd .fz-cp .fz-tx{max-height:calc(100% - 92px);overflow-y:auto;scrollbar-width:none;pointer-events:auto}#fd .fz-cp .fz-yr b{font-size:40px}#fd .fz-cp .fz-tx h2{font-size:24px}#fd .fz-cp .fz-tx p,#fd .fz-cp .fz-tx p.fz-nt{font-size:16px!important;line-height:1.38!important}#fd .fz-cp .fz-tx p.fz-cr{font-size:12px!important}@media (min-width:900px){#fd .fz-cp .fz-tx{top:calc(50% + 40px)}#fd .fz-cp .fz-tx p{font-size:17px!important}}
+/* galleggiamento leggero: solo immagini e icone, mai il testo che si legge */
+@keyframes fdf{from{transform:translateY(2.5px)}to{transform:translateY(-2.5px)}}
+#fd .fz-tl,#fd .fz-sl .fz-t{animation:fdf 5.5s ease-in-out infinite alternate}
+#fd :is(.fz-tl,.fz-sl button):nth-child(3n+2),#fd .fz-sl button:nth-child(3n+2) .fz-t{animation-delay:-2.1s}
+#fd .fz-tl:nth-child(3n),#fd .fz-sl button:nth-child(3n) .fz-t{animation-delay:-4s}
+#fd .fz-tl:is(:hover,:focus-visible),#fd .fz-sl button:is(:hover,:focus-visible) .fz-t,html.an-off #fd :is(.fz-tl,.fz-t){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#fd :is(.fz-tl,.fz-t){animation:none!important}}
 @media (prefers-reduced-motion:reduce){#fd .fz-hint svg{animation:none}#fd .fz-im img{transition:none}}
 `;
 var se=document.createElement("style");se.textContent=css;document.head.appendChild(se);

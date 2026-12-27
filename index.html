@@ -2944,6 +2944,7 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
  </div>
  <div class="mdsec">
   ${medHTML(e)}
+  ${window.__NTZ?__NTZ(e):""}
   <details open class="pvd"><summary>Reperti, documenti e prove <span class="ct">schede di provenienza</span></summary><div id="mdpv"></div></details>
   <details open><summary>Nello stesso momento altrove <span class="ct">±15 anni</span></summary>${near.length?near.map(([c,a])=>`<h4 style="color:var(--${c.k})">${c.n}</h4>`+mdList(a.slice(0,4),"")).join(""):`<p class="mdmut">Nessun altro evento in archivio in quegli anni.</p>`}</details>
   ${(()=>{const lk=PP.filter(p=>!p.hid&&p.ev.includes(e.id)),al=PP.filter(p=>!p.hid&&!lk.includes(p)&&p.rg===e.rg&&alive(p,e.y));return lk.length||al.length?`<details open><summary>Protagonisti <span class="ct">${e.rg}</span></summary><div class="pchips">${lk.concat(al).map(p=>`<button class="pchip" data-pid="${p.id}"><i style="background:var(--${p.c})"></i><b>${p.n}</b><span>${lk.includes(p)?"coinvolto":"vivo nel "+yTxt(e.y)+", "+(e.y-p.b)+" anni"}</span></button>`).join("")}</div></details>`:""})()}
@@ -6577,17 +6578,18 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 })();
 </script>
 <script src="wikidata.js?v=5" defer></script>
-<script src="globo.js?v=17" defer></script>
+<script src="globo.js?v=18" defer></script>
 <script src="arti.js?v=2" defer></script>
 <script src="materie.js?v=3" defer></script>
 <script src="xdr.js?v=19" defer></script>
 <script src="hub.js?v=8" defer></script>
 <script src="storie.js?v=6" defer></script>
 <script src="perche.js?v=2" defer></script>
-<script src="feed.js?v=12" defer></script>
+<script src="feed.js?v=13" defer></script>
 <script src="scuola.js?v=7" defer></script>
 <script src="lezione.js?v=4" defer></script>
-<script src="anima.js?v=11" defer></script>
+<script src="anima.js?v=12" defer></script>
+<script src="notizie.js?v=1" defer></script>
 <script src="offline.js?v=9" defer></script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
