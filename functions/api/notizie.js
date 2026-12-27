@@ -18,27 +18,37 @@ export async function onRequestGet({ request, waitUntil }) {
   const u = "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=12&sort=hybridrel&timespan=1month&query=" + encodeURIComponent(q + " sourcelang:italian");
   /* GDELT accetta poche richieste: un secondo tentativo dopo 6 secondi, poi l'ultima risposta buona (fino a 7 giorni) */
   const scorta = new URL("https://notizie.atlante.invalid/scorta/" + encodeURIComponent(q.toLowerCase()));
-  let d = null;
-  for (let i = 0; i < 2 && !d; i++) {
-    if (i) await new Promise(r => setTimeout(r, 6000));
-    try {
-      const r = await fetch(u, { signal: AbortSignal.timeout(18000) });
-      if (r.ok) { const j = JSON.parse(await r.text() || "{}"); if (j.articles) d = j; }
-    } catch (e) { /* si riprova */ }
-  }
+  const salva = async d => {
+    const visti = new Set(), L = [];
+    for (const a of d.articles || []) {
+      const t = String(a.title || "").replace(/\s+/g, " ").trim(), k = t.toLowerCase().slice(0, 50);
+      if (!t || !/^https?:\/\//.test(a.url || "") || visti.has(k)) continue;
+      visti.add(k); L.push({ t: t.slice(0, 160), u: a.url, s: String(a.domain || ""), d: String(a.seendate || "").slice(0, 8) });
+      if (L.length === 5) break;
+    }
+    if (L.length) {
+      await cache.put(chiave, json(200, { notizie: L }, "public, max-age=" + ORE * 3600));
+      await cache.put(scorta, json(200, { notizie: L }, "public, max-age=604800"));
+    }
+    return { notizie: L };
+  };
+  const cerca = async () => {
+    for (let i = 0; i < 2; i++) {
+      if (i) await new Promise(r => setTimeout(r, 6000));
+      try {
+        const r = await fetch(u, { signal: AbortSignal.timeout(18000) });
+        if (r.ok) { const j = JSON.parse(await r.text() || "{}"); if (j.articles) return salva(j); }
+      } catch (e) { /* si riprova */ }
+    }
+    return null;
+  };
+  /* chi legge aspetta al massimo 12 secondi; la ricerca prosegue e prepara la risposta per la volta dopo */
+  const lavoro = cerca(); waitUntil(lavoro);
+  const d = await Promise.race([lavoro, new Promise(r => setTimeout(() => r(null), 12000))]);
   if (!d) {
     const s = await cache.match(scorta);
     if (s) return new Response(s.body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
     return json(503, { errore: "L'archivio delle notizie è occupato: riprova tra poco." });
   }
-  const visti = new Set(), L = [];
-  for (const a of d.articles || []) {
-    const t = String(a.title || "").replace(/\s+/g, " ").trim(), k = t.toLowerCase().slice(0, 50);
-    if (!t || !/^https?:\/\//.test(a.url || "") || visti.has(k)) continue;
-    visti.add(k); L.push({ t: t.slice(0, 160), u: a.url, s: String(a.domain || ""), d: String(a.seendate || "").slice(0, 8) });
-    if (L.length === 5) break;
-  }
-  const out = json(200, { notizie: L }, "public, max-age=" + ORE * 3600);
-  if (L.length) { waitUntil(cache.put(chiave, out.clone())); waitUntil(cache.put(scorta, json(200, { notizie: L }, "public, max-age=604800"))); }
-  return out;
+  return json(200, d, d.notizie.length ? "public, max-age=" + ORE * 3600 : "no-store");
 }
