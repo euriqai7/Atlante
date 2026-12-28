@@ -329,7 +329,7 @@ function rSalvati(){var L=salvE();pg("salvati").innerHTML='<div class="fz-w"><h1
 
 /* ---------- navigazione ---------- */
 var tab="storie",from="esplora",DK={griglia:1,doppia:1,globo:1,popolo:1};
-var NM={materie:"Materie",arti:"Arti",musei:"Musei",chiedi:"Chiedi",griglia:"Griglia del mondo",confronto:"Confronta",protagonisti:"Protagonisti",popolo:"Vita quotidiana",origini:"Origini","mappa-storica":"Mappe storiche",rete:"Cause e conseguenze",controfattuali:"E se\u2026",scuola:"Scuola",passaporto:"Passaporto",editor:"I tuoi contenuti",fonti:"Fonti",linea:"Linea del tempo",doppia:"Vista doppia",epoche:"Epoche",aree:"Aree",globo:"Globo storico",oggi:"Oggi",viaggi:"Viaggi"};
+var NM={materie:"Materie",arti:"Arti",musei:"Musei",chiedi:"Chiedi",griglia:"Griglia del mondo",confronto:"Confronta",protagonisti:"Protagonisti",popolo:"Vita quotidiana",origini:"Origini","mappa-storica":"Mappe storiche",rete:"Cause",controfattuali:"E se\u2026",scuola:"Scuola",passaporto:"Passaporto",editor:"I tuoi contenuti",fonti:"Fonti",linea:"Linea del tempo",doppia:"Vista doppia",epoche:"Epoche",aree:"Aree",globo:"Globo storico",oggi:"Oggi",viaggi:"Viaggi"};
 function hist(h,rep){try{history[rep?"replaceState":"pushState"]({fd:h},"",location.pathname+location.search.replace(/[?&]s=[^&]*/,"")+"#/"+h)}catch(e){}}
 function go(k,o){o=o||{};H.classList.add("fd","fd-lock");H.classList.remove("fd-sec","fd-dk","fd-intro");var same=tab===k&&!o.force;
  if(k==="lista")rLista();if(k==="tempo"&&pg("tempo")._n!==E.length)rTempo();if(k==="esplora")rEsplora();if(k==="cerca")rCerca();if(k==="salvati")rSalvati();

@@ -1837,7 +1837,7 @@ pick("sap");O.cur=2e6;setCur(O.cur);
  <div class="in">
   <h2>Musei e archivi</h2>
   <p class="lede">Oggetti originali da girare in tre dimensioni, manoscritti da sfogliare pagina per pagina con lo zoom, fotografie d'archivio. Solo materiale con licenza libera (CC0, pubblico dominio, CC BY-SA), caricato direttamente dalle istituzioni che lo custodiscono. Ogni pezzo ha la sua scheda di provenienza.</p>
-  <div class="mutabs" role="tablist" aria-label="Collezioni"><button role="tab" class="tw on" aria-selected="true" data-mu="3d">🏛️ Oggetti 3D</button><button role="tab" class="tw" aria-selected="false" data-mu="ms">📜 Manoscritti</button><button role="tab" class="tw" aria-selected="false" data-mu="ph">📷 Archivio fotografico</button></div>
+  <div class="mutabs" role="tablist" aria-label="Collezioni"><button role="tab" class="tw on" aria-selected="true" data-mu="3d">Oggetti 3D</button><button role="tab" class="tw" aria-selected="false" data-mu="ms">Manoscritti</button><button role="tab" class="tw" aria-selected="false" data-mu="ph">Archivio fotografico</button></div>
   <div class="mugrid"><div id="mulist" class="mulist" aria-live="polite"></div><div id="muview" class="muview" tabindex="-1"></div></div>
  </div>
 </section>
@@ -6297,7 +6297,7 @@ const evBtn=n=>{if(!n||!window.__ATL)return"";const e=window.__ATL.E.find(x=>x.n
 const prov=(rows)=>`<dl class="muprov">${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`;
 function list(){const L=tab==="3d"?O3:tab==="ms"?MS:PH.concat(live);
  let h=tab==="ph"?`<form class="musrch" id="musf"><input id="musq" placeholder="Cerca nell'archivio aperto di Europeana…" aria-label="Cerca fotografie"><button>Cerca</button></form>`:"";
- h+=L.map((x,i)=>`<button class="muit${cur===i?" on":""}" data-mi="${i}">${tab==="ph"?`<img loading="lazy" alt="" src="${esc(x.th||x.img)}">`:`<span class="mui">${tab==="3d"?"🏺":"📜"}</span>`}<span><b>${esc(x.t)}</b><small>${esc(x.d)} · ${esc(x.inst)}</small></span></button>`).join("");
+ h+=L.map((x,i)=>`<button class="muit${cur===i?" on":""}" data-mi="${i}">${tab==="ph"?`<img loading="lazy" alt="" src="${esc(x.th||x.img)}">`:""}<span><b>${esc(x.t)}</b><small>${esc(x.d)} · ${esc(x.inst)}</small></span></button>`).join("");
  $("#mulist").innerHTML=h;const f=$("#musf");if(f)f.onsubmit=ev=>{ev.preventDefault();search($("#musq").value)}}
 function show(i){cur=i;list();const v=$("#muview");if(osd){try{osd.destroy()}catch(e){}osd=null}
  if(tab==="3d"){const x=O3[i],b=BAD[x.c];v.innerHTML=`<div class="mustage"><iframe title="Modello 3D: ${esc(x.t)}" src="https://3d-api.si.edu/voyager/3d_package:${x.id}" allow="fullscreen; xr-spatial-tracking" loading="lazy"></iframe></div><h3>${esc(x.t)}</h3><span class="mubad ${b[0]}">${b[1]}</span><small>Modello 3D: scansione dell'oggetto reale, non una ricostruzione artistica.</small> <a href="https://3d-api.si.edu/voyager/3d_package:${x.id}" target="_blank" rel="noopener">Apri a schermo intero ↗</a>`+prov([["Identificativo",esc(x.num)],["Istituzione",esc(x.inst)],["Datazione",esc(x.d)],["Fonte",`<a href="${esc(x.rec)}" target="_blank" rel="noopener">scheda del museo ↗</a>`],["Licenza","CC0 (Smithsonian Open Access)"],["Grado di certezza",b[1]]])+`<div class="munote">${esc(x.note)}</div><p>${evBtn(x.ev)}</p>`}
@@ -6655,7 +6655,7 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 <script src="storie.js?v=12" defer></script>
 <script src="perche.js?v=13" defer></script>
 <script src="verso2030.js?v=1" defer></script>
-<script src="feed.js?v=30" defer></script>
+<script src="feed.js?v=31" defer></script>
 <script src="scuola.js?v=16" defer></script>
 <script src="lezione.js?v=5" defer></script>
 <script src="anima.js?v=13" defer></script>
