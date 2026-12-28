@@ -15,7 +15,7 @@ var C={af:{n:"Africa",t:"Africa, tutta la storia.",s:"Dalle prime piogge sul Sah
  ["Fino a oggi",1990,9999,"Fine dell\u2019apartheid, guerre, diritti, unione, energia."]],
  o:["Prima di tutto questo","I resti pi\u00f9 antichi di Homo sapiens finora trovati vengono da Jebel Irhoud, in Marocco: circa 315.000 anni.","origini"],
  st:["africa","nilo","regni","tratta","resistenza","africalib","africaoggi","congo"],
- m:"Le grandi citt\u00e0 swahili, l\u2019Etiopia di Gondar, l\u2019Africa nelle due guerre mondiali, la strage di Sharpeville, la carestia etiope del 1984, la rumba congolese, il calcio e l\u2019atletica, gli scienziati di oggi."},
+ m:"L\u2019atletica del Kenya e dell\u2019Etiopia, i Paesi piccoli come Togo, Gambia o Lesotho, la Prima guerra mondiale in Africa, il Madagascar, i popoli san e pigmei, le scrittrici di oggi."},
 as:{n:"Asia",t:"Asia, tutta la storia.",s:"Dai primi villaggi al Paese pi\u00f9 popoloso del mondo. Scegli un\u2019epoca e tocca i punti.",cen:[84,28],sc:.62,
  z:[["ovest","Vicino Oriente"],["centro","Centro e India"],["est","Est"],["sud","Sud-est"]],zf:function(e){return e.lo<60?"ovest":e.lo<92?"centro":e.la<22?"sud":"est"},
  e:[["Primi villaggi",-1e9,-3301,"Si smette di spostarsi. Nascono templi, muri, campi coltivati."],

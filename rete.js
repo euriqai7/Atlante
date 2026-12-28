@@ -2,7 +2,7 @@
    I "perché" con le fonti arrivano da perche.js, gli altri legami dalla rete dell'Atlante (LNK). */
 (function(){"use strict";
 var A=window.__ATL,F=window.__FEED,S=document.getElementById("rete");if(!A||!F||!S||!window.__PERCHE)return;
-var P=window.__PERCHE.P,L=window.LNK||[],CC={eu:"#64b5ff",am:"#ff8a5c",as:"#ffcf7a",af:"#4fd78a",oc:"#c58bff"},TI={per:"Stesse persone",rot:"Stessi luoghi e scambi",ide:"Stesse idee"};
+var P=window.__PERCHE.P,L=window.LNK||[],CC={eu:"#64b5ff",am:"#ff8a5c",as:"#ffcf7a",af:"#4fd78a",oc:"#c58bff"},TI={per:"Stesse persone",rot:"Stessi luoghi e scambi",ide:"Stesse idee",sto:"Contesto storico"},LF=window.__PERCHE.LF||{};
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},fy=function(y){return y<0?-y+" a.C.":String(y)},nz=function(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['\u2019]/g," ")};
 var by={},EF={};A.E.forEach(function(e){if(!e.hid)by[e.n]=e});Object.keys(P).forEach(function(n){var c=P[n][0];if(c)(EF[c]=EF[c]||[]).push(n)});
 var cur=null,via=[],tutti={};
@@ -12,7 +12,7 @@ function legami(e){var c=[],k=[],al=[],vc={},vk={},p=P[e.n];
  (EF[e.n]||[]).forEach(function(n){var o=by[n];if(o){vk[o.id]=1;k.push({e:o,x:P[n][1],s:P[n][2]||[]})}});
  L.forEach(function(l){if(l.a!==e.id&&l.b!==e.id)return;var o=vis(l.a===e.id?l.b:l.a);if(!o)return;
   if(l.t!=="cau")return al.push({e:o,x:l.n,t:l.t});
-  if(l.b===e.id){if(!vc[o.id]){vc[o.id]=1;c.push({e:o,x:l.n,s:[]})}}else if(!vk[o.id]){vk[o.id]=1;k.push({e:o,x:l.n,s:[]})}});
+  if(l.b===e.id){if(!vc[o.id]){vc[o.id]=1;c.push({e:o,x:l.n,s:LF[o.n+"|"+e.n]||[]})}}else if(!vk[o.id]){vk[o.id]=1;k.push({e:o,x:l.n,s:LF[e.n+"|"+o.n]||[]})}});
  var y=function(a,b){return(a.e?a.e.y:-1e6)-(b.e?b.e.y:-1e6)};return{c:c.sort(y),k:k.sort(y),a:al.filter(function(x){return!vc[x.e.id]&&!vk[x.e.id]}).sort(y)}}
 function fonti(o){return[A.E[cur],o].map(function(e){var f=e&&A.fc(e),x=f&&f.s&&f.s[0];return x?'<a href="'+es(x[1])+'" target="_blank" rel="noopener">'+es(x[0])+'</a>':""}).join("")}
 function voce(r,g){var o=r.e;return'<li>'+(o?'<button type="button" class="rt-v" data-rt="'+o.id+'" data-g="'+g+'"><i style="background:'+CC[o.c]+'"></i><span><small>'+fy(o.y)+(r.t?" \u00b7 "+TI[r.t]:"")+'</small><b>'+es(o.n)+'</b></span></button>':"")+'<p>'+es(r.x)+'</p>'+(r.t?"":'<p class="rt-so">'+(r.s.length?r.s.map(function(s){return'<a href="'+es(s[1])+'" target="_blank" rel="noopener">'+es(s[0])+'</a>'}).join(""):"<span>Legame proposto dall\u2019Atlante. Fonti delle due schede:</span>"+fonti(o))+'</p>')+'</li>'}
@@ -39,9 +39,9 @@ var flt=document.getElementById("rtf");T.after(flt);T.after(W);S.classList.add("
 /* Collega due fatti: la strada più corta nella rete, passo per passo */
 var tp=document.createElement("button");tp.dataset.rv="ponte";tp.textContent="Collega due fatti";tb.after(tp);
 var PW=document.createElement("div");PW.id="rpo";PW.hidden=true;PW.innerHTML='<p class="rp-i">Scegli due fatti lontani. L\u2019Atlante trova una strada che li unisce.</p><div class="rp-f"><label>Da<input data-i="0" type="search" autocomplete="off" enterkeyhint="search"></label><label>A<input data-i="1" type="search" autocomplete="off" enterkeyhint="search"></label></div><div class="rt-s" hidden></div><button type="button" class="rp-c">Sorprendimi</button><div class="rp-r" aria-live="polite"></div>';W.after(PW);
-var due=[null,null],ps=PW.querySelector(".rt-s"),pr=PW.querySelector(".rp-r"),pi=PW.querySelectorAll("input"),G=null,CO={cau:1,per:1.2,rot:1.5,ide:1.9},NT={cau:"Causa",per:"Stesse persone",rot:"Stessi luoghi e scambi",ide:"Stesse idee"};
+var due=[null,null],ps=PW.querySelector(".rt-s"),pr=PW.querySelector(".rp-r"),pi=PW.querySelectorAll("input"),G=null,CO={cau:1,per:1.2,sto:1.3,rot:1.5,ide:1.9},NT={cau:"Causa",per:"Stesse persone",rot:"Stessi luoghi e scambi",ide:"Stesse idee",sto:"Contesto storico"};
 function grafo(){if(G)return;G={};var add=function(a,b,t,x,s,v){(G[a]=G[a]||[]).push({n:b,t:t,x:x,s:s,v:v});(G[b]=G[b]||[]).push({n:a,t:t,x:x,s:s,v:v})};
- Object.keys(P).forEach(function(n){var c=P[n],a=by[c[0]],b=by[n];if(a&&b)add(a.id,b.id,"cau",c[1],c[2]||[],1)});L.forEach(function(l){if(vis(l.a)&&vis(l.b))add(l.a,l.b,l.t,l.n,null)})}
+ Object.keys(P).forEach(function(n){var c=P[n],a=by[c[0]],b=by[n];if(a&&b)add(a.id,b.id,"cau",c[1],c[2]||[],1)});L.forEach(function(l){if(vis(l.a)&&vis(l.b))add(l.a,l.b,l.t,l.n,LF[A.E[l.a].n+"|"+A.E[l.b].n]||null)})}
 function strada(a,b){grafo();var y0=Math.min(A.E[a].y,A.E[b].y),y1=Math.max(A.E[a].y,A.E[b].y),vs=A.E[a].y<=A.E[b].y?1:-1,pen=function(u,n){var y=A.E[n].y;return(y<y0-30||y>y1+30?2:0)+((y-A.E[u].y)*vs<0?.8:0)};var D={},V={},Q=[a],da={};D[a]=0;while(Q.length){var m=0;for(var i=1;i<Q.length;i++)if(D[Q[i]]<D[Q[m]])m=i;var u=Q.splice(m,1)[0];if(V[u])continue;V[u]=1;if(u===b)break;(G[u]||[]).forEach(function(g){var d=D[u]+CO[g.t]+pen(u,g.n);if(D[g.n]==null||d<D[g.n]){D[g.n]=d;da[g.n]={p:u,g:g};Q.push(g.n)}})}
  if(D[b]==null)return null;var r=[];for(var x=b;x!==a;x=da[x].p)r.unshift({id:x,g:da[x].g});return r}
 function ponte(){if(due[0]==null||due[1]==null||due[0]===due[1]){pr.innerHTML="";return}var r=strada(due[0],due[1]);if(!r){pr.innerHTML="<p>Tra questi due fatti non c\u2019\u00e8 ancora una strada.</p>";return}
