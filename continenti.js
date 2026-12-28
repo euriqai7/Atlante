@@ -52,8 +52,8 @@ am:{n:"Americhe",t:"Americhe, tutta la storia.",s:"Dalle prime zucche coltivate 
  ["Terre, migranti, macchine",1865,1928,"Ferrovie, invenzioni, nuove musiche. I popoli nativi perdono quasi tutto."],
  ["Crisi, guerra, diritti",1929,1968,"Dal crollo di Wall Street alle marce."],
  ["Dalla Luna a oggi",1969,9999,"Computer, colpi di Stato, clima, spazio."]],
- st:["precol","imperiam","mondi","nativi","tratta","usa","latina","danza","spazio"],
- m:"I popoli amazzonici, gli Inuit, il Paraguay, Perón, l’arcivescovo Romero, la Colombia di oggi, la bossa nova, Stonewall e il Canada moderno."},
+ st:["precol","imperiam","mondi","nativi","tratta","usa","afroam","latina","dittature","danza","spazio"],
+ m:"I Caraibi dopo Haiti e Cuba, la Bolivia, l’Ecuador, il Venezuela prima di Maduro, il Brasile dei militari, i Toltechi e i Mapuche, gran parte del Canada moderno e molti scrittori."},
 oc:{n:"Oceania",t:"Oceania, tutta la storia.",s:"Navigatori, isole, colonie e diritti. Scegli un\u2019epoca e tocca i punti.",cen:[166,-16],sc:.74,
  z:[["aus","Australia"],["nz","Nuova Zelanda"],["isole","Isole del Pacifico"]],zf:function(e){return e.lo>160&&e.la<-32?"nz":e.lo>0&&e.lo<155&&(e.la<-10||e.lo<100)?"aus":"isole"},
  e:[["I primi navigatori",-1e9,999,"Prima gli orti della Nuova Guinea, poi canoe che attraversano il Pacifico."],
@@ -63,7 +63,7 @@ oc:{n:"Oceania",t:"Oceania, tutta la storia.",s:"Navigatori, isole, colonie e di
  ["Nazioni e bombe",1901,1959,"Nuovi Stati, due guerre mondiali, test nucleari."],
  ["Indipendenze e diritti",1960,9999,"Isole libere, terre restituite, mare che sale."]],
  st:["oceania","pacifico","australia"],
- m:"\u00c8 il continente con meno schede. Mancano soprattutto i popoli aborigeni prima del 1770, la Papua di oggi, la Nuova Caledonia, Tahiti e la musica e l\u2019arte del Pacifico."}};
+ m:"È il continente con meno schede. Restano da raccontare i popoli aborigeni prima di Budj Bim, la Papua indonesiana, Tahiti, Tuvalu, la musica e i libri del Pacifico."}};
 window.__CT={C:C};if(!A||!F||!window.d3)return;
 var H=document.documentElement,D3=d3.geo,COL={nord:"#ffcf7a",ovest:"#4fd78a",centro:"#c58bff",est:"#64b5ff",sud:"#ff8a5c",aus:"#ffcf7a",nz:"#64b5ff",isole:"#4fd78a"};
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},fy=function(y){return y<0?-y+" a.C.":String(y)},cv=function(y){return y<0?-y+" a.C.":String(y)};
