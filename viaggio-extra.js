@@ -63,7 +63,7 @@ document.head.appendChild(st);
  #vx-bar button,#top button,#top a,#bmenu,#bparla,#bsnd,#bsrc,#tbtn,#reset,#trun{background:rgba(14,22,38,.55)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.45)!important;border-radius:14px!important;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(167,123,255,.15) inset,0 0 16px rgba(77,232,255,.15);font-family:"Space Grotesk",system-ui,sans-serif!important;transition:box-shadow .25s,border-color .25s}
  #vx-bar button:hover,#top button:hover,#bparla:hover{border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 24px rgba(77,232,255,.45)}
- #banner,#dlg,#quest,#toast,#vx>div,#drawer,#prompt,#help{background:rgba(10,16,30,.72)!important;border:1px solid rgba(77,232,255,.38)!important;border-radius:18px!important;
+ #banner,#dlg,#quest,#toast,#drawer,#prompt,#help{background:rgba(10,16,30,.72)!important;border:1px solid rgba(77,232,255,.38)!important;border-radius:18px!important;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px -16px rgba(0,0,0,.8),0 0 26px -6px rgba(77,232,255,.3)!important;color:#eaf6ff}
  #dlg h3,#quest h3,#vx h3,#pname{font-family:"Space Grotesk",system-ui,sans-serif!important;color:#bff6ff;text-shadow:0 0 12px rgba(77,232,255,.45)}
  #top{font-family:"Orbitron",system-ui,sans-serif}
@@ -79,7 +79,7 @@ document.head.appendChild(st);
  #overlay .era.on,#overlay .mcard.on,#overlay .era:hover,#overlay .mcard:hover{border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 22px rgba(77,232,255,.4)!important}
  #overlay .go{background:linear-gradient(120deg,rgba(77,232,255,.85),rgba(167,123,255,.85))!important;color:#06101f!important;border:0!important;border-radius:16px!important;box-shadow:0 0 26px rgba(77,232,255,.55)!important;font-family:"Space Grotesk",system-ui,sans-serif!important;font-weight:700}
  #overlay input,#overlay select{background:rgba(14,22,38,.7)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.35)!important;border-radius:10px!important}
- body.vx-ov #vx-bar{display:none}
+ body.vx-ov #vx-bar,body.vx-dl #vx-bar{display:none}
  @media (prefers-reduced-motion:reduce){.vxf{animation:none}}`;
  document.head.appendChild(f);
  /* la barra degli strumenti compare solo dentro il mondo, non sulla schermata iniziale */
@@ -130,7 +130,7 @@ function sch(i){const x=pw().l[i],e=PN().EV[x[0]];
 {const dl=document.getElementById("dlg");const agg=()=>{if(!PN()||!dl||dl.querySelector(".pn-d"))return;const h=dl.querySelector("h3");if(!h)return;const t=h.textContent.trim(),n=V.NPC.find(n=>n.n===t||tr(n.n)===t),l=n&&pw().p[n.id];if(!l)return;
  const d=document.createElement("div");d.className="pn-d";d.innerHTML=`<p>${T("Approfondisci nell'enciclopedia","Read more in the encyclopedia")}</p>`+l.map(i=>`<button type="button" data-i="${i}">${esc(ptit(pw().l[i]))}</button>`).join("");
  d.querySelectorAll("button").forEach(b=>b.onclick=()=>{window.__closeDlg&&window.__closeDlg();sch(+b.dataset.i)});const f=dl.querySelector("form");f?dl.insertBefore(d,f):dl.appendChild(d)};
- if(dl)new MutationObserver(agg).observe(dl,{childList:true})}
+ if(dl){new MutationObserver(agg).observe(dl,{childList:true});new MutationObserver(()=>document.body.classList.toggle("vx-dl",getComputedStyle(dl).display!=="none")).observe(dl,{attributes:true,attributeFilter:["style"]})}}
 
 /* ---------- voce ---------- */
 let voiceOn=store.get("voce",true),tourOn=false;
