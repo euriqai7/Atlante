@@ -1,7 +1,7 @@
-const V="atlante-v193";
+const V="atlante-v194";
 const MEDIA="atlante-media-1"; // immagini, modelli 3D e librerie esterne: restano anche dopo un aggiornamento
 const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./favicon.png",
-"./crediti.html","./privacy.html","./config.js","./fonts/fonts.css","./fonts/inter.woff","./fonts/inter-italic.woff","./fonts/playfair.woff","./fonts/playfair-italic.woff","./fonts/fraunces.woff","./fonts/space-grotesk.woff","./fonts/orbitron.woff",
+"./crediti.html","./privacy.html","./insegnanti.html","./config.js","./fonts/fonts.css","./fonts/inter.woff","./fonts/inter-italic.woff","./fonts/playfair.woff","./fonts/playfair-italic.woff","./fonts/fraunces.woff","./fonts/space-grotesk.woff","./fonts/orbitron.woff",
 "https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js","https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js",
 "https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
 "https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg","https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-night.jpg"];

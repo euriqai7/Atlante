@@ -88,7 +88,7 @@ function home(top){T=null;var cz=window.__LEZ&&__LEZ.cur();if(cz&&(cz.i<1||!find
  '<p class="sk-n">'+esc(p[0])+(p[1]?' <a href="'+p[2]+'" target="_blank" rel="noopener">'+esc(p[1])+'</a>':"")+'</p>'+
  (g.length?'<h4 class="sk-h">Lezioni guidate</h4><div class="sk-ls">'+g.map(function(x){return '<button type="button" data-g="'+x.k+'"><b>'+esc(x.t)+'</b><small>'+x.st.length+' tappe, circa '+x.min+' minuti</small><em>\u203a</em></button>'}).join("")+'</div>':"")+
  gio(l.k)+
- '<h4 class="sk-h">Per la classe</h4><div class="sk-ls"><button type="button" data-a="quiz"><b>Quiz libero</b><small>Domande sempre nuove da tutto l\u2019Atlante</small><em>\u203a</em></button><button type="button" data-a="big"><b>Testo grande per la lavagna</b><small>'+(document.documentElement.classList.contains("classe")?"Acceso":"Spento")+'</small><em></em></button><button type="button" data-a="mat"><b>Storia delle materie</b><small>Come sono nate matematica, scienze, italiano e le altre</small><em>\u203a</em></button></div>';
+ '<h4 class="sk-h">Per la classe</h4><div class="sk-ls"><button type="button" data-a="quiz"><b>Quiz libero</b><small>Domande sempre nuove da tutto l\u2019Atlante</small><em>\u203a</em></button><button type="button" data-a="big"><b>Testo grande per la lavagna</b><small>'+(document.documentElement.classList.contains("classe")?"Acceso":"Spento")+'</small><em></em></button><button type="button" data-a="ins"><b>Guida per gli insegnanti</b><small>Un’ora di lezione pronta e i codici da proiettare</small><em>\u203a</em></button><button type="button" data-a="mat"><b>Storia delle materie</b><small>Come sono nate matematica, scienze, italiano e le altre</small><em>\u203a</em></button></div>';
  mode("home");if(top)up()}
 function up(){if(document.documentElement.classList.contains("fd-sec"))scrollTo(0,0);else S.scrollIntoView()}
 var BD={ok:"\ud83d\udfe2 Documentato",fix:"\ud83d\udfe2 Documentato, data corretta",dis:"\ud83d\udfe1 Le fonti non concordano"},TY={cau:"Causa ed effetto",per:"Persone",rot:"Legame",ide:"Idee"};
@@ -117,11 +117,15 @@ R.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)re
  if(d.a==="home")return home(1);
  if(d.a==="ver"){X.QZ.les="sc."+T.k;X.QZ.lvl=T.lv.k==="un"||T.lv.k==="su"?"esp":"base";X.qStart();mode("quiz");return up()}
  if(d.a==="quiz"){X.QZ.les=null;X.QZ.st="set";X.renderQuiz();mode("quiz");return up()}
+ if(d.a==="ins"){location.href="insegnanti.html";return}
  if(d.a==="big"){document.getElementById("classe").click();return home()}
  if(d.a==="mat"||d.a==="ori"){var id=d.a==="mat"?"materie":"origini";if(F.sec)F.sec(id);else document.getElementById(id).scrollIntoView()}});
 addEventListener("atlante:verso",function(){if(T&&!R.hidden){var y=scrollY;open(T);scrollTo(0,y)}});
 /* le quattro sezioni si caricano dopo questo file */
 if(document.readyState!=="complete")addEventListener("load",function(){if(!T)home()});
 window.__SCUOLA={open:open,home:home,L:L,B:D.B,S:SE,redraw:function(){T?open(T):home()}};
-home();
+/* link diretto: ?scuola=el|me|su|un apre il livello, ?scuola=me.p.7 apre l'argomento */
+var qp=(/[?&]scuola=([a-z0-9.]+)/.exec(location.search)||[])[1],qt=qp&&find(qp);if(qp&&!qt&&PR[qp]){cur.l=qp;cur.c=""}
+if(qt)open(qt);else home();
+if(qp)addEventListener("load",function(){setTimeout(function(){try{history.replaceState(history.state,"",location.pathname+location.hash)}catch(x){}},600)});
 })();

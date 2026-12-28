@@ -137,6 +137,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var CE={"Le linee di Nazca":["nazca"],"Le città dell'Indo":["indo"],"Il palazzo di Cnosso a Creta":["lineare","festo"],"I moai di Rapa Nui":["rongorongo"],"I Popoli del Mare alle porte dell'Egitto":["mare"],"Gengis Khan":["gengis"]};
 window.__MIS={apri:apri,P:P,BB:BB,VB:VB,leggi:leggi,zitto:zitto,ev:function(e){var l=CE[e.n];return l?'<div class="om-h">'+l.map(function(k){var p=P.filter(function(q){return q.k===k})[0];return'<button type="button" data-mist="'+k+'"><span>Mistero aperto: '+p.n+'<small>'+p.q+'</small></span></button>'}).join("")+'</div>':""}};
 var pe=document.querySelector('#fd [data-p="esplora"]');function metti(){var g=pe.querySelector(".fz-tg");if(!g||pe.querySelector(".mi-tl"))return;var b=document.createElement("button");b.type="button";b.className="mi-tl";b.dataset.mist="";b.style.backgroundImage='url("'+SF(P.filter(function(p){return p.k==="voynich"})[0].f,900)+'")';b.innerHTML="<span>Misteri<small>Domande ancora aperte, e quante prove ha ogni ipotesi</small></span>";g.appendChild(b)}
-if(/[?&]misteri=bambini\b/.test(location.search))addEventListener("load",function(){setTimeout(function(){apri("",true)},400)});
+if(/[?&]misteri\b/.test(location.search)){var kb=/[?&]misteri=bambini\b/.test(location.search);addEventListener("load",function(){setTimeout(function(){try{history.replaceState(history.state,"",location.pathname+location.hash)}catch(x){}apri("",kb)},400)})}
 if(pe){new MutationObserver(metti).observe(pe,{childList:true});metti()}
 })();
