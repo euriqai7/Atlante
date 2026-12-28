@@ -20,10 +20,10 @@ var css=`
 .an-h .an-t,.an-h .an-p,.an-h .an-op{z-index:1}
 .an-h button.an-p,#an-st button.an-p{position:absolute;right:12px;bottom:12px;width:44px!important;height:44px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(60,60,64,.72)!important;color:#fff!important;display:grid;place-items:center;cursor:pointer;margin:0!important;z-index:3}
 .an-p svg{width:18px;height:18px;fill:currentColor}
-.an-sc{height:clamp(230px,38vh,360px)}
+.an-sc{height:clamp(180px,25vh,300px)}html.fd.fd-sec body>#scuola.fd-on>.in{max-width:900px;box-sizing:content-box}
 #scuola .sk p.an-cr{margin:-12px 0 20px!important;font-size:12px;line-height:1.35;color:#98989d;text-align:left}
 #lz .lz-mm{position:relative;height:min(34vh,300px);border-radius:20px;overflow:hidden;background:#050a16}#lz .lz-mm canvas{width:100%;height:100%;display:block}
-#fd .an-es{height:clamp(300px,46vh,430px);margin:0 0 12px;width:100%;border:0;padding:0;display:block}
+#fd .an-es{height:clamp(230px,32vh,330px);margin:26px 0 12px;width:100%;border:0;padding:0;display:block}
 #fd .an-es .an-op{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
 #fd .an-tm{height:clamp(220px,32vh,330px);margin:0 0 8px}
 #fd .an-tv{display:block;width:100%;min-height:44px;margin:0 0 18px;padding:0;border:0;background:none;color:#2997ff;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
