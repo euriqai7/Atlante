@@ -2958,14 +2958,14 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
  mdb.innerHTML=`<div class="mdh" style="--cc:var(--${e.c})"><div class="mdtags"><span>${CN[e.c].n}</span><span><i class="sw" style="background:${TAX[e.t].c}"></i>${TH[e.t]} · ${SUBN[e.sc]}</span><span>${LVN[e.lv]}</span>${isApprox(e)?`<span>Data approssimata</span>`:""}</div>
   <div class="mdtools"><button id="mdexp" aria-pressed="${md.classList.contains("mdbig")}" aria-label="${md.classList.contains("mdbig")?"Riduci la scheda":"Espandi la scheda"}">${md.classList.contains("mdbig")?"Riduci":"Espandi"}</button><button id="mdx" aria-label="Chiudi la scheda">×</button></div></div>
  <div class="mdc">
-  <div class="mdmain"><div class="mdy num">${yTxt(e.y)}</div><h2 id="mdt">${e.n}</h2>${window.__TRE?__TRE.top(e):""}<p class="mdd">${e.d}</p>${window.__TRE?__TRE.sotto(e):""}
+  <div class="mdmain"><div class="mdy num">${yTxt(e.y)}</div><h2 id="mdt">${e.n}</h2>${window.__TRE?__TRE.top(e):""}<p class="mdd">${e.d}</p>${window.__TRE?__TRE.sotto(e):""}${window.__OMB?__OMB.ev(e):""}
    <dl class="mdmeta"><div><dt>Epoca</dt><dd>${er[2]}</dd></div><div><dt>Luogo</dt><dd class="num">${Math.abs(e.la).toFixed(1)}° ${e.la>=0?"N":"S"}, ${Math.abs(e.lo).toFixed(1)}° ${e.lo>=0?"E":"O"}</dd></div><div><dt>Popolazione stimata</dt><dd>${pok?`${CN[e.c].n} ${fmt(cp)} · mondo ${fmt(wp)}`:"nessuna stima affidabile per quest'epoca"}</dd></div></dl>
    <div class="mdacts"><button id="mdglobe">Vedi sul globo</button><button id="mdline">Sulla linea del tempo</button><button id="mdgrid">Nella griglia</button><button id="mdcopy">Copia la scheda</button></div></div>
   <div class="mdside">${locator(e)}<p class="mdcap">Il punto segna il luogo; le aree colorate sono gli imperi e i grandi Stati attivi nel ${yTxt(e.y)}, le linee gialle le rotte.</p></div>
  </div>
  <div class="mdsec">
   ${medHTML(e)}
-  ${window.__OMB?__OMB.ev(e):""}${window.__NTZ?__NTZ(e):""}
+  ${window.__NTZ?__NTZ(e):""}
   <details open class="pvd"><summary>Reperti, documenti e prove <span class="ct">schede di provenienza</span></summary><div id="mdpv"></div></details>
   <details open><summary>Nello stesso momento altrove <span class="ct">±15 anni</span></summary>${near.length?near.map(([c,a])=>`<h4 style="color:var(--${c.k})">${c.n}</h4>`+mdList(a.slice(0,4),"")).join(""):`<p class="mdmut">Nessun altro evento in archivio in quegli anni.</p>`}</details>
   ${(()=>{const lk=PP.filter(p=>!p.hid&&p.ev.includes(e.id)),al=PP.filter(p=>!p.hid&&!lk.includes(p)&&p.rg===e.rg&&alive(p,e.y));return lk.length||al.length?`<details open><summary>Protagonisti <span class="ct">${e.rg}</span></summary><div class="pchips">${lk.concat(al).map(p=>`<button class="pchip" data-pid="${p.id}"><i style="background:var(--${p.c})"></i><b>${p.n}</b><span>${lk.includes(p)?"coinvolto":"vivo nel "+yTxt(e.y)+", "+(e.y-p.b)+" anni"}</span></button>`).join("")}</div></details>`:""})()}
