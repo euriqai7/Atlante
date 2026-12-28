@@ -1,4 +1,4 @@
-const V="atlante-v206";
+const V="atlante-v207";
 const MEDIA="atlante-media-1"; // immagini, modelli 3D e librerie esterne: restano anche dopo un aggiornamento
 const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./favicon.png",
 "./crediti.html","./privacy.html","./insegnanti.html","./config.js","./fonts/fonts.css","./fonts/inter.woff","./fonts/inter-italic.woff","./fonts/playfair.woff","./fonts/playfair-italic.woff","./fonts/fraunces.woff","./fonts/space-grotesk.woff","./fonts/orbitron.woff",
@@ -17,7 +17,7 @@ const cacheFirst=(r,cn)=>caches.match(r).then(hit=>hit||fetch(r).then(res=>put(c
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
  // archivi PMTiles e video: richieste a intervalli (Range), niente cache
  if(/\.pmtiles$/.test(u.pathname)||r.headers.has("range")||/\.(webm|ogv|mp4)$/i.test(u.pathname))return;
- // pagine: prima la rete, poi la copia salvata (anche i mondi 3D, se li hai aperti o scaricati)
+ // pagine: prima la rete, poi la copia salvata
  if(r.mode==="navigate"){
   const home=/^\/(index\.html)?$/.test(u.pathname),key=home?"./index.html":r;
   e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(key,cp))}return res}).catch(()=>caches.match(key,{ignoreSearch:true}).then(h=>h||caches.match("./index.html"))));return}

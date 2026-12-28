@@ -1828,8 +1828,6 @@ pick("sap");O.cur=2e6;setCur(O.cur);
    <label><input type="checkbox" id="hmpa"> solo quelli attestati nell'anno</label>
    <label><input type="checkbox" id="hme" checked> 📍 Eventi dell'Atlante (±<select id="hmw"><option>10</option><option>25</option><option selected>50</option><option>100</option><option>250</option></select> anni)</label>
    <button class="tw" id="hmgj">Scarica GeoJSON</button>
-   <a class="tw" href="nassau.html" style="display:inline-flex;align-items:center;text-decoration:none;background:#f0b24a;color:#1b1208;font-weight:800;border-color:#f0b24a">🎮 Entra a Nassau, 1717</a>
-   <a class="tw" href="roma.html" style="display:inline-flex;align-items:center;text-decoration:none;background:#c9763e;color:#fff;font-weight:800;border-color:#c9763e">🏛️ Entra a Roma, 80 d.C.</a><a class="tw" href="parigi.html" style="display:inline-flex;align-items:center;text-decoration:none;background:#2f4f8f;color:#fff;font-weight:800;border-color:#2f4f8f">🗼 Entra a Parigi, 14 luglio 1789</a><a class="tw" href="firenze.html" style="display:inline-flex;align-items:center;text-decoration:none;background:#8a1f1f;color:#fff;font-weight:800;border-color:#8a1f1f">⛪ Entra a Firenze, 1490</a><a class="tw" href="tebe.html" style="display:inline-flex;align-items:center;text-decoration:none;background:#b08a3a;color:#111214;font-weight:800;border-color:#b08a3a">𓂀 Entra a Tebe, 1250 a.C.</a><a class="tw" href="africa.html" style="display:inline-flex;align-items:center;text-decoration:none;background:#9a4a2a;color:#f4ead8;font-weight:800;border-color:#9a4a2a">🔥 Entra nell'Africa di 100.000 anni fa</a>
   </div>
   <div id="hmap" class="hmap" role="region" aria-label="Mappa storica interattiva"><p class="hmload">La mappa si carica quando arrivi qui…</p></div>
   <p class="mdmut hmcr">Fonti: <a href="https://www.openhistoricalmap.org/" target="_blank" rel="noopener">OpenHistoricalMap</a> (dati CC0, contributori OHM) · <a href="https://pleiades.stoa.org/" target="_blank" rel="noopener">Pleiades</a> 4.1, 28 maggio 2025 (CC BY 3.0, «Pleiades: A Gazetteer of Past Places») · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · eventi: redazione dell'Atlante. La copertura di OpenHistoricalMap è disomogenea: dove la mappa è vuota non mancavano città, mancano ancora i dati.</p>
@@ -2958,7 +2956,7 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
  mdb.innerHTML=`<div class="mdh" style="--cc:var(--${e.c})"><div class="mdtags"><span>${CN[e.c].n}</span><span><i class="sw" style="background:${TAX[e.t].c}"></i>${TH[e.t]} · ${SUBN[e.sc]}</span><span>${LVN[e.lv]}</span>${isApprox(e)?`<span>Data approssimata</span>`:""}</div>
   <div class="mdtools"><button id="mdexp" aria-pressed="${md.classList.contains("mdbig")}" aria-label="${md.classList.contains("mdbig")?"Riduci la scheda":"Espandi la scheda"}">${md.classList.contains("mdbig")?"Riduci":"Espandi"}</button><button id="mdx" aria-label="Chiudi la scheda">×</button></div></div>
  <div class="mdc">
-  <div class="mdmain"><div class="mdy num">${yTxt(e.y)}</div><h2 id="mdt">${e.n}</h2>${window.__TRE?__TRE.top(e):""}<p class="mdd">${e.d}</p>${window.__PONTE?__PONTE.ev(e):""}${window.__TRE?__TRE.sotto(e):""}${window.__CV?__CV.ev(e):""}
+  <div class="mdmain"><div class="mdy num">${yTxt(e.y)}</div><h2 id="mdt">${e.n}</h2>${window.__TRE?__TRE.top(e):""}<p class="mdd">${e.d}</p>${window.__TRE?__TRE.sotto(e):""}${window.__CV?__CV.ev(e):""}
    <dl class="mdmeta"><div><dt>Epoca</dt><dd>${er[2]}</dd></div><div><dt>Luogo</dt><dd class="num">${Math.abs(e.la).toFixed(1)}° ${e.la>=0?"N":"S"}, ${Math.abs(e.lo).toFixed(1)}° ${e.lo>=0?"E":"O"}</dd></div><div><dt>Popolazione stimata</dt><dd>${pok?`${CN[e.c].n} ${fmt(cp)} · mondo ${fmt(wp)}`:"nessuna stima affidabile per quest'epoca"}</dd></div></dl>
    <div class="mdacts"><button id="mdglobe">Vedi sul globo</button><button id="mdline">Sulla linea del tempo</button><button id="mdgrid">Nella griglia</button><button id="mdcopy">Copia la scheda</button></div></div>
   <div class="mdside">${locator(e)}<p class="mdcap">Il punto segna il luogo; le aree colorate sono gli imperi e i grandi Stati attivi nel ${yTxt(e.y)}, le linee gialle le rotte.</p></div>
@@ -6622,23 +6620,22 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 <script src="globo.js?v=19" defer></script>
 <script src="arti.js?v=2" defer></script>
 <script src="materie.js?v=3" defer></script>
-<script src="xdr.js?v=21" defer></script>
-<script src="hub.js?v=8" defer></script>
+<script src="xdr.js?v=22" defer></script>
+<script src="hub.js?v=9" defer></script>
 <script src="storie.js?v=9" defer></script>
 <script src="perche.js?v=11" defer></script>
-<script src="feed.js?v=23" defer></script>
+<script src="feed.js?v=24" defer></script>
 <script src="scuola.js?v=14" defer></script>
 <script src="lezione.js?v=5" defer></script>
 <script src="anima.js?v=13" defer></script>
 <script src="notizie.js?v=4" defer></script>
-<script src="portale.js?v=7" defer></script>
+<script src="portale.js?v=8" defer></script>
 <script src="ombre.js?v=5" defer></script>
-<script src="ponte.js?v=3" defer></script>
 <script src="misteri.js?v=6" defer></script>
 <script src="vero.js?v=7" defer></script>
 <script src="volta.js?v=4" defer></script>
-<script src="cervello.js?v=5" defer></script>
-<script src="offline.js?v=10" defer></script>
+<script src="cervello.js?v=6" defer></script>
+<script src="offline.js?v=11" defer></script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
 <div id="pwat" style="flex:1">Installa l'Atlante sul telefono: si apre come un'app e funziona anche offline.</div>

@@ -2,10 +2,7 @@
 (function(){
 "use strict";
 if(window.__OFF)return;
-var MONDI=[["africa","Africa · 100.000 anni fa"],["tebe","Tebe · 1250 a.C."],["roma","Roma · 80 d.C."],["firenze","Firenze · 1490"],["nassau","Nassau · 1717"],["parigi","Parigi · 1789"]];
-var CHARS=["animazioni","donna","uomo","eyebrows_female","eyebrows_regular","hair_beard","hair_buns","hair_long","hair_simpleparted"].map(function(n){return "./chars/"+n+".glb"});
 var CONF=["./dati/confini-anima.json"];for(var i=0;i<=20;i++)CONF.push("./dati/confini/c"+(i<10?"0":"")+i+".json");for(i=1;i<=35;i++)CONF.push("./dati/confini/m"+(i<10?"0":"")+i+".json");
-var LIBS=["https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js","https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/waternormals.jpg"];
 function SF(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w}
 function scripts(){return [].slice.call(document.scripts).map(function(s){return s.getAttribute("src")}).filter(function(s){return s&&!/^https?:/.test(s)}).map(function(s){return "./"+s.replace(/^\.\//,"")})}
 function images(){var out=[];document.querySelectorAll("#hub .hb-t").forEach(function(b){var m=(b.style.backgroundImage||"").match(/url\("?([^")]+)"?\)/);if(m)out.push(m[1])});
@@ -54,8 +51,8 @@ var sw=null;function ctl(){return navigator.serviceWorker&&navigator.serviceWork
 function ask(msg){return new Promise(function(res){var c=ctl();if(!c)return res(null);var h=function(ev){if(ev.data&&ev.data.t===msg.t){navigator.serviceWorker.removeEventListener("message",h);res(ev.data)}};navigator.serviceWorker.addEventListener("message",h);c.postMessage(msg);setTimeout(function(){res(null)},8000)})}
 function mb(b){return b>1e9?(b/1e9).toFixed(1).replace(".",",")+" GB":Math.round(b/1e6)+" MB"}
 async function render(prog){
- var imgs=images(),worlds=MONDI.map(function(m){return "./"+m[0]+".html"});
- var s=await ask({t:"status",urls:["./index.html"].concat(worlds,imgs,CHARS,CONF)}),o=(s&&s.out)||{};
+ var imgs=images();
+ var s=await ask({t:"status",urls:["./index.html"].concat(imgs,CONF)}),o=(s&&s.out)||{};
  var cnt=function(a){return a.filter(function(u){return o[u]}).length};
  var est=null;try{est=navigator.storage&&await navigator.storage.estimate()}catch(x){}
  var on=navigator.onLine;
@@ -63,14 +60,12 @@ async function render(prog){
  '<li><span>Atlante, 628 schede con le fonti, griglia, linea del tempo, arti</span><span class="'+(o["./index.html"]?"ok":"no")+'">'+(o["./index.html"]?"✓ pronto":"da salvare")+'</span></li>'+
  '<li><span>Confini storici del globo</span><span class="'+(cnt(CONF)===CONF.length?"ok":"no")+'">'+cnt(CONF)+' / '+CONF.length+'</span></li>'+
  '<li><span>Foto d\u2019epoca e immagini della home</span><span class="'+(cnt(imgs)===imgs.length?"ok":"no")+'">'+cnt(imgs)+' / '+imgs.length+'</span></li>'+
- '<li><span>Personaggi dei mondi 3D</span><span class="'+(cnt(CHARS)===CHARS.length?"ok":"no")+'">'+cnt(CHARS)+' / '+CHARS.length+'</span></li>'+
- MONDI.map(function(m){var k=o["./"+m[0]+".html"];return '<li><span>🎮 '+m[1]+'</span><span class="'+(k?"ok":"no")+'">'+(k?"✓ salvato":"da salvare")+'</span></li>'}).join("")+
  '</ul>'+(est?'<p class="mut">Spazio usato dall\u2019Atlante su questo dispositivo: circa '+mb(est.usage||0)+'.</p>':'')+
  (prog?'<div class="bar"><i style="width:'+prog.p+'%"></i></div><p class="mut" id="off-st">'+prog.t+'</p>':'')+
  '<div class="row">'+(on?'<button type="button" data-o="pack"'+(busy?' disabled':'')+'>'+(busy?'Sto scaricando…':'Scarica tutto per l\u2019offline')+'</button>':'')+'<button type="button" class="sec" data-o="close">Chiudi</button></div>'+
- '<h4>Senza rete funziona</h4><div class="two"><div>Tutte le schede, con fonti e collegamenti</div><div>Griglia, linea del tempo, filtri</div><div>Globo storico: confini, cosmo, viaggi</div><div>Storia delle arti e delle materie</div><div>Chiedi all\u2019Atlante, in versione offline</div><div>I mondi 3D salvati, con i suoni</div><div>Foto d\u2019epoca salvate</div><div>Presentazione e home</div></div>'+
+ '<h4>Senza rete funziona</h4><div class="two"><div>Tutte le schede, con fonti e collegamenti</div><div>Griglia, linea del tempo, filtri</div><div>Globo storico: confini, cosmo, viaggi</div><div>Storia delle arti e delle materie</div><div>Chiedi all\u2019Atlante, in versione offline</div><div>Storie, lezioni, misteri e giochi</div><div>Foto d\u2019epoca salvate</div><div>Presentazione e home</div></div>'+
  '<h4>Serve la rete</h4><div class="two no"><div>Assistente AI</div><div>Video d\u2019epoca</div><div>Import da Wikidata e Wikipedia</div><div>Mappe stradali, Street View, Google 3D</div><div>Link alle fonti esterne</div><div>Eventi «da verificare» non ancora scaricati</div></div>'+
- '<p class="mut" style="margin-top:16px">Il pacchetto resta salvato nel browser anche dopo gli aggiornamenti dell\u2019Atlante. Il primo scaricamento può richiedere qualche minuto: i mondi 3D vengono aperti uno alla volta, in sottofondo.</p></div>'}
+ '<p class="mut" style="margin-top:16px">Il pacchetto resta salvato nel browser anche dopo gli aggiornamenti dell\u2019Atlante. Il primo scaricamento può richiedere qualche minuto.</p></div>'}
 var busy=false;
 function open(){pn.classList.add("on");render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}}
 function close(){pn.classList.remove("on")}
@@ -78,13 +73,9 @@ pn.addEventListener("click",function(e){if(e.target===pn||e.target.closest("[dat
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pn.classList.contains("on"))close()});
 function upd(p,t){var b=pn.querySelector(".bar i"),s=pn.querySelector("#off-st");if(b){b.style.width=p+"%";s.textContent=t}else render({p:p,t:t})}
 async function pack(){if(busy||!ctl())return;busy=true;render({p:0,t:"Preparo l\u2019elenco…"});
- var urls=["./","./index.html","./crediti.html","./privacy.html","./manifest.webmanifest"].concat(scripts(),CONF,CHARS,LIBS,images(),MONDI.map(function(m){return "./"+m[0]+".html"}));
+ var urls=["./","./index.html","./crediti.html","./privacy.html","./manifest.webmanifest"].concat(scripts(),CONF,images());
  urls=urls.filter(function(u,i){return urls.indexOf(u)===i});
- await new Promise(function(res){var h=function(ev){var d=ev.data||{};if(d.t==="pack")upd(Math.round(d.ok/d.n*60),"File salvati: "+d.ok+" di "+d.n+(d.ko?" ("+d.ko+" non raggiungibili)":""));if(d.t==="packdone"){navigator.serviceWorker.removeEventListener("message",h);res()}};navigator.serviceWorker.addEventListener("message",h);ctl().postMessage({t:"pack",urls:urls})});
- /* i mondi 3D caricano modelli e texture mentre si aprono: li apriamo in sottofondo, uno alla volta */
- for(var i=0;i<MONDI.length;i++){upd(60+Math.round(i/MONDI.length*40),"Salvo il mondo 3D: "+MONDI[i][1]+"…");
-  await new Promise(function(res){var f=document.createElement("iframe");f.id="off-fr";f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.src=MONDI[i][0]+".html?offline=1";document.body.appendChild(f);
-   var done=function(){try{f.remove()}catch(x){}res()};f.onload=function(){setTimeout(done,20000)};setTimeout(done,40000)})}
+ await new Promise(function(res){var h=function(ev){var d=ev.data||{};if(d.t==="pack")upd(Math.round(d.ok/d.n*100),"File salvati: "+d.ok+" di "+d.n+(d.ko?" ("+d.ko+" non raggiungibili)":""));if(d.t==="packdone"){navigator.serviceWorker.removeEventListener("message",h);res()}};navigator.serviceWorker.addEventListener("message",h);ctl().postMessage({t:"pack",urls:urls})});
  busy=false;upd(100,"Fatto. L\u2019Atlante è pronto anche senza rete.");setTimeout(function(){render({p:100,t:"Fatto. L\u2019Atlante è pronto anche senza rete."})},400)}
 window.__OFF={open:open};
 /* pulsante nella barra della home */

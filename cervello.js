@@ -7,6 +7,7 @@ var EX={"o:dickens":["John Snow e la pompa di Broad Street"],"o:teresa":["Indipe
 /* il momento di cui parla la scheda: serve a mostrare che cosa succedeva intanto */
 var YO={leopoldo:1885,rousseau:1762,jefferson:1776,dickens:1858,einstein:1914,wilson:1914,montanelli:1935,teresa:1979,abbe:1949,dahl:1983,kissinger:1973,savile:1975,watson:1953,madoff:2008,suukyi:2017,armstrong:2012,sbf:2022,picasso:1937,caravaggio:1606,haber:1915,ford:1927,colombo:1492,churchill:1943,gandhi:1930,chanel:1941},
 YV={brioche:1789,napoleone:1804,vichinghi:900,muraglia:-214,piatta:1492,einstein:1895,nerone:64,piramidi:-2560,salem:1692,streghe:1600,ius:1250,pasta:1154,newton:1687,cleopatra:-69,oxford:1325,emu:1932,ghigliottina:1977,statue:-447,ballo:1518,zanzibar:1896,fax:1843,formoso:897,svizzera:1971},YU=[100,1300,1750,1926];
+var GR=/massacr|genocid|strage|stermin|Shoah|Holodomor|bombard|uccid|uccis|mort[ie] /i;
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},nz=function(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/<[^>]+>/g," ").replace(/[^a-z0-9]+/g," ").trim()};
 var fy=function(y){return y<0?-y+" a.C.":String(y)},N=null,BY={},DI={};
 function add(t,k,n,sub,y,e,x,ex){var o={t:t,k:k,n:n,s:sub,y:y,e:(e||[]).concat(EX[t+":"+k]||[]),x:nz(n+" "+sub+" "+x),z:ex||{}};N.push(o);BY[t+":"+k]=o;o.e.forEach(function(q){(DI[q]=DI[q]||[]).push(o)})}
@@ -26,7 +27,7 @@ function blocco(t,h){return h?'<div class="cv"><h3>'+t+'</h3><div class="cv-l">'
 function scegli(l,max){var c={},lim={o:3,m:2,v:3,u:2,s:3,l:2},lv=liv();return l.sort(function(a,b){return OR.indexOf(a.t)-OR.indexOf(b.t)||(a.t==="l"?(b.z.lv===lv)-(a.z.lv===lv):(b._n||0)-(a._n||0)||a.e.length-b.e.length)}).filter(function(o){c[o.t]=(c[o.t]||0)+1;return c[o.t]<=lim[o.t]}).slice(0,max||9)}
 function parenti(o,f){var m={};o.e.forEach(function(q){(DI[q]||[]).forEach(function(p){if(p!==o){p._n=m[p.t+p.k]=(m[p.t+p.k]||0)+1;m["#"+p.t+p.k]=p}})});return Object.keys(m).filter(function(k){return k[0]==="#"}).map(function(k){var p=m[k];p._n=m[k.slice(1)];return p}).filter(f||function(){return true})}
 function E(){return(window.__ATL&&__ATL.E||[]).filter(function(e){return!e.hid})}
-function intanto(o){if(o.y==null)return"";var b={},w=o.y<-3000?800:o.y<-1000?250:o.y<0?120:o.y<1000?70:o.y<1500?40:o.y<1800?20:8;E().forEach(function(e){if(o.e.indexOf(e.n)>=0)return;var d=Math.abs(e.y-o.y);if(d<=w&&(!b[e.c]||d<b[e.c][0]))b[e.c]=[d,e]});
+function intanto(o){if(o.y==null)return"";var b={},w=o.y<-3000?800:o.y<-1000?250:o.y<0?120:o.y<1000?70:o.y<1500?40:o.y<1800?20:8;E().forEach(function(e){if(o.e.indexOf(e.n)>=0||(o.t==="v"||o.t==="u")&&(e.t==="war"||/^(vi|gu|co)$/.test(e.sc)||GR.test(e.n+" "+e.d)))return;var d=Math.abs(e.y-o.y);if(d<=w&&(!b[e.c]||d<b[e.c][0]))b[e.c]=[d,e]});
  return blocco("E intanto, verso il "+fy(o.y),Object.keys(b).map(function(c){return b[c]}).sort(function(x,y){return x[0]-y[0]}).slice(0,3).map(function(x){return evr(x[1],CN[x[1].c]+" \u00b7 "+fy(x[1].y))}).join(""))}
 var CV={
  /* nella scheda di un evento */
