@@ -16,7 +16,7 @@ var C={af:{n:"Africa",t:"Africa, tutta la storia.",s:"Dalle prime piogge sul Sah
  o:["Prima di tutto questo","I resti pi\u00f9 antichi di Homo sapiens finora trovati vengono da Jebel Irhoud, in Marocco: circa 315.000 anni.","origini"],
  st:["africa","nilo","regni","tratta","resistenza","africalib","africaoggi","congo"],
  m:"Le grandi citt\u00e0 swahili, l\u2019Etiopia di Gondar, l\u2019Africa nelle due guerre mondiali, la strage di Sharpeville, la carestia etiope del 1984, la rumba congolese, il calcio e l\u2019atletica, gli scienziati di oggi."},
-as:{n:"Asia",t:"Asia, tutta la storia.",s:"Dai primi villaggi al Paese pi\u00f9 popoloso del mondo. Scegli un\u2019epoca e tocca i punti.",cen:[84,28],k:.62,
+as:{n:"Asia",t:"Asia, tutta la storia.",s:"Dai primi villaggi al Paese pi\u00f9 popoloso del mondo. Scegli un\u2019epoca e tocca i punti.",cen:[84,28],sc:.62,
  z:[["ovest","Vicino Oriente"],["centro","Centro e India"],["est","Est"],["sud","Sud-est"]],zf:function(e){return e.lo<60?"ovest":e.lo<92?"centro":e.la<22?"sud":"est"},
  e:[["Primi villaggi",-1e9,-3301,"Si smette di spostarsi. Nascono templi, muri, campi coltivati."],
  ["Citt\u00e0 e scrittura",-3300,-551,"Uruk, l\u2019Indo, gli Shang: le prime citt\u00e0, i primi segni, le prime leggi."],
@@ -29,7 +29,7 @@ as:{n:"Asia",t:"Asia, tutta la storia.",s:"Dai primi villaggi al Paese pi\u00f9 
  ["Fino a oggi",1990,9999,"Crescita, disastri, scienza e conflitti ancora aperti."]],
  st:["mesop","seta","cina","india","giappone","sudest","vicini","mongoli","medio","gaza"],
  m:"Per ora usa le schede che l\u2019Atlante ha gi\u00e0: l\u2019approfondimento dell\u2019Asia \u00e8 il prossimo passo. Mancano per esempio Hittiti, Persepoli, il Vijayanagara, il Tibet, la rivolta dei Taiping, le due Coree di oggi, il Bangladesh, il cinema giapponese."},
-eu:{n:"Europa",t:"Europa, tutta la storia.",s:"Dalle prime tombe d\u2019oro all\u2019Unione. Scegli un\u2019epoca e tocca i punti.",cen:[14,51],k:2.1,
+eu:{n:"Europa",t:"Europa, tutta la storia.",s:"Dalle prime tombe d\u2019oro all\u2019Unione. Scegli un\u2019epoca e tocca i punti.",cen:[14,51],sc:2.1,
  z:[["nord","Nord"],["ovest","Ovest"],["centro","Centro"],["est","Est"],["sud","Sud"]],zf:function(e){return e.la>=54?"nord":e.lo>=19&&e.la>=44?"est":e.la<46.5&&(e.lo>=7||e.la<44)?"sud":e.lo<8?"ovest":"centro"},
  e:[["Pietre e palazzi",-1e9,-777,"Villaggi, metalli, monumenti. A Creta i primi palazzi."],
  ["Grecia e Roma",-776,475,"Citt\u00e0, filosofi, legioni. Il Mediterraneo diventa un solo mondo."],
@@ -42,7 +42,7 @@ eu:{n:"Europa",t:"Europa, tutta la storia.",s:"Dalle prime tombe d\u2019oro all\
  ["Dal Muro a oggi",1989,9999,"L\u2019Unione cresce. Tornano anche le guerre."]],
  st:["greci","roma","medioevo","rina","rivo","italia","guerre","fredda","europa","ucraina"],
  m:"L\u2019Europa ha gi\u00e0 pi\u00f9 schede di ogni altro continente. Ne mancano per\u00f2 molte su Balcani, Paesi baltici, Polonia, Portogallo e Scandinavia."},
-am:{n:"Americhe",t:"Americhe, tutta la storia.",s:"Dalle prime zucche coltivate alla Luna. Scegli un\u2019epoca e tocca i punti.",cen:[-80,14],k:.56,
+am:{n:"Americhe",t:"Americhe, tutta la storia.",s:"Dalle prime zucche coltivate alla Luna. Scegli un\u2019epoca e tocca i punti.",cen:[-80,14],sc:.56,
  z:[["nord","Nord"],["centro","Messico e Caraibi"],["sud","Sud"]],zf:function(e){return e.la>=28?"nord":e.la>=8?"centro":"sud"},
  e:[["Prime colture e citt\u00e0",-1e9,-1,"Mais, zucche, piramidi: un mondo che cresce senza contatti con gli altri."],
  ["Maya, Moche, Nazca",0,899,"Citt\u00e0, calendari e disegni nel deserto."],
@@ -54,7 +54,7 @@ am:{n:"Americhe",t:"Americhe, tutta la storia.",s:"Dalle prime zucche coltivate 
  ["Dalla Luna a oggi",1969,9999,"Computer, colpi di Stato, clima, spazio."]],
  st:["precol","imperiam","mondi","tratta","usa","latina","danza","spazio"],
  m:"Per ora usa le schede che l\u2019Atlante ha gi\u00e0. Mancano per esempio i popoli amazzonici, Sim\u00f3n Bol\u00edvar, il Canada moderno, Argentina e Brasile del Novecento, Frida Kahlo e la bossa nova."},
-oc:{n:"Oceania",t:"Oceania, tutta la storia.",s:"Navigatori, isole, colonie e diritti. Scegli un\u2019epoca e tocca i punti.",cen:[166,-16],k:.74,
+oc:{n:"Oceania",t:"Oceania, tutta la storia.",s:"Navigatori, isole, colonie e diritti. Scegli un\u2019epoca e tocca i punti.",cen:[166,-16],sc:.74,
  z:[["aus","Australia"],["nz","Nuova Zelanda"],["isole","Isole del Pacifico"]],zf:function(e){return e.lo>160&&e.la<-32?"nz":e.lo>0&&e.lo<155&&(e.la<-10||e.lo<100)?"aus":"isole"},
  e:[["I primi navigatori",-1e9,999,"Prima gli orti della Nuova Guinea, poi canoe che attraversano il Pacifico."],
  ["Le grandi traversate",1000,1605,"Hawaii, Rapa Nui, Aotearoa: le ultime terre raggiunte dagli esseri umani."],
@@ -73,7 +73,7 @@ function tutti(){return A.E.filter(function(e){return!e.hid&&!e.wd&&e.c===K.k}).
 function lista(i,z){var r=K.e[i];return tutti().filter(function(e){return e.y>=r[1]&&e.y<=r[2]&&(!z||K.zf(e)===z)})}
 function mappa(){var c=O.querySelector("canvas");if(!c)return;var w=c.clientWidth,h=c.clientHeight;if(!w)return;var d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;var g=c.getContext("2d");g.scale(d,d);
  try{if(!land){var t=Datamap.prototype.worldTopo;land=topojson.feature(t,t.objects.world)}}catch(x){return}
- var R=Math.min(w,h)*.78*(K.k||1);pr.scale(R).translate([w/2,h/2]).rotate([-K.cen[0],-K.cen[1]]);pt.context(g);
+ var R=Math.min(w,h)*.78*(K.sc||1);pr.scale(R).translate([w/2,h/2]).rotate([-K.cen[0],-K.cen[1]]);pt.context(g);
  g.beginPath();pt({type:"Sphere"});g.fillStyle="#0a1524";g.fill();g.beginPath();pt(land);g.fillStyle=g.strokeStyle="#2f5646";g.fill();g.lineWidth=1;g.stroke();
  pos=[];var on={};lista(ep,zo).forEach(function(e){on[e.id]=1});
  tutti().forEach(function(e){if(D3.distance([e.lo,e.la],K.cen)>1.45)return;var q=pr([e.lo,e.la]);if(!q)return;if(!on[e.id]){g.beginPath();g.arc(q[0],q[1],2,0,7);g.fillStyle="rgba(255,255,255,.22)";g.fill()}});
