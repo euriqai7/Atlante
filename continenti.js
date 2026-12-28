@@ -1,0 +1,76 @@
+/* Continente per continente: una storia lunga divisa in epoche, una alla volta.
+   I fatti arrivano dalle schede dell'Atlante (con le loro fonti): qui ci sono solo epoche, zone e percorsi. */
+(function(){"use strict";
+var A=window.__ATL,F=window.__FEED;
+var C={af:{n:"Africa",t:"Africa, tutta la storia.",s:"Dalle prime piogge sul Sahara alla diga sul Nilo. Scegli un\u2019epoca e tocca i punti.",cen:[17,3],
+ z:[["nord","Nord"],["ovest","Ovest"],["centro","Centro"],["est","Est e Corno"],["sud","Sud"]],
+ zf:function(e){return e.la>=19.5?"nord":e.la<=-15?"sud":e.lo<10&&e.la>0?"ovest":e.lo>=30||e.la>9?"est":"centro"},
+ e:[["Prima dei faraoni",-1e9,-3101,"Il Sahara \u00e8 verde, poi si secca. Si inventano vasi, si allevano mandrie."],
+ ["Faraoni, Kush, Cartagine",-3100,-1,"Lungo il Nilo nascono grandi Stati. Verso sud si diffondono le lingue bantu."],
+ ["Aksum, Islam, oro",0,1199,"Il Mar Rosso e il Sahara diventano strade: passano merci, libri e religioni."],
+ ["Regni e imperi",1200,1599,"Mali, Etiopia, Zimbabwe, Benin, Songhai. Sulle coste arrivano i Portoghesi."],
+ ["Tratta e nuovi Stati",1600,1869,"Milioni di persone sono vendute oltre mare. Intanto nascono nuovi regni."],
+ ["Conquista e resistenza",1870,1944,"In pochi decenni l\u2019Europa occupa quasi tutto. Molti combattono."],
+ ["Indipendenze",1945,1989,"Decine di Paesi si liberano. Restano confini disegnati da altri."],
+ ["Fino a oggi",1990,9999,"Fine dell\u2019apartheid, guerre, diritti, unione, energia."]],
+ o:["Prima di tutto questo","I resti pi\u00f9 antichi di Homo sapiens finora trovati vengono da Jebel Irhoud, in Marocco: circa 315.000 anni.","origini"],
+ st:["africa","nilo","regni","tratta","resistenza","africalib","africaoggi","congo"],
+ m:"Nubia cristiana, Kanem-Bornu, le citt\u00e0 yoruba, il Marocco dei Sadiani, la Libia sotto l\u2019Italia, la Somalia, lo Zimbabwe, l\u2019Eritrea, il Sud Sudan, la musica e la letteratura del Novecento. Le aggiungeremo quando avremo almeno due fonti per ognuna."}};
+window.__CT={C:C};if(!A||!F||!window.d3)return;
+var H=document.documentElement,D3=d3.geo,COL={nord:"#ffcf7a",ovest:"#4fd78a",centro:"#c58bff",est:"#64b5ff",sud:"#ff8a5c"};
+var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},fy=function(y){return y<0?-y+" a.C.":String(y)},cv=function(y){return y<0?-y+" a.C.":String(y)};
+var O=document.createElement("div");O.id="ct";O.hidden=true;O.setAttribute("role","dialog");O.setAttribute("aria-modal","true");O.setAttribute("aria-label","Continente per continente");document.body.appendChild(O);
+var K=null,ep=0,zo="",back=null,land=null,pos=[],pr=D3.orthographic().clipAngle(90).precision(.5),pt=D3.path().projection(pr);
+function tutti(){return A.E.filter(function(e){return!e.hid&&!e.wd&&e.c===K.k}).sort(function(a,b){return a.y-b.y})}
+function lista(i,z){var r=K.e[i];return tutti().filter(function(e){return e.y>=r[1]&&e.y<=r[2]&&(!z||K.zf(e)===z)})}
+function mappa(){var c=O.querySelector("canvas");if(!c)return;var w=c.clientWidth,h=c.clientHeight;if(!w)return;var d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;var g=c.getContext("2d");g.scale(d,d);
+ try{if(!land){var t=Datamap.prototype.worldTopo;land=topojson.feature(t,t.objects.world)}}catch(x){return}
+ var R=Math.min(w,h)*.78;pr.scale(R).translate([w/2,h/2]).rotate([-K.cen[0],-K.cen[1]]);pt.context(g);
+ g.beginPath();pt({type:"Sphere"});g.fillStyle="#0a1524";g.fill();g.beginPath();pt(land);g.fillStyle=g.strokeStyle="#2f5646";g.fill();g.lineWidth=1;g.stroke();
+ pos=[];var on={};lista(ep,zo).forEach(function(e){on[e.id]=1});
+ tutti().forEach(function(e){var q=pr([e.lo,e.la]);if(!q)return;if(!on[e.id]){g.beginPath();g.arc(q[0],q[1],2,0,7);g.fillStyle="rgba(255,255,255,.22)";g.fill()}});
+ lista(ep,zo).forEach(function(e){var q=pr([e.lo,e.la]),k=0;while(k<9&&pos.some(function(p){return Math.hypot(p[0]-q[0],p[1]-q[1])<13})){q=[q[0]+13*Math.cos(k*2.2),q[1]+13*Math.sin(k*2.2)];k++}
+  pos.push([q[0],q[1],e.id]);g.beginPath();g.arc(q[0],q[1],7,0,7);g.fillStyle=COL[K.zf(e)];g.fill();g.lineWidth=2;g.strokeStyle="#000";g.stroke()})}
+function epoca(){var r=K.e[ep],l=lista(ep,zo),a=lista(ep),P=O.querySelector(".ct-p");
+ [].forEach.call(O.querySelectorAll("[data-e]"),function(b){var s=+b.dataset.e===ep;b.setAttribute("aria-pressed",s);if(s){var n=b.parentNode;n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:"smooth"})}});
+ P.innerHTML='<h2 tabindex="-1">'+es(r[0])+'</h2><p class="ct-y">'+(ep?cv(a.length?Math.max(r[1],a[0].y):r[1])+" \u2013 "+(r[2]>3000?"oggi":cv(r[2])):"fino al 3100 a.C.")+'</p><p class="ct-s">'+es(r[3])+'</p><div class="ct-z" role="group" aria-label="Zona">'+[["","Tutta"]].concat(K.z).map(function(z){var n=lista(ep,z[0]).length;return n?'<button type="button" data-z="'+z[0]+'" aria-pressed="'+(z[0]===zo)+'">'+(z[0]?'<i style="background:'+COL[z[0]]+'"></i>':"")+z[1]+'</button>':""}).join("")+'</div>';
+ var q=!ep&&K.o&&!zo?'<li><button type="button" class="ct-o" data-or="'+K.o[2]+'"><span><small>'+es(K.o[0])+'</small><b>'+es(K.o[1])+'</b></span></button></li>':"";
+ O.querySelector(".ct-l").innerHTML=q+l.map(function(e){var m=F.img(e.n);return'<li><button type="button" data-id="'+e.id+'">'+(m?'<img loading="lazy" alt="" src="'+es(F.SF(m.f,500))+'" style="object-position:'+m.p+'">':'<em style="background:'+COL[K.zf(e)]+'"></em>')+'<span><small style="color:'+COL[K.zf(e)]+'">'+fy(e.y)+'</small><b>'+es(e.n)+'</b></span></button></li>'}).join("");
+ O.querySelector(".ct-n").innerHTML=ep<K.e.length-1?'<button type="button" data-e="'+(ep+1)+'" data-su="1">Poi: '+es(K.e[ep+1][0])+' \u203a</button>':'<button type="button" data-e="0" data-su="1">Ricomincia dall\u2019inizio</button>';mappa()}
+function pagina(k){K=C[k];K.k=k;ep=0;zo="";var S=(window.__STORIE&&__STORIE.L)||[],T=tutti();
+ O.innerHTML='<div class="ct-t"><button type="button" data-x="1">\u2039 Chiudi</button></div><div class="ct-w"><header><h1 tabindex="-1">'+es(K.t)+'</h1><p>'+es(K.s)+'</p></header><nav class="ct-e" aria-label="Epoche">'+K.e.map(function(r,i){return'<button type="button" data-e="'+i+'">'+es(r[0])+'</button>'}).join("")+'</nav><div class="ct-g"><canvas aria-hidden="true"></canvas><div class="ct-p" aria-live="polite"></div></div><ul class="ct-l"></ul><div class="ct-n"></div>'+
+ '<section class="ct-st"><h2>Le storie da seguire</h2><div>'+K.st.map(function(s){for(var i=0;i<S.length;i++)if(S[i].k===s)return'<button type="button" data-s="'+i+'"><b>'+es(S[i].t)+'</b><small>'+S[i].e.length+' tappe</small></button>';return""}).join("")+'</div></section><details><summary>Che cosa manca ancora</summary><p>'+T.length+' fatti sono tanti, ma non sono tutta la storia di un continente. '+es(K.m)+'</p></details></div>';
+ O.scrollTop=0;epoca();O.querySelector("h1").focus({preventScroll:true})}
+function apri(k){k=C[k]?k:"af";if(O.hidden){back=document.activeElement;O.hidden=false;H.style.overflow="hidden";try{history.pushState(Object.assign({},history.state,{ct:1}),"")}catch(x){}}pagina(k)}
+function via(){if(O.hidden)return;O.hidden=true;O.innerHTML="";H.style.overflow="";if(back&&back.isConnected)back.focus({preventScroll:true})}
+function chiudi(f){via();if(history.state&&history.state.ct){if(f)addEventListener("popstate",function(){setTimeout(f,60)},{once:true});history.back()}else if(f)f()}
+var md=function(){return H.classList.contains("mdopen")};
+addEventListener("popstate",function(e){if(O.hidden||(e.state&&e.state.ct))return;e.stopImmediatePropagation();via()},true);
+addEventListener("resize",function(){if(!O.hidden)mappa()});
+O.addEventListener("click",function(e){if(e.target.tagName==="CANVAS"){var b=e.target.getBoundingClientRect(),d=26,h=null;pos.forEach(function(p){var k=Math.hypot(p[0]-e.clientX+b.left,p[1]-e.clientY+b.top);if(k<d){d=k;h=p[2]}});if(h!=null)A.openModal(h);return}
+ b=e.target.closest("button");if(!b)return;var s=b.dataset;if(s.x)return chiudi();if(s.id)return A.openModal(+s.id);
+ if(s.e!=null){ep=+s.e;zo="";epoca();if(s.su){var n=O.querySelector(".ct-e");O.scrollTop=n.offsetTop-60;O.querySelector(".ct-p h2").focus({preventScroll:true})}return}
+ if(s.z!=null){zo=s.z;epoca();return O.querySelector('[data-z="'+zo+'"]').focus({preventScroll:true})}
+ if(s.or)return chiudi(function(){F.sec(s.or)});if(s.s)return chiudi(function(){F.go("storie");F.goS(+s.s,0)})});
+addEventListener("keydown",function(e){if(O.hidden||md())return;if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();chiudi()}else if(e.key==="Tab"){var f=[].slice.call(O.querySelectorAll("button,summary")),a=document.activeElement;if(e.shiftKey&&(a===f[0]||a.tagName==="H1")){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}},true);
+var st=document.createElement("style");st.textContent=`
+#ct{position:fixed;inset:0;z-index:400;background:#000;color:#f5f5f7;overflow-y:auto;overscroll-behavior:contain;font:400 18px/1.5 Inter,system-ui,sans-serif}#ct[hidden]{display:none!important}
+#ct button{font-family:inherit;cursor:pointer;border:0;color:inherit}#ct :is(button,summary):focus-visible{outline:3px solid #6cb4ff;outline-offset:3px}#ct :is(h1,h2){outline:0;text-shadow:none;color:#f5f5f7}
+#ct .ct-t{position:sticky;top:0;z-index:3;padding:10px 20px;background:rgba(0,0,0,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}#ct .ct-t button{min-height:44px;padding:0 16px;border-radius:99px!important;background:#1c1c1e;font-size:17px}
+#ct .ct-w{max-width:1180px;margin:0 auto;padding:24px 28px 80px}#ct h1{margin:0 0 12px!important;font:700 clamp(40px,7vw,78px)/1.02 Inter,system-ui,sans-serif!important;letter-spacing:-.045em}#ct header p{max-width:34em;margin:0 0 24px;color:#c7c7cc;font-size:clamp(18px,2vw,21px)}
+#ct .ct-e{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -28px;padding:4px 28px 14px}#ct .ct-e::-webkit-scrollbar{display:none}#ct .ct-e button{flex:none;min-height:46px;padding:0 18px;border-radius:99px!important;background:#1c1c1e;font-size:17px;font-weight:600;white-space:nowrap}#ct .ct-e button[aria-pressed=true]{background:#f5f5f7;color:#000}
+#ct .ct-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin:8px 0 26px}#ct canvas{display:block;width:100%;height:440px;border-radius:28px;cursor:pointer}
+#ct .ct-p h2{margin:0;font:700 clamp(28px,3.6vw,46px)/1.08 Inter,system-ui,sans-serif;letter-spacing:-.035em}#ct .ct-y{margin:6px 0 10px;color:#ffcf7a;font-weight:600}#ct .ct-s{margin:0 0 20px;font-size:clamp(18px,1.9vw,22px);line-height:1.4;color:#d1d1d6}
+#ct .ct-z{display:flex;flex-wrap:wrap;gap:8px}#ct .ct-z button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:99px!important;background:#121214;font-size:16px}#ct .ct-z i{width:9px;height:9px;border-radius:50%}#ct .ct-z button[aria-pressed=true]{background:#3a3a3c;font-weight:600}
+#ct .ct-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}#ct .ct-l li{margin:0}#ct .ct-l button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;overflow:hidden;border-radius:22px!important;background:#121214;text-align:left}#ct .ct-l button:hover{background:#1f1f22}#ct .ct-l img{display:block;width:100%;height:168px;object-fit:cover;background:#1c1c1e}#ct .ct-l em{height:4px;width:100%}#ct .ct-l span{padding:14px 18px 18px}#ct .ct-l small{display:block;font-size:16px;font-weight:600}#ct .ct-l b{display:block;margin-top:3px;font-size:19px;line-height:1.25;font-weight:600}#ct .ct-l .ct-o{background:#1d2a22;justify-content:center}
+#ct .ct-n button{width:100%;min-height:58px;margin:18px 0 0;border-radius:99px!important;background:#f5f5f7;color:#000!important;font-size:19px;font-weight:650}
+#ct .ct-st{margin:54px 0 0}#ct .ct-st h2{margin:0 0 16px;font:700 28px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.03em}#ct .ct-st div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}#ct .ct-st button{min-height:84px;padding:14px 20px;border-radius:22px!important;background:#121214;text-align:left}#ct .ct-st button:hover{background:#1f1f22}#ct .ct-st b{display:block;font-size:19px;line-height:1.25;font-weight:600}#ct .ct-st small{color:#a1a1a6;font-size:15px}
+#ct details{margin:40px 0 0;border-top:1px solid #2c2c2e;padding-top:8px}#ct summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}#ct summary::after{content:"+";margin-left:auto;color:#a1a1a6;font-size:24px;font-weight:400}#ct details[open] summary::after{content:"\u2212"}#ct details p{max-width:44em;color:#c7c7cc}
+@media(max-width:820px){#ct .ct-w{padding:14px 20px 90px}#ct .ct-e{margin:0 -20px;padding:4px 20px 12px}#ct .ct-g{display:block}#ct canvas{height:min(88vw,380px);border-radius:22px;margin-bottom:18px}#ct .ct-l{grid-template-columns:1fr}#ct .ct-l button{flex-direction:row;align-items:center;min-height:98px}#ct .ct-l img{width:98px;height:98px;flex:none}#ct .ct-l em{width:5px;height:98px;flex:none}#ct .ct-l span{padding:10px 16px}#ct .ct-l b{font-size:18px}}
+#fd .ct-tl{grid-column:1/-1;position:relative;overflow:hidden;min-height:190px;padding:20px;border:0;border-radius:22px;background:#0b1712;color:#f5f5f7;text-align:left;cursor:pointer;display:flex;align-items:flex-end}#fd .ct-tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}#fd .ct-tl span{position:relative;font:600 22px/1.2 Inter,system-ui,sans-serif;text-shadow:0 1px 10px #000,0 0 3px #000}#fd .ct-tl small{display:block;margin-top:4px;font-weight:400;font-size:15px;color:#e5e5ea}`;document.head.appendChild(st);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cont]");if(b){e.preventDefault();e.stopPropagation();apri(b.dataset.cont)}},true);
+Object.assign(window.__CT,{apri:apri,chiudi:chiudi,vai:function(i,z){ep=i;zo=z||"";epoca()}});
+var pe=document.querySelector('#fd [data-p="esplora"]');function metti(){var g=pe.querySelector(".fz-tg");if(!g||pe.querySelector(".ct-tl"))return;var b=document.createElement("button"),m=F.img("Le chiese nella roccia di Lalibela");b.type="button";b.className="ct-tl";b.dataset.cont="af";b.innerHTML=(m?'<img loading="lazy" alt="" src="'+es(F.SF(m.f,1000))+'">':"")+"<span>Africa, tutta la storia<small>Otto epoche, dal Sahara verde a oggi</small></span>";g.insertBefore(b,g.firstChild)}
+if(pe){new MutationObserver(metti).observe(pe,{childList:true});metti()}
+var q=/[?&]continente(?:=([a-z]+))?(?:&|$)/.exec(location.search);if(q)setTimeout(function(){try{history.replaceState(history.state,"",location.pathname+location.hash)}catch(x){}apri(q[1])},300);
+})();

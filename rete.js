@@ -40,7 +40,7 @@ new MutationObserver(vista).observe(T,{subtree:true,attributes:true,attributeFil
 function apri(id){if(!T.querySelector('[data-rv="uno"][aria-pressed="true"]'))tb.click();if(id!=null){via=[];mostra(id)}}
 tb.click();vista();var i0=by["Prima guerra mondiale"];if(i0)mostra(i0.id);
 /* "Apri nella rete" dalla scheda porta qui */
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-cn="net"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var id=+b.dataset.cid;__CV.modale(function(){F.sec("rete");apri(id)})},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-cn="net"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var id=+b.dataset.cid;__CV.modale(function(){__CV.vai(function(){F.sec("rete");apri(id)})})},true);
 var st=document.createElement("style");st.textContent=`
 #rete.rt-on #rtab{display:flex;gap:0;width:max-content;max-width:100%;margin:18px 0 16px!important;padding:4px;border-radius:14px;background:#1c1c1e}#rete.rt-on #rtab button{min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:11px!important;background:none!important;color:#c7c7cc!important;font:600 16px Inter,system-ui,sans-serif!important;white-space:nowrap}#rete.rt-on #rtab button[aria-pressed=true]{background:#f5f5f7!important;color:#000!important}
 #rtf[hidden],#runo[hidden],#runo .rt-s[hidden]{display:none!important}
