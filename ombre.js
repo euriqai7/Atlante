@@ -190,7 +190,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 function hook(l){return l.length?'<div class="om-h">'+l.map(function(p){return'<button type="button" data-ombre="'+p.k+'"><span>Luci e ombre: '+p.n+'<small>Quello che si ricorda e quello che si racconta meno</small></span></button>'}).join("")+'</div>':""}
 /* nelle schede evento solo dove la persona è davvero al centro dell’evento */
 var CE={"Stato libero del Congo":"leopoldo","Dichiarazione d'indipendenza":"jefferson","Guernica di Picasso":"picasso","Caravaggio a San Luigi dei Francesi":"caravaggio","Colombo a Guanahani":"colombo","Marcia del sale":"gandhi","La doppia elica del DNA":"watson","L'anno mirabile di Einstein":"einstein"};
-window.__OMB={apri:apri,P:P,ev:function(e){return hook(P.filter(function(p){return CE[e.n]===p.k}))},pp:function(n){return hook(P.filter(function(p){return p.n===n}))}};
+window.__OMB={css:css,apri:apri,P:P,ev:function(e){return hook(P.filter(function(p){return CE[e.n]===p.k}))},pp:function(n){return hook(P.filter(function(p){return p.n===n}))}};
 /* riquadro in Esplora */
 var pe=document.querySelector('#fd [data-p="esplora"]');function metti(){var g=pe.querySelector(".fz-tg");if(!g||pe.querySelector(".om-tl"))return;var b=document.createElement("button");b.type="button";b.className="om-tl";b.dataset.ombre="";b.innerHTML="<em>"+["picasso","leopoldo","chanel","rousseau","gandhi","dickens"].map(function(k){var p=P.filter(function(q){return q.k===k})[0];return'<b style="background-image:url(&quot;'+es(SF(p.f,480))+'&quot;)"></b>'}).join("")+"</em><span>Luci e ombre<small>Persone ammirate, e la parte che si racconta meno</small></span>";g.appendChild(b)}
 if(pe){new MutationObserver(metti).observe(pe,{childList:true});metti()}

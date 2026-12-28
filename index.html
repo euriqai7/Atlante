@@ -2958,7 +2958,7 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
  mdb.innerHTML=`<div class="mdh" style="--cc:var(--${e.c})"><div class="mdtags"><span>${CN[e.c].n}</span><span><i class="sw" style="background:${TAX[e.t].c}"></i>${TH[e.t]} · ${SUBN[e.sc]}</span><span>${LVN[e.lv]}</span>${isApprox(e)?`<span>Data approssimata</span>`:""}</div>
   <div class="mdtools"><button id="mdexp" aria-pressed="${md.classList.contains("mdbig")}" aria-label="${md.classList.contains("mdbig")?"Riduci la scheda":"Espandi la scheda"}">${md.classList.contains("mdbig")?"Riduci":"Espandi"}</button><button id="mdx" aria-label="Chiudi la scheda">×</button></div></div>
  <div class="mdc">
-  <div class="mdmain"><div class="mdy num">${yTxt(e.y)}</div><h2 id="mdt">${e.n}</h2>${window.__TRE?__TRE.top(e):""}<p class="mdd">${e.d}</p>${window.__TRE?__TRE.sotto(e):""}${window.__OMB?__OMB.ev(e):""}
+  <div class="mdmain"><div class="mdy num">${yTxt(e.y)}</div><h2 id="mdt">${e.n}</h2>${window.__TRE?__TRE.top(e):""}<p class="mdd">${e.d}</p>${window.__TRE?__TRE.sotto(e):""}${window.__OMB?__OMB.ev(e):""}${window.__MIS?__MIS.ev(e):""}
    <dl class="mdmeta"><div><dt>Epoca</dt><dd>${er[2]}</dd></div><div><dt>Luogo</dt><dd class="num">${Math.abs(e.la).toFixed(1)}° ${e.la>=0?"N":"S"}, ${Math.abs(e.lo).toFixed(1)}° ${e.lo>=0?"E":"O"}</dd></div><div><dt>Popolazione stimata</dt><dd>${pok?`${CN[e.c].n} ${fmt(cp)} · mondo ${fmt(wp)}`:"nessuna stima affidabile per quest'epoca"}</dd></div></dl>
    <div class="mdacts"><button id="mdglobe">Vedi sul globo</button><button id="mdline">Sulla linea del tempo</button><button id="mdgrid">Nella griglia</button><button id="mdcopy">Copia la scheda</button></div></div>
   <div class="mdside">${locator(e)}<p class="mdcap">Il punto segna il luogo; le aree colorate sono gli imperi e i grandi Stati attivi nel ${yTxt(e.y)}, le linee gialle le rotte.</p></div>
@@ -6632,7 +6632,8 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 <script src="anima.js?v=13" defer></script>
 <script src="notizie.js?v=4" defer></script>
 <script src="portale.js?v=5" defer></script>
-<script src="ombre.js?v=3" defer></script>
+<script src="ombre.js?v=4" defer></script>
+<script src="misteri.js?v=1" defer></script>
 <script src="offline.js?v=10" defer></script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
