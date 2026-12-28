@@ -24,7 +24,7 @@ var P=[
  o:"Nel 1858 si separò in modo pubblico e umiliante dalla moglie Catherine, madre dei suoi dieci figli. Secondo 98 lettere studiate nel 2019 provò anche a farla chiudere in manicomio: il medico rifiutò, perché era sana.",
  d:"Le lettere sono di un vicino di casa, Edward Dutton Cook, che riporta il racconto di Catherine vent’anni dopo i fatti. È una testimonianza importante, ma di seconda mano.",
  e:[],s:[["Università di York, le lettere","https://www.york.ac.uk/news-and-events/news/2019/research/dickens-letters-asylum/"],["Smithsonian Magazine, le lettere","https://www.smithsonianmag.com/smart-news/newly-analyzed-trove-letters-charles-dickens-180971545/"],["Wikipedia, Catherine Dickens",W+"Catherine_Dickens"]]},
-{k:"einstein",t:"f",n:"Albert Einstein",a:"1879–1955",r:"Fisico, premio Nobel",f:"Einstein 1921 by F Schmutzer - restoration.jpg",c:"Fotografia di Ferdinand Schmutzer, 1921",
+{k:"einstein",t:"d",n:"Albert Einstein",a:"1879–1955",r:"Fisico, premio Nobel",f:"Einstein 1921 by F Schmutzer - restoration.jpg",c:"Fotografia di Ferdinand Schmutzer, 1921",
  l:"Con la relatività ha cambiato l’idea di spazio e di tempo. Rifugiato dal nazismo, nel 1946 definì la segregazione dei neri americani una malattia dei bianchi.",
  o:"Nel 1914 scrisse alla moglie Mileva Marić un elenco di condizioni per restare insieme: biancheria in ordine, tre pasti serviti in camera, nessuna intimità. Nei diari di viaggio del 1922-1923 annotò giudizi razzisti, soprattutto sui cinesi.",
  d:"I diari erano privati e le sue posizioni pubbliche contro il razzismo sono successive: per alcuni cambiò idea, per altri convivono due facce. Che Mileva abbia collaborato alla relatività è stato sostenuto, ma la maggior parte degli storici non trova prove.",
@@ -84,7 +84,7 @@ var css=`
 #om .om-c{position:relative;aspect-ratio:3/4;padding:0;border:0;border-radius:22px;overflow:hidden;background:#1c1c1e;text-align:left;animation:omf 5.5s ease-in-out infinite alternate}
 #om .om-c:nth-child(3n+2){animation-delay:-2.1s}#om .om-c:nth-child(3n){animation-delay:-4s}#om .om-c:is(:hover,:focus-visible),html.an-off #om .om-c{animation-play-state:paused}@keyframes omf{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
 #om .om-c img,#om .om-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
-#om .om-k{filter:grayscale(1) brightness(.34) contrast(1.15);clip-path:inset(0 0 0 var(--x,50%))}
+#om .om-k{filter:grayscale(1) brightness(.52) contrast(1.1);clip-path:inset(0 0 0 var(--x,50%))}
 #om .om-c .om-k{transition:clip-path .6s cubic-bezier(.2,.7,.2,1)}#om .om-c:is(:hover,:focus-visible){--x:18%}
 #om .om-c span{position:absolute;inset:auto 0 0;padding:70px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88));font:600 19px/1.2 Inter,system-ui,sans-serif}#om .om-c small{display:block;margin-top:4px;font-weight:400;font-size:14px;color:#d1d1d6}
 #om .om-d{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start}
