@@ -15,3 +15,6 @@
 /chars/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800
+
+/dati/tre.json
+  Access-Control-Allow-Origin: *
