@@ -15,7 +15,7 @@ function idx(){if(N)return N;N=[];
  if(window.__MIS)__MIS.P.forEach(function(p){add("m",p.k,p.n,p.q,p.y,p.e,p.l,{bim:!!(__MIS.BB||{})[p.k]})});
  if(window.__VF)__VF.P.forEach(function(p){add("v",p.k,p.q,p.v?"":"",YV[p.k],p.e,"",{bim:!!(__VF.BB||{})[p.k]})});
  if(window.__UV)__UV.P.forEach(function(p){p.t.forEach(function(q,i){add("u",p.k+":"+i,p.n+": "+q.b,["Roma antica","Medioevo","Settecento","Cent\u2019anni fa"][i],YU[i],q.e,q.x,{bim:!!(__UV.BB||{})[p.k]})})});
- if(window.__FEED)__FEED.ST.forEach(function(s,i){if(!s.r)add("s",s.k,s.t,s.s,null,s.e.map(function(e){return e.n}),"",{i:i,len:s.e.length})});
+ if(window.__FEED)__FEED.ST.forEach(function(s,i){add("s",s.k,s.t,s.s,null,s.e.map(function(e){return e.n}),"",{i:i,len:s.e.length})});
  if(window.__SCUOLA)__SCUOLA.L.forEach(function(l){l.c.forEach(function(c){c.a.forEach(function(a){add("l",a.k,a.t,l.n+", "+c.n.toLowerCase(),null,a.e,"",{lv:l.k})})})});
  return N}
 function liv(){try{return localStorage.getItem("vt-sc-l")||"me"}catch(e){return"me"}}
