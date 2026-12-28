@@ -12,7 +12,7 @@ function ordina(){var m=B.querySelector(".mdmain"),sec=B.querySelector(".mdsec")
  if(!m||!sec||!d||!document.getElementById("mdpv")||B.querySelector(".sg"))return;
  var big=M.classList.contains("mdbig"),q=[].slice.call(m.querySelectorAll(".tr-q")),acts=m.querySelector(".mdacts"),cert=sec.querySelector(".cert"),el={};
  /* etichette in alto: continente e tema, senza ripetizioni */
- [].forEach.call(B.querySelectorAll(".mdtags>span"),function(s,i){if(i===1){var n=s.lastChild,p=n&&n.nodeType===3?n.data.split(" \u00b7 "):[];if(p[1])n.data=p[1]}else if(i>1&&/^Eventi |Fact-check/.test(s.textContent.replace(/^[^A-Za-z]+/,""))||s.matches(".fcb"))s.hidden=true});
+ [].forEach.call(B.querySelectorAll(".mdtags>span"),function(s,i){if(i===1){var n=s.lastChild,p=n&&n.nodeType===3?n.data.split(" \u00b7 "):[];if(p[1])n.data=p[1]}else if(i>1&&/^Eventi |^Svolte |Fact-check/.test(s.textContent.replace(/^[^A-Za-z]+/,""))||s.matches(".fcb"))s.hidden=true});
  /* tre azioni sotto il fatto; sui massacri niente "Immergiti" in evidenza */
  var fast=mk("div","sc-f");if(acts){["[data-say]","#mdglobe","#mdimm"].forEach(function(k){if(k==="#mdimm"&&/Violenze di massa/.test(B.querySelector(".mdtags").textContent))return;var b=acts.querySelector(k);if(b)fast.appendChild(b)});[].forEach.call(acts.querySelectorAll(".edtag,[data-ed]"),function(b){fast.appendChild(b)})}
  var dopo=d.nextElementSibling;while(dopo&&dopo.matches(".mdsrc"))dopo=dopo.nextElementSibling;if(fast.children.length)m.insertBefore(fast,dopo);

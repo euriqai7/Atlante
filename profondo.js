@@ -12,7 +12,7 @@ function metti(){var m=B.querySelector(".mdmain"),h=m&&m.querySelector("#mdt"),c
 new MutationObserver(metti).observe(B,{childList:true});metti();
 /* elenco in Altro */
 var P=document.querySelector('#fd [data-p="esplora"]');function lista(){var g=P&&P.querySelector(".fz-tg");if(!g||P.querySelector(".pf-l"))return;var L=Object.keys(D).map(E).filter(Boolean).sort(function(a,b){return a.y-b.y});
- var w=document.createElement("div");w.className="pf-l";w.innerHTML='<h2 class="fz-gt">I grandi perché</h2><p class="fz-sub">'+L.length+' eventi spiegati a fondo, in cinque passi.</p><div class="pf-r">'+L.map(function(e){return'<button type="button" class="fz-chip" data-o="'+e.id+'">'+e.y+' \u00b7 '+es(e.n)+'</button>'}).join("")+'</div>';g.before(w)}
+ var w=document.createElement("div");w.className="pf-l";w.innerHTML='<h2 class="fz-gt">I grandi perché</h2><p class="fz-sub">'+L.length+' eventi spiegati a fondo, in cinque passi.</p><details class="fz-pi"><summary>Scegli un evento</summary><div class="pf-r">'+L.map(function(e){return'<button type="button" class="fz-chip" data-o="'+e.id+'">'+e.y+' \u00b7 '+es(e.n)+'</button>'}).join("")+'</div></details>';g.before(w)}
 if(P){new MutationObserver(lista).observe(P,{childList:true});lista()}
 window.__PROF={D:D,ha:function(n){return!!D[n]}};
 var s=document.createElement("style");s.textContent=`
