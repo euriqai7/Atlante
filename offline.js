@@ -57,7 +57,7 @@ async function render(prog){
  var est=null;try{est=navigator.storage&&await navigator.storage.estimate()}catch(x){}
  var on=navigator.onLine;
  pn.innerHTML='<div class="bx"><h3>📥 Atlante offline</h3><p class="mut">'+(on?'Sei online. Scarica il pacchetto per usare l\u2019Atlante anche senza rete: in treno, a scuola, in un museo.':'Sei offline. Ecco che cosa è salvato su questo dispositivo.')+'</p><ul>'+
- '<li><span>Atlante, 628 schede con le fonti, griglia, linea del tempo, arti</span><span class="'+(o["./index.html"]?"ok":"no")+'">'+(o["./index.html"]?"✓ pronto":"da salvare")+'</span></li>'+
+ '<li><span>Atlante, 639 schede con le fonti, griglia, linea del tempo, arti</span><span class="'+(o["./index.html"]?"ok":"no")+'">'+(o["./index.html"]?"✓ pronto":"da salvare")+'</span></li>'+
  '<li><span>Confini storici del globo</span><span class="'+(cnt(CONF)===CONF.length?"ok":"no")+'">'+cnt(CONF)+' / '+CONF.length+'</span></li>'+
  '<li><span>Foto d\u2019epoca e immagini della home</span><span class="'+(cnt(imgs)===imgs.length?"ok":"no")+'">'+cnt(imgs)+' / '+imgs.length+'</span></li>'+
  '</ul>'+(est?'<p class="mut">Spazio usato dall\u2019Atlante su questo dispositivo: circa '+mb(est.usage||0)+'.</p>':'')+
