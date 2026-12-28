@@ -25,7 +25,7 @@ var css=`
 #lz .lz-mm{position:relative;height:min(34vh,300px);border-radius:20px;overflow:hidden;background:#050a16}#lz .lz-mm canvas{width:100%;height:100%;display:block}
 #fd .an-es{height:clamp(300px,46vh,430px);margin:0 0 12px;width:100%;border:0;padding:0;display:block}
 #fd .an-es .an-op{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
-#fd .an-tm{height:clamp(300px,46vh,430px);margin:0 0 8px}
+#fd .an-tm{height:clamp(220px,32vh,330px);margin:0 0 8px}
 #fd .an-tv{display:block;width:100%;min-height:44px;margin:0 0 18px;padding:0;border:0;background:none;color:#2997ff;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
 #fd .an-ce{height:clamp(220px,31vh,280px);margin:14px 0 16px}#fd .an-sa{height:clamp(260px,40vh,380px);margin:0 0 18px}#fd h1+.an-sa{margin-top:16px}
 .an-h .an-t.an-pic b{font-size:22px}

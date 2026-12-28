@@ -1,94 +1,81 @@
-/* Portale: quattordici pannelli e quattro strisce (Luci e ombre, Misteri, Vero o falso, Com'era una volta) attorno al globo. Si apre da Esplora (indirizzo #/portale). */
+/* Home: una sola pagina di partenza. In alto cerca e globo, poi tre gruppi (Esplora, Viaggia, Scopri) da quattro riquadri; il resto è in "Altro". Indirizzo: #/portale. */
 (function(){
 "use strict";
 var F=window.__FEED,P=document.querySelector('#fd [data-p="portale"]');if(!F||!P)return;
 var SV=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
-/* chiave, nome, icona, immagine, posizione dell'immagine, credito, riquadro (x y larghezza altezza in %), inclinazione, luce, azione */
+/* gruppo, nome, descrizione, icona, immagine, posizione, credito, azione */
 var T=[
-["a","Esplora il Mondo",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',"All Gizah Pyramids.jpg","center 58%","Le piramidi di Giza, Ricardo Liberato · CC BY-SA 2.0",[2.4,14,30.6,19],"rotateY(16deg) rotateZ(1.6deg)","o",{gx:1}],
-["t","Viaggia nel Tempo",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',"Czech-2013-Prague-Astronomical clock face 3.jpg","center","Orologio astronomico di Praga, Godot13 · CC BY-SA 4.0",[35.8,22,28.4,12],"rotateX(-8deg)","b",{go:"tempo"}],
-["s","Entra nella Storia",'<path d="M5 21V4.500L14 3v18M14 5h5v16M3 21h18M10.500 12v1"/>',"Claude-Joseph Vernet, A Grand View of the Sea Shore Enriched with Buildings Shipping and Figures.jpg","center 62%","Joseph Vernet, Veduta della costa · Pubblico dominio",[67,14,30.6,19],"rotateY(-16deg) rotateZ(-1.6deg)","o",{caso:1}],
-["c","Civiltà",'<path d="M4 9l8-5 8 5zM5 20h14M6 9v8M10 9v8M14 9v8M18 9v8M4 17h16"/>',"Acropolis Parthenon Athens Greece.jpg","center 55%","Il Partenone, Jebulon · CC0",[2.8,34.8,27.4,13],"rotateY(16deg) rotateZ(.5deg)","b",{gx:1,y:-500}],
-["m","Musica",'<path d="M9 18V5l10-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',"Caravaggio, Michelangelo Merisi da - The Lute-Player.jpg","center 22%","Caravaggio, Il suonatore di liuto · Pubblico dominio",[69.8,34.8,27.400,13],"rotateY(-16deg) rotateZ(-.5deg)","b",{arte:0}],
-["f","Fotografia",'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/>',"Vintage Camera.jpg","center 50%","Macchina fotografica d\u2019epoca, Shein · CC BY 2.0",[2.4,49.400,27.800,13.200],"rotateY(16deg) rotateZ(-.8deg)","b",{arte:2}],
-["d","Danza",'<circle cx="13" cy="4.500" r="1.800"/><path d="M5 6l5 3h4l5-3M10 9l1 5-4 6M14 9l-1 5 4 6M11 14h2"/>',"Edgar Degas - Ballet Rehearsal on Stage - Google Art Project.jpg","center 45%","Edgar Degas, Prova di balletto · Pubblico dominio",[69.800,49.400,27.800,13.200],"rotateY(-16deg) rotateZ(.8deg)","o",{arte:1}],
-["k","Cinema",'<path d="M4 10h16v10H4zM4 10l-.6-3.500L18.600 4l.6 3.400zM8 6l2 3.500M13 5.200l2 3.600"/>',"A display full of vintage film projectors and film memorabilia - 0735.jpg","center 40%","Proiettori d\u2019epoca, Jorge Royan · CC BY-SA 3.0",[2.800,64.200,29.600,14],"rotateY(16deg) rotateZ(-1.600deg)","o",{arte:3}],
-["r","Arte",'<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10zM7.500 11h.01M10 7.500h.01M14.500 7.500h.01M17 11h.01"/>',"David 05.jpg","54% 9%/290%","David di Michelangelo, Korido · CC BY-SA 4.0",[35.800,64.200,28.400,12.600],"rotateX(8deg)","b",{arte:6}],
-["n","Manoscritti",'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',"Book of Kells ChiRho Folio 34R.png","center 30%","Libro di Kells, folio 34r · Pubblico dominio",[67.600,64.200,29.600,14],"rotateY(-16deg) rotateZ(1.600deg)","o",{arte:5}],
-["p","Reperti",'<path d="M9 3h6M10 3v3c-3 1.500-5 4-5 7 0 3.500 2.500 6 5 7h4c2.500-1 5-3.500 5-7 0-3-2-5.500-5-7V3M9 21h6M6 11h12"/>',"King Tut Burial Mask (23785641449).jpg","center 28%","Maschera di Tutankhamon, Mark Fischer · CC BY-SA 2.0",[2.800,79.600,21.600,12.400],"rotateY(14deg) rotateZ(-2deg)","o",{sec:"musei"}],
-["x","Scienza",'<ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',"Open Skies and an Open Dome (iotw2327a).jpg","center 22%","Cupola aperta, CTIO/NOIRLab/NSF/AURA/T. Matsopoulos · CC BY 4.0",[75.600,79.600,21.600,12.400],"rotateY(-14deg) rotateZ(2deg)","b",{sec:"materie"}],
-["1","Storie",'<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3.500 7v10M20.500 7v10"/>',"France-000687 - Tapestry - 38-39 (14994772181) (cropped).jpg","center 48%","Arazzo di Bayeux, foto di Dennis G. Jarvis · CC BY-SA 2.0",[26,79.200,23.200,14.400],"rotateY(5deg) rotateZ(-.8deg)","o",{go:"storie"}],
-["2","Scuola",'<path d="M2 9l10-5 10 5-10 5zM6 11.500V16c2 2 10 2 12 0v-4.500M22 9v6"/>','"The School of Athens" by Raffaello Sanzio da Urbino.jpg',"center 62%","Raffaello, La scuola di Atene · Pubblico dominio",[50.800,79.200,23.200,14.400],"rotateY(-5deg) rotateZ(.8deg)","b",{sec:"scuola"}],
-["q1","Luci e ombre",'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h5.500M12 11h8M12 15h7"/>',"Portrait de Picasso, 1908.jpg","center 24%","Picasso nel 1908, autore anonimo · Pubblico dominio",[3.400,93.600,22.600,6],"rotateY(4deg)","o",{ap:"__OMB"}],
-["q2","Misteri",'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.4-1.200.9-1.200 1.900M12 17h.01"/>',"Voynich Manuscript (32).jpg","center 62%","Manoscritto Voynich, Biblioteca Beinecke · Pubblico dominio",[26.900,93.600,22.600,6],"rotateY(2deg)","b",{ap:"__MIS"}],
-["q3","Vero o falso?",'<path d="M3 12.500l3.500 3.500L12 8.500M14.500 9l6 6M20.500 9l-6 6"/>',"Emu 1 - Tidbinbilla.jpg","center 20%","Emù, JJ Harrison · CC BY-SA 4.0",[50.500,93.600,22.600,6],"rotateY(-2deg)","o",{ap:"__VF"}],
-["q4","Com\u2019era una volta",'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 7.500V12l3 2"/>',"Laurentius de Voltolina Vorlesung vor Studenten - Min 1233 - Kupferstichkabinett Berlin.jpg","center 45%","Laurentius de Voltolina, Lezione a Bologna · Pubblico dominio",[74.100,93.600,22.600,6],"rotateY(-4deg)","b",{ap:"__UV"}]];
-/* spessore del pannello: strati sottili verso l'esterno e il basso */
-function lato(sx,o){var a=[],i,c;for(i=1;i<=9;i++){c=i<3?(o?"#ffd9a0":"#bfe0ff"):i<8?(o?"#5b4a3c":"#2b4a78"):(o?"#ffb457":"#4da3ff");a.push((sx*i*.9).toFixed(1)+"px "+(i*1.1).toFixed(1)+"px 0 "+c)}a.push("0 0 0 1.5px "+(o?"#ffe2b8":"#cfe6ff"),"0 16px 44px 4px "+(o?"rgba(255,150,50,.38)":"rgba(50,130,255,.42)"));return a.join(",")}
+["e","Globo storico","I confini, anno per anno",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',"All Gizah Pyramids.jpg","center 58%","Le piramidi di Giza, Ricardo Liberato · CC BY-SA 2.0",{gx:1}],
+["e","Continenti","Cinque lunghe storie",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',"Acropolis Parthenon Athens Greece.jpg","center 55%","Il Partenone, Jebulon · CC0",{at:"data-cont=\"af\""}],
+["e","Arti","Musica, danza, cinema, pittura",'<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10zM7.500 11h.01M10 7.500h.01M14.500 7.500h.01M17 11h.01"/>',"Caravaggio, Michelangelo Merisi da - The Lute-Player.jpg","center 22%","Caravaggio, Il suonatore di liuto · Pubblico dominio",{arte:0}],
+["e","Musei","Reperti e collezioni",'<path d="M9 3h6M10 3v3c-3 1.500-5 4-5 7 0 3.500 2.500 6 5 7h4c2.500-1 5-3.500 5-7 0-3-2-5.500-5-7V3M9 21h6M6 11h12"/>',"King Tut Burial Mask (23785641449).jpg","center 28%","Maschera di Tutankhamon, Mark Fischer · CC BY-SA 2.0",{sec:"musei"}],
+["v","Storie","84 racconti a tappe",'<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3.500 7v10M20.500 7v10"/>',"France-000687 - Tapestry - 38-39 (14994772181) (cropped).jpg","center 48%","Arazzo di Bayeux, foto di Dennis G. Jarvis · CC BY-SA 2.0",{go:"storie"}],
+["v","Linea del tempo","Tutti gli eventi in fila",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',"Czech-2013-Prague-Astronomical clock face 3.jpg","center","Orologio astronomico di Praga, Godot13 · CC BY-SA 4.0",{go:"tempo"}],
+["v","Com\u2019era una volta","La vita di tutti i giorni",'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 7.500V12l3 2"/>',"Laurentius de Voltolina Vorlesung vor Studenten - Min 1233 - Kupferstichkabinett Berlin.jpg","center 45%","Laurentius de Voltolina, Lezione a Bologna · Pubblico dominio",{ap:"__UV"}],
+["v","Non lo sapevano ancora","Quanto ci metteva una notizia",'<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',"Claude-Joseph Vernet, A Grand View of the Sea Shore Enriched with Buildings Shipping and Figures.jpg","center 62%","Joseph Vernet, Veduta della costa · Pubblico dominio",{at:"data-ancora"}],
+["s","Misteri","Domande ancora aperte",'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.4-1.200.9-1.200 1.900M12 17h.01"/>',"Voynich Manuscript (32).jpg","center 62%","Manoscritto Voynich, Biblioteca Beinecke · Pubblico dominio",{ap:"__MIS"}],
+["s","Luci e ombre","Grandi nomi, visti interi",'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h5.500M12 11h8M12 15h7"/>',"Portrait de Picasso, 1908.jpg","center 24%","Picasso nel 1908, autore anonimo · Pubblico dominio",{ap:"__OMB"}],
+["s","Vero o falso?","Dieci frasi da indovinare",'<path d="M3 12.500l3.500 3.500L12 8.500M14.500 9l6 6M20.500 9l-6 6"/>',"Emu 1 - Tidbinbilla.jpg","center 20%","Emù, JJ Harrison · CC BY-SA 4.0",{ap:"__VF"}],
+["s","Scienza e materie","Dalla matematica ai robot",'<ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',"Open Skies and an Open Dome (iotw2327a).jpg","center 22%","Cupola aperta, CTIO/NOIRLab/NSF/AURA/T. Matsopoulos · CC BY 4.0",{sec:"materie"}]];
+var GR=[["e","Esplora","Il mondo, luogo per luogo"],["v","Viaggia","La storia, passo dopo passo"],["s","Scopri","Domande, dubbi e giochi"]];
 var css=`
-#fd .fz-pg[data-p=portale]{background:radial-gradient(ellipse 70% 60% at 50% 46%,#12305f 0,#081633 45%,#02040c 100%);container:portale/size;overflow-x:hidden}
-.pzl{position:relative;margin:0 auto;overflow:hidden;min-height:100%}
-.pzl *{box-sizing:border-box}
-.pzl-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pzl-top{position:absolute;z-index:6;top:14px;left:18px;right:18px;display:flex;gap:12px;pointer-events:none}
-#fd .pzl-top button{pointer-events:auto;width:48px;height:48px;border-radius:50%!important;border:1.5px solid rgba(130,190,255,.7);background:rgba(4,12,32,.7);display:grid;place-items:center;box-shadow:0 0 16px rgba(70,140,255,.45);padding:0}
-.pzl-top button:nth-child(1){margin-right:auto}.pzl-top button:hover{background:#12305f}
-#fd .pzl-top svg{width:22px;height:22px}
-.pzl-h{position:absolute;z-index:3;left:28%;top:1.2%;width:44%;text-align:center}
-.pzl-h h1{position:relative;display:inline-flex;align-items:center;gap:1.4cqw;margin:0!important;padding:.7cqw 4.4cqw!important;font-size:clamp(24px,3.5cqw,66px)!important;line-height:1!important;letter-spacing:-.035em;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.pzl-h h1::before{content:"";position:absolute;inset:-6% 0;border-radius:50%;border:2.5px solid #ffc98a;border-left-color:#fff1dc;border-bottom-color:rgba(255,180,100,.25);box-shadow:0 0 22px rgba(255,160,70,.65),inset 0 0 22px rgba(255,160,70,.25)}
-#fd .pzl-h h1 svg{width:1.55em;height:1.95em;filter:drop-shadow(0 0 12px rgba(255,180,80,.9))}
-#fd .pzl-h nav{display:flex;justify-content:center;gap:.7cqw;margin:.7cqw 0 0}#fd .pzl-h nav button{min-height:40px;padding:0 clamp(14px,1.8cqw,30px);border:1.5px solid #7fb2ff;border-radius:99px;background:rgba(6,20,52,.8);color:#f5f5f7;font:600 clamp(15px,1.45cqw,24px)/1 Inter,system-ui,sans-serif;cursor:pointer}#fd .pzl-h nav button:nth-child(2){border-color:#ffc98a}#fd .pzl-h nav button:hover{background:#0f4fb3}
-#fd .pzl-t{position:absolute;z-index:3;border:0;padding:0;border-radius:clamp(14px,1.7cqw,30px);background:#0b1a38;color:#fff;transition:filter .25s,transform .35s cubic-bezier(.2,.8,.2,1);transform:perspective(1100px) var(--r)}
-.pzl-t::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--im) var(--bp)}
-.pzl-t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(3,8,22,0) 40%,rgba(3,8,22,.82));box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 22px rgba(90,160,255,.28)}
-#fd .pzl-t:hover,#fd .pzl-t:focus-visible{filter:brightness(1.18);transform:perspective(1100px) var(--r) translateY(-5px) scale(1.03);z-index:5}
-.pzl-t span{position:absolute;z-index:1;left:0;right:0;bottom:8%;display:flex;align-items:center;justify-content:center;gap:.8cqw;font-size:clamp(15px,1.85cqw,32px);font-weight:600;letter-spacing:-.015em;text-shadow:0 1px 3px #000,0 2px 12px #000;white-space:nowrap}
-.pzl-t.q span{top:0;bottom:0;font-size:clamp(14px,1.55cqw,26px)}.pzl-t.q i{width:1.75em;height:1.75em}.pzl-t.q::after{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(3,8,22,.35) 30%,rgba(3,8,22,.72))}
-.pzl-t i{width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:rgba(6,14,34,.72);border:1px solid rgba(150,195,255,.4);flex:0 0 auto}
-#fd .pzl-t svg{width:1.4em;height:1.4em}
-.pzl-g{position:absolute;z-index:2;left:36.6%;top:33%;width:26.800%;aspect-ratio:1}
+#fd .fz-pg[data-p=portale]{background:radial-gradient(ellipse 90% 520px at 50% 210px,#12305f 0,#081633 48%,#02040c 100%);overflow-x:hidden}
+.pzl{position:relative;min-height:100%}.pzl *{box-sizing:border-box}
+.pzl-sky{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pzl-s{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 34px}
+.pzl-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fd .pzl-top h1{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(26px,4vw,40px);line-height:1;letter-spacing:-.035em}
+#fd .pzl-top h1 svg{width:.95em;height:1.2em;flex:0 0 auto}
+#fd .pzl-sv{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;border:1px solid rgba(130,190,255,.55);background:rgba(4,12,32,.6);color:#f5f5f7;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;flex:0 0 auto}
+#fd .pzl-sv svg{width:20px;height:20px}
+#fd .pzl-q{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:18px 0 0;padding:0 18px;border-radius:99px;border:1px solid rgba(150,195,255,.45);background:rgba(10,24,56,.78);color:#c9d3e8;font:500 17px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#fd .pzl-q svg{width:22px;height:22px;flex:0 0 auto}
+.pzl-hero{display:flex;flex-direction:column;align-items:center}
+.pzl-g{position:relative;width:min(52vw,230px);aspect-ratio:1;margin:34px 0 26px}
 .pzl-g canvas,.pzl-g .pzl-gb{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-.pzl-g::before{content:"";position:absolute;inset:0;border-radius:50%;background:#04122e;box-shadow:0 0 0 2px rgba(130,205,255,.85),0 0 34px 6px rgba(60,150,255,.8),0 0 110px 24px rgba(40,110,255,.42)}
-#fd .pzl-go{position:absolute;z-index:3;inset:0;border:0;border-radius:50%;background:none;padding:0}
-.pzl-rg{position:absolute;pointer-events:none;border-radius:50%;border:3px solid #ffc98a;box-shadow:0 0 14px rgba(255,160,70,.9),inset 0 0 14px rgba(255,160,70,.5)}
-.pzl-rg.b{border-color:#8fc6ff;box-shadow:0 0 16px rgba(70,150,255,.95),inset 0 0 14px rgba(70,150,255,.5)}
-.pzl-rg.r1{left:-17%;width:134%;top:10%;height:20%;transform:rotate(-3deg)}
-.pzl-rg.r2{left:-22%;width:144%;top:38%;height:32%;transform:rotate(-4deg)}
+.pzl-g::before{content:"";position:absolute;inset:0;border-radius:50%;background:#04122e;box-shadow:0 0 0 2px rgba(130,205,255,.85),0 0 30px 5px rgba(60,150,255,.75),0 0 90px 20px rgba(40,110,255,.4)}
+#fd .pzl-go{position:absolute;z-index:3;inset:0;border:0;border-radius:50%;background:none;padding:0;cursor:pointer}
+.pzl-rg{position:absolute;pointer-events:none;border-radius:50%;border:2.5px solid #ffc98a;box-shadow:0 0 14px rgba(255,160,70,.9),inset 0 0 14px rgba(255,160,70,.5);left:-20%;width:140%;top:34%;height:30%;transform:rotate(-7deg)}
 .pzl-rg.die{z-index:0;clip-path:inset(-30px -30px 50% -30px)}.pzl-rg.fr{z-index:2;clip-path:inset(50% -30px -30px -30px)}
-.pzl-f{position:absolute;z-index:1;left:-4%;right:-4%;bottom:-7%;height:27%;pointer-events:none}
-.pzl-f i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(100,170,255,.55);box-shadow:0 0 18px rgba(60,130,255,.45),inset 0 0 26px rgba(60,130,255,.25)}
-.pzl-f i:nth-child(1){width:100%;height:100%;background:radial-gradient(ellipse,#17305e 0,#0a1836 45%,#040a1a 72%)}
-.pzl-f i:nth-child(2){width:84%;height:82%;border-color:rgba(255,185,110,.7);box-shadow:0 0 18px rgba(255,150,60,.45)}
-.pzl-f i:nth-child(3){width:62%;height:60%}
-.pzl-f i:nth-child(4){width:40%;height:38%;border-color:rgba(255,185,110,.55)}
-.pzl-f i:nth-child(5){width:15%;height:19%;border:0;background:radial-gradient(ellipse,#fff6e4 0,#ffc777 40%,rgba(255,150,60,0) 72%);box-shadow:none}
-.pzl-c{position:relative;z-index:4;margin:0 auto;padding:10px 20px 18px;font-size:12px;line-height:1.6;color:#98989d}.pzl-c summary{cursor:pointer;min-height:30px}.pzl-c a{color:#b8c4dc}
-/* schermo largo: scena intera, come un quadro 3:2 */
-@container portale (min-width:760px){.pzl-s{container:scena/inline-size;position:relative;margin:0 auto;width:min(100cqw,155cqh);height:min(100cqh,72cqw)}}
-/* telefono: due colonne che scorrono */
-@container portale (max-width:759px){
-.pzl-s{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:74px 20px 26px;position:relative}
-.pzl-h,.pzl-g{position:relative;left:auto;top:auto;grid-column:1/-1}.pzl-h{width:100%}.pzl-h h1{font-size:34px!important;gap:12px;padding:10px 40px!important}#fd .pzl-h nav{gap:8px;margin-top:16px}#fd .pzl-h nav button{min-height:46px;padding:0 18px;font-size:16px}
-.pzl-g{width:62%;margin:10px auto 14px}.pzl-h,.pzl-g{order:-2}#fd .pzl-t:is([data-t="12"],[data-t="13"],.q){order:-1}.pzl-t.q span{top:auto;bottom:8%;font-size:14px;gap:5px}.pzl-t.q::after{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(3,8,22,0) 40%,rgba(3,8,22,.86))}
-#fd .pzl-t{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:1.55;transform:none}#fd .pzl-t:is(:hover,:focus-visible){transform:scale(1.02)}
-.pzl-t span{font-size:14px;gap:6px;left:4px;right:4px}.pzl-t i{width:30px;height:30px}#fd .pzl-t svg{width:19px;height:19px}.pzl-f{display:none}.pzl-top{position:absolute}}
-html:not(.an-off) .pzl-t{animation:pzl-b 6s ease-in-out infinite alternate;animation-delay:var(--d)}
-@keyframes pzl-b{from{translate:0 2.5px}to{translate:0 -2.5px}}
-.pzl-t:hover{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){html .pzl-t{animation:none!important}}
+#fd .pzl-in{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:#8fc6ff;font:600 16px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-align:center}
+#fd .pzl-gr{margin:26px 0 0}
+#fd .pzl-gr h2{margin:0;font:700 26px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#fff}
+#fd .pzl-gr p{margin:4px 0 14px;color:#b8c4dc;font-size:16px;line-height:1.35}
+.pzl-r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#fd .pzl-t{position:relative;display:block;width:100%;aspect-ratio:1.16;border:0;padding:0;border-radius:20px;background:#0b1a38;color:#fff;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 0 0 1.5px rgba(150,200,255,.6),0 10px 28px rgba(30,100,230,.32);transition:filter .25s,transform .3s}
+#fd .pzl-gr.v .pzl-t{box-shadow:0 0 0 1.5px rgba(255,205,145,.7),0 10px 28px rgba(230,130,40,.26)}
+.pzl-t::before{content:"";position:absolute;inset:0;background:var(--im) var(--bp)/cover}
+.pzl-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,22,.05) 25%,rgba(3,8,22,.72) 62%,rgba(3,8,22,.94))}
+#fd .pzl-t:is(:hover,:focus-visible){filter:brightness(1.15);transform:scale(1.02)}
+.pzl-t i{position:absolute;z-index:1;left:10px;top:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(6,14,34,.78)}
+#fd .pzl-t svg{width:21px;height:21px}
+.pzl-t span{position:absolute;z-index:1;left:12px;right:10px;bottom:11px;font-size:17px;line-height:1.15;font-weight:700;letter-spacing:-.015em;text-shadow:0 1px 4px #000}
+.pzl-t small{display:block;margin-top:3px;font-size:13px;line-height:1.25;font-weight:500;letter-spacing:0;color:#dfe6f5}
+#fd .pzl-al{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:64px;margin:28px 0 0;padding:10px 18px;border:1px solid rgba(150,195,255,.3);border-radius:18px;background:rgba(10,24,56,.6);color:#fff;font:600 17px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#fd .pzl-al small{display:block;font-weight:400;font-size:14px;color:#b8c4dc}#fd .pzl-al svg{width:20px;height:20px;flex:0 0 auto}
+.pzl-c{margin:16px 0 0;font-size:12px;line-height:1.6;color:#98a4ba}.pzl-c summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.pzl-c a{color:#b8c4dc}
+@media (min-width:760px){.pzl-s{padding-top:26px}
+.pzl-hero{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:90px;align-items:center;padding-right:60px}
+.pzl-hero .pzl-l{align-self:end;grid-column:1;grid-row:1}.pzl-hero .pzl-in{justify-self:start;align-self:start;grid-column:1;grid-row:2;margin-top:8px}
+.pzl-g{grid-column:2;grid-row:1/3;width:230px;margin:26px 0 22px}
+.pzl-r{grid-template-columns:repeat(4,1fr);gap:18px}#fd .pzl-t{aspect-ratio:1.45}.pzl-t span{font-size:18px}}
+@media (max-width:759px){.pzl-l{width:100%}.pzl-lt{display:none}}
+#fd .pzl-lt{margin:0;font:600 clamp(24px,3vw,34px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#f5f5f7;max-width:15em}
+@media (max-width:350px){.pzl-t span{font-size:15px}.pzl-t small{font-size:12px}}
 `;
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var es=function(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;")},SF=function(f,w){return F.SF(f,w)};
 var fatto=false,R3=null;
 function build(){fatto=true;
  var HG='<svg viewBox="0 0 48 60" fill="none" aria-hidden="true"><path d="M8 4h32M8 56h32" stroke="#ffc777" stroke-width="5" stroke-linecap="round"/><path d="M12 7c0 13 9 17 9 23s-9 10-9 23h24c0-13-9-17-9-23s9-10 9-23z" stroke="#ffe7c2" stroke-width="2.200" fill="rgba(255,220,170,.12)"/><path d="M16.500 17c2 5 6 8 7.500 11 1.500-3 5.500-6 7.500-11zM14 52c1-7 6-9 10-12 4 3 9 5 10 12zM23.500 28h1v13h-1z" fill="#ffb347"/></svg>';
- P.innerHTML='<div class="pzl"><div class="pzl-s"><canvas class="pzl-sky" aria-hidden="true"></canvas><div class="pzl-top"><button type="button" data-k="pass" aria-label="Il tuo passaporto">'+SV('<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>')+'</button><button type="button" data-k="cerca" aria-label="Cerca">'+SV('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>')+'</button><button type="button" data-k="off" aria-label="Usa l\u2019Atlante offline">'+SV('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.5 8.500M12 12v8M9 17l3 3 3-3"/>')+'</button><button type="button" data-k="via" aria-label="Chiudi il portale">'+SV('<path d="M5 5l14 14M19 5L5 19"/>')+'</button></div>'+
- '<div class="pzl-h"><h1>'+HG+'<span>Viaggio<br>Temporale</span></h1><nav aria-label="Tre modi di usare l\u2019app"><button type="button" data-k="via">Esplora</button><button type="button" data-k="viaggia">Viaggia</button><button type="button" data-k="scopri">Scopri</button></nav></div>'+
- '<div class="pzl-f" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'+
- '<div class="pzl-g"><div class="pzl-rg r1 die"></div><div class="pzl-rg r2 b die"></div><div class="pzl-gb"></div><div class="pzl-rg r1 fr"></div><div class="pzl-rg r2 b fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
- T.map(function(t,i){var q=t[6],sx=q[0]+q[2]/2<48?-1:q[0]+q[2]/2>52?1:0;return '<button type="button" class="pzl-t'+(t[9].ap?" q":"")+'" data-t="'+i+'" style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%;height:'+q[3]+'%;--r:'+t[7]+';--d:-'+(i*1.3).toFixed(1)+'s;--im:url(&quot;'+es(SF(t[3],800))+'&quot;);--bp:'+(t[4].indexOf("/")<0?t[4]+"/cover":t[4])+';box-shadow:'+lato(sx,t[8]==="o")+'"><span><i>'+SV(t[2])+'</i>'+t[1]+'</span></button>'}).join("")+
- '</div><details class="pzl-c"><summary>Crediti delle immagini</summary>'+T.map(function(t){return '<a href="'+F.FP(t[3])+'" target="_blank" rel="noopener">'+t[5]+'</a>'}).join(" · ")+'. Terra: NASA Blue Marble, pubblico dominio.</details></div>';
+ var NX=SV('<path d="M9 4l8 8-8 8"/>');
+ P.innerHTML='<div class="pzl"><canvas class="pzl-sky" aria-hidden="true"></canvas><div class="pzl-s"><div class="pzl-top"><h1>'+HG+'Viaggio Temporale</h1><button type="button" class="pzl-sv" data-k="salvati">'+SV('<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>')+'Salvati</button></div>'+
+ '<div class="pzl-hero"><div class="pzl-l"><p class="pzl-lt">Che cosa succedeva nel mondo, e perché.</p><button type="button" class="pzl-q" data-k="cerca">'+SV('<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>')+'Cerca un anno o un nome</button></div>'+
+ '<div class="pzl-g"><div class="pzl-rg die"></div><div class="pzl-gb"></div><div class="pzl-rg fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
+ '<button type="button" class="pzl-in" data-k="inizia">Prima volta qui? Fatti guidare \u203a</button></div>'+
+ GR.map(function(g){return '<section class="pzl-gr '+g[0]+'" aria-labelledby="pzl-'+g[0]+'"><h2 id="pzl-'+g[0]+'">'+g[1]+'</h2><p>'+g[2]+'</p><div class="pzl-r">'+T.map(function(t,i){return t[0]!==g[0]?"":'<button type="button" class="pzl-t" '+(t[7].at||'data-t="'+i+'"')+' style="--im:url(&quot;'+es(SF(t[4],800))+'&quot;);--bp:'+t[5]+'"><i>'+SV(t[3])+'</i><span>'+(t[7].go==="storie"?t[1]+'<small>'+F.ST.length+' racconti a tappe</small>':t[1]+'<small>'+t[2]+'</small>')+'</span></button>'}).join("")+'</div></section>'}).join("")+
+ '<button type="button" class="pzl-al" data-k="altro"><span>Altro<small>Chiedi, confronta, fonti e impostazioni</small></span>'+NX+'</button>'+
+ '<details class="pzl-c"><summary>Crediti delle immagini</summary>'+T.map(function(t){return '<a href="'+F.FP(t[4])+'" target="_blank" rel="noopener">'+t[6]+'</a>'}).join(" · ")+'. Terra: NASA Blue Marble, pubblico dominio.</details></div></div>';
  cielo();terra()}
 function cielo(){var c=P.querySelector(".pzl-sky"),w=c.width=c.clientWidth||900,h=c.height=c.clientHeight||600,g=c.getContext("2d");for(var i=0;i<260;i++){var x=(i*7919%9973)/9973*w,y=(i*6151%9967)/9967*h;g.globalAlpha=.25+(i%7)/11;g.fillStyle=i%5?"#dfeaff":"#ffdcae";g.beginPath();g.arc(x,y,i%11?.8:1.5,0,7);g.fill()}}
 /* globo: la Terra di giorno, senza luci moderne */
@@ -108,11 +95,11 @@ function giro(t){if(!R3)return;R3.raf=0;if(!P.classList.contains("on")||document
 function via(){if(R3&&!R3.raf){R3.t=0;disegna();R3.raf=requestAnimationFrame(giro)}}
 document.addEventListener("visibilitychange",via);
 new ResizeObserver(function(){if(fatto&&P.classList.contains("on")){cielo();disegna()}}).observe(P);
-function globo(y){try{if(y!=null&&window.__ATLX)__ATLX.setY(y)}catch(e){}if(window.__GX){__GX.open()}}
 P.addEventListener("click",function(ev){var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
- var k=b.dataset.k;if(k==="globo")return globo();if(k==="via")return F.go("esplora");if(k==="viaggia")return F.go("tempo");if(k==="scopri")return F.sec("fonti");if(k==="cerca")return F.go("cerca");if(k==="pass")return F.sec("passaporto");
- if(k==="off"){var o=document.querySelector("#off-bar [data-o=info]");if(o)o.click();return}
- var a=T[+b.dataset.t][9];if(a.ap){if(window[a.ap])window[a.ap].apri();return}if(a.gx)return globo(a.y);if(a.caso){F.go("storie");return F.goS(Math.floor(Math.random()*F.ST.length),0)}if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);
+ var k=b.dataset.k;
+ if(k==="globo")return window.__GX&&__GX.open();if(k==="salvati")return F.go("salvati");if(k==="altro")return F.go("esplora");if(k==="inizia")return window.__IN&&__IN.apri();
+ if(k==="cerca"){F.go("cerca");var q=document.querySelector('#fd [data-p="cerca"] input');if(q)q.focus();return}
+ var a=T[+b.dataset.t][7];if(a.ap)return window[a.ap]&&window[a.ap].apri();if(a.gx)return window.__GX&&__GX.open();if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);
  F.sec("arti");if(window.__ARTI)__ARTI.show(a.arte)});
 window.__PORTALE={apri:function(){if(!fatto)build();via()},T:T};
 if(P.classList.contains("on"))window.__PORTALE.apri();

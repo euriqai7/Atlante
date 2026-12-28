@@ -1,14 +1,14 @@
 /* La porta d'ingresso: "Chi sei?" e tre percorsi di circa tre minuti fatti con quello che c'è già.
-   Si apre alla prima visita, da Esplora > Altro, oppure con ?inizia, ?inizia=curiosi, ?inizia=scuola, ?inizia=musei */
+   Si apre alla prima visita, dalla Home, oppure con ?inizia, ?inizia=curiosi, ?inizia=scuola, ?inizia=musei */
 (function(){"use strict";
 var F=window.__FEED,A=window.__ATL;if(!F||!A)return;var H=document.documentElement;
 var IM={curiosi:["Earthset (art002e009288).jpg","La Terra vista dalla Luna, NASA · Pubblico dominio","center 60%"],scuola:["\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg","Raffaello, La scuola di Atene · Pubblico dominio","center 62%"],musei:["Mask of Tutankhamun in 2025.jpg","Maschera di Tutankhamon, Dawid Wdowczyk · CC BY 4.0","center 25%"]};
 function storia(k){F.go("storie");F.goS(F.ST.findIndex(function(s){return s.k===k}),0)}
-function scheda(n){F.go("esplora");var e=A.E.filter(function(e){return e.n===n})[0];if(e)A.openModal(e.id)}
+function scheda(n){F.go("portale");var e=A.E.filter(function(e){return e.n===n})[0];if(e)A.openModal(e.id)}
 var P={
-curiosi:{n:"Sono curioso",d:"Una storia, un mistero e un gioco.",p:[["Una storia","Scorri le tappe, da Newton alla Luna",function(){storia("spazio")}],["Un mistero","Un libro che nessuno sa leggere",function(){F.go("esplora");__MIS.apri("voynich")}],["Vero o falso?","Dieci frasi: quante ne indovini?",function(){F.go("esplora");__VF.apri()}]],
- f:"Ogni giorno puoi aprirne una diversa.",b:[["Una storia a caso",function(){F.go("storie");F.goS(Math.floor(Math.random()*F.ST.length),0)}],["Tutti i misteri",function(){F.go("esplora");__MIS.apri()}]]},
-scuola:{n:"Insegno",d:"Una lezione, le sue fonti e un gioco per la classe.",p:[["Una lezione","Seconda media: le scoperte e i popoli d\u2019America",function(){F.sec("scuola",{keep:1});__SCUOLA.open("me.p.7")}],["Le fonti","Sotto ogni fatto: da dove viene e che cosa è discusso",function(){scheda("Colombo a Guanahani")}],["Il gioco","Dieci frasi da discutere in classe",function(){F.go("esplora");__VF.apri()}]],
+curiosi:{n:"Sono curioso",d:"Una storia, un mistero e un gioco.",p:[["Una storia","Scorri le tappe, da Newton alla Luna",function(){storia("spazio")}],["Un mistero","Un libro che nessuno sa leggere",function(){F.go("portale");__MIS.apri("voynich")}],["Vero o falso?","Dieci frasi: quante ne indovini?",function(){F.go("portale");__VF.apri()}]],
+ f:"Ogni giorno puoi aprirne una diversa.",b:[["Una storia a caso",function(){F.go("storie");F.goS(Math.floor(Math.random()*F.ST.length),0)}],["Tutti i misteri",function(){F.go("portale");__MIS.apri()}]]},
+scuola:{n:"Insegno",d:"Una lezione, le sue fonti e un gioco per la classe.",p:[["Una lezione","Seconda media: le scoperte e i popoli d\u2019America",function(){F.sec("scuola",{keep:1});__SCUOLA.open("me.p.7")}],["Le fonti","Sotto ogni fatto: da dove viene e che cosa è discusso",function(){scheda("Colombo a Guanahani")}],["Il gioco","Dieci frasi da discutere in classe",function(){F.go("portale");__VF.apri()}]],
  f:"Gli argomenti sono 119, dalle elementari all\u2019università.",b:[["Scegli la tua classe",function(){F.sec("scuola")}],["Guida per gli insegnanti",function(){location.href="insegnanti.html"}]]},
 musei:{n:"Lavoro in un museo o in una casa editrice",d:"Un tema raccontato, il metodo e i reperti.",p:[["Un tema raccontato","L\u2019arte in dieci capolavori",function(){storia("arte")}],["Il metodo","Fonti, immagini con licenza, dubbi dichiarati",function(){scheda("La cupola di Brunelleschi")}],["I reperti","Oggetti in 3D, manoscritti e fotografie dei musei",function(){F.sec("musei")}]],
  f:"Lo stesso metodo può raccontare una collezione o un catalogo.",b:[["Tutte le fonti",function(){F.sec("fonti")}],["Tutte le storie",function(){F.go("lista")}]]}};
