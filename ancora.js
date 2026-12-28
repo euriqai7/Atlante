@@ -53,7 +53,7 @@ window.__NC={P:P};if(!F||!A||!window.d3)return;
 var H=document.documentElement,D3=d3.geo,ME="gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(" ");
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},num=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,".")};
 var gio=function(p,n){var d=new Date(ut(p.d)+Math.floor(n)*G);return d.getUTCDate()+" "+ME[d.getUTCMonth()]+" "+d.getUTCFullYear()};
-var dopo=function(p,a){return p.z?"lo stesso giorno":a.g>800?"dopo "+Math.floor(a.g/365.25)+" anni e "+Math.floor(a.g%365.25/30.44)+" mesi":"dopo "+num(a.g)+" giorni"};
+var dopo=function(p,a){return p.z?"lo stesso giorno":a.g>800?"dopo "+Math.floor(a.g/365.25)+" anni e "+Math.floor(a.g%365.25/30.44)+" mesi":"dopo "+(a[4]?"":"circa ")+num(a.g)+" giorni"};
 var RM=matchMedia("(prefers-reduced-motion:reduce)");
 var O=document.createElement("div");O.id="nc";O.hidden=true;O.setAttribute("role","dialog");O.setAttribute("aria-modal","true");O.setAttribute("aria-label","Loro non lo sapevano ancora");document.body.appendChild(O);
 var S=null,back=null,raf=0,last=0,cam=[0,0],mio=null,pr=D3.orthographic().clipAngle(90).precision(.5),pt=D3.path().projection(pr);
@@ -124,7 +124,7 @@ var st=document.createElement("style");st.textContent=`
 #fd .nc-tl{grid-column:1/-1;position:relative;overflow:hidden;min-height:190px;padding:20px;border:0;border-radius:22px;background:radial-gradient(circle at 82% 34%,#ffcf7a 0 3px,rgba(255,207,122,.42) 4px,transparent 74px),radial-gradient(circle at 78% 48%,#131c2d 0 118px,#2c3b55 119px,transparent 121px),#0b0b0c;color:#f5f5f7;text-align:left;cursor:pointer;display:flex;align-items:flex-end}#fd .nc-tl span{position:relative;max-width:62%;font:600 22px/1.2 Inter,system-ui,sans-serif;text-shadow:0 1px 8px #000}#fd .nc-tl small{display:block;margin-top:4px;font-weight:400;font-size:15px;color:#d1d1d6}`;document.head.appendChild(st);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ancora]");if(b){e.preventDefault();e.stopPropagation();apri(b.dataset.ancora)}},true);
 Object.assign(window.__NC,{apri:apri,chiudi:chiudi});
-var pe=document.querySelector('#fd [data-p="esplora"]');function metti(){var g=pe.querySelector(".fz-tg");if(!g||pe.querySelector(".nc-tl"))return;var b=document.createElement("button");b.type="button";b.className="nc-tl";b.dataset.ancora="";b.innerHTML="<span>Loro non lo sapevano ancora<small>Quanto tempo ci metteva una notizia ad arrivare?</small></span>";g.appendChild(b)}
+var pe=document.querySelector('#fd [data-p="esplora"]');function metti(){var g=pe.querySelector(".fz-tg");if(!g||pe.querySelector(".nc-tl"))return;var b=document.createElement("button");b.type="button";b.className="nc-tl";b.dataset.ancora="";b.innerHTML="<span>Loro non lo sapevano ancora<small>Quanto tempo ci metteva una notizia ad arrivare?</small></span>";g.insertBefore(b,g.firstChild)}
 if(pe){new MutationObserver(metti).observe(pe,{childList:true});metti()}
 var q=/[?&]ancora(?:=([a-z]+))?(?:&|$)/.exec(location.search);if(q)setTimeout(function(){try{history.replaceState(history.state,"",location.pathname+location.hash)}catch(x){}apri(q[1])},300);
 })();
