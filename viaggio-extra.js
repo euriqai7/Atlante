@@ -10,7 +10,7 @@ if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-e
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
 wait();
 {const cs=document.createElement("script");cs.src="cultura.js?v=1";cs.defer=true;document.head.appendChild(cs)}
-{const pn=document.createElement("script");pn.src="ponte.js?v=1";document.head.appendChild(pn)}
+{const pn=document.createElement("script");pn.src="ponte.js?v=2";document.head.appendChild(pn)}
 
 function init(){
 const V=window.__VT, M=window.__VTMETA;
@@ -79,7 +79,7 @@ document.head.appendChild(st);
  #overlay .era.on,#overlay .mcard.on,#overlay .era:hover,#overlay .mcard:hover{border-color:var(--neo1)!important;box-shadow:0 0 0 1px rgba(77,232,255,.5) inset,0 0 22px rgba(77,232,255,.4)!important}
  #overlay .go{background:linear-gradient(120deg,rgba(77,232,255,.85),rgba(167,123,255,.85))!important;color:#06101f!important;border:0!important;border-radius:16px!important;box-shadow:0 0 26px rgba(77,232,255,.55)!important;font-family:"Space Grotesk",system-ui,sans-serif!important;font-weight:700}
  #overlay input,#overlay select{background:rgba(14,22,38,.7)!important;color:#e9fbff!important;border:1px solid rgba(77,232,255,.35)!important;border-radius:10px!important}
- body.vx-ov #vx-bar,body.vx-dl #vx-bar{display:none}
+ body.vx-ov #vx-bar,body.vx-dl #vx-bar{display:none}body.vx-dl :is(#joy,#trun),body:has(#vx[style*="block"]) :is(#joy,#trun){display:none!important}
  @media (prefers-reduced-motion:reduce){.vxf{animation:none}}`;
  document.head.appendChild(f);
  /* la barra degli strumenti compare solo dentro il mondo, non sulla schermata iniziale */
