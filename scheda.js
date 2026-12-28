@@ -37,6 +37,7 @@ new MutationObserver(ordina).observe(B,{childList:true});ordina();
 var s=document.createElement("style");s.textContent=`
 html.xa #md .mdc{grid-template-columns:minmax(0,1fr)!important;padding-bottom:0}
 #md [hidden]{display:none!important}
+html.xa #md .tr-r{border-radius:16px!important}
 .sc-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}html.xa #md .sc-f button{min-height:44px;padding:0 16px!important;font-size:15px;font-weight:600;background:#1d1d1f!important;border-color:#2c2c2e!important;color:#f5f5f7!important}
 html.xa #md .sc-p{display:block;min-height:44px;margin:0 16px 8px;padding:0!important;border:0!important;background:none!important;color:#64a8ff!important;font:600 16px/1.3 Inter,system-ui,sans-serif!important;text-align:left;cursor:pointer}html.xa #md .cv .sc-p{margin:6px 0 0}
 .sc-s{margin:26px 0 0;padding:16px;border-radius:18px;background:#141416;border:1px solid #2c2c2e}
