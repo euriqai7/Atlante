@@ -39,7 +39,7 @@ var css=`
 .pzl-h h1{position:relative;display:inline-flex;align-items:center;gap:1.4cqw;margin:0!important;padding:.7cqw 4.4cqw!important;font-size:clamp(24px,3.5cqw,66px)!important;line-height:1!important;letter-spacing:-.035em;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .pzl-h h1::before{content:"";position:absolute;inset:-6% 0;border-radius:50%;border:2.5px solid #ffc98a;border-left-color:#fff1dc;border-bottom-color:rgba(255,180,100,.25);box-shadow:0 0 22px rgba(255,160,70,.65),inset 0 0 22px rgba(255,160,70,.25)}
 #fd .pzl-h h1 svg{width:1.55em;height:1.95em;filter:drop-shadow(0 0 12px rgba(255,180,80,.9))}
-.pzl-h p{margin:.7cqw 0 0;font-size:clamp(12px,1.45cqw,26px);white-space:nowrap;font-weight:600;color:#f5f5f7;text-shadow:0 1px 8px #000}
+#fd .pzl-h nav{display:flex;justify-content:center;gap:.7cqw;margin:.8cqw 0 0}#fd .pzl-h nav button{min-height:44px;padding:0 clamp(14px,1.8cqw,30px);border:1.5px solid #7fb2ff;border-radius:99px;background:rgba(6,20,52,.8);color:#f5f5f7;font:600 clamp(15px,1.45cqw,24px)/1 Inter,system-ui,sans-serif;cursor:pointer}#fd .pzl-h nav button:nth-child(2){border-color:#ffc98a}#fd .pzl-h nav button:hover{background:#0f4fb3}
 #fd .pzl-t{position:absolute;z-index:3;border:0;padding:0;border-radius:clamp(14px,1.7cqw,30px);background:#0b1a38;color:#fff;transition:filter .25s,transform .35s cubic-bezier(.2,.8,.2,1);transform:perspective(1100px) var(--r)}
 .pzl-t::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--im) var(--bp)}
 .pzl-t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(3,8,22,0) 40%,rgba(3,8,22,.82));box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 22px rgba(90,160,255,.28)}
@@ -75,7 +75,7 @@ var css=`
 /* telefono: due colonne che scorrono */
 @container portale (max-width:759px){
 .pzl-s{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:74px 20px 26px;position:relative}
-.pzl-h,.pzl-g{position:relative;left:auto;top:auto;grid-column:1/-1}.pzl-h{width:100%}.pzl-h h1{font-size:34px!important;gap:12px;padding:10px 40px!important}.pzl-h p{font-size:15px;margin-top:14px}
+.pzl-h,.pzl-g{position:relative;left:auto;top:auto;grid-column:1/-1}.pzl-h{width:100%}.pzl-h h1{font-size:34px!important;gap:12px;padding:10px 40px!important}#fd .pzl-h nav{gap:8px;margin-top:16px}#fd .pzl-h nav button{padding:0 18px;font-size:16px}
 .pzl-g{width:62%;margin:10px auto 14px}.pzl-h,.pzl-g{order:-2}#fd .pzl-t:is([data-t="12"],[data-t="13"],.q){order:-1}.pzl-t.q span{top:auto;bottom:8%;font-size:14px;gap:5px}.pzl-t.q::after{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(3,8,22,0) 40%,rgba(3,8,22,.86))}
 #fd .pzl-t{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:1.55;transform:none}#fd .pzl-t:is(:hover,:focus-visible){transform:scale(1.02)}
 .pzl-t span{font-size:14px;gap:6px;left:4px;right:4px}.pzl-t i{width:30px;height:30px}#fd .pzl-t svg{width:19px;height:19px}.pzl-f{display:none}.pzl-top{position:absolute}}
@@ -90,7 +90,7 @@ var fatto=false,R3=null;
 function build(){fatto=true;
  var HG='<svg viewBox="0 0 48 60" fill="none" aria-hidden="true"><path d="M8 4h32M8 56h32" stroke="#ffc777" stroke-width="5" stroke-linecap="round"/><path d="M12 7c0 13 9 17 9 23s-9 10-9 23h24c0-13-9-17-9-23s9-10 9-23z" stroke="#ffe7c2" stroke-width="2.200" fill="rgba(255,220,170,.12)"/><path d="M16.500 17c2 5 6 8 7.500 11 1.500-3 5.500-6 7.500-11zM14 52c1-7 6-9 10-12 4 3 9 5 10 12zM23.500 28h1v13h-1z" fill="#ffb347"/></svg>';
  P.innerHTML='<div class="pzl"><div class="pzl-s"><canvas class="pzl-sky" aria-hidden="true"></canvas><div class="pzl-top"><button type="button" data-k="pass" aria-label="Il tuo passaporto">'+SV('<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>')+'</button><button type="button" data-k="cerca" aria-label="Cerca">'+SV('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>')+'</button><button type="button" data-k="off" aria-label="Usa l\u2019Atlante offline">'+SV('<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500a4.300 4.300 0 0 1-.5 8.500M12 12v8M9 17l3 3 3-3"/>')+'</button><button type="button" data-k="via" aria-label="Chiudi il portale">'+SV('<path d="M5 5l14 14M19 5L5 19"/>')+'</button></div>'+
- '<div class="pzl-h"><h1>'+HG+'<span>Viaggio<br>Temporale</span></h1><p>Esplora · Vivi · Impara la storia dell\u2019umanità</p></div>'+
+ '<div class="pzl-h"><h1>'+HG+'<span>Viaggio<br>Temporale</span></h1><nav aria-label="Tre modi di usare l\u2019app"><button type="button" data-k="via">Esplora</button><button type="button" data-k="viaggia">Viaggia</button><button type="button" data-k="scopri">Scopri</button></nav></div>'+
  '<div class="pzl-f" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'+
  '<div class="pzl-g"><div class="pzl-rg r1 die"></div><div class="pzl-rg r2 b die"></div><div class="pzl-gb"></div><div class="pzl-rg r1 fr"></div><div class="pzl-rg r2 b fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
  T.map(function(t,i){var q=t[6],sx=q[0]+q[2]/2<48?-1:q[0]+q[2]/2>52?1:0;return '<button type="button" class="pzl-t'+(t[9].ap?" q":"")+'" data-t="'+i+'" style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%;height:'+q[3]+'%;--r:'+t[7]+';--d:-'+(i*1.3).toFixed(1)+'s;--im:url(&quot;'+es(SF(t[3],800))+'&quot;);--bp:'+(t[4].indexOf("/")<0?t[4]+"/cover":t[4])+';box-shadow:'+lato(sx,t[8]==="o")+'"><span><i>'+SV(t[2])+'</i>'+t[1]+'</span></button>'}).join("")+
@@ -118,7 +118,7 @@ new ResizeObserver(function(){if(fatto&&P.classList.contains("on")){cielo();dise
 function globo(y){try{if(y!=null&&window.__ATLX)__ATLX.setY(y)}catch(e){}if(window.__GX){__GX.open()}}
 var M=function(){return P.querySelector(".pzl-m")};
 P.addEventListener("click",function(ev){if(ev.target===M()){M().hidden=true;return}var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
- var k=b.dataset.k;if(k==="chiudi"){M().hidden=true;return}if(k==="globo")return globo();if(k==="via")return F.go("esplora");if(k==="cerca")return F.go("cerca");if(k==="pass")return F.sec("passaporto");
+ var k=b.dataset.k;if(k==="chiudi"){M().hidden=true;return}if(k==="globo")return globo();if(k==="via")return F.go("esplora");if(k==="viaggia"){M().hidden=false;M().querySelector("a").focus();return}if(k==="scopri")return F.sec("fonti");if(k==="cerca")return F.go("cerca");if(k==="pass")return F.sec("passaporto");
  if(k==="off"){var o=document.querySelector("#off-bar [data-o=info]");if(o)o.click();return}
  var a=T[+b.dataset.t][9];if(a.ap){if(window[a.ap])window[a.ap].apri();return}if(a.gx)return globo(a.y);if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);if(a.mondi){M().hidden=false;M().querySelector("a").focus();return}
  F.sec("arti");if(window.__ARTI)__ARTI.show(a.arte)});

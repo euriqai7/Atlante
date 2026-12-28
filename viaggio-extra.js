@@ -10,6 +10,7 @@ if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-e
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
 wait();
 {const cs=document.createElement("script");cs.src="cultura.js?v=1";cs.defer=true;document.head.appendChild(cs)}
+{const pn=document.createElement("script");pn.src="ponte.js?v=1";document.head.appendChild(pn)}
 
 function init(){
 const V=window.__VT, M=window.__VTMETA;
@@ -108,9 +109,28 @@ function close(){box.style.display="none";try{speechSynthesis.cancel()}catch(e){
 
 /* ---------- barra ---------- */
 const bar=document.createElement("div");bar.id="vx-bar";
-const BTN=[["🎧",T("Visita guidata","Guided tour"),tour],["📝",T("Quiz","Quiz"),quiz],["📖",T("Enciclopedia","Encyclopedia"),enc],["🗺️",T("Ieri e oggi","Then and now"),oggi],["📸",T("Foto","Photo"),foto],["✍️",T("Correggi","Suggest a fix"),correggi],["🌐",EN?"Italiano":"English",()=>{try{localStorage.setItem("vt-lang",EN?"it":"en")}catch(e){};const u=new URL(location.href);u.searchParams.set("lang",EN?"it":"en");location.href=u.toString()}]];
+const BTN=[["🧭",T("Nell'Atlante","In the Atlas"),atl],["🎧",T("Visita guidata","Guided tour"),tour],["📝",T("Quiz","Quiz"),quiz],["📖",T("Enciclopedia","Encyclopedia"),enc],["🗺️",T("Ieri e oggi","Then and now"),oggi],["📸",T("Foto","Photo"),foto],["✍️",T("Correggi","Suggest a fix"),correggi],["🌐",EN?"Italiano":"English",()=>{try{localStorage.setItem("vt-lang",EN?"it":"en")}catch(e){};const u=new URL(location.href);u.searchParams.set("lang",EN?"it":"en");location.href=u.toString()}]];
 for(const [i,t,f] of BTN){const b=document.createElement("button");b.innerHTML=`${i} <span>${t}</span>`;b.title=t;b.onclick=f;bar.appendChild(b)}
 document.body.appendChild(bar);
+
+/* ---------- ponte con l'enciclopedia ---------- */
+/* testi e fonti delle schede arrivano da ponte.js, generato dall'Atlante */
+const PN=()=>window.__PONTE,pw=()=>PN().W[M.id],ptit=x=>EN?PN().EV[x[0]].n2:x[0];
+function atl(){if(!PN())return;const w=pw(),L=w.l.map((x,i)=>({x,i,y:PN().EV[x[0]].y})).sort((a,b)=>a.y-b.y);let qui=w.y==null;
+ const row=o=>`<button class="pn-r" data-i="${o.i}"><b>${PN().anno(o.y,EN)}</b><span>${esc(ptit(o.x))}</span></button>`;
+ const sei=()=>`<div class="pn-q"><b>${PN().anno(w.y,EN)}</b><span>${T("Tu sei qui","You are here")}</span></div>`;
+ let h="";for(const o of L){if(!qui&&o.y>w.y){h+=sei();qui=true}h+=row(o)}if(!qui)h+=sei();
+ show(`<h3>🧭 ${T("Nell'Atlante","In the Atlas")} · ${esc(T(w.n,w.en))}</h3><div class="vx-k">${T("Che cosa è successo prima e dopo questo momento. Tocca una scheda per leggerla.","What happened before and after this moment. Tap a card to read it.")}</div><div class="pn-l">${h}</div><div class="vx-o">${M.id==="africa"?`<a href="./#/sezione/origini"><button>${T("Tutte le origini dell'uomo","All human origins")}</button></a>`:""}<a href="./#/sezione/arti"><button>${T("Musica, danza e arti nella storia","Music, dance and the arts")}</button></a><a href="./#/portale"><button>${T("Apri l'Atlante","Open the Atlas")}</button></a></div>`);
+ box.querySelectorAll(".pn-r").forEach(b=>b.onclick=()=>sch(+b.dataset.i))}
+function sch(i){const x=pw().l[i],e=PN().EV[x[0]];
+ show(`<div class="vx-k">${PN().anno(e.y,EN)}</div><h3>${esc(ptit(x))}</h3><p>${esc(EN?e.d2:e.d)}</p><p class="vx-s">${T("In questo mondo","In this world")}: ${esc(EN?x[2]:x[1])}</p><div class="vx-s">${T("Fonti","Sources")}: ${e.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</div><div class="vx-o"><a href="./?scheda=${encodeURIComponent(x[0])}&da=${M.id}"><button class="ok">${T("Apri la scheda completa","Open the full card")}</button></a><button data-a="l">${T("Prima e dopo","Before and after")}</button></div>`);
+ box.querySelector('[data-a="l"]').onclick=atl}
+{const s=document.createElement("style");s.textContent=".pn-l{display:grid;gap:6px;margin:10px 0}.pn-r,.pn-q{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;width:100%;min-height:46px;padding:9px 14px;border:0;border-radius:12px;background:rgba(77,232,255,.09);color:inherit;font:500 15px/1.35 Inter,system-ui,sans-serif;text-align:left}.pn-r{cursor:pointer}.pn-r:hover,.pn-r:focus-visible{background:rgba(77,232,255,.24)}.pn-l b{color:#4de8ff;font-variant-numeric:tabular-nums}.pn-q{background:#ffcf7a;color:#000}.pn-q b{color:#000}.pn-d{margin:12px 0 0;padding:10px 0 0;border-top:1px solid rgba(77,232,255,.28)}.pn-d p{margin:0 0 7px;font-size:14px;color:#c9d6e2}.pn-d button{margin:0 7px 7px 0;min-height:42px;padding:8px 14px;border:0;border-radius:99px;background:#0071e3;color:#fff;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}";document.head.appendChild(s)}
+/* sotto ogni dialogo: le schede che riguardano quel personaggio */
+{const dl=document.getElementById("dlg");const agg=()=>{if(!PN()||!dl||dl.querySelector(".pn-d"))return;const h=dl.querySelector("h3");if(!h)return;const t=h.textContent.trim(),n=V.NPC.find(n=>n.n===t||tr(n.n)===t),l=n&&pw().p[n.id];if(!l)return;
+ const d=document.createElement("div");d.className="pn-d";d.innerHTML=`<p>${T("Approfondisci nell'enciclopedia","Read more in the encyclopedia")}</p>`+l.map(i=>`<button type="button" data-i="${i}">${esc(ptit(pw().l[i]))}</button>`).join("");
+ d.querySelectorAll("button").forEach(b=>b.onclick=()=>{window.__closeDlg&&window.__closeDlg();sch(+b.dataset.i)});const f=dl.querySelector("form");f?dl.insertBefore(d,f):dl.appendChild(d)};
+ if(dl)new MutationObserver(agg).observe(dl,{childList:true})}
 
 /* ---------- voce ---------- */
 let voiceOn=store.get("voce",true),tourOn=false;
