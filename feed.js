@@ -328,7 +328,7 @@ function salvE(){return saved.map(function(k){return by[k.slice(2)]}).filter(fun
 function rSalvati(){var L=salvE();pg("salvati").innerHTML='<div class="fz-w"><h1>Salvati</h1>'+(L.length?'<p class="fz-sub">'+(L.length===1?"1 scheda":L.length+" schede")+', in ordine di data. Restano su questo dispositivo.</p>'+(L.length>3?'<button type="button" class="fz-pri" data-sg="1" style="margin:0 0 18px">Gioca con i tuoi salvati</button>':"")+L.map(evb).join(""):'<p class="fz-em">Non hai ancora salvato niente. Nelle storie tocca il segnalibro per ritrovare qui una tappa.</p><button type="button" class="fz-pri" data-g="storie">Vai alle storie</button>')+'</div>'}
 
 /* ---------- navigazione ---------- */
-var tab="storie",from="esplora",DK={griglia:1,doppia:1,globo:1,popolo:1};
+var tab="storie",from="esplora",DK={griglia:1,doppia:1,popolo:1};
 var NM={materie:"Materie",arti:"Arti",musei:"Musei",chiedi:"Chiedi",griglia:"Griglia del mondo",confronto:"Confronta",protagonisti:"Protagonisti",popolo:"Vita quotidiana",origini:"Origini","mappa-storica":"Mappe storiche",rete:"Cause",controfattuali:"E se\u2026",scuola:"Scuola",passaporto:"Passaporto",editor:"I tuoi contenuti",fonti:"Fonti",linea:"Linea del tempo",doppia:"Vista doppia",epoche:"Epoche",aree:"Aree",globo:"Globo storico",oggi:"Oggi",viaggi:"Viaggi"};
 function hist(h,rep){try{history[rep?"replaceState":"pushState"]({fd:h},"",location.pathname+location.search.replace(/[?&]s=[^&]*/,"")+"#/"+h)}catch(e){}}
 function go(k,o){o=o||{};H.classList.add("fd","fd-lock");H.classList.remove("fd-sec","fd-dk","fd-intro");var same=tab===k&&!o.force;
