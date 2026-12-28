@@ -1,4 +1,4 @@
-/* Portale: quattordici pannelli attorno al globo. Si apre da Esplora (indirizzo #/portale). */
+/* Portale: quattordici pannelli e quattro strisce (Luci e ombre, Misteri, Vero o falso, Com'era una volta) attorno al globo. Si apre da Esplora (indirizzo #/portale). */
 (function(){
 "use strict";
 var F=window.__FEED,P=document.querySelector('#fd [data-p="portale"]');if(!F||!P)return;
@@ -18,7 +18,11 @@ var T=[
 ["p","Reperti",'<path d="M9 3h6M10 3v3c-3 1.500-5 4-5 7 0 3.500 2.500 6 5 7h4c2.500-1 5-3.500 5-7 0-3-2-5.500-5-7V3M9 21h6M6 11h12"/>',"King Tut Burial Mask (23785641449).jpg","center 28%","Maschera di Tutankhamon, Mark Fischer · CC BY-SA 2.0",[2.800,79.600,21.600,12.400],"rotateY(14deg) rotateZ(-2deg)","o",{sec:"musei"}],
 ["x","Scienza",'<ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',"Open Skies and an Open Dome (iotw2327a).jpg","center 22%","Cupola aperta, CTIO/NOIRLab/NSF/AURA/T. Matsopoulos · CC BY 4.0",[75.600,79.600,21.600,12.400],"rotateY(-14deg) rotateZ(2deg)","b",{sec:"materie"}],
 ["1","Storie",'<rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3.500 7v10M20.500 7v10"/>',"France-000687 - Tapestry - 38-39 (14994772181) (cropped).jpg","center 48%","Arazzo di Bayeux, foto di Dennis G. Jarvis · CC BY-SA 2.0",[26,79.200,23.200,14.400],"rotateY(5deg) rotateZ(-.8deg)","o",{go:"storie"}],
-["2","Scuola",'<path d="M2 9l10-5 10 5-10 5zM6 11.500V16c2 2 10 2 12 0v-4.500M22 9v6"/>','"The School of Athens" by Raffaello Sanzio da Urbino.jpg',"center 62%","Raffaello, La scuola di Atene · Pubblico dominio",[50.800,79.200,23.200,14.400],"rotateY(-5deg) rotateZ(.8deg)","b",{sec:"scuola"}]];
+["2","Scuola",'<path d="M2 9l10-5 10 5-10 5zM6 11.500V16c2 2 10 2 12 0v-4.500M22 9v6"/>','"The School of Athens" by Raffaello Sanzio da Urbino.jpg',"center 62%","Raffaello, La scuola di Atene · Pubblico dominio",[50.800,79.200,23.200,14.400],"rotateY(-5deg) rotateZ(.8deg)","b",{sec:"scuola"}],
+["q1","Luci e ombre",'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h5.500M12 11h8M12 15h7"/>',"Portrait de Picasso, 1908.jpg","center 24%","Picasso nel 1908, autore anonimo · Pubblico dominio",[3.400,93.600,22.600,6],"rotateY(4deg)","o",{ap:"__OMB"}],
+["q2","Misteri",'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.4-1.200.9-1.200 1.900M12 17h.01"/>',"Voynich Manuscript (32).jpg","center 62%","Manoscritto Voynich, Biblioteca Beinecke · Pubblico dominio",[26.900,93.600,22.600,6],"rotateY(2deg)","b",{ap:"__MIS"}],
+["q3","Vero o falso?",'<path d="M3 12.500l3.500 3.500L12 8.500M14.500 9l6 6M20.500 9l-6 6"/>',"Emu 1 - Tidbinbilla.jpg","center 20%","Emù, JJ Harrison · CC BY-SA 4.0",[50.500,93.600,22.600,6],"rotateY(-2deg)","o",{ap:"__VF"}],
+["q4","Com\u2019era una volta",'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 7.500V12l3 2"/>',"Laurentius de Voltolina Vorlesung vor Studenten - Min 1233 - Kupferstichkabinett Berlin.jpg","center 45%","Laurentius de Voltolina, Lezione a Bologna · Pubblico dominio",[74.100,93.600,22.600,6],"rotateY(-4deg)","b",{ap:"__UV"}]];
 var W=[["africa","Africa","100.000 anni fa"],["tebe","Tebe","1250 a.C."],["roma","Roma","80"],["firenze","Firenze","1490"],["nassau","Nassau","1717"],["parigi","Parigi","1789"]];
 /* spessore del pannello: strati sottili verso l'esterno e il basso */
 function lato(sx,o){var a=[],i,c;for(i=1;i<=9;i++){c=i<3?(o?"#ffd9a0":"#bfe0ff"):i<8?(o?"#5b4a3c":"#2b4a78"):(o?"#ffb457":"#4da3ff");a.push((sx*i*.9).toFixed(1)+"px "+(i*1.1).toFixed(1)+"px 0 "+c)}a.push("0 0 0 1.5px "+(o?"#ffe2b8":"#cfe6ff"),"0 16px 44px 4px "+(o?"rgba(255,150,50,.38)":"rgba(50,130,255,.42)"));return a.join(",")}
@@ -41,6 +45,7 @@ var css=`
 .pzl-t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(3,8,22,0) 40%,rgba(3,8,22,.82));box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 22px rgba(90,160,255,.28)}
 #fd .pzl-t:hover,#fd .pzl-t:focus-visible{filter:brightness(1.18);transform:perspective(1100px) var(--r) translateY(-5px) scale(1.03);z-index:5}
 .pzl-t span{position:absolute;z-index:1;left:0;right:0;bottom:8%;display:flex;align-items:center;justify-content:center;gap:.8cqw;font-size:clamp(15px,1.85cqw,32px);font-weight:600;letter-spacing:-.015em;text-shadow:0 1px 3px #000,0 2px 12px #000;white-space:nowrap}
+.pzl-t.q span{top:0;bottom:0;font-size:clamp(14px,1.55cqw,26px)}.pzl-t.q i{width:1.75em;height:1.75em}.pzl-t.q::after{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(3,8,22,.35) 30%,rgba(3,8,22,.72))}
 .pzl-t i{width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:rgba(6,14,34,.72);border:1px solid rgba(150,195,255,.4);flex:0 0 auto}
 #fd .pzl-t svg{width:1.4em;height:1.4em}
 .pzl-g{position:absolute;z-index:2;left:36.6%;top:33%;width:26.800%;aspect-ratio:1}
@@ -71,7 +76,7 @@ var css=`
 @container portale (max-width:759px){
 .pzl-s{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:74px 20px 26px;position:relative}
 .pzl-h,.pzl-g{position:relative;left:auto;top:auto;grid-column:1/-1}.pzl-h{width:100%}.pzl-h h1{font-size:34px!important;gap:12px;padding:10px 40px!important}.pzl-h p{font-size:15px;margin-top:14px}
-.pzl-g{width:62%;margin:10px auto 14px}.pzl-h,.pzl-g{order:-2}#fd .pzl-t:is([data-t="12"],[data-t="13"]){order:-1}
+.pzl-g{width:62%;margin:10px auto 14px}.pzl-h,.pzl-g{order:-2}#fd .pzl-t:is([data-t="12"],[data-t="13"],.q){order:-1}.pzl-t.q span{top:auto;bottom:8%;font-size:14px;gap:5px}.pzl-t.q::after{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(3,8,22,0) 40%,rgba(3,8,22,.86))}
 #fd .pzl-t{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:1.55;transform:none}#fd .pzl-t:is(:hover,:focus-visible){transform:scale(1.02)}
 .pzl-t span{font-size:14px;gap:6px;left:4px;right:4px}.pzl-t i{width:30px;height:30px}#fd .pzl-t svg{width:19px;height:19px}.pzl-f{display:none}.pzl-top{position:absolute}}
 html:not(.an-off) .pzl-t{animation:pzl-b 6s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -88,7 +93,7 @@ function build(){fatto=true;
  '<div class="pzl-h"><h1>'+HG+'<span>Viaggio<br>Temporale</span></h1><p>Esplora · Vivi · Impara la storia dell\u2019umanità</p></div>'+
  '<div class="pzl-f" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'+
  '<div class="pzl-g"><div class="pzl-rg r1 die"></div><div class="pzl-rg r2 b die"></div><div class="pzl-gb"></div><div class="pzl-rg r1 fr"></div><div class="pzl-rg r2 b fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
- T.map(function(t,i){var q=t[6],sx=q[0]+q[2]/2<48?-1:q[0]+q[2]/2>52?1:0;return '<button type="button" class="pzl-t" data-t="'+i+'" style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%;height:'+q[3]+'%;--r:'+t[7]+';--d:-'+(i*1.3).toFixed(1)+'s;--im:url(&quot;'+es(SF(t[3],800))+'&quot;);--bp:'+(t[4].indexOf("/")<0?t[4]+"/cover":t[4])+';box-shadow:'+lato(sx,t[8]==="o")+'"><span><i>'+SV(t[2])+'</i>'+t[1]+'</span></button>'}).join("")+
+ T.map(function(t,i){var q=t[6],sx=q[0]+q[2]/2<48?-1:q[0]+q[2]/2>52?1:0;return '<button type="button" class="pzl-t'+(t[9].ap?" q":"")+'" data-t="'+i+'" style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%;height:'+q[3]+'%;--r:'+t[7]+';--d:-'+(i*1.3).toFixed(1)+'s;--im:url(&quot;'+es(SF(t[3],800))+'&quot;);--bp:'+(t[4].indexOf("/")<0?t[4]+"/cover":t[4])+';box-shadow:'+lato(sx,t[8]==="o")+'"><span><i>'+SV(t[2])+'</i>'+t[1]+'</span></button>'}).join("")+
  '</div><details class="pzl-c"><summary>Crediti delle immagini</summary>'+T.map(function(t){return '<a href="'+F.FP(t[3])+'" target="_blank" rel="noopener">'+t[5]+'</a>'}).join(" · ")+'. Terra: NASA Blue Marble, pubblico dominio.</details></div>'+
  '<div class="pzl-m" hidden role="dialog" aria-modal="true" aria-label="Scegli un mondo"><div><h2>In quale epoca vuoi entrare?</h2>'+W.map(function(w){return '<a href="'+w[0]+'.html">'+w[1]+'<small>'+w[2]+'</small></a>'}).join("")+'<button type="button" data-k="chiudi">Annulla</button></div></div>';
  cielo();terra()}
@@ -115,7 +120,7 @@ var M=function(){return P.querySelector(".pzl-m")};
 P.addEventListener("click",function(ev){if(ev.target===M()){M().hidden=true;return}var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
  var k=b.dataset.k;if(k==="chiudi"){M().hidden=true;return}if(k==="globo")return globo();if(k==="via")return F.go("esplora");if(k==="cerca")return F.go("cerca");if(k==="pass")return F.sec("passaporto");
  if(k==="off"){var o=document.querySelector("#off-bar [data-o=info]");if(o)o.click();return}
- var a=T[+b.dataset.t][9];if(a.gx)return globo(a.y);if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);if(a.mondi){M().hidden=false;M().querySelector("a").focus();return}
+ var a=T[+b.dataset.t][9];if(a.ap){if(window[a.ap])window[a.ap].apri();return}if(a.gx)return globo(a.y);if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);if(a.mondi){M().hidden=false;M().querySelector("a").focus();return}
  F.sec("arti");if(window.__ARTI)__ARTI.show(a.arte)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&fatto&&M()&&!M().hidden)M().hidden=true});
 window.__PORTALE={apri:function(){if(!fatto)build();else M().hidden=true;via()},T:T};

@@ -80,11 +80,14 @@ function mode(m){R.hidden=m!=="home"&&m!=="topic";les.hidden=m!=="les";qz.hidden
 var bk=document.createElement("button");bk.type="button";bk.className="sk-b2";bk.hidden=true;bk.textContent="\u2039 Torna agli argomenti";bk.onclick=function(){if(T)open(T);else home(1)};inn.insertBefore(bk,les);
 function span(t){if(t.x)return"Prima della scrittura";var a=by[t.e[0]],b=by[t.e[t.e.length-1]];return fy(a.y)+" \u2192 "+fy(b.y)}
 function res(t){var z=window.__LEZ&&__LEZ.res(t.k);if(z)return'<em class="st" aria-label="'+z.s+' stelle su 3">'+"\u2605\u2605\u2605".slice(0,z.s)+'<s>'+"\u2605\u2605\u2605".slice(z.s)+"</s></em>";var r=X.P.les["sc."+t.k];return r?'<em class="ok">\u2713 '+r.ok+" su "+r.n+"</em>":'<em>\u203a</em>'}
+/* attività veloci: l'idea per la lezione cambia con il livello; «Luci e ombre» parla anche di abusi, quindi non compare alle elementari */
+function gio(k){var e=k==="el",g=[["vero","__VF","Vero o falso?",e?"Dieci storie: alzate la mano per rispondere":"Dieci miti e fatti veri: votate prima di scoprire le prove"],["volta","__UV","Com\u2019era una volta",e?"La scuola, il medico, la cena: come vivevano i bambini di ieri":"Medico, scuola, viaggio, bagno e cena in quattro epoche"],["mist","__MIS","Misteri",e?"Domande a cui nessuno sa ancora rispondere":"Quante prove ha ogni ipotesi? Per imparare a distinguere"]];if(!e)g.push(["ombre","__OMB","Luci e ombre","Persone ammirate e fatti scomodi: un tema per discutere"]);g=g.filter(function(x){return window[x[1]]});return g.length?'<h4 class="sk-h">Impara giocando</h4><div class="sk-ls">'+g.map(function(x){return '<button type="button" data-'+x[0]+'=""><b>'+x[2]+'</b><small>'+x[3]+'</small><em>\u203a</em></button>'}).join("")+'</div>':""}
 function home(top){T=null;var cz=window.__LEZ&&__LEZ.cur();if(cz&&(cz.i<1||!find(cz.k)))cz=null;var l=lv(),c=cl(),p=PR[l.k];cur.l=l.k;cur.c=c.k;put("vt-sc-l",l.k);put("vt-sc-c",c.k);R.className="sk "+l.k;
  var g=GL[l.k].map(function(k){return X.LES.filter(function(x){return x.k===k})[0]}).filter(Boolean);
  R.innerHTML='<div class="sk-lv" role="tablist" aria-label="Livello">'+L.map(function(x){return '<button type="button" role="tab" data-l="'+x.k+'" aria-selected="'+(x===l)+'">'+x.n+'</button>'}).join("")+'</div><p class="sk-d">'+esc(l.d)+'</p><div class="sk-cl" role="tablist" aria-label="Classe">'+l.c.map(function(x){return '<button type="button" role="tab" data-c="'+x.k+'" aria-selected="'+(x===c)+'">'+esc(x.n)+'</button>'}).join("")+'</div>'+(cz?'<button type="button" class="sk-go" style="margin-bottom:18px" data-r="'+cz.k+'">Riprendi: '+esc(find(cz.k).t)+'</button>':"")+'<div class="sk-ls">'+c.a.map(function(t){return '<button type="button" data-t="'+t.k+'"><b>'+esc(t.t)+'</b><small>'+(c.k==="a"||l.k==="un"?esc(t.m)+" \u00b7 ":"")+span(t)+'</small>'+res(t)+'</button>'}).join("")+'</div>'+
  '<p class="sk-n">'+esc(p[0])+(p[1]?' <a href="'+p[2]+'" target="_blank" rel="noopener">'+esc(p[1])+'</a>':"")+'</p>'+
  (g.length?'<h4 class="sk-h">Lezioni guidate</h4><div class="sk-ls">'+g.map(function(x){return '<button type="button" data-g="'+x.k+'"><b>'+esc(x.t)+'</b><small>'+x.st.length+' tappe, circa '+x.min+' minuti</small><em>\u203a</em></button>'}).join("")+'</div>':"")+
+ gio(l.k)+
  '<h4 class="sk-h">Per la classe</h4><div class="sk-ls"><button type="button" data-a="quiz"><b>Quiz libero</b><small>Domande sempre nuove da tutto l\u2019Atlante</small><em>\u203a</em></button><button type="button" data-a="big"><b>Testo grande per la lavagna</b><small>'+(document.documentElement.classList.contains("classe")?"Acceso":"Spento")+'</small><em></em></button><button type="button" data-a="mat"><b>Storia delle materie</b><small>Come sono nate matematica, scienze, italiano e le altre</small><em>\u203a</em></button></div>';
  mode("home");if(top)up()}
 function up(){if(document.documentElement.classList.contains("fd-sec"))scrollTo(0,0);else S.scrollIntoView()}
@@ -117,6 +120,8 @@ R.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)re
  if(d.a==="big"){document.getElementById("classe").click();return home()}
  if(d.a==="mat"||d.a==="ori"){var id=d.a==="mat"?"materie":"origini";if(F.sec)F.sec(id);else document.getElementById(id).scrollIntoView()}});
 addEventListener("atlante:verso",function(){if(T&&!R.hidden){var y=scrollY;open(T);scrollTo(0,y)}});
+/* le quattro sezioni si caricano dopo questo file */
+if(document.readyState!=="complete")addEventListener("load",function(){if(!T)home()});
 window.__SCUOLA={open:open,home:home,L:L,B:D.B,S:SE,redraw:function(){T?open(T):home()}};
 home();
 })();
