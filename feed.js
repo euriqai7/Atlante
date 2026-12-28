@@ -332,14 +332,14 @@ function rSalvati(){var L=salvE();pg("salvati").innerHTML='<div class="fz-w"><bu
 var tab="storie",from="portale",DK={griglia:1,doppia:1,popolo:1};
 var NM={materie:"Materie",arti:"Arti",musei:"Musei",chiedi:"Chiedi",griglia:"Griglia del mondo",confronto:"Confronta",protagonisti:"Protagonisti",popolo:"Vita quotidiana",origini:"Origini","mappa-storica":"Mappe storiche",rete:"Cause",controfattuali:"E se\u2026",scuola:"Scuola",passaporto:"Passaporto",editor:"I tuoi contenuti",fonti:"Fonti",linea:"Linea del tempo",doppia:"Vista doppia",epoche:"Epoche",aree:"Aree",globo:"Globo storico",oggi:"Oggi",viaggi:"Viaggi"};
 function hist(h,rep){try{history[rep?"replaceState":"pushState"]({fd:h},"",location.pathname+location.search.replace(/[?&]s=[^&]*/,"")+"#/"+h)}catch(e){}}
-function go(k,o){o=o||{};H.classList.add("fd","fd-lock");H.classList.remove("fd-sec","fd-dk","fd-intro");var same=tab===k&&!o.force;
+function go(k,o){o=o||{};var ws=H.classList.contains("fd-sec");H.classList.add("fd","fd-lock");H.classList.remove("fd-sec","fd-dk","fd-intro");var same=tab===k&&!o.force;
  if(k==="lista")rLista();if(k==="tempo"&&pg("tempo")._n!==E.length)rTempo();if(k==="esplora")rEsplora();if(k==="cerca")rCerca();if(k==="salvati")rSalvati();
  if(same&&o.tap)pg(k).scrollTo({top:0,behavior:"smooth"});
  tab=k;[].forEach.call(R.children,function(p){p.classList.toggle("on",p.dataset.p===k)});
  [].forEach.call(T.children,function(b){var on=b.dataset.t===(k==="lista"?"storie":k==="esplora"||k==="salvati"?"portale":k);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(k==="storie"){F.scrollTo({top:cur*F.clientHeight,behavior:"instant"});if(!F.children[cur]._d)draw(cur)}
  if(k==="portale"&&window.__PORTALE)__PORTALE.apri();
- if(k==="tempo")mark();if(!o.nohist&&!same)hist(k)}
+ if(k==="tempo")mark();if(!o.nohist&&(!same||ws))hist(k)}
 /* il testo d'apertura lungo mostra due righe, il resto a richiesta */
 function testa(s){if(s._h)return;s._h=1;var h=s.querySelector("h2"),l=s.querySelector(".lede");if(h)h.classList.add("fz-h");if(!l)return;l.classList.add("fz-h");if(l.textContent.length<150||l.querySelector("button,input,[id]"))return;l.classList.add("fz-cl");var b=document.createElement("button");b.type="button";b.className="fz-al2";b.textContent="Leggi tutto";b.setAttribute("aria-expanded","false");b.onclick=function(){var a=l.classList.toggle("fz-cl");b.textContent=a?"Leggi tutto":"Mostra meno";b.setAttribute("aria-expanded",String(!a))};l.after(b)}
 function sec(id,o){o=o||{};var s=document.getElementById(id);s=s&&s.closest("section.band");if(!s)return;from=tab;[].forEach.call(T.children,function(b){if(b.dataset.t===(s.id==="scuola"?"scuola":from==="cerca"?"cerca":"portale"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
