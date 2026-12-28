@@ -380,7 +380,7 @@ html.mdopen{overflow:hidden}
 <section class="band" id="griglia">
  <div class="in gw">
   <div>
-   <h2>Griglia comparativa</h2>
+   <h2>Griglia del mondo</h2>
    <p class="lede">Ogni punto è un evento, ogni corsia un continente. La linea rossa è l'anno selezionato; la fascia chiara copre quindici anni prima e dopo. Trascina sul righello o usa il cursore; con la rotella sulla griglia fai zoom sul periodo.</p>
    <div class="chart">
     <div class="labs" id="labs"><div>Anno</div></div>
@@ -490,7 +490,7 @@ html.mdopen{overflow:hidden}
 
 <section class="band" id="popolo" style="background:var(--pan)">
  <div class="in">
-  <h2>Storia dal basso: la vita del popolo</h2>
+  <h2>Vita quotidiana</h2>
   <p class="lede">Non solo re, guerre e trattati: come mangiava la gente comune, come si sposava e cresceva i figli, come era organizzata la società, che feste celebrava, che lavoro faceva, dove viveva e quanto viveva. Scegli un'epoca o scorri gli anni; i numeri vengono da Our World in Data, i testi da enciclopedie e studi citati sotto.</p>
   <div class="tabs vtabs" id="vtabs" role="group" aria-label="Epoche"></div>
   <div class="vtop"><div><div class="yy num" id="vyv"></div><input type="range" id="vyr" min="-10000" max="2026" value="1500" aria-label="Anno della vita del popolo"><div id="vera"></div><button id="vsync">Porta all'anno dell'atlante</button></div><div class="vind" id="vind"></div></div>
@@ -573,7 +573,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </style>
 <section class="band" id="confronto">
  <div class="in">
-  <h2>Confronto tra epoche</h2>
+  <h2>Confronta due epoche</h2>
   <p class="lede">Due anni a confronto: popolazione, peso di ogni continente sul totale mondiale, rotte e grandi Stati attivi, eventi registrati nell'intervallo.</p>
   <div class="cmpc">
    <div><label for="ca">Anno A</label><div class="yy num" id="cav"></div><input type="range" id="ca" min="-10000" max="2026"></div>
@@ -730,7 +730,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </style>
 <section class="band glb" id="globo">
  <div class="in">
-  <h2>Globo virtuale: viaggio nel tempo</h2>
+  <h2>Globo storico</h2>
   <p class="lede">Trascina per ruotare, usa la rotella o due dita per uno zoom continuo fino a pochi gradi di superficie, tocca un punto per aprire la scheda. I marcatori mostrano gli eventi degli ultimi cinquant'anni rispetto all'anno scelto; gli strati aggiungono imperi, rotte, energia e popolazione. Oppure gioca: la macchina del tempo ti fa atterrare in un luogo misterioso e tu devi indovinare l'anno.</p>
   <div class="mode" id="gioca"><button id="mexp" aria-pressed="true">Esplora</button><button id="mplay" aria-pressed="false">Gioca: la macchina del tempo</button></div>
   <div class="gg" id="gg">
@@ -769,7 +769,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="rete">
  <div class="in">
-  <h2>La rete delle connessioni</h2>
+  <h2>Cause e conseguenze</h2>
   <p class="lede">Gli eventi dell'Atlante non sono isolati: ognuno ha cause e conseguenze, persone in comune, luoghi e rotte che lo legano ad altri, idee e tecnologie che passano da un continente all'altro. Ogni legame ha una breve spiegazione; quelli tra persone sono ricavati anche dai protagonisti dell'atlante.</p>
   <div class="ctl" id="rtf" aria-label="Dimensioni dei legami"></div>
   <div class="mode" id="rtab"><button data-rv="net" aria-pressed="true">Rete navigabile</button><button data-rv="per" aria-pressed="false">Percorsi guidati</button></div>
@@ -796,7 +796,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </style>
 <section class="band" id="controfattuali">
  <div class="in">
-  <h2>Laboratorio dei controfattuali</h2>
+  <h2>E se fosse andata diversamente?</h2>
   <p class="lede">Che cosa sarebbe cambiato se? Scegli un punto di svolta e un'ipotesi: le barre indicano quanto ogni continente si sarebbe allontanato dalla storia reale nei cinquant'anni seguenti.</p>
   <div class="wtabs" id="wtabs"></div>
   <div class="wi">
@@ -1291,7 +1291,7 @@ body.dmin .sndp{bottom:72px}
 
 <section class="band or" id="origini">
  <div class="in">
-  <h2>Origini dell'uomo: 7 milioni di anni di specie che convivono</h2>
+  <h2>Origini dell'uomo</h2>
   <p class="lede">Non una scala, ma un cespuglio: per lunghi periodi più specie di ominini hanno vissuto nello stesso momento. Ogni barra è una specie, ogni affermazione porta il suo grado di prova. Non presentiamo mai una ricostruzione come se fosse un fatto accertato.</p>
   <div class="orleg" role="list" aria-label="Legenda dei gradi di prova">
    <span role="listitem"><b class="ob g">🟢 DOCUMENTATO</b> prove materiali verificabili (fossili, reperti, DNA, datazioni pubblicate)</span>
@@ -1815,7 +1815,7 @@ pick("sap");O.cur=2e6;setCur(O.cur);
 
 <section class="band hm" id="mappa-storica">
  <div class="in">
-  <h2>Mappa storica: il mondo com'era nell'anno scelto</h2>
+  <h2>Mappe storiche</h2>
   <p class="lede">Una mappa vettoriale navigabile (MapLibre) che cambia con l'anno: strade, confini, città ed edifici di OpenHistoricalMap esistenti in quel momento, i luoghi antichi del gazzetteer Pleiades e gli eventi dell'Atlante. I dati arrivano come tessere vettoriali, un archivio PMTiles e GeoJSON.</p>
   <div class="hmbar">
    <label class="hmy">Anno <input type="range" id="hmr" min="-3000" max="2026" step="1" value="1500" aria-describedby="hmyv"><b id="hmyv" class="num">1500</b></label>
@@ -1835,7 +1835,7 @@ pick("sap");O.cur=2e6;setCur(O.cur);
 </section>
 <section class="band mu" id="musei">
  <div class="in">
-  <h2>Musei e archivi: oggetti 3D, manoscritti, fotografie</h2>
+  <h2>Musei e archivi</h2>
   <p class="lede">Oggetti originali da girare in tre dimensioni, manoscritti da sfogliare pagina per pagina con lo zoom, fotografie d'archivio. Solo materiale con licenza libera (CC0, pubblico dominio, CC BY-SA), caricato direttamente dalle istituzioni che lo custodiscono. Ogni pezzo ha la sua scheda di provenienza.</p>
   <div class="mutabs" role="tablist" aria-label="Collezioni"><button role="tab" class="tw on" aria-selected="true" data-mu="3d">🏛️ Oggetti 3D</button><button role="tab" class="tw" aria-selected="false" data-mu="ms">📜 Manoscritti</button><button role="tab" class="tw" aria-selected="false" data-mu="ph">📷 Archivio fotografico</button></div>
   <div class="mugrid"><div id="mulist" class="mulist" aria-live="polite"></div><div id="muview" class="muview" tabindex="-1"></div></div>
@@ -6655,18 +6655,18 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 <script src="storie.js?v=12" defer></script>
 <script src="perche.js?v=13" defer></script>
 <script src="verso2030.js?v=1" defer></script>
-<script src="feed.js?v=28" defer></script>
+<script src="feed.js?v=29" defer></script>
 <script src="scuola.js?v=16" defer></script>
 <script src="lezione.js?v=5" defer></script>
 <script src="anima.js?v=13" defer></script>
 <script src="notizie.js?v=5" defer></script>
 <script src="portale.js?v=9" defer></script>
-<script src="ombre.js?v=5" defer></script>
+<script src="ombre.js?v=6" defer></script>
 <script src="misteri.js?v=6" defer></script>
 <script src="vero.js?v=7" defer></script>
 <script src="volta.js?v=4" defer></script>
-<script src="cervello.js?v=9" defer></script>
-<script src="ancora.js?v=3" defer></script>
+<script src="cervello.js?v=10" defer></script>
+<script src="ancora.js?v=4" defer></script>
 <script src="inizia.js?v=3" defer></script>
 <script src="offline.js?v=13" defer></script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
