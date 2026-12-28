@@ -2965,7 +2965,7 @@ function renderModal(){const e=E[mdId];if(!e)return;mdb.style.setProperty("--cc"
  </div>
  <div class="mdsec">
   ${medHTML(e)}
-  ${window.__NTZ?__NTZ(e):""}
+  ${window.__OMB?__OMB.ev(e):""}${window.__NTZ?__NTZ(e):""}
   <details open class="pvd"><summary>Reperti, documenti e prove <span class="ct">schede di provenienza</span></summary><div id="mdpv"></div></details>
   <details open><summary>Nello stesso momento altrove <span class="ct">±15 anni</span></summary>${near.length?near.map(([c,a])=>`<h4 style="color:var(--${c.k})">${c.n}</h4>`+mdList(a.slice(0,4),"")).join(""):`<p class="mdmut">Nessun altro evento in archivio in quegli anni.</p>`}</details>
   ${(()=>{const lk=PP.filter(p=>!p.hid&&p.ev.includes(e.id)),al=PP.filter(p=>!p.hid&&!lk.includes(p)&&p.rg===e.rg&&alive(p,e.y));return lk.length||al.length?`<details open><summary>Protagonisti <span class="ct">${e.rg}</span></summary><div class="pchips">${lk.concat(al).map(p=>`<button class="pchip" data-pid="${p.id}"><i style="background:var(--${p.c})"></i><b>${p.n}</b><span>${lk.includes(p)?"coinvolto":"vivo nel "+yTxt(e.y)+", "+(e.y-p.b)+" anni"}</span></button>`).join("")}</div></details>`:""})()}
@@ -3125,7 +3125,7 @@ function renderPerson(){const p=PP[mdId];if(!p)return;mdb.style.setProperty("--c
  const cont=PP.filter(o=>!o.hid&&o.id!==p.id&&o.c!==p.c&&Math.min(pEnd(o),pEnd(p))-Math.max(o.b,p.b)>=15).sort((a,b)=>Math.abs(a.b-p.b)-Math.abs(b.b-p.b)).slice(0,8);
  const mid=Math.round((Math.max(1,p.b)+pEnd(p))/2),age=pEnd(p)-p.b;
  mdb.innerHTML=`<div class="mdh"><div class="mdtags"><span>Protagonista</span><span>${p.rg}</span><span><i class="sw" style="background:${TAX[p.t].c}"></i>${TH[p.t]}</span>${p.ap?"<span>Date approssimate</span>":""}</div><div class="mdtools"><button id="mdexp" aria-pressed="${big}">${big?"Riduci":"Espandi"}</button><button id="mdx" aria-label="Chiudi la scheda">×</button></div></div>
- <div class="mdc"><div class="mdmain"><div class="mdy num">${pLife(p)}</div><h2 id="mdt">${p.n}</h2><p class="mdrole">${p.role}</p><p class="mdd">${p.bio}</p>
+ <div class="mdc"><div class="mdmain"><div class="mdy num">${pLife(p)}</div><h2 id="mdt">${p.n}</h2><p class="mdrole">${p.role}</p><p class="mdd">${p.bio}</p>${window.__OMB?__OMB.pp(p.n):""}
   <dl class="mdmeta"><div><dt>${p.d==null?"Età oggi":"Età alla morte"}</dt><dd>${p.ap?"circa ":""}${age} anni</dd></div><div><dt>Area</dt><dd>${p.rg}</dd></div><div><dt>Mondo a metà della sua vita</dt><dd>${fmt(wpop(mid))} di persone, nel ${yTxt(mid)}</dd></div></dl>
   <div class="mdacts"><button id="pyear">Porta l'atlante al ${yTxt(Math.max(1,mid))}</button><button id="pglobe">Vedi sul globo</button></div></div>
   <div class="mdside">${locator({la:p.la,lo:p.lo,c:p.c,y:Math.max(1,mid)})}<p class="mdcap">Il punto segna il luogo principale della sua vita; imperi e rotte sono quelli attivi nel ${yTxt(Math.max(1,mid))}.</p></div></div>
@@ -6632,6 +6632,7 @@ let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hos
 <script src="anima.js?v=13" defer></script>
 <script src="notizie.js?v=4" defer></script>
 <script src="portale.js?v=5" defer></script>
+<script src="ombre.js?v=1" defer></script>
 <script src="offline.js?v=10" defer></script>
 <div id="pwa" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:480px;margin:auto;background:#10162b;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 'Source Sans 3',system-ui,sans-serif;display:flex;gap:12px;align-items:center">
 <img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">
