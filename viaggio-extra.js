@@ -10,7 +10,7 @@ if(EN&&!window.__VTEN){const e=document.createElement("script");e.src="viaggio-e
 function wait(){ if(window.__VT&&window.__VTMETA) init(); else setTimeout(wait,300); }
 wait();
 {const cs=document.createElement("script");cs.src="cultura.js?v=1";cs.defer=true;document.head.appendChild(cs)}
-{const pn=document.createElement("script");pn.src="ponte.js?v=2";document.head.appendChild(pn)}
+{const pn=document.createElement("script");pn.src="ponte.js?v=3";document.head.appendChild(pn)}
 
 function init(){
 const V=window.__VT, M=window.__VTMETA;
@@ -119,7 +119,7 @@ const PN=()=>window.__PONTE,pw=()=>PN().W[M.id],ptit=x=>EN?PN().EV[x[0]].n2:x[0]
 function atl(){if(!PN())return;const w=pw(),L=w.l.map((x,i)=>({x,i,y:PN().EV[x[0]].y})).sort((a,b)=>a.y-b.y);let qui=w.y==null;
  const row=o=>`<button class="pn-r" data-i="${o.i}"><b>${PN().anno(o.y,EN)}</b><span>${esc(ptit(o.x))}</span></button>`;
  const sei=()=>`<div class="pn-q"><b>${PN().anno(w.y,EN)}</b><span>${T("Tu sei qui","You are here")}</span></div>`;
- let h="";for(const o of L){if(!qui&&o.y>w.y){h+=sei();qui=true}h+=row(o)}if(!qui)h+=sei();
+ let h="";for(const o of L){if(!qui&&w.q==null&&o.y>w.y){h+=sei();qui=true}h+=row(o);if(o.i===w.q){h+=sei();qui=true}}if(!qui)h+=sei();
  show(`<h3>🧭 ${T("Nell'Atlante","In the Atlas")} · ${esc(T(w.n,w.en))}</h3><div class="vx-k">${T("Che cosa è successo prima e dopo questo momento. Tocca una scheda per leggerla.","What happened before and after this moment. Tap a card to read it.")}</div><div class="pn-l">${h}</div><div class="vx-o">${M.id==="africa"?`<a href="./#/sezione/origini"><button>${T("Tutte le origini dell'uomo","All human origins")}</button></a>`:""}<a href="./#/sezione/arti"><button>${T("Musica, danza e arti nella storia","Music, dance and the arts")}</button></a><a href="./#/portale"><button>${T("Apri l'Atlante","Open the Atlas")}</button></a></div>`);
  box.querySelectorAll(".pn-r").forEach(b=>b.onclick=()=>sch(+b.dataset.i))}
 function sch(i){const x=pw().l[i],e=PN().EV[x[0]];
