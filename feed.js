@@ -362,7 +362,7 @@ if(dl){var dp=Math.max(0,Math.min(ST[cur].e.length,+(dl[2]||0)));F.children[cur]
 if(h0.indexOf("/sezione/")===0)sec(h0.slice(9),{nohist:1});
 else if(h0[0]==="/"&&pg(h0.slice(1))){go(h0.slice(1),{nohist:1,force:1})}
 else if(h0&&document.getElementById(h0)&&document.getElementById(h0).closest("section.band"))sec(h0,{nohist:1});
-else if(!dl&&!get("vt-visto",0)&&!/[?&]inizia/.test(location.search))intro();
+else if(!dl&&!get("vt-visto",0)&&!/[?&](inizia|ancora)/.test(location.search))intro();
 else{var c0=dl?"storie":CASA;go(c0,{nohist:1,force:1});hist(c0,true)}
 H.classList.remove("fd-boot");
 })();

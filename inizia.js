@@ -35,7 +35,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!O.hidden){e.stopPropagation();nascondi();K=null}else if(e.key==="Tab"&&!O.hidden){var L=[].slice.call(O.querySelectorAll("button,a,summary")).filter(function(x){return x.offsetParent}),a=document.activeElement;if(e.shiftKey&&(a===L[0]||!O.contains(a))){e.preventDefault();L[L.length-1].focus()}else if(!e.shiftKey&&a===L[L.length-1]){e.preventDefault();L[0].focus()}}},true);
 var st=document.createElement("style");st.textContent=`
 html.in-on{--fdh:calc(84px + env(safe-area-inset-bottom,0px))!important}
-html.in-on body :is(#om,#mi,#vf,#uv,#md){bottom:var(--fdh)!important}
+html.in-on body :is(#om,#mi,#vf,#uv,#nc,#md){bottom:var(--fdh)!important}
 html.in-on body #md .mdbox{max-height:100%!important}
 #in{position:fixed;inset:0;z-index:2147483000;background:#000;color:#f5f5f7;overflow-y:auto;font:400 19px/1.5 Inter,system-ui,sans-serif}#in[hidden],#in-b[hidden]{display:none!important}
 #in .in-w{max-width:1080px;min-height:100%;box-sizing:border-box;margin:0 auto;padding:clamp(20px,6vh,72px) 20px 28px;position:relative}
