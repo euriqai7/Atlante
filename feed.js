@@ -289,7 +289,7 @@ function tl(k,t,s,cls){return '<button type="button" class="fz-tl '+(cls||"")+'"
 function rw(L){return '<div class="fz-rw">'+L.filter(function(x){return x[0][0]!=="#"||document.getElementById(x[0].slice(1))}).map(function(x){return '<button type="button" data-x="'+x[0]+'"><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span>'+ic("next")+'</button>'}).join("")+'</div>'}
 function rEsplora(){var p=pg("esplora");if(p._d)return;p._d=1;p.innerHTML='<div class="fz-w"><h1>Esplora</h1><p class="fz-sub">Scegli da dove partire.</p><div class="fz-tg">'+tl("portale","Il Portale","Tutto l\u2019Atlante attorno al globo","fz-big")+tl("globo","Globo storico","I confini del mondo, anno per anno","fz-big")+tl("scuola","Scuola","Argomenti per classe","fz-big")+tl("arti","Arti","Musica, danza, cinema")+tl("musei","Musei","Reperti e collezioni")+'</div>'+
  '<h2 class="fz-gt">Confronta e approfondisci</h2>'+rw([["#chiedi","Chiedi all\u2019Atlante","Una domanda, una risposta con le fonti"],["#griglia","Griglia del mondo","Cinque continenti, stesso anno"],["#confronto","Confronta due epoche"],["#protagonisti","Protagonisti","Chi viveva quando"],["#popolo","Vita quotidiana"],["#origini","Origini dell\u2019uomo"],["#mappa-storica","Mappe storiche"],["#rete","Cause e conseguenze"],["#controfattuali","E se fosse andata diversamente?"]])+
- '<h2 class="fz-gt">Altro</h2>'+rw([["#materie","Storia delle materie"],["#passaporto","Il tuo passaporto"],["#editor","I tuoi contenuti"],["#fonti","Tutte le fonti"],["off","Usa l\u2019Atlante offline"],["apri","Rivedi l\u2019apertura delle Storie"],["intro","Rivedi la presentazione"],["tutto","Versione completa","Tutte le sezioni in una pagina"]])+
+ '<h2 class="fz-gt">Altro</h2>'+rw([["inizia","Chi sei?","Tre percorsi di tre minuti"],["#materie","Storia delle materie"],["#passaporto","Il tuo passaporto"],["#editor","I tuoi contenuti"],["#fonti","Tutte le fonti"],["off","Usa l\u2019Atlante offline"],["apri","Rivedi l\u2019apertura delle Storie"],["intro","Rivedi la presentazione"],["tutto","Versione completa","Tutte le sezioni in una pagina"]])+
  '<details class="fz-cz"><summary>Crediti delle immagini</summary>'+HC.map(function(c){return '<a href="'+FP(HI[c[1]])+'" target="_blank" rel="noopener">'+c[0]+'</a>'}).join(" · ")+'. Le immagini delle storie hanno il credito sotto ogni tappa. <a href="crediti.html">Altri crediti</a> · <a href="privacy.html">Privacy</a></details></div>'}
 
 /* ---------- cerca ---------- */
@@ -333,7 +333,7 @@ var BK=document.createElement("button");BK.type="button";BK.textContent="\u2039 
 function intro(){H.classList.add("fd","fd-intro");H.classList.remove("fd-lock","fd-sec");scrollTo(0,0);dispatchEvent(new Event("resize"))}
 /* prima schermata: il Portale. Per tornare alle Storie basta scrivere "storie" qui */
 var CASA="portale";
-function enter(){put("vt-visto",1);go(CASA,{force:1})}
+function enter(){var p=!get("vt-visto",0);put("vt-visto",1);go(CASA,{force:1});if(p&&window.__IN)__IN.apri()}
 EN.onclick=enter;
 var sk=document.querySelector("#xdr .xs-skip");if(sk)sk.addEventListener("click",function(e){if(H.classList.contains("fd-intro")){e.stopImmediatePropagation();enter()}},true);
 T.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var x=H.classList.contains("fd-sec");go(b.dataset.t,{tap:!x})}});
@@ -346,7 +346,7 @@ R.addEventListener("click",function(e){if(e.target.closest(".fz-feed"))return;va
  if(d.ask!=null){sec("chiedi");var t=document.getElementById("askq");if(t){t.value=d.ask;document.getElementById("askgo").click()}return}
  var x=d.x;if(!x)return;if(x==="globo"||x==="cosmo"){if(window.__GX){__GX.open();if(x==="cosmo")setTimeout(function(){var c=document.querySelector('#gx-md [data-m="cosmo"]');if(c)c.click()},900)}return}
  if(x==="portale")return go("portale");if(x==="off"){var ob=document.querySelector("#off-bar [data-o=info]");if(ob)ob.click();return}
- if(x==="apri")return window.__ANIMA&&__ANIMA.apri();if(x==="intro")return intro();if(x==="tutto")return full();sec(x.replace("#",""))});
+ if(x==="apri")return window.__ANIMA&&__ANIMA.apri();if(x==="intro")return intro();if(x==="inizia")return window.__IN&&__IN.apri();if(x==="tutto")return full();sec(x.replace("#",""))});
 /* i pulsanti che portavano a un punto della pagina unica ora aprono quella sezione */
 var siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){if(H.classList.contains("fd")&&!H.classList.contains("fd-intro")){var s=this.closest&&this.closest("section.band");if(s&&!s.classList.contains("fd-on"))sec(s.id)}return siv.apply(this,arguments)};
 document.addEventListener("click",function(e){if(!H.classList.contains("fd"))return;var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var el=document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));if(el&&el.closest("section.band")){e.preventDefault();sec(el.id);if(!el.matches("section"))siv.call(el)}},true);
@@ -362,7 +362,7 @@ if(dl){var dp=Math.max(0,Math.min(ST[cur].e.length,+(dl[2]||0)));F.children[cur]
 if(h0.indexOf("/sezione/")===0)sec(h0.slice(9),{nohist:1});
 else if(h0[0]==="/"&&pg(h0.slice(1))){go(h0.slice(1),{nohist:1,force:1})}
 else if(h0&&document.getElementById(h0)&&document.getElementById(h0).closest("section.band"))sec(h0,{nohist:1});
-else if(!dl&&!get("vt-visto",0))intro();
+else if(!dl&&!get("vt-visto",0)&&!/[?&]inizia/.test(location.search))intro();
 else{var c0=dl?"storie":CASA;go(c0,{nohist:1,force:1});hist(c0,true)}
 H.classList.remove("fd-boot");
 })();
