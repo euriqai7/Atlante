@@ -253,8 +253,15 @@ function paint(){
  tex.needsUpdate=true;
  msg.hidden=ok;if(!ok)msg.textContent=B&&!B.has(Y)?"Carico i confini…":"Nessun confine disponibile per questo anno.";
  if(MODE==="legami"){clearLabs();return}
- labels(ok);events();
+ labels(ok);events();vaiPin();
 }
+/* "Vedi sul globo": porta il globo grande sul luogo e sull'anno di un fatto o di una persona */
+let vaiE=null;
+function vaiPin(){if(!vaiE)return;const p=v3(vaiE.la,vaiE.lo,1.016),s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:0xffffff,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));s.scale.set(.14,.14,1);s.position.copy(p);s.renderOrder=8;s.raycast=()=>{};pins.add(s);
+ const m=new T.Mesh(new T.SphereGeometry(.016,16,12),new T.MeshBasicMaterial({color:0xffffff}));m.position.copy(p);if(vaiE.id!=null)m.userData.e=vaiE;pins.add(m)}
+function vai(e){if(!e||e.la==null)return;window.__GX.open();if(!built)return;MODE="confini";cnMode();if(cosmo){sc.remove(cosmo);cosmo=null}ov.querySelectorAll("#gx-md button").forEach(x=>x.classList.toggle("on",x.dataset.m==="confini"));
+ vaiE=e;const mob=innerWidth<700;yaw=-(Math.PI/2)-e.lo*Math.PI/180;pitch=Math.max(-1.2,Math.min(1.2,e.la*Math.PI/180-(mob?.22:0)));dist=mob?3.7:2.7;vy=0;setYear(e.y,"app");
+ const I=$("#gx-i");I.hidden=false;I.innerHTML=`<h3>${esc(e.n)}</h3><p><b>${esc(e.yt||fy(e.y))}</b></p><p>${esc(e.d||"")}</p>${e.y<-3500?'<p style="opacity:.75">Il globo comincia dal 3500 a.C.: il punto indica solo il luogo.</p>':""}${e.id!=null?'<button type="button" id="gx-open">Torna alla scheda</button>':""}`;const b=$("#gx-open");if(b)b.onclick=()=>{close();const a=A();a&&a.openModal&&a.openModal(e.id)}}
 function sched(){clearTimeout(tmr);tmr=setTimeout(paint,play?0:140)}
 function mkLabel(txt,big){const c=document.createElement("canvas"),g=c.getContext("2d"),f=big?40:30,font=`700 ${f}px "Space Grotesk",Inter,system-ui,sans-serif`;g.font=font;
  const w=Math.ceil(g.measureText(txt).width)+16;c.width=w;c.height=f+12;g.font=font;g.lineJoin="round";g.lineWidth=7;g.strokeStyle="rgba(3,8,18,.85)";g.strokeText(txt,8,f*.86+4);g.fillStyle="#f2fdff";g.fillText(txt,8,f*.86+4);
@@ -341,10 +348,10 @@ function open(){ov.hidden=false;document.documentElement.style.overflow="hidden"
  /* guarda verso l'Europa e il Mediterraneo */
  yaw=-(Math.PI/2)-15*Math.PI/180;pitch=.6;dist=innerWidth<700?4.6:3.35;
  setYear(y,"app");paint();run=true;size();loop()}
-function close(){ov.hidden=true;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
+function close(){ov.hidden=true;vaiE=null;run=false;document.documentElement.style.overflow="";if(play){clearInterval(play);play=null;$("#gx-pl").textContent="▶"}}
 $("#gx-x").onclick=close;
 document.addEventListener("keydown",e=>{if(ov.hidden)return;if(e.key==="Escape")close();if(MODE==="legami")return;if(e.key==="ArrowRight")setYear(Y+(e.shiftKey?100:10));if(e.key==="ArrowLeft")setYear(Y-(e.shiftKey?100:10))});
-window.__GX={open(){if(MODE==="legami"){MODE="confini";cnMode();$("#gx-i").hidden=true;ov.querySelectorAll("#gx-md button").forEach(x=>x.classList.toggle("on",x.dataset.m==="confini"))}open()},close,legami:legamiApri,viaggi:VG,viaggio(i){open();setTimeout(()=>{const b=document.querySelector('#gx-md [data-m="viaggi"]');if(b)b.click();vgSel=i;const p=VG[i].p;setYear(p[p.length-1][3],"app");vgFocus();vgDraw();vgPanel()},900)},pickAt:(x,y)=>{ray({clientX:x,clientY:y});const ll=hitLL();return{ll,r:ll&&window.BORD?(BORD.at(ll[0],ll[1],Y)||{}).n:null,hits:rc.intersectObject(earth).length}}};
+window.__GX={open(){if(MODE==="legami"){MODE="confini";cnMode();$("#gx-i").hidden=true;ov.querySelectorAll("#gx-md button").forEach(x=>x.classList.toggle("on",x.dataset.m==="confini"))}open()},close,legami:legamiApri,vai,viaggi:VG,viaggio(i){open();setTimeout(()=>{const b=document.querySelector('#gx-md [data-m="viaggi"]');if(b)b.click();vgSel=i;const p=VG[i].p;setYear(p[p.length-1][3],"app");vgFocus();vgDraw();vgPanel()},900)},pickAt:(x,y)=>{ray({clientX:x,clientY:y});const ll=hitLL();return{ll,r:ll&&window.BORD?(BORD.at(ll[0],ll[1],Y)||{}).n:null,hits:rc.intersectObject(earth).length}}};
 /* pulsante nell'intestazione, accanto a «Volo nel tempo 4D» */
 function addBtn(){if(document.getElementById("gxbtn"))return;const ref=document.getElementById("heroflt")||document.getElementById("wdbtn");if(!ref)return;
  const b=document.createElement("button");b.id="gxbtn";b.type="button";b.className=ref.className;b.textContent="🌍 Globo storico";b.onclick=open;ref.parentNode.insertBefore(b,ref);

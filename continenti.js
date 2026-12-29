@@ -63,7 +63,7 @@ oc:{n:"Oceania",t:"Oceania, tutta la storia.",s:"Navigatori, isole, colonie e di
  ["Nazioni e bombe",1901,1959,"Nuovi Stati, due guerre mondiali, test nucleari."],
  ["Indipendenze e diritti",1960,9999,"Isole libere, terre restituite, mare che sale."]],
  st:["oceania","pacifico","australia","terrare"],
- m:"Resta il continente con meno schede. Da raccontare: i popoli aborigeni prima di Budj Bim, la Papua indonesiana, Tahiti, Tuvalu e Kiribati, la musica e i libri del Pacifico."}};
+ m:"Resta il continente con meno schede. Da raccontare: Tahiti, Tuvalu e Kiribati, la musica del Pacifico, la vita di ogni giorno nelle isole."}};
 window.__CT={C:C};if(!A||!F||!window.d3)return;
 var H=document.documentElement,D3=d3.geo,COL={nord:"#ffcf7a",ovest:"#4fd78a",centro:"#c58bff",est:"#64b5ff",sud:"#ff8a5c",aus:"#ffcf7a",nz:"#64b5ff",isole:"#4fd78a"};
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},fy=function(y){return y<0?-y+" a.C.":String(y)},cv=function(y){return y<0?-y+" a.C.":String(y)};

@@ -92,8 +92,11 @@ bx.className="gl-al";fl.textContent="Volo nel tempo";bx.append(fl,gi);tu.parentN
 var gl=$("glay");x.appendChild(det("Livelli e filtri",[$("gl4"),$("ilg")]));x.appendChild(det("Imperi e rotte di quest\u2019anno",[gl]));
 g.querySelectorAll(".mapnote:not([hidden])").forEach(function(n){if(n.id!=="ggcap")x.parentNode.appendChild(n)});
 $("vglobe").textContent="Globo";$("vgoo").textContent="Google Maps";
+g.classList.add("solo-g");window.__GIOCA=function(){g.classList.add("gm");if(window.__FEED&&__FEED.sec)__FEED.sec("gioca");if(pl.getAttribute("aria-pressed")!=="true")pl.click();dispatchEvent(new Event("resize"))};
+document.addEventListener("click",function(e){var a=e.target.closest('a[href="#gioca"]');if(a){e.preventDefault();e.stopPropagation();__GIOCA()}},true);
 function m(){mo.hidden=pl.getAttribute("aria-pressed")!=="true"}new MutationObserver(m).observe(pl,{attributes:true});m();
 var s=document.createElement("style");s.textContent=`
+#globo.solo-g:not(.gm){display:none!important}#globo.gm :is(#gioca,.vsw,#ilg,#gexp,.mapnote,#gview){display:none!important}
 #gioca[hidden]{display:none!important}#globo .vsw{gap:0;width:max-content;max-width:100%;padding:4px;border-radius:14px;background:#1c1c1e}#globo .vsw button{min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:11px!important;background:none!important;color:#c7c7cc!important;font:600 16px Inter,system-ui,sans-serif!important;white-space:nowrap}#globo .vsw button[aria-pressed=true]{background:#f5f5f7!important;color:#000!important}
 #globo .gl-al{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}#globo .gl-al button{min-height:50px!important;padding:6px 12px!important;border:0!important;border-radius:16px!important;background:#1c1c1e!important;color:#f5f5f7!important;font:600 16px/1.25 Inter,system-ui,sans-serif!important}
 #globo #gexp .gbox{border:0;border-radius:18px;background:#121214}#globo .gleft{gap:14px}#globo #gy{width:100%;height:40px}`;document.head.appendChild(s)})();
