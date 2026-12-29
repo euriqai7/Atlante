@@ -3055,7 +3055,7 @@ const dro=new ResizeObserver(dSize);dro.observe(dc);
 
 /* Scheda di dettaglio a comparsa */
 const md=$("#md"),mdb=$("#mdb");let mdId=null,mdBack=null,LANDP=null,mdKind="e";
-const isApprox=e=>/Intorno|circa|Almeno|tradizionale/i.test(e.d);
+const isApprox=e=>{const f=FC[e.n]||FC[e.name]||FC[e.t];return f&&f.d?/intorno|circa|almeno|tradizion|verso|forse|discuss|probabil/i.test(f.d):/Intorno|circa|Almeno|tradizionale/i.test(e.d)};
 const eraOf=y=>(ERA.find(r=>y>=r[0]&&y<r[1])||ERA[ERA.length-1]);
 const angD=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*Math.asin(Math.min(1,Math.sqrt(x)))/r};
 function landPath(){if(LANDP)return LANDP;const f=typeof realLand==="function"?realLand():null;

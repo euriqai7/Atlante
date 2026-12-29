@@ -1,4 +1,4 @@
-const V="atlante-v236";
+const V="atlante-v237";
 const DATI="atlante-dati-1";    // confini storici: restano dopo un aggiornamento
 const MEDIA="atlante-media-2";  // immagini del pacchetto offline: restano dopo un aggiornamento
 const VISTE="atlante-viste-1";  // immagini e modelli visti navigando: poche, le ultime
