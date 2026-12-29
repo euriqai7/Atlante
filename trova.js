@@ -16,12 +16,12 @@ function esiste(w){for(var v in VO)if(v.indexOf(w)===0)return true;return w.leng
 /* come suona: ghandi e gandhi, voinich e voynich, tutankamon e tutankhamon */
 function suono(w){return w.replace(/ph/g,"f").replace(/h/g,"").replace(/[kq]/g,"c").replace(/[yj]/g,"i").replace(/w/g,"v").replace(/(.)\1/g,"$1")}
 function vicina(w){if(w.length<4||/\d/.test(w))return null;var m=w.length>6?2:1,b=null,bs=99,sw=suono(w);for(var v in VO){if(v.length<3)continue;var d=suono(v)===sw?.4:dist(w,v,m);if(d<=m){var s=d*10-VO[v]-(v[0]===w[0]?3:0);if(s<bs){bs=s;b=v}}}return b}
-function corr(q){idx();var c=false,l=parole(q).map(function(w){if(esiste(w))return w;var v=vicina(w);if(v){c=true;return v}return w});return{p:l.filter(function(w,i){return l.indexOf(w)===i}),c:c}}
+function corr(q){idx();var c=false,inc={},l=parole(q).map(function(w){if(esiste(w))return w;var v=vicina(w);if(v){c=true;if(suono(v)!==suono(w))inc[v]=1;return v}return w});return{p:l.filter(function(w,i){return l.indexOf(w)===i}),c:c,inc:inc}}
 function punti(x,w){var a=" "+w;if(x.n.indexOf(a+" ")>=0)return 7;if(x.n.indexOf(a)>=0)return 6;if(w.length>3&&x.n.indexOf(w)>=0)return 4;if(x.i.indexOf(a+" ")>=0)return 5;if(x.i.indexOf(a)>=0&&w.length>3)return 3;if(x.t.indexOf(a+" ")>=0)return 1.5;if(x.t.indexOf(a)>=0)return 1;return w.length>4&&x.t.indexOf(w)>=0?.5:0}
 /* L = eventi, simili = vero se nessun evento ha tutte le parole */
 function trova(q,f){var k=corr(q),ws=k.p,o=[],r=[];if(!ws.length)return{L:[],p:ws,c:false,simili:false};
- var raro={};ws.forEach(function(w){var c=0,a=" "+w+" ";D.forEach(function(x){if(x.n.indexOf(a)>=0)c++});raro[w]=w.length>3&&c<=7});
- D.forEach(function(x){if(f&&!f(x.e))return;var s=0,n=0,g=0;ws.forEach(function(w){var p=punti(x,w);if(p){s+=p;n++;if(raro[w]&&p>=5)g+=p;else if(w.length>5&&p===1.5)g+=1}});if(n===ws.length)o.push([s,x.e]);else if(g)r.push([g,x.e])});
+ var raro={};ws.forEach(function(w){var c=0,a=" "+w+" ";D.forEach(function(x){if(x.n.indexOf(a)>=0)c++});raro[w]=w.length>3&&c<=7&&!k.inc[w]});
+ D.forEach(function(x){if(f&&!f(x.e))return;var s=0,n=0,g=0;ws.forEach(function(w){var p=punti(x,w);if(p){s+=p;n++;if(raro[w]&&p>=5)g+=p;else if(w.length>5&&p===1.5&&!k.inc[w])g+=1}});if(n===ws.length)o.push([s,x.e]);else if(g)r.push([g,x.e])});
  var or=function(a,b){return b[0]-a[0]||a[1].y-b[1].y},si=!o.length,l;o.sort(or);r.sort(or);
  /* pochi risultati precisi: aggiunge quelli che hanno nel titolo il nome cercato */
  l=si?r.slice(0,8):o.length<4&&ws.length>1?o.concat(r.filter(function(z){return z[0]>=5}).slice(0,6)):o;
