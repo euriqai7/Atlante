@@ -44,7 +44,7 @@ var CV={
   return L.length?'<h2 class="fz-gt">Luci, misteri e curiosit\u00e0</h2><div class="cv cv-c"><div class="cv-l">'+L.slice(0,6).map(function(o){return riga(o)}).join("")+'</div></div>':""},
  N:idx,DI:DI};
 window.__CV=CV;
-function su(){return[["om","__OMB"],["mi","__MIS"],["vf","__VF"],["uv","__UV"],["nc","__NC"],["ct","__CT"]].filter(function(x){var o=document.getElementById(x[0]);return o&&!o.hidden}).map(function(x){return window[x[1]]})[0]}
+function su(){return[["om","__OMB"],["mi","__MIS"],["vf","__VF"],["uv","__UV"],["nc","__NC"],["ct","__CT"],["ap","__AP"]].filter(function(x){var o=document.getElementById(x[0]);return o&&!o.hidden}).map(function(x){return window[x[1]]})[0]}
 function vai(f){var a=su();if(a&&a.chiudi)a.chiudi(f);else f()}
 function modale(f){var x=document.getElementById("mdx"),a=document.documentElement.classList.contains("mdopen"),h=history.state&&history.state.md;if(x&&a)x.click();if(!f)return;if(a&&h)setTimeout(f,140);else f()}
 function apri(id,b){idx();var o=BY[id];if(!o)return;var k=o.k;
