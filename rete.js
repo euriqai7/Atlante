@@ -2,7 +2,7 @@
    I "perché" con le fonti arrivano da perche.js, gli altri legami dalla rete dell'Atlante (LNK). */
 (function(){"use strict";
 var A=window.__ATL,F=window.__FEED,S=document.getElementById("rete");if(!A||!F||!S||!window.__PERCHE)return;
-var P=window.__PERCHE.P,L=window.LNK||[],CC={eu:"#64b5ff",am:"#ff8a5c",as:"#ffcf7a",af:"#4fd78a",oc:"#c58bff"},TI={per:"Stesse persone",rot:"Stessi luoghi e scambi",ide:"Stesse idee",sto:"Contesto storico"},LF=window.__PERCHE.LF||{};
+var P=window.__PERCHE.P,L=window.LNK||[],CC={eu:"#64b5ff",am:"#ff8a5c",as:"#ffcf7a",af:"#4fd78a",oc:"#c58bff"},TI={per:"Stesse persone",rot:"Stessi luoghi e scambi",ide:"Stesse idee",sto:"Contesto storico"},LF=window.__PERCHE.LF||{},FI=window.__FILI||{};
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},fy=function(y){return y<0?-y+" a.C.":String(y)},nz=function(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['\u2019]/g," ")};
 var by={},EF={};A.E.forEach(function(e){if(!e.hid)by[e.n]=e});Object.keys(P).forEach(function(n){var c=P[n][0];if(c)(EF[c]=EF[c]||[]).push(n)});
 var cur=null,via=[],tutti={};
@@ -11,11 +11,15 @@ function legami(e){var c=[],k=[],al=[],vc={},vk={},p=P[e.n];
  if(p){var o=by[p[0]];c.push({e:o||null,x:p[1],s:p[2]||[]});if(o)vc[o.id]=1}
  (EF[e.n]||[]).forEach(function(n){var o=by[n];if(o){vk[o.id]=1;k.push({e:o,x:P[n][1],s:P[n][2]||[]})}});
  L.forEach(function(l){if(l.a!==e.id&&l.b!==e.id)return;var o=vis(l.a===e.id?l.b:l.a);if(!o)return;
-  if(l.t!=="cau")return al.push({e:o,x:l.n,t:l.t});
+  if(l.t!=="cau")return al.push({e:o,x:l.n,t:l.t,s:FI[A.E[l.a].n+"|"+A.E[l.b].n]||[]});
   if(l.b===e.id){if(!vc[o.id]){vc[o.id]=1;c.push({e:o,x:l.n,s:LF[o.n+"|"+e.n]||[]})}}else if(!vk[o.id]){vk[o.id]=1;k.push({e:o,x:l.n,s:LF[e.n+"|"+o.n]||[]})}});
  var y=function(a,b){return(a.e?a.e.y:-1e6)-(b.e?b.e.y:-1e6)};return{c:c.sort(y),k:k.sort(y),a:al.filter(function(x){return!vc[x.e.id]&&!vk[x.e.id]}).sort(y)}}
-function fonti(o){return[A.E[cur],o].map(function(e){var f=e&&A.fc(e),x=f&&f.s&&f.s[0];return x?'<a href="'+es(x[1])+'" target="_blank" rel="noopener">'+es(x[0])+'</a>':""}).join("")}
-function voce(r,g){var o=r.e;return'<li>'+(o?'<button type="button" class="rt-v" data-rt="'+o.id+'" data-g="'+g+'"><i style="background:'+CC[o.c]+'"></i><span><small>'+fy(o.y)+(r.t?" \u00b7 "+TI[r.t]:"")+'</small><b>'+es(o.n)+'</b></span></button>':"")+'<p>'+es(r.x)+'</p>'+(r.t?"":'<p class="rt-so">'+(r.s.length?r.s.map(function(s){return'<a href="'+es(s[1])+'" target="_blank" rel="noopener">'+es(s[0])+'</a>'}).join(""):"<span>Legame proposto dall\u2019Atlante. Fonti delle due schede:</span>"+fonti(o))+'</p>')+'</li>'}
+function fonti(o,id){return[A.E[id==null?cur:id],o].map(function(e){var f=e&&A.fc(e),x=f&&f.s&&f.s[0];return x?'<a href="'+es(x[1])+'" target="_blank" rel="noopener">'+es(x[0])+'</a>':""}).join("")}
+/* quante prove ha un filo: due fonti che uniscono i due fatti, una sola, oppure un accostamento nostro con le fonti delle due schede */
+function lk(l){return l.map(function(s){return'<a href="'+es(s[1])+'" target="_blank" rel="noopener">'+es(s[0])+'</a>'}).join("")}
+function prova(r,id){if(r.s&&r.s.length>1)return"<span>\ud83d\udfe2 Legame con "+(r.s.length===2?"due":r.s.length===3?"tre":r.s.length)+" fonti</span>"+lk(r.s);
+ if(r.s&&r.s.length)return"<span>\ud83d\udfe1 Una fonte sul legame, pi\u00f9 le fonti dei due fatti</span>"+lk(r.s)+(r.e?fonti(r.e,id):"");return r.e?"<span>\ud83d\udfe1 Accostamento dell\u2019Atlante. Fonti dei due fatti</span>"+fonti(r.e,id):""}
+function voce(r,g){var o=r.e;return'<li>'+(o?'<button type="button" class="rt-v" data-rt="'+o.id+'" data-g="'+g+'"><i style="background:'+CC[o.c]+'"></i><span><small>'+fy(o.y)+(r.t?" \u00b7 "+TI[r.t]:"")+'</small><b>'+es(o.n)+'</b></span></button>':"")+'<p>'+es(r.x)+'</p>'+'<p class="rt-so">'+prova(r)+'</p>'+'</li>'}
 function gruppo(l,g,h,no){var m=tutti[g]?l.length:3;return'<section class="rt-g rt-'+g+'"><h3>'+h+'</h3>'+(l.length?'<ul>'+l.slice(0,m).map(function(r){return voce(r,g)}).join("")+'</ul>'+(l.length>m?'<button type="button" class="rt-al" data-rta="'+g+'">Mostra '+(l.length-m===1?"l\u2019altro":"gli altri "+(l.length-m))+'</button>':""):'<p class="rt-no">'+no+'</p>')+'</section>'}
 var W=document.createElement("div");W.id="runo";
 W.innerHTML='<div class="rt-c"><input type="search" placeholder="Cerca un fatto" aria-label="Cerca un fatto" autocomplete="off" enterkeyhint="search"><div class="rt-s" hidden></div></div><nav class="rt-via" aria-label="I fatti che hai seguito"></nav><div class="rt-w" aria-live="polite"></div>';
@@ -83,7 +87,7 @@ var st=document.createElement("style");st.textContent=`
 #rpo .rp-e{display:flex!important;align-items:center;gap:0;width:100%;min-height:88px;padding:0!important;overflow:hidden;border-radius:20px!important;background:#161618!important;color:#f5f5f7!important;text-align:left}#rpo .rp-e img{width:96px;height:88px;flex:none;object-fit:cover}#rpo .rp-e em{width:6px;height:88px;flex:none}#rpo .rp-e span{padding:8px 16px}#rpo .rp-e small{display:block;font-size:15px;font-weight:600}#rpo .rp-e b{font-size:19px;font-weight:650;line-height:1.25}
 #rpo .rp-g{margin:0 0 0 34px;padding:14px 0 14px 24px;border-left:3px solid #3a3a3c}#rpo .rp-g small{color:#ffcf7a;font-size:14px;font-weight:600}#rpo .rp-g p{margin:2px 0 0;color:#d1d1d6}#rpo .rt-so{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}#rpo a{color:#6cb4ff;text-decoration:underline;text-underline-offset:3px}#rpo .rp-n{margin:20px 0 0;font-size:15px;color:#a1a1a6}
 .od{margin:14px 0 0}.od>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 18px;border-radius:16px;background:#1c1c1e;color:#f5f5f7;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;list-style:none}.od>summary::-webkit-details-marker{display:none}.od>summary:after{content:"";width:9px;height:9px;border:solid #a1a1a6;border-width:0 2px 2px 0;transform:rotate(45deg)}.od[open]>summary:after{transform:rotate(-135deg)}.od[open]>summary{margin-bottom:12px}.od>summary:focus-visible{outline:3px solid #6cb4ff;outline-offset:2px}`;document.head.appendChild(st);
-window.__RETE={apri:apri,legami:function(id){var e=vis(id);return e?legami(e):null},ponte:function(a,b){tp.click();if(a)metti2(by[a].id,by[b].id);return due.map(function(i){return i==null?null:A.E[i].n})},strada:strada};
+window.__RETE={apri:apri,prova:prova,legami:function(id){var e=vis(id);return e?legami(e):null},ponte:function(a,b){tp.click();if(a)metti2(by[a].id,by[b].id);return due.map(function(i){return i==null?null:A.E[i].n})},strada:strada};
 /* ---- Globo storico: prima il globo e l'anno, il resto si apre a richiesta ---- */
 (function(){var g=document.getElementById("globo"),x=document.getElementById("gexp"),$=function(i){return document.getElementById(i)};if(!g||!x)return;
 function det(t,l){var d=document.createElement("details");d.className="od";d.innerHTML="<summary>"+t+"</summary>";l.forEach(function(n){if(n)d.appendChild(n)});return d}
