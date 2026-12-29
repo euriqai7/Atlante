@@ -54,7 +54,7 @@ async function render(prog){
  var core=!!(await caches.match("./index.html").catch(function(){}));
  var est=null;try{est=navigator.storage&&await navigator.storage.estimate()}catch(x){}
  var n=window.__ATL?__ATL.E.filter(function(e){return!e.hid}).length:"",st=window.__STORIE?__STORIE.L.length:"";
- var ri=function(t,ok,v){return'<li><span>'+t+'</span><span class="'+(ok?"ok":"no")+'">'+v+'</span></li>'};
+ var ri=function(t,ok,v){return'<li style="display:flex;gap:12px;box-sizing:border-box"><span style="flex:1;min-width:0">'+t+'</span><span style="flex:none;width:auto;min-width:0;white-space:nowrap;text-align:right" class="'+(ok?"ok":"no")+'">'+v+'</span></li>'};
  var tutto=j&&nd===j.dati.length&&ni>=j.img.length*.97;
  pn.innerHTML='<div class="bx"><h3>Atlante offline</h3><p class="mut">'+(on?(tutto&&core?'È tutto salvato: puoi usare l\u2019Atlante anche senza rete.':'Scarica l\u2019Atlante intero e usalo senza rete: in treno, a scuola, in un museo.'):'Sei senza rete. Ecco che cosa è salvato su questo dispositivo.')+'</p><ul>'+
  ri(n+' schede e '+st+' storie, con perché, fonti e lezioni',core,core?'\u2713 pronto':'da salvare')+
