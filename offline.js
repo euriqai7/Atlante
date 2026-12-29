@@ -2,11 +2,10 @@
 (function(){
 "use strict";
 if(window.__OFF)return;
-var CONF=["./dati/confini-anima.json"];for(var i=0;i<=20;i++)CONF.push("./dati/confini/c"+(i<10?"0":"")+i+".json");for(i=1;i<=35;i++)CONF.push("./dati/confini/m"+(i<10?"0":"")+i+".json");
-function SF(f,w){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w}
-function scripts(){return [].slice.call(document.scripts).map(function(s){return s.getAttribute("src")}).filter(function(s){return s&&!/^https?:/.test(s)}).map(function(s){return "./"+s.replace(/^\.\//,"")})}
-function images(){var out=[];document.querySelectorAll("#hub .hb-t").forEach(function(b){var m=(b.style.backgroundImage||"").match(/url\("?([^")]+)"?\)/);if(m)out.push(m[1])});
- if(window.__FEED)out=out.concat(__FEED.imgs());var M=window.__MED||{};Object.keys(M).forEach(function(k){M[k].forEach(function(x){if(x[0]==="i")out.push(SF(x[1],800))})});return out.filter(function(u,i){return out.indexOf(u)===i})}
+var MEDIA="atlante-media-2",DATI="atlante-dati-1",FP="https://commons.wikimedia.org/wiki/Special:FilePath/",L=null;
+/* elenco preparato a ogni pubblicazione: dati storici e tutte le immagini usate dall'app */
+function lista(){return L?Promise.resolve(L):fetch("dati/offline.json").then(function(r){return r.json()}).then(function(j){return L=j})}
+function chiave(n){return new URL(FP+encodeURIComponent(n)).href}
 var css=`
 #off-bar{position:fixed;left:50%;top:12px;transform:translate(-50%,-140%);z-index:2147483100;max-width:min(680px,94vw);background:rgba(28,28,30,.96);color:#f5f5f7;border:1px solid #3a3a3c;border-radius:18px;padding:10px 14px 10px 16px;font:500 14px/1.4 Inter,system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #off-bar.on{transform:translate(-50%,0)}
@@ -37,7 +36,7 @@ var css=`
 `;
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement("div");bar.id="off-bar";bar.setAttribute("role","status");
-bar.innerHTML='<span><b>Sei offline.</b> L\u2019Atlante funziona lo stesso: schede, fonti, griglia, linea del tempo, arti e Chiedi (in versione offline).</span><button type="button" data-o="info">Cosa funziona</button><button type="button" class="x" aria-label="Chiudi">✕</button>';
+bar.innerHTML='<span><b>Sei offline.</b> L\u2019Atlante funziona lo stesso: schede, storie, fonti, globo e giochi.</span><button type="button" data-o="info">Cosa funziona</button><button type="button" class="x" aria-label="Chiudi">✕</button>';
 document.body.appendChild(bar);
 var pn=document.createElement("div");pn.id="off-pn";pn.setAttribute("role","dialog");pn.setAttribute("aria-modal","true");pn.setAttribute("aria-label","Atlante offline");
 document.body.appendChild(pn);
@@ -46,37 +45,52 @@ var hid=false;
 bar.addEventListener("click",function(e){if(e.target.closest(".x")){hid=true;show(false)}if(e.target.closest("[data-o=info]"))open()});
 addEventListener("offline",function(){hid=false;show(true)});addEventListener("online",function(){show(false)});
 if(!navigator.onLine)setTimeout(function(){show(true)},800);
-/* stato */
-var sw=null;function ctl(){return navigator.serviceWorker&&navigator.serviceWorker.controller}
-function ask(msg){return new Promise(function(res){var c=ctl();if(!c)return res(null);var h=function(ev){if(ev.data&&ev.data.t===msg.t){navigator.serviceWorker.removeEventListener("message",h);res(ev.data)}};navigator.serviceWorker.addEventListener("message",h);c.postMessage(msg);setTimeout(function(){res(null)},8000)})}
+/* stato: si legge direttamente quello che e' salvato */
+async function salvati(cn){try{return new Set((await(await caches.open(cn)).keys()).map(function(r){return r.url}))}catch(x){return new Set()}}
 function mb(b){return b>1e9?(b/1e9).toFixed(1).replace(".",",")+" GB":Math.round(b/1e6)+" MB"}
 async function render(prog){
- var imgs=images();
- var s=await ask({t:"status",urls:["./index.html"].concat(imgs,CONF)}),o=(s&&s.out)||{};
- var cnt=function(a){return a.filter(function(u){return o[u]}).length};
+ var j=await lista().catch(function(){return null}),M=await salvati(MEDIA),D=await salvati(DATI),on=navigator.onLine;
+ var nd=j?j.dati.filter(function(u){return D.has(new URL(u,document.baseURI).href)}).length:0,ni=j?j.img.filter(function(n){return M.has(chiave(n))}).length:0;
+ var core=!!(await caches.match("./index.html").catch(function(){}));
  var est=null;try{est=navigator.storage&&await navigator.storage.estimate()}catch(x){}
- var on=navigator.onLine;
- pn.innerHTML='<div class="bx"><h3>📥 Atlante offline</h3><p class="mut">'+(on?'Sei online. Scarica il pacchetto per usare l\u2019Atlante anche senza rete: in treno, a scuola, in un museo.':'Sei offline. Ecco che cosa è salvato su questo dispositivo.')+'</p><ul>'+
- '<li><span>Atlante, 774 schede con le fonti, griglia, linea del tempo, arti</span><span class="'+(o["./index.html"]?"ok":"no")+'">'+(o["./index.html"]?"✓ pronto":"da salvare")+'</span></li>'+
- '<li><span>Confini storici del globo</span><span class="'+(cnt(CONF)===CONF.length?"ok":"no")+'">'+cnt(CONF)+' / '+CONF.length+'</span></li>'+
- '<li><span>Foto d\u2019epoca e immagini della home</span><span class="'+(cnt(imgs)===imgs.length?"ok":"no")+'">'+cnt(imgs)+' / '+imgs.length+'</span></li>'+
- '</ul>'+(est?'<p class="mut">Spazio usato dall\u2019Atlante su questo dispositivo: circa '+mb(est.usage||0)+'.</p>':'')+
- (prog?'<div class="bar"><i style="width:'+prog.p+'%"></i></div><p class="mut" id="off-st">'+prog.t+'</p>':'')+
- '<div class="row">'+(on?'<button type="button" data-o="pack"'+(busy?' disabled':'')+'>'+(busy?'Sto scaricando…':'Scarica tutto per l\u2019offline')+'</button>':'')+'<button type="button" class="sec" data-o="close">Chiudi</button></div>'+
- '<h4>Senza rete funziona</h4><div class="two"><div>Tutte le schede, con fonti e collegamenti</div><div>Griglia, linea del tempo, filtri</div><div>Globo storico: confini, cosmo, viaggi</div><div>Storia delle arti e delle materie</div><div>Chiedi all\u2019Atlante, in versione offline</div><div>Storie, lezioni, misteri e giochi</div><div>Foto d\u2019epoca salvate</div><div>Presentazione e home</div></div>'+
- '<h4>Serve la rete</h4><div class="two no"><div>Assistente AI</div><div>Video d\u2019epoca</div><div>Import da Wikidata e Wikipedia</div><div>Mappe stradali, Street View, Google 3D</div><div>Link alle fonti esterne</div><div>Eventi «da verificare» non ancora scaricati</div></div>'+
- '<p class="mut" style="margin-top:16px">Il pacchetto resta salvato nel browser anche dopo gli aggiornamenti dell\u2019Atlante. Il primo scaricamento può richiedere qualche minuto.</p></div>'}
-var busy=false;
+ var n=window.__ATL?__ATL.E.filter(function(e){return!e.hid}).length:"",st=window.__STORIE?__STORIE.L.length:"";
+ var ri=function(t,ok,v){return'<li><span>'+t+'</span><span class="'+(ok?"ok":"no")+'">'+v+'</span></li>'};
+ var tutto=j&&nd===j.dati.length&&ni>=j.img.length*.97;
+ pn.innerHTML='<div class="bx"><h3>Atlante offline</h3><p class="mut">'+(on?(tutto&&core?'È tutto salvato: puoi usare l\u2019Atlante anche senza rete.':'Scarica l\u2019Atlante intero e usalo senza rete: in treno, a scuola, in un museo.'):'Sei senza rete. Ecco che cosa è salvato su questo dispositivo.')+'</p><ul>'+
+ ri(n+' schede e '+st+' storie, con perché, fonti e lezioni',core,core?'\u2713 pronto':'da salvare')+
+ (j?ri('Confini storici del globo',nd===j.dati.length,nd+' / '+j.dati.length)+ri('Immagini di schede, storie, misteri e giochi',ni>=j.img.length*.97,ni+' / '+j.img.length):'')+
+ '</ul>'+(est&&est.usage?'<p class="mut">Spazio usato su questo dispositivo: circa '+mb(est.usage)+'.</p>':'')+
+ (prog||busy?'<div class="bar"><i style="width:'+(prog?prog.p:0)+'%"></i></div><p class="mut" id="off-st" role="status">'+(prog?prog.t:'')+'</p>':'')+
+ '<div class="row">'+(on?(busy?'<button type="button" data-o="stop">Ferma</button>':'<button type="button" data-o="pack">'+(tutto?'Controlla e aggiorna':ni?'Riprendi il download':'Scarica tutto')+'</button>'):'')+'<button type="button" class="sec" data-o="close">Chiudi</button></div>'+
+ (on&&!tutto&&!busy?'<p class="mut" style="margin-top:12px">Meglio con il Wi-Fi: le immagini pesano circa 100 MB. Puoi fermarti e riprendere quando vuoi. Su iPhone aggiungi prima l\u2019Atlante alla schermata Home, altrimenti Safari può cancellare i dati dopo qualche giorno.</p>':'')+
+ '<h4>Senza rete funziona</h4><div class="two"><div>Tutte le schede, i perché e le fonti</div><div>Storie, continenti, lezioni</div><div>Globo, confini e linea del tempo</div><div>Misteri, luci e ombre, giochi</div><div>Ricerca e Chiedi, in versione offline</div><div>Immagini del pacchetto</div></div>'+
+ '<h4>Serve la rete</h4><div class="two no"><div>Assistente AI</div><div>Video</div><div>Mappe stradali e Google 3D</div><div>Aprire le fonti esterne</div><div>Altre foto dai musei</div><div>Notizie aggiornate</div></div></div>'}
+var busy=false,stop=false;
 function open(){pn.classList.add("on");render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}}
 function close(){pn.classList.remove("on")}
-pn.addEventListener("click",function(e){if(e.target===pn||e.target.closest("[data-o=close]"))close();if(e.target.closest("[data-o=pack]"))pack()});
+pn.addEventListener("click",function(e){if(e.target===pn||e.target.closest("[data-o=close]"))close();if(e.target.closest("[data-o=pack]"))pack();if(e.target.closest("[data-o=stop]"))stop=true});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pn.classList.contains("on"))close()});
-function upd(p,t){var b=pn.querySelector(".bar i"),s=pn.querySelector("#off-st");if(b){b.style.width=p+"%";s.textContent=t}else render({p:p,t:t})}
-async function pack(){if(busy||!ctl())return;busy=true;render({p:0,t:"Preparo l\u2019elenco…"});
- var urls=["./","./index.html","./crediti.html","./privacy.html","./manifest.webmanifest"].concat(scripts(),CONF,images());
- urls=urls.filter(function(u,i){return urls.indexOf(u)===i});
- await new Promise(function(res){var h=function(ev){var d=ev.data||{};if(d.t==="pack")upd(Math.round(d.ok/d.n*100),"File salvati: "+d.ok+" di "+d.n+(d.ko?" ("+d.ko+" non raggiungibili)":""));if(d.t==="packdone"){navigator.serviceWorker.removeEventListener("message",h);res()}};navigator.serviceWorker.addEventListener("message",h);ctl().postMessage({t:"pack",urls:urls})});
- busy=false;upd(100,"Fatto. L\u2019Atlante è pronto anche senza rete.");setTimeout(function(){render({p:100,t:"Fatto. L\u2019Atlante è pronto anche senza rete."})},400)}
+function upd(p,t){var b=pn.querySelector(".bar i"),s=pn.querySelector("#off-st");if(b&&s){b.style.width=p+"%";s.textContent=t}}
+function aspetta(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* se il server chiede di rallentare (429) si aspetta e si riprova */
+async function prendi(u,o){for(var k=0;k<5;k++){if(stop)throw 0;try{var r=await fetch(u,o);if(r.ok)return r;if(r.status!==429&&r.status<500)throw 0;await aspetta(1500*Math.pow(2,k))}catch(x){if(x===0||k>2)throw 0;await aspetta(900)}}throw 0}
+async function coda(a,n,f){var i=0;await Promise.all(Array.from({length:n},async function(){while(i<a.length&&!stop){var x=a[i++];await f(x)}}))}
+async function pack(){if(busy||!window.caches)return;busy=true;stop=false;await render({p:0,t:"Preparo l\u2019elenco…"});
+ var ko=[],pieno=false;try{
+ L=null;var j=await lista(),D=await caches.open(DATI),M=await caches.open(MEDIA),sd=await salvati(DATI),sm=await salvati(MEDIA);
+ var d=j.dati.filter(function(u){return!sd.has(new URL(u,document.baseURI).href)}),im=j.img.filter(function(n){return!sm.has(chiave(n))}),tot=j.dati.length+j.img.length,ok=tot-d.length-im.length;
+ var passo=function(){ok++;upd(Math.round(ok/tot*100),"Salvati "+ok+" di "+tot)};
+ var salva=async function(c,k,r){try{await c.put(k,r)}catch(x){if(x&&x.name==="QuotaExceededError"){pieno=true;stop=true}throw x}};
+ await coda(d,4,async function(u){try{var a=new URL(u,document.baseURI).href;await salva(D,a,await prendi(a));passo()}catch(x){ko.push(u)}});
+ /* Commons dice dove sta la miniatura; quella si puo' salvare a peso reale */
+ var g=[];for(var i=0;i<im.length;i+=40)g.push(im.slice(i,i+40));
+ await coda(g,1,async function(b){var mp={};try{var q=await(await prendi("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=imageinfo&iiprop=url&iiurlwidth=500&titles="+encodeURIComponent(b.map(function(n){return"File:"+n}).join("|")))).json(),T={};
+   q.query.pages.forEach(function(p){if(p.imageinfo)T[p.title]=p.imageinfo[0].thumburl||p.imageinfo[0].url});var A={};(q.query.normalized||[]).concat(q.query.redirects||[]).forEach(function(x){A[x.from]=x.to});
+   b.forEach(function(n){var t="File:"+n;for(var z=0;z<3&&!T[t]&&A[t];z++)t=A[t];mp[n]=T[t]})}catch(x){}
+  await coda(b,4,async function(n){if(!mp[n]){ko.push(n);return}try{await salva(M,chiave(n),await prendi(mp[n],{credentials:"omit"}));passo()}catch(x){ko.push(n)}})});
+ }catch(x){ko.push("elenco")}
+ var fermo=stop;busy=false;window.__OFF.ko=ko;
+ await render({p:100,t:pieno?"Lo spazio sul dispositivo è finito. Quello che è già salvato resta.":fermo?"Fermato. Puoi riprendere quando vuoi.":ko.length?"Finito. "+ko.length+" file non raggiungibili: riprova più tardi.":"Fatto. L\u2019Atlante è pronto anche senza rete."})}
 window.__OFF={open:open};
 /* pulsante nella barra della home */
 (function wait(n){var top=document.querySelector("#hub .hb-top"),s=top&&top.querySelector(".hb-srch");if(s){var b=document.createElement("button");b.type="button";b.className="hb-srch hb-off";b.title="Atlante offline";b.setAttribute("aria-label","Atlante offline");b.textContent="📥";b.onclick=open;top.insertBefore(b,s)}else if(n<60)setTimeout(function(){wait(n+1)},200)})(0);
