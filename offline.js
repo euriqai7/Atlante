@@ -44,7 +44,8 @@ function show(on){bar.classList.toggle("on",on)}
 var hid=false;
 bar.addEventListener("click",function(e){if(e.target.closest(".x")){hid=true;show(false)}if(e.target.closest("[data-o=info]"))open()});
 addEventListener("offline",function(){hid=false;show(true)});addEventListener("online",function(){show(false)});
-if(!navigator.onLine)setTimeout(function(){show(true)},800);
+/* il browser a volte dice "offline" solo per un attimo, all'avvio: si ricontrolla */
+if(!navigator.onLine)setTimeout(function(){if(!navigator.onLine)show(true)},2500);
 /* stato: si legge direttamente quello che e' salvato */
 async function salvati(cn){try{return new Set((await(await caches.open(cn)).keys()).map(function(r){return r.url}))}catch(x){return new Set()}}
 function mb(b){return b>1e9?(b/1e9).toFixed(1).replace(".",",")+" GB":Math.round(b/1e6)+" MB"}

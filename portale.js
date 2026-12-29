@@ -13,9 +13,9 @@ var T=[
 ["v","Linea del tempo","Tutti gli eventi in fila",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',"Czech-2013-Prague-Astronomical clock face 3.jpg","center","Orologio astronomico di Praga, Godot13 · CC BY-SA 4.0",{go:"tempo"}],
 ["v","Com\u2019era una volta","La vita di tutti i giorni",'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 7.500V12l3 2"/>',"Laurentius de Voltolina Vorlesung vor Studenten - Min 1233 - Kupferstichkabinett Berlin.jpg","center 45%","Laurentius de Voltolina, Lezione a Bologna · Pubblico dominio",{ap:"__UV"}],
 ["v","Non lo sapevano ancora","Quanto ci metteva una notizia",'<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',"Claude-Joseph Vernet, A Grand View of the Sea Shore Enriched with Buildings Shipping and Figures.jpg","center 62%","Joseph Vernet, Veduta della costa · Pubblico dominio",{at:"data-ancora"}],
-["s","Misteri","Domande ancora aperte",'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.4-1.200.9-1.200 1.900M12 17h.01"/>',"Voynich Manuscript (32).jpg","center 62%","Manoscritto Voynich, Biblioteca Beinecke · Pubblico dominio",{ap:"__MIS"}],
-["s","Luci e ombre","Grandi nomi, visti interi",'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h5.500M12 11h8M12 15h7"/>',"Portrait de Picasso, 1908.jpg","center 24%","Picasso nel 1908, autore anonimo · Pubblico dominio",{ap:"__OMB"}],
-["s","Vero o falso?","Dieci frasi da indovinare",'<path d="M3 12.500l3.500 3.500L12 8.500M14.500 9l6 6M20.500 9l-6 6"/>',"Emu 1 - Tidbinbilla.jpg","center 20%","Emù, JJ Harrison · CC BY-SA 4.0",{ap:"__VF"}],
+["s","Misteri","Domande ancora aperte|misteri|__MIS",'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.4-1.200.9-1.200 1.900M12 17h.01"/>',"Voynich Manuscript (32).jpg","center 62%","Manoscritto Voynich, Biblioteca Beinecke · Pubblico dominio",{ap:"__MIS"}],
+["s","Luci e ombre","Grandi nomi, visti interi|ritratti|__OMB",'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h5.500M12 11h8M12 15h7"/>',"Portrait de Picasso, 1908.jpg","center 24%","Picasso nel 1908, autore anonimo · Pubblico dominio",{ap:"__OMB"}],
+["s","Vero o falso?","Dieci frasi da indovinare|frasi|__VF",'<path d="M3 12.500l3.500 3.500L12 8.500M14.500 9l6 6M20.500 9l-6 6"/>',"Emu 1 - Tidbinbilla.jpg","center 20%","Emù, JJ Harrison · CC BY-SA 4.0",{ap:"__VF"}],
 ["s","Scienza e materie","Dalla matematica ai robot",'<ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',"Open Skies and an Open Dome (iotw2327a).jpg","center 22%","Cupola aperta, CTIO/NOIRLab/NSF/AURA/T. Matsopoulos · CC BY 4.0",{sec:"materie"}]];
 var GR=[["e","Esplora","Il mondo, luogo per luogo"],["v","Viaggia","La storia, passo dopo passo"],["s","Scopri","Domande, dubbi e giochi"]];
 var css=`
@@ -42,6 +42,12 @@ var css=`
 #fd .pzl-gr h2{margin:0;font:700 26px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#fff}
 #fd .pzl-gr p{margin:4px 0 14px;color:#b8c4dc;font-size:16px;line-height:1.35}
 .pzl-r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#fd .pzl-o{display:flex;align-items:stretch;width:100%;min-height:116px;margin:0 0 14px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#0d1f45;color:#fff;text-align:left;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,205,145,.75),0 10px 28px rgba(30,100,230,.32)}
+#fd .pzl-o i{flex:0 0 34%;max-width:260px;background:#0b1a38 center 25%/cover}
+#fd .pzl-o span{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px;min-width:0}
+#fd .pzl-o em{font:600 13px/1.3 Inter,system-ui,sans-serif;color:#ffcf91}
+#fd .pzl-o b{font:700 18px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.015em}
+#fd .pzl-o small{font-size:14px;line-height:1.35;color:#dfe6f5}
 #fd .pzl-t{position:relative;display:block;width:100%;aspect-ratio:1.16;border:0;padding:0;border-radius:20px;background:#0b1a38;color:#fff;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 0 0 1.5px rgba(150,200,255,.6),0 10px 28px rgba(30,100,230,.32);transition:filter .25s,transform .3s}
 #fd .pzl-gr.v .pzl-t{box-shadow:0 0 0 1.5px rgba(255,205,145,.7),0 10px 28px rgba(230,130,40,.26)}
 .pzl-t::before{content:"";position:absolute;inset:0;background:var(--im) var(--bp)/cover}
@@ -73,10 +79,18 @@ function build(){fatto=true;
  '<div class="pzl-hero"><div class="pzl-l"><p class="pzl-lt">Che cosa succedeva nel mondo, e perché.</p><button type="button" class="pzl-q" data-k="cerca">'+SV('<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>')+'Cerca un anno o un nome</button></div>'+
  '<div class="pzl-g"><div class="pzl-rg die"></div><div class="pzl-gb"></div><div class="pzl-rg fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
  '<button type="button" class="pzl-in" data-k="inizia">Prima volta qui? Fatti guidare \u203a</button></div>'+
- GR.map(function(g){return '<section class="pzl-gr '+g[0]+'" aria-labelledby="pzl-'+g[0]+'"><h2 id="pzl-'+g[0]+'">'+g[1]+'</h2><p>'+g[2]+'</p><div class="pzl-r">'+T.map(function(t,i){return t[0]!==g[0]?"":'<button type="button" class="pzl-t" '+(t[7].at||'data-t="'+i+'"')+' style="--im:url(&quot;'+es(SF(t[4],800))+'&quot;);--bp:'+t[5]+'"><i>'+SV(t[3])+'</i><span>'+(t[7].go==="storie"?t[1]+'<small>'+F.ST.length+' racconti a tappe</small>':t[1]+'<small>'+t[2]+'</small>')+'</span></button>'}).join("")+'</div></section>'}).join("")+
+ GR.map(function(g){return '<section class="pzl-gr '+g[0]+'" aria-labelledby="pzl-'+g[0]+'"><h2 id="pzl-'+g[0]+'">'+g[1]+'</h2><p>'+g[2]+'</p>'+(g[0]==="s"?'<div class="pzl-og"></div>':"")+'<div class="pzl-r">'+T.map(function(t,i){return t[0]!==g[0]?"":'<button type="button" class="pzl-t" '+(t[7].at||'data-t="'+i+'"')+' style="--im:url(&quot;'+es(SF(t[4],800))+'&quot;);--bp:'+t[5]+'"><i>'+SV(t[3])+'</i><span>'+(t[7].go==="storie"?t[1]+'<small>'+F.ST.length+' racconti a tappe</small>':t[1]+'<small>'+sub(t[2])+'</small>')+'</span></button>'}).join("")+'</div></section>'}).join("")+
  '<button type="button" class="pzl-al" data-k="altro"><span>Altro<small>Chiedi, confronta, fonti e impostazioni</small></span>'+NX+'</button>'+
  '<details class="pzl-c"><summary>Crediti delle immagini</summary>'+T.map(function(t){return '<a href="'+F.FP(t[4])+'" target="_blank" rel="noopener">'+t[6]+'</a>'}).join(" · ")+'. Terra: NASA Blue Marble, pubblico dominio.</details></div></div>';
- cielo();terra()}
+ cielo();terra();oggi()}
+/* quante voci ci sono davvero in ogni sezione */
+function sub(x){var a=x.split("|"),m=a[2]&&window[a[2]];return m&&m.P?m.P.length+' '+a[1]+'. '+a[0]:a[0]}
+/* la scoperta del giorno: un mistero, un ritratto o un mito, uguale per tutti e diverso ogni giorno. Restano fuori i ritratti che parlano di abusi */
+function oggi(){var h=P.querySelector(".pzl-og"),M=window.__MIS,O=window.__OMB,V=window.__VF;if(!h||!M||!O||!V)return;
+ var a=[M.P.map(function(p){return["m",p]}),O.P.filter(function(p){return!p.w}).map(function(p){return["o",p]}),V.P.map(function(p){return["v",p]})];
+ var d=new Date(),g=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),l=a[g%3],x=l[Math.floor(g/3)*7%l.length],k=x[0],p=x[1];
+ var et={m:"Mistero",o:"Luci e ombre",v:"Vero o falso?"}[k],ti=k==="v"?p.q:p.n,so=k==="m"?p.q:k==="o"?p.r+", "+p.a:"Tocca per scoprirlo";
+ h.innerHTML='<button type="button" class="pzl-o" '+(k==="m"?'data-mist="'+p.k+'"':k==="o"?'data-ombre="'+p.k+'"':'data-k="oggi" data-v="'+p.k+'"')+'><i style="background-image:url(&quot;'+es(SF(p.h?"Emu 1 - Tidbinbilla.jpg":p.f,500))+'&quot;)"></i><span><em>La scoperta di oggi \u00b7 '+et+'</em><b>'+ti+'</b><small>'+so+'</small></span></button>'}
 function cielo(){var c=P.querySelector(".pzl-sky"),w=c.width=c.clientWidth||900,h=c.height=c.clientHeight||600,g=c.getContext("2d");for(var i=0;i<260;i++){var x=(i*7919%9973)/9973*w,y=(i*6151%9967)/9967*h;g.globalAlpha=.25+(i%7)/11;g.fillStyle=i%5?"#dfeaff":"#ffdcae";g.beginPath();g.arc(x,y,i%11?.8:1.5,0,7);g.fill()}}
 /* globo: la Terra di giorno, senza luci moderne */
 function terra(){var T3=window.THREE,h=P.querySelector(".pzl-gb"),U="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg";
@@ -97,10 +111,12 @@ document.addEventListener("visibilitychange",via);
 new ResizeObserver(function(){if(fatto&&P.classList.contains("on")){cielo();disegna()}}).observe(P);
 P.addEventListener("click",function(ev){var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
  var k=b.dataset.k;
+ if(k==="oggi")return window.__VF.una(b.dataset.v);
  if(k==="globo")return window.__GX&&__GX.open();if(k==="salvati")return F.go("salvati");if(k==="altro")return F.go("esplora");if(k==="inizia")return window.__IN&&__IN.apri();
  if(k==="cerca"){F.go("cerca");var q=document.querySelector('#fd [data-p="cerca"] input');if(q)q.focus();return}
  var a=T[+b.dataset.t][7];if(a.ap)return window[a.ap]&&window[a.ap].apri();if(a.gx)return window.__GX&&__GX.open();if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);
  F.sec("arti");if(window.__ARTI)__ARTI.show(a.arte)});
-window.__PORTALE={apri:function(){if(!fatto)build();via()},T:T};
+addEventListener("load",function(){if(fatto)oggi()});
+window.__PORTALE={apri:function(){if(!fatto)build();else oggi();via()},T:T};
 if(P.classList.contains("on"))window.__PORTALE.apri();
 })();
