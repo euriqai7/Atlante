@@ -116,7 +116,7 @@ P.addEventListener("click",function(ev){var b=ev.target.closest("[data-t],[data-
  if(k==="cerca"){F.go("cerca");var q=document.querySelector('#fd [data-p="cerca"] input');if(q)q.focus();return}
  var a=T[+b.dataset.t][7];if(a.ap)return window[a.ap]&&window[a.ap].apri();if(a.gx)return window.__GX&&__GX.open();if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);
  F.sec("arti");if(window.__ARTI)__ARTI.show(a.arte)});
-addEventListener("load",function(){if(fatto)oggi()});
+addEventListener("load",function(){if(!fatto)return;oggi();P.querySelectorAll(".pzl-t[data-t]").forEach(function(b){var x=T[+b.dataset.t];if(/\|/.test(x[2]))b.querySelector("small").textContent=sub(x[2])})});
 window.__PORTALE={apri:function(){if(!fatto)build();else oggi();via()},T:T};
 if(P.classList.contains("on"))window.__PORTALE.apri();
 })();
