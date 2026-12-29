@@ -79,7 +79,7 @@ function build(){fatto=true;
  '<div class="pzl-hero"><div class="pzl-l"><p class="pzl-lt">Che cosa succedeva nel mondo, e perché.</p><button type="button" class="pzl-q" data-k="cerca">'+SV('<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>')+'Cerca un anno o un nome</button></div>'+
  '<div class="pzl-g"><div class="pzl-rg die"></div><div class="pzl-gb"></div><div class="pzl-rg fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
  '<button type="button" class="pzl-in" data-k="inizia">Prima volta qui? Fatti guidare \u203a</button></div>'+
- GR.map(function(g){return '<section class="pzl-gr '+g[0]+'" aria-labelledby="pzl-'+g[0]+'"><h2 id="pzl-'+g[0]+'">'+g[1]+'</h2><p>'+g[2]+'</p>'+(g[0]==="s"?'<div class="pzl-og"></div>':"")+'<div class="pzl-r">'+T.map(function(t,i){return t[0]!==g[0]?"":'<button type="button" class="pzl-t" '+(t[7].at||'data-t="'+i+'"')+' style="--im:url(&quot;'+es(SF(t[4],800))+'&quot;);--bp:'+t[5]+'"><i>'+SV(t[3])+'</i><span>'+(t[7].go==="storie"?t[1]+'<small>'+F.ST.length+' racconti a tappe</small>':t[1]+'<small>'+sub(t[2])+'</small>')+'</span></button>'}).join("")+'</div></section>'}).join("")+
+ GR.map(function(g){return '<section class="pzl-gr '+g[0]+'" aria-labelledby="pzl-'+g[0]+'"><h2 id="pzl-'+g[0]+'">'+g[1]+'</h2><p>'+g[2]+'</p>'+(g[0]==="s"?'<div class="pzl-og"></div>':g[0]==="e"?'<button type="button" class="pzl-o" data-k="legami"><i style="background-image:url(&quot;'+es(SF("BrandenburgerTorDezember1989.jpg",500))+'&quot;)"></i><span><b>Mappa delle connessioni</b><small>Dal Muro di Berlino alla fine dell\u2019Unione Sovietica: tocca un fatto sul mappamondo e segui i fili</small></span></button>':"")+'<div class="pzl-r">'+T.map(function(t,i){return t[0]!==g[0]?"":'<button type="button" class="pzl-t" '+(t[7].at||'data-t="'+i+'"')+' style="--im:url(&quot;'+es(SF(t[4],800))+'&quot;);--bp:'+t[5]+'"><i>'+SV(t[3])+'</i><span>'+(t[7].go==="storie"?t[1]+'<small>'+F.ST.length+' racconti a tappe</small>':t[1]+'<small>'+sub(t[2])+'</small>')+'</span></button>'}).join("")+'</div></section>'}).join("")+
  '<button type="button" class="pzl-al" data-k="altro"><span>Altro<small>Chiedi, confronta, fonti e impostazioni</small></span>'+NX+'</button>'+
  '<details class="pzl-c"><summary>Crediti delle immagini</summary>'+T.map(function(t){return '<a href="'+F.FP(t[4])+'" target="_blank" rel="noopener">'+t[6]+'</a>'}).join(" · ")+'. Terra: NASA Blue Marble, pubblico dominio.</details></div></div>';
  cielo();terra();oggi()}
@@ -111,7 +111,7 @@ document.addEventListener("visibilitychange",via);
 new ResizeObserver(function(){if(fatto&&P.classList.contains("on")){cielo();disegna()}}).observe(P);
 P.addEventListener("click",function(ev){var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
  var k=b.dataset.k;
- if(k==="oggi")return window.__VF.una(b.dataset.v);
+ if(k==="legami")return window.__GX&&__GX.legami&&__GX.legami();if(k==="oggi")return window.__VF.una(b.dataset.v);
  if(k==="globo")return window.__GX&&__GX.open();if(k==="salvati")return F.go("salvati");if(k==="altro")return F.go("esplora");if(k==="inizia")return window.__IN&&__IN.apri();
  if(k==="cerca"){F.go("cerca");var q=document.querySelector('#fd [data-p="cerca"] input');if(q)q.focus();return}
  var a=T[+b.dataset.t][7];if(a.ap)return window[a.ap]&&window[a.ap].apri();if(a.gx)return window.__GX&&__GX.open();if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);
