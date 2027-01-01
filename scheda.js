@@ -36,7 +36,8 @@ function ordina(){var m=B.querySelector(".mdmain"),sec=B.querySelector(".mdsec")
  [B.querySelector(".mdside"),m.querySelector(".mdmeta")].forEach(function(x){if(x)el.mappa.appendChild(x)});
  kids.forEach(function(x){if(x!==ntz)el[dove(x)].appendChild(x)});
  [acts,m.querySelector(".mden")].forEach(function(x){if(x)el.strum.appendChild(x)});
- G.forEach(function(g){var c=el[g[0]],D=c.querySelectorAll(":scope>details");if(!c.children.length){c.parentNode.remove();return}[].forEach.call(D,function(x,i){x.open=big||i===0;if(D.length===1&&c.children.length===1)x.classList.add("solo")})})}
+ G.forEach(function(g){var c=el[g[0]],D=c.querySelectorAll(":scope>details");if(!c.children.length){c.parentNode.remove();return}[].forEach.call(D,function(x,i){x.open=big||i===0;if(D.length===1&&c.children.length===1)x.classList.add("solo")})});
+ if(window.__GS&&cg)__GS.scheda(B,M,m,sec,__ATL.E[+cg.dataset.cid])}
 new MutationObserver(ordina).observe(B,{childList:true});ordina();
 var s=document.createElement("style");s.textContent=`
 html.xa #md .mdc{grid-template-columns:minmax(0,1fr)!important;padding-bottom:0}

@@ -31,7 +31,7 @@ var css=`
 #fd .pzl-q{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:18px 0 0;padding:0 18px;border-radius:99px;border:1px solid rgba(150,195,255,.45);background:rgba(10,24,56,.78);color:#c9d3e8;font:500 17px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
 #fd .pzl-q svg{width:22px;height:22px;flex:0 0 auto}
 .pzl-hero{display:flex;flex-direction:column;align-items:center}
-.pzl-g{position:relative;width:min(52vw,230px);aspect-ratio:1;margin:34px 0 26px}
+.pzl-g{position:relative;width:min(44vw,210px);aspect-ratio:1;margin:26px 0 14px}
 .pzl-g canvas,.pzl-g .pzl-gb{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .pzl-g::before{content:"";position:absolute;inset:0;border-radius:50%;background:#04122e;box-shadow:0 0 0 2px rgba(130,205,255,.85),0 0 30px 5px rgba(60,150,255,.75),0 0 90px 20px rgba(40,110,255,.4)}
 #fd .pzl-go{position:absolute;z-index:3;inset:0;border:0;border-radius:50%;background:none;padding:0;cursor:pointer}
@@ -57,10 +57,16 @@ var css=`
 #fd .pzl-t svg{width:21px;height:21px}
 .pzl-t span{position:absolute;z-index:1;left:12px;right:10px;bottom:11px;font-size:17px;line-height:1.15;font-weight:700;letter-spacing:-.015em;text-shadow:0 1px 4px #000}
 .pzl-t small{display:block;margin-top:3px;font-size:13px;line-height:1.25;font-weight:500;letter-spacing:0;color:#dfe6f5}
-#fd .pzl-al{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:64px;margin:28px 0 0;padding:10px 18px;border:1px solid rgba(150,195,255,.3);border-radius:18px;background:rgba(10,24,56,.6);color:#fff;font:600 17px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#fd .pzl-tb{max-width:520px;margin:4px auto 0;background:rgba(10,24,56,.85);box-shadow:inset 0 0 0 1px rgba(150,195,255,.28)}#fd .pzl-tb button{font-size:17px!important}
+#fd .pzl-sb{margin:12px 0 0;text-align:center;color:#b8c4dc;font-size:16px;line-height:1.35}
+#fd .pzl-gi{margin:0 -20px;--h:280px}
+.pzl-ic{position:absolute;left:12px;top:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(6,14,34,.8);color:#fff}.pzl-ic svg{width:24px;height:24px}
+#fd .pzl-og{max-width:620px;margin:6px auto 0}
+#fd .pzl-og .pzl-o{margin:0;min-height:104px;box-shadow:0 0 0 1px rgba(150,195,255,.3)}
+#fd .pzl-al{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:620px;min-height:64px;margin:14px auto 0;padding:10px 18px;border:1px solid rgba(150,195,255,.3);border-radius:18px;background:rgba(10,24,56,.6);color:#fff;font:600 17px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
 #fd .pzl-al small{display:block;font-weight:400;font-size:14px;color:#b8c4dc}#fd .pzl-al svg{width:20px;height:20px;flex:0 0 auto}
 .pzl-c{margin:16px 0 0;font-size:12px;line-height:1.6;color:#98a4ba}.pzl-c summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.pzl-c a{color:#b8c4dc}
-@media (min-width:760px){.pzl-s{padding-top:26px}
+@media (min-width:760px){#fd .pzl-gi{margin:0;--h:300px}.pzl-s{padding-top:26px}
 .pzl-hero{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:90px;align-items:center;padding-right:60px}
 .pzl-hero .pzl-l{align-self:end;grid-column:1;grid-row:1}.pzl-hero .pzl-in{justify-self:start;align-self:start;grid-column:1;grid-row:2;margin-top:8px}
 .pzl-g{grid-column:2;grid-row:1/3;width:230px;margin:26px 0 22px}
@@ -79,10 +85,17 @@ function build(){fatto=true;
  '<div class="pzl-hero"><div class="pzl-l"><p class="pzl-lt">Che cosa succedeva nel mondo, e perché.</p><button type="button" class="pzl-q" data-k="cerca">'+SV('<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>')+'Cerca un anno o un nome</button></div>'+
  '<div class="pzl-g"><div class="pzl-rg die"></div><div class="pzl-gb"></div><div class="pzl-rg fr"></div><button type="button" class="pzl-go" data-k="globo" aria-label="Apri il globo storico"></button></div>'+
  '<button type="button" class="pzl-in" data-k="inizia">Prima volta qui? Fatti guidare \u203a</button></div>'+
- GR.map(function(g){return '<section class="pzl-gr '+g[0]+'" aria-labelledby="pzl-'+g[0]+'"><h2 id="pzl-'+g[0]+'">'+g[1]+'</h2><p>'+g[2]+'</p>'+(g[0]==="s"?'<div class="pzl-og"></div>'+(window.__AP?'<button type="button" class="pzl-o" data-aperta=""><i style="background-image:url(&quot;'+es(SF("The Earth seen from Apollo 17.jpg",500))+'&quot;)"></i><span><b>Situazioni ancora aperte</b><small>'+__AP.P.length+' crisi di oggi: dove siamo, da dove vengono, che cosa non si sa</small></span></button>':""):g[0]==="e"?'<button type="button" class="pzl-o" data-k="legami"><i style="background-image:url(&quot;'+es(SF("BrandenburgerTorDezember1989.jpg",500))+'&quot;)"></i><span><b>Mappa delle connessioni</b><small>Dal Muro di Berlino alla fine dell\u2019Unione Sovietica: tocca un fatto sul mappamondo e segui i fili</small></span></button>':"")+'<div class="pzl-r">'+T.map(function(t,i){return t[0]!==g[0]?"":'<button type="button" class="pzl-t" '+(t[7].at||'data-t="'+i+'"')+' style="--im:url(&quot;'+es(SF(t[4],800))+'&quot;);--bp:'+t[5]+'"><i>'+SV(t[3])+'</i><span>'+(t[7].go==="storie"?t[1]+'<small>'+F.ST.length+' racconti a tappe</small>':t[1]+'<small>'+sub(t[2])+'</small>')+'</span></button>'}).join("")+'</div></section>'}).join("")+
+ '<div class="pzl-tb gs-sg" role="tablist" aria-label="Sezioni">'+GR.map(function(g,i){return '<button type="button" role="tab" data-g="'+i+'" aria-selected="'+(i===0)+'">'+g[1]+'</button>'}).join("")+'</div><p class="pzl-sb"></p><div class="pzl-gi"></div><div class="pzl-og"></div>'+
  '<button type="button" class="pzl-al" data-k="altro"><span>Altro<small>Chiedi, confronta, fonti e impostazioni</small></span>'+NX+'</button>'+
  '<details class="pzl-c"><summary>Crediti delle immagini</summary>'+T.map(function(t){return '<a href="'+F.FP(t[4])+'" target="_blank" rel="noopener">'+t[6]+'</a>'}).join(" · ")+' · <a href="'+F.FP("BrandenburgerTorDezember1989.jpg")+'" target="_blank" rel="noopener">La Porta di Brandeburgo nel 1989, F. Lee Corkran · Pubblico dominio</a> · <a href="'+F.FP("The Earth seen from Apollo 17.jpg")+'" target="_blank" rel="noopener">La Terra vista dall\u2019Apollo 17, NASA · Pubblico dominio</a>. Terra: NASA Blue Marble, pubblico dominio.</details></div></div>';
- cielo();terra();oggi()}
+ cielo();terra();oggi();gruppo(0)}
+/* una sezione alla volta, in una giostra */
+function carta(at,im,bp,n,d,ic){return '<button type="button" '+at+'><img class="gi-m" alt="" loading="lazy" src="'+es(im)+'" style="object-position:'+bp+'"><span class="gi-o"></span>'+(ic?'<span class="pzl-ic">'+SV(ic)+'</span>':"")+'<span class="gi-b"><b>'+n+'</b><small>'+d+'</small></span></button>'}
+var GA=0;function gruppo(i){GA=i;var g=GR[i],h=P.querySelector(".pzl-gi"),n=document.createElement("div"),L=T.map(function(t,j){return t[0]!==g[0]?"":carta((t[7].at||'data-t="'+j+'"'),SF(t[4],500),t[5],t[1],t[7].go==="storie"?F.ST.length+' racconti a tappe':sub(t[2]),t[3])}).filter(Boolean);
+ if(g[0]==="e")L.splice(1,0,carta('data-k="legami"',SF("BrandenburgerTorDezember1989.jpg",500),"center","Mappa delle connessioni","Tocca un fatto sul mappamondo e segui i fili",'<circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="M8.400 6.600l7.200 1.800M6.700 8.400l1.600 7.200M16.300 10.800l-5.600 5.500"/>'));
+ if(g[0]==="s"&&window.__AP)L.unshift(carta('data-aperta=""',SF("The Earth seen from Apollo 17.jpg",500),"center","Situazioni ancora aperte",__AP.P.length+' crisi di oggi: dove siamo e da dove vengono','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'));
+ h.replaceWith(n);n.className="pzl-gi";P.querySelector(".pzl-sb").textContent=g[2];window.__GS.giostra(n,L,1);
+ [].forEach.call(P.querySelectorAll(".pzl-tb button"),function(b,j){b.setAttribute("aria-selected",String(j===i))})}
 /* quante voci ci sono davvero in ogni sezione */
 function sub(x){var a=x.split("|"),m=a[2]&&window[a[2]];return m&&m.P?m.P.length+' '+a[1]+'. '+a[0]:a[0]}
 /* la scoperta del giorno: un mistero, un ritratto o un mito, uguale per tutti e diverso ogni giorno. Restano fuori i ritratti che parlano di abusi */
@@ -109,14 +122,14 @@ function giro(t){if(!R3)return;R3.raf=0;if(!P.classList.contains("on")||document
 function via(){if(R3&&!R3.raf){R3.t=0;disegna();R3.raf=requestAnimationFrame(giro)}}
 document.addEventListener("visibilitychange",via);
 new ResizeObserver(function(){if(fatto&&P.classList.contains("on")){cielo();disegna()}}).observe(P);
-P.addEventListener("click",function(ev){var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
+P.addEventListener("click",function(ev){var tg=ev.target.closest(".pzl-tb [data-g]");if(tg){ev.stopPropagation();return gruppo(+tg.dataset.g)}var b=ev.target.closest("[data-t],[data-k]");if(!b)return;ev.stopPropagation();
  var k=b.dataset.k;
  if(k==="legami")return window.__GX&&__GX.legami&&__GX.legami();if(k==="oggi")return window.__VF.una(b.dataset.v);
  if(k==="globo")return window.__GX&&__GX.open();if(k==="salvati")return F.go("salvati");if(k==="altro")return F.go("esplora");if(k==="inizia")return window.__IN&&__IN.apri();
  if(k==="cerca"){F.go("cerca");var q=document.querySelector('#fd [data-p="cerca"] input');if(q)q.focus();return}
  var a=T[+b.dataset.t][7];if(a.ap)return window[a.ap]&&window[a.ap].apri();if(a.gx)return window.__GX&&__GX.open();if(a.go)return F.go(a.go);if(a.sec)return F.sec(a.sec);
  F.sec("arti");if(window.__ARTI)__ARTI.show(a.arte)});
-addEventListener("load",function(){if(!fatto)return;oggi();P.querySelectorAll(".pzl-t[data-t]").forEach(function(b){var x=T[+b.dataset.t];if(/\|/.test(x[2]))b.querySelector("small").textContent=sub(x[2])})});
+addEventListener("load",function(){if(!fatto)return;oggi();gruppo(GA)});
 window.__PORTALE={apri:function(){if(!fatto)build();else oggi();via()},T:T};
 if(P.classList.contains("on"))window.__PORTALE.apri();
 })();
