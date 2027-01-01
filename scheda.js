@@ -18,6 +18,8 @@ function ordina(){var m=B.querySelector(".mdmain"),sec=B.querySelector(".mdsec")
  var dopo=d.nextElementSibling;while(dopo&&dopo.matches(".mdsrc"))dopo=dopo.nextElementSibling;if(fast.children.length)m.insertBefore(fast,dopo);
  /* fatto che non e' finito: porta alla situazione di oggi */
  if(cg&&window.__AP){var ce=__ATL.E[+cg.dataset.cid],pa=ce&&__AP.di(ce.n);if(pa){var ab=mk("button","sc-ap","Situazione ancora aperta: dove siamo adesso");ab.type="button";ab.dataset.aperta=pa.k;ab.style.cssText="display:block;width:100%;min-height:52px;margin:12px 0 0;padding:10px 18px;border:0;border-radius:16px;background:#3d2f0c;color:#ffd98a;font:600 16px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer";m.insertBefore(ab,dopo)}}
+ /* i pezzi di museo di questo fatto, subito dopo il racconto */
+ if(cg&&window.__MZ){var me=__ATL.E[+cg.dataset.cid],mh=me&&__MZ.scheda(me);if(mh){var mb=mk("div","sc-mz",mh);m.insertBefore(mb,dopo)}}
  /* intanto nel mondo: una riga che scorre */
  var a=q[1]&&q[1].nextElementSibling;if(a&&a.matches(".tr-l")){a.classList.add("sc-h");a.tabIndex=0;a.setAttribute("role","group");a.setAttribute("aria-label","Intanto, nel resto del mondo")}
  /* catena delle cause: la prima subito, le altre a richiesta */

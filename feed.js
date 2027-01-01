@@ -332,7 +332,7 @@ function rSalvati(){var L=salvE();pg("salvati").innerHTML='<div class="fz-w"><bu
 var tab="storie",from="portale",DK={griglia:1,doppia:1,popolo:1};
 var NM={materie:"Materie",arti:"Arti",musei:"Musei",chiedi:"Chiedi",griglia:"Griglia del mondo",confronto:"Confronta",protagonisti:"Protagonisti",popolo:"Vita quotidiana",origini:"Origini","mappa-storica":"Mappe storiche",rete:"Cause",controfattuali:"E se\u2026",scuola:"Scuola",passaporto:"Passaporto",editor:"I tuoi contenuti",fonti:"Fonti",linea:"Linea del tempo",doppia:"Vista doppia",epoche:"Epoche",aree:"Aree",globo:"Indovina l\u2019anno",oggi:"Oggi",viaggi:"Viaggi"};
 function hist(h,rep){try{history[rep?"replaceState":"pushState"]({fd:h},"",location.pathname+location.search.replace(/[?&]s=[^&]*/,"")+"#/"+h)}catch(e){}}
-function go(k,o){o=o||{};var ws=H.classList.contains("fd-sec");H.classList.add("fd","fd-lock");H.classList.remove("fd-sec","fd-dk","fd-intro");var same=tab===k&&!o.force;
+function go(k,o){o=o||{};if(!pg(k))return document.getElementById(k)?sec(k,o):undefined;var ws=H.classList.contains("fd-sec");H.classList.add("fd","fd-lock");H.classList.remove("fd-sec","fd-dk","fd-intro");var same=tab===k&&!o.force;
  if(k==="lista")rLista();if(k==="tempo"&&pg("tempo")._n!==E.length)rTempo();if(k==="esplora")rEsplora();if(k==="cerca")rCerca();if(k==="salvati")rSalvati();
  if(same&&o.tap)pg(k).scrollTo({top:0,behavior:"smooth"});
  tab=k;[].forEach.call(R.children,function(p){p.classList.toggle("on",p.dataset.p===k)});
@@ -368,7 +368,7 @@ R.addEventListener("click",function(e){if(e.target.closest(".fz-feed"))return;va
 /* i pulsanti che portavano a un punto della pagina unica ora aprono quella sezione */
 var siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){if(H.classList.contains("fd")&&!H.classList.contains("fd-intro")){var s=this.closest&&this.closest("section.band");if(s&&!s.classList.contains("fd-on"))sec(s.id)}return siv.apply(this,arguments)};
 document.addEventListener("click",function(e){if(!H.classList.contains("fd"))return;var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var el=document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));if(el&&el.closest("section.band")){e.preventDefault();sec(el.id);if(!el.matches("section"))siv.call(el)}},true);
-addEventListener("popstate",function(e){if(!H.classList.contains("fd"))return;var k=(e.state&&e.state.fd)||(location.hash.indexOf("#/")===0?location.hash.slice(2):"");if(!k)return;if(k.indexOf("sezione/")===0)sec(k.slice(8),{nohist:1});else if(pg(k))go(k,{nohist:1,force:1})});
+addEventListener("popstate",function(e){if(!H.classList.contains("fd"))return;var k=(e.state&&e.state.fd)||(location.hash.indexOf("#/")===0?location.hash.slice(2):"");if(!k)return;if(k.indexOf("sezione/")===0)sec(k.slice(8),{nohist:1});else if(pg(k)||document.getElementById(k))go(k,{nohist:1,force:1})});
 var rz=0,lw=innerWidth,lh=innerHeight;addEventListener("resize",function(){if(innerWidth===lw&&Math.abs(innerHeight-lh)<2)return;lw=innerWidth;lh=innerHeight;clearTimeout(rz);rz=setTimeout(function(){[].forEach.call(F.children,function(x){if(x._d)draw(x._i)});if(tab==="storie")F.scrollTo({top:cur*F.clientHeight,behavior:"instant"})},150)});
 
 /* avvio */
@@ -378,6 +378,7 @@ var dl=location.search.match(/[?&]s=([a-z]+)(?:\.(\d+))?/),h0=decodeURIComponent
 ST.forEach(function(s,i){if(s.k===k0)cur=i;var p=POS[s.k];if(p&&p<=s.e.length)F.children[i]._p=p});
 if(dl){var dp=Math.max(0,Math.min(ST[cur].e.length,+(dl[2]||0)));F.children[cur]._p=rv(ST[cur])&&dp?ST[cur].e.length+1-dp:dp}
 if(h0.indexOf("/sezione/")===0)sec(h0.slice(9),{nohist:1});
+else if(h0[0]==="/"&&/^\/[a-z-]+$/.test(h0)&&document.getElementById(h0.slice(1))&&document.getElementById(h0.slice(1)).matches("section.band"))sec(h0.slice(1),{nohist:1});
 else if(h0[0]==="/"&&pg(h0.slice(1))){go(h0.slice(1),{nohist:1,force:1})}
 else if(h0&&document.getElementById(h0)&&document.getElementById(h0).closest("section.band"))sec(h0,{nohist:1});
 else if(!dl&&!get("vt-visto",0)&&!/[?&](inizia|ancora|continente)/.test(location.search))intro();
