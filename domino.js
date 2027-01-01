@@ -7,7 +7,7 @@ var L=window.LNK||[],P=PE.P,LF=PE.LF||{},FI=window.__FILI||{},CC={eu:"#64b5ff",a
 var es=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")},fy=function(y){return y<0?-y+" a.C.":String(y)},rm=function(){return matchMedia("(prefers-reduced-motion:reduce)").matches};
 var by={};A.E.forEach(function(e){if(!e.hid&&!e.wd)by[e.n]=e});
 var ok=function(id){var e=A.E[id];return e&&!e.hid&&!e.wd};
-var serio=function(id){var e=A.E[id];return e.sc==="vi"||/Israel|Palestin|Gaza|sionis|Balfour|intifada|Oslo|Camp David|Hamas|Yom Kippur|Sei giorni|Crimea|Ucraina|Maidan|Donbas|Taiwan|Shoah|genocid|Norimberga|Wannsee/i.test(e.n)};
+var serio=function(id){var e=A.E[id];return e.n==="L'attentato di Sarajevo"?false:e.sc==="vi"||/Israel|Palestin|Gaza|sionis|Balfour|intifada|Oslo|Camp David|Hamas|Yom Kippur|Sei giorni|Crimea|Ucraina|Maidan|Donbas|Taiwan|Shoah|genocid|Norimberga|Wannsee/i.test(e.n)};
 /* ---- rete ---- */
 var GIU=null,SU,VI;
 function grafo(){if(GIU)return;GIU={};SU={};VI={};var visti={};
