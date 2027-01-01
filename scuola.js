@@ -106,6 +106,7 @@ function home(top){T=null;var cz=window.__LEZ&&__LEZ.cur();if(cz&&(cz.i<1||!find
  (g.length?'<h4 class="sk-h">Lezioni guidate</h4><div class="sk-ls">'+g.map(function(x){return '<button type="button" data-g="'+x.k+'"><b>'+esc(x.t)+'</b><small>'+x.st.length+' tappe, circa '+x.min+' minuti</small><em>\u203a</em></button>'}).join("")+'</div>':"")+
  gio(l.k)+
  '<h4 class="sk-h">Per la classe</h4><div class="sk-ls sk-tl"><button type="button" data-a="quiz"><b>Quiz libero</b><small>Domande sempre nuove da tutto l\u2019Atlante</small><em>\u203a</em></button><button type="button" data-a="big"><b>Testo grande per la lavagna</b><small>'+(document.documentElement.classList.contains("classe")?"Acceso":"Spento")+'</small><em></em></button><button type="button" data-a="ins"><b>Guida per gli insegnanti</b><small>Un’ora di lezione pronta e i codici da proiettare</small><em>\u203a</em></button><button type="button" data-a="mat"><b>Storia delle materie</b><small>Come sono nate matematica, scienze, italiano e le altre</small><em>\u203a</em></button></div>';
+ if(window.__VS)__VS.scuola(R,c,l,{foto:foto,fatta:fatta,span:span});
  mode("home");if(top)up()}
 function up(){if(document.documentElement.classList.contains("fd-sec"))scrollTo(0,0);else S.scrollIntoView()}
 var BD={ok:"\ud83d\udfe2 Documentato",fix:"\ud83d\udfe2 Documentato, data corretta",dis:"\ud83d\udfe1 Le fonti non concordano"},TY={cau:"Causa ed effetto",per:"Persone",rot:"Legame",ide:"Idee",sto:"Contesto storico"};

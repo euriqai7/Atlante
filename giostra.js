@@ -55,16 +55,20 @@ html.xa #md .gs-p>.tr-q:first-child{margin-top:4px}
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 /* items = html dei pulsanti; i = indice di partenza; su(i) quando cambia quella al centro */
-function giostra(el,items,i,su){el.classList.add("gi");el.innerHTML='<div class="gi-s">'+items.map(function(h){return '<div class="gi-i">'+h+'</div>'}).join("")+'</div><button type="button" class="gi-f p" aria-label="Precedente">\u2039</button><button type="button" class="gi-f n" aria-label="Successiva">\u203a</button>';
- var s=el.firstChild,K=[].slice.call(s.children),c=-1,raf=0,pr=el.children[1],nx=el.children[2],W=0;
- function disegna(){raf=0;W=K[0]?K[0].offsetWidth:0;if(!W)return;var x=s.scrollLeft/W,n=Math.max(0,Math.min(K.length-1,Math.round(x)));
-  K.forEach(function(k,j){var d=Math.max(-3,Math.min(3,j-x)),a=Math.abs(d),b=k.firstChild;k.style.zIndex=100-Math.round(a*20);
-   b.style.transform=piatto.matches?"scale("+(a<.5?1:.94)+")":"perspective(1000px) translate3d("+(-d*15).toFixed(2)+"%,0,"+(-Math.min(a,2)*110).toFixed(1)+"px) rotateY("+(-Math.max(-1,Math.min(1,d))*34).toFixed(2)+"deg)";b.style.opacity=a>2.6?0:1-Math.min(a,2)*.2});
-  if(n!==c){c=n;pr.disabled=n===0;nx.disabled=n===K.length-1;if(su)su(n)}}
+function giostra(el,items,i,su){el.classList.add("gi");i=i||0;el.innerHTML='<div class="gi-s">'+items.map(function(){return '<div class="gi-i"></div>'}).join("")+'</div><button type="button" class="gi-f p" aria-label="Precedente">\u2039</button><button type="button" class="gi-f n" aria-label="Successiva">\u203a</button>';
+ var s=el.firstChild,K=[].slice.call(s.children),N=K.length,c=-1,raf=0,pr=el.children[1],nx=el.children[2],W=0,pieni={};
+ /* solo le schede vicine esistono davvero: con centinaia di fatti la pagina resta leggera */
+ function riempi(n){for(var j=Math.max(0,n-5);j<=Math.min(N-1,n+5);j++)if(!pieni[j]){pieni[j]=1;K[j].innerHTML=typeof items[j]==="function"?items[j]():items[j]}
+  if(N>24)for(var q in pieni)if(Math.abs(q-n)>9&&!K[q].contains(document.activeElement)){K[q].innerHTML="";delete pieni[q]}}
+ riempi(i);
+ function disegna(){raf=0;W=K[0]?K[0].offsetWidth:0;if(!W)return;var x=s.scrollLeft/W,n=Math.max(0,Math.min(N-1,Math.round(x)));if(n!==c)riempi(n);
+  for(var j=Math.max(0,n-5);j<=Math.min(N-1,n+5);j++){var k=K[j],b=k.firstChild,d=Math.max(-3,Math.min(3,j-x)),a=Math.abs(d);if(!b)continue;k.style.zIndex=100-Math.round(a*20);
+   b.style.transform=piatto.matches?"scale("+(a<.5?1:.94)+")":"perspective(1000px) translate3d("+(-d*15).toFixed(2)+"%,0,"+(-Math.min(a,2)*110).toFixed(1)+"px) rotateY("+(-Math.max(-1,Math.min(1,d))*34).toFixed(2)+"deg)";b.style.opacity=a>2.6?0:1-Math.min(a,2)*.2}
+  if(n!==c){c=n;pr.disabled=n===0;nx.disabled=n===N-1;if(su)su(n)}}
  function poi(){if(!raf)raf=requestAnimationFrame(disegna)}
  function vai(n,l){s.scrollTo({left:n*W,behavior:l&&!piatto.matches?"smooth":"instant"})}
- s.addEventListener("scroll",poi,{passive:true});pr.onclick=function(){vai(c-1,1)};nx.onclick=function(){vai(c+1,1)};
- var pos=false;new ResizeObserver(function(){var w=K[0]?K[0].offsetWidth:0;if(!w)return;if(!pos||w!==W){var n=pos?Math.max(c,0):i||0;W=w;pos=true;vai(n)}poi()}).observe(s);
+ s.addEventListener("scroll",poi,{passive:true});pr.onclick=function(e){e.stopPropagation();vai(c-1,1)};nx.onclick=function(e){e.stopPropagation();vai(c+1,1)};
+ var pos=false;new ResizeObserver(function(){var w=K[0]?K[0].offsetWidth:0;if(!w)return;if(!pos||w!==W){var n=pos?Math.max(c,0):i;W=w;pos=true;vai(n)}poi()}).observe(s);
  return{vai:vai}}
 
 /* una scheda della giostra per un evento */
