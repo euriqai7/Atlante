@@ -32,7 +32,7 @@ function altrove(e){var w=finestra(e.y),b={};E.forEach(function(o){if(o.hid||o.c
 function poi(e){return E.filter(function(o){var c=PQ.P[o.n];return!o.hid&&c&&c[0]===e.n}).sort(function(a,b){return a.y-b.y}).slice(0,6)}
 function qh(n,t){return'<h3 class="tr-q"><i aria-hidden="true">'+n+'</i>'+t+'</h3>'}
 function riga(o,s){return'<button type="button" class="tr-r" data-id="'+o.id+'"><i style="background:'+CC[o.c]+'"></i><span><small>'+s+'</small>'+esc(o.n)+'</span></button>'}
-window.__TRE={top:function(e){var m=img(e.n);return(m?'<figure class="tr-im"><img src="'+SF(m.f)+'" alt="'+esc(m.c||"").replace(/"/g,"&quot;")+'" loading="lazy" onerror="this.parentNode.remove()"><figcaption>'+BD[m.b]+'. '+esc(m.c)+'. <a href="'+FP(m.f)+'" target="_blank" rel="noopener">'+esc(m.a)+' · '+esc(m.l)+'</a></figcaption></figure>':'')+qh(1,"Che cosa è successo?")},
+window.__TRE={top:function(e){var m=img(e.n);return(m?'<figure class="tr-im"><img src="'+SF(m.f)+'" style="object-position:'+m.p+'" alt="'+esc(m.c||"").replace(/"/g,"&quot;")+'" loading="lazy" onerror="this.parentNode.remove()"><figcaption>'+BD[m.b]+'. '+esc(m.c)+'. <a href="'+FP(m.f)+'" target="_blank" rel="noopener">'+esc(m.a)+' · '+esc(m.l)+'</a></figcaption></figure>':'')+qh(1,"Che cosa è successo?")},
 sotto:function(e){var a=altrove(e),w=perche(e),p=poi(e),h=qh(2,"E intanto, nel resto del mondo?");
  h+=a.length?'<div class="tr-l">'+a.map(function(o){var d=o.y-e.y,x=Math.abs(d);return riga(o,CN[o.c]+" · "+(d===0?"stesso anno":(x===1?"un anno":x.toLocaleString("it-IT",{useGrouping:x>9999})+" anni")+(d<0?" prima":" dopo")))}).join("")+'</div>':'<p class="tr-n">Non abbiamo schede di altri continenti vicine a questa data.</p>';
  h+=qh(3,"Perché ci siamo arrivati?")+(w&&w.c?window.__PQH(e):w?'<div class="tr-b"><p>Una causa con le sue fonti non c\u2019è ancora. Prima di questo fatto c\u2019era: '+esc(w.t)+'</p>'+(w.e?riga(w.e,CN[w.e.c]+" · "+fy(w.e.y)):'')+'</div>':'<p class="tr-n">Una causa con le sue fonti non c\u2019è ancora.</p>');
@@ -44,7 +44,7 @@ var SV={vi:1,gu:1,co:1};
 function setRev(v){v=!!v;if(v===REV)return;REV=v;put("vt-rev",v?1:0);ST.forEach(function(s,i){if(s.r)return;s.e.reverse();var n=s.e.length,el=F.children[i],f=function(p){return p>0&&p<=n?n+1-p:p};if(POS[s.k])POS[s.k]=f(POS[s.k]);if(el){el._p=f(el._p);if(el._d)draw(i)}});put("vt-pos",POS);pg("tempo")._n=0;if(tab==="tempo")rTempo();dispatchEvent(new Event("atlante:verso"))}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-verso]");if(b){e.preventDefault();e.stopImmediatePropagation();setRev(!REV)}},true);
 function img(n){var x=IM[n];if(x)return{f:x[0],b:x[1],c:x[2],a:x[3],l:x[4],p:x[5]||"center 30%"};
- var m=(MED[n]||[]).filter(function(z){return z[0]==="i"})[0];return m?{f:m[1],b:m[5]==="y"?"r":m[5],c:m[2],a:m[3],l:m[4],p:"center 30%"}:null}
+ var m=(MED[n]||[]).filter(function(z){return z[0]==="i"})[0];return m?{f:m[1],b:m[5]==="y"?"r":m[5],c:m[2],a:m[3],l:m[4],p:m[6]||"center 30%"}:null}
 var BD={g:"Documento d\u2019epoca",a:"Immagine realizzata dopo i fatti",o:"Foto di oggi",r:"Ricostruzione"};
 var span=function(s){return fy(s.e[0].y)+" \u2192 "+fy(s.e[s.e.length-1].y)};
 var mins=function(s){var w=s.e.reduce(function(t,e){return t+e.d.split(/\s+/).length+8},0);return Math.max(1,Math.round(w/170))};
