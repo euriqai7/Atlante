@@ -67,7 +67,7 @@ html .mz-more{display:block;width:100%;min-height:50px;margin:12px 0 0;border:0!
 .mz-n{margin:10px 0 0!important;font-size:14px!important;line-height:1.45!important;color:#98989d!important;text-align:left}
 .mz-b{margin:22px 0 0}html .mz-b h3.mz-h{margin:0 0 10px!important;font:650 20px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;color:#f5f5f7!important;text-align:left!important}
 #mz{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:#000;color:#f5f5f7;font-family:Inter,system-ui,sans-serif;text-align:left}
-#mz :focus-visible{outline:2px solid #2997ff;outline-offset:2px}
+#mz h2:focus{outline:none!important}#mz :focus-visible{outline:2px solid #2997ff;outline-offset:2px}
 #mz .mz-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 8px;background:rgba(0,0,0,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 #mz .mz-top button{min-height:44px;border:0;background:none;color:#64a8ff;font:500 17px Inter,system-ui,sans-serif;padding:0 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw}
 #mz .mz-top span{margin-left:auto}#mz .mz-top .q{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#1d1d1f;color:#f5f5f7;padding:0;font-size:22px}#mz .mz-top .q:disabled{opacity:.3}
@@ -89,7 +89,7 @@ html #mz h2{margin:0 0 6px!important;font:700 clamp(26px,6.4vw,40px)/1.12 Inter,
 `;
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var IC={Reperto:'<path d="M9 3h6M10 3v3c-3 1.500-5 4-5 7 0 3.500 2.500 6 5 7h4c2.500-1 5-3.500 5-7 0-3-2-5.500-5-7V3M9 21h6M6 11h12"/>',"Luogo originale":'<path d="M3 21h18M5 21V10M19 21V10M9.500 21V10M14.500 21V10M2.500 10h19L12 3z"/>'},ic=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[p.tp]||IC.Reperto)+'</svg>'};
-function riga(p,s){return '<button type="button" class="mz-r" data-mz="'+esc(p.k)+'">'+(p.th?'<img alt="" loading="lazy" src="'+esc(p.th)+'">':'<i>'+ic(p)+'</i>')+'<span>'+esc(p.t)+'<small>'+(s||esc(p.tp)+" \u00b7 "+esc(p.inst))+'</small></span></button>'}
+function riga(p,s){return '<button type="button" class="mz-r" style="border-radius:16px!important" data-mz="'+esc(p.k)+'">'+(p.th?'<img alt="" loading="lazy" src="'+esc(p.th)+'">':'<i>'+ic(p)+'</i>')+'<span>'+esc(p.t)+'<small>'+(s||esc(p.tp)+" \u00b7 "+esc(p.inst))+'</small></span></button>'}
 
 /* ---- pagina Musei ---- */
 var tb=S.querySelector(".mutabs"),ul=S.querySelector("#mulist"),vw=S.querySelector("#muview"),gr=S.querySelector(".mugrid"),RB=document.createElement("div");RB.id="mzre";RB.hidden=true;gr.after(RB);gr.insertBefore(vw,ul);
@@ -140,7 +140,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 /* ---- collegamenti dalle altre parti dell'Atlante ---- */
 function di(n){return(EV[n]||[]).slice().sort(function(a,b){return(b[1]===1)-(a[1]===1)||(a[0].tab==="re")-(b[0].tab==="re")})}
 function blocco(L,ti,da){return L.length?'<section class="mz-b"><h3 class="mz-h">'+ti+'</h3><div class="mz-l">'+L.map(function(x){var r=riga(x[0],(x[1]===1?"":esc(x[1])+"<br>")+esc(x[0].tp)+" \u00b7 "+esc(x[0].inst));return da==null?r:r.replace("data-mz=",'data-da="'+da+'" data-mz=')}).join("")+'</div></section>':""}
-window.__MZ={apri:apri,chiudi:chiudi,P:P,di:di,scheda:function(e){return blocco(di(e.n).slice(0,3),"Da vedere nel museo",e.id)},
+window.__MZ={fermo:function(){return !O.hidden||!!(via.t&&Date.now()-via.t<400)},apri:apri,chiudi:chiudi,P:P,di:di,scheda:function(e){return blocco(di(e.n).slice(0,3),"Da vedere nel museo",e.id)},
  scuola:function(N,n){var s={},o=[];N.forEach(function(x){di(x).forEach(function(z){if(!s[z[0].k]&&(z[1]===1||z[0].tab!=="re")&&z[0].g!=="y"){s[z[0].k]=1;o.push(z)}})});o.sort(function(a,b){return(b[1]===1)-(a[1]===1)||(a[0].tab==="re")-(b[0].tab==="re")});return blocco(o.slice(0,n||4).sort(function(a,b){return a[0].y-b[0].y}),"Da vedere nel museo")}};
 if(window.__SCUOLA&&__SCUOLA.redraw)__SCUOLA.redraw();
 })();
